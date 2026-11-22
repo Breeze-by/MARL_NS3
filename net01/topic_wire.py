@@ -8,14 +8,14 @@ import hashlib
 import json
 from rclpy.serialization import serialize_message, deserialize_message
 from rclpy.qos import QoSProfile, DurabilityPolicy
-from nav_msgs.msg import OccupancyGrid, Odometry
+from nav_msgs.msg import OccupancyGrid, Odometry, Path
 from std_msgs.msg import String
 from tf2_msgs.msg import TFMessage
 from nav2_msgs.msg import CostmapFilterInfo
 from geometry_msgs.msg import Twist
 
 
-def flows(*, runtime=False):
+def flows(*, runtime=False, shared_navigation=False):
     output = {}
     for robot in (1, 2, 3):
         prefix = f"/tb{robot}"
@@ -39,6 +39,11 @@ def flows(*, runtime=False):
             received_topic = ("/peer_keepout_state" if robot == 1 else prefix+"/peer_keepout_state") if offset == 11 else source_topic
             output[robot*20+offset] = dict(robot=robot, direction="down", topic=source_topic,
                 received_topic=received_topic, cls=cls, depth=1, transient=offset != 11)
+        if shared_navigation:
+            output[robot*20+13] = dict(robot=robot, direction="down", topic=prefix+"/shared_navigation/link_map",
+                cls=OccupancyGrid, depth=1, transient=True)
+            output[robot*20+14] = dict(robot=robot, direction="up", topic=prefix+"/plan",
+                cls=Path, depth=10, transient=False)
     if runtime:
         output[89] = dict(robot=1,direction="down",topic="/merge_map",
             cls=OccupancyGrid,depth=10,transient=True)
@@ -61,13 +66,13 @@ def tf_headers(message):
 
 class TopicWire:
     def __init__(self, node, side, send, *, bound_masks=False, runtime=False, health_trace=None,
-                 central_map_capture=None):
+                 central_map_capture=None, shared_navigation=False):
         if side not in ("R", "C"):
             raise ValueError("Explicit R or C endpoint required")
         self.node, self.side, self.send = node, side, send
         self.health_trace = health_trace
         self.central_map_capture = central_map_capture
-        self.specs = flows(runtime=runtime)
+        self.specs = flows(runtime=runtime, shared_navigation=shared_navigation)
         if bound_masks:
             self.specs = {f:s for f,s in self.specs.items() if f%20!=10}
         self.publishers, self.subscriptions = {}, []

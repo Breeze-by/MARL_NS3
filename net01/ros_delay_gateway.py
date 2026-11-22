@@ -8,7 +8,7 @@ from nav2_msgs.action import NavigateToPose
 
 import gateway as original
 from action_wire import ActionWire
-from execution_profile import ROS_DELAY_PROFILE_ID
+from execution_profile import WALL_DELAY_PROXY_PROFILE_IDS
 from ros_delay_runtime import WallDelayFIFO
 
 
@@ -56,7 +56,7 @@ class ROSDelayGateway(original.Gateway):
         self.delay_proxy_rejections = []
         self.delay_close = None
         super().__init__(*args, **kwargs)
-        if self.mode != 'A' or self.execution_profile['id'] != ROS_DELAY_PROFILE_ID:
+        if self.mode != 'A' or self.execution_profile['id'] not in WALL_DELAY_PROXY_PROFILE_IDS:
             raise ValueError('ROS delay proxy requires its explicit local mode-A profile')
         self.record('ros_delay_proxy_entry', delay_ns=self.delay_queue.delay_ns,
             action_application_confirmation=False, business_backend='ROS_LOCAL_WALL_DELAY_FIFO',

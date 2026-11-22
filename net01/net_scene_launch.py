@@ -17,7 +17,7 @@ from launch.actions import ExecuteProcess, GroupAction, IncludeLaunchDescription
 from launch.event_handlers import OnProcessExit, OnProcessStart
 from launch.utilities import perform_substitutions
 from execution_profile import load_profile
-from shared_navigation_map import selected as shared_navigation_selected
+from shared_navigation_map import link_transport, selected as shared_navigation_selected
 
 HERE=Path(__file__).resolve().parent
 FROZEN_PATH=HERE.parent/'workspace/gz01/scene_launch.py'
@@ -263,6 +263,10 @@ def launch_setup(context):
         placed.append(action)
     if counts!={'merge':1,'peer':1}:
         raise RuntimeError(f'Expected original merge and peer launch points, got {counts}')
+    if link_transport(context.environment):
+        placed.insert(0, ExecuteProcess(cmd=['python3', '-B', str(HERE/'shared_navigation_map.py'),
+            '--relay', '--ros-args', '-p', 'use_sim_time:=true'],
+            additional_env={'ROS_DOMAIN_ID': '92'}, output='screen'))
     return spawn_reply_qos_setup(context,placed)
 
 

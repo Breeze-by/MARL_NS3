@@ -14,7 +14,7 @@ import resource
 import signal
 import time
 import os
-from execution_profile import load_profile,FIXED_START_PROFILE_IDS,PHYSICS_DELAY_PROFILE_ID
+from execution_profile import load_profile,FIXED_START_PROFILE_IDS,PHYSICS_DELAY_PROFILE_ID,WALL_TRANSPORT_PROFILE_ID
 
 import rclpy
 from rclpy.clock import Clock, ClockType
@@ -309,6 +309,7 @@ class Gateway:
         self.wires={}
         for side,node in (("C",self.c),("R",self.r)):
             self.wires[side]=TopicWire(node,side,self.send,bound_masks=True,runtime=True,
+                shared_navigation=(self.execution_profile or {}).get('id')==WALL_TRANSPORT_PROFILE_ID,
                 health_trace=self.health_trace,
                 central_map_capture=(self.retain_central_map
                     if side=='C' and self.central_map_captures is not None else None))
