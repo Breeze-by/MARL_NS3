@@ -1,5 +1,7 @@
 # Frozen behavior and execution contract — v1.1.0
 
+> 此页记录 v1.1.0 发布时的行为合同和模型来源。该模型权重与 701 维编码仍用于当前研究。A0 V4 的共享导航图、路径检查、保护和运行预算见 [v2.0.0 发布说明](releases/ns3-integration-v2.0.0.md)。本机四路配置与证据见[四路对照](../results/ns3-v4-four-transport/README.md)。
+
 User-authorized bounded Gazebo communication-research engineering reference. Historical source **76fd91cf937bd8d662302901dad063affbea3c38**, fixed6d4c51ba… checkpoint, published under a new independent Git history. It supersedes neither historical evidence nor the original v1.0.0 tags. This document states the deployed profile; the manifest-bound source is the exact ordering/numerical authority.
 
 ## Observation / encoding / model

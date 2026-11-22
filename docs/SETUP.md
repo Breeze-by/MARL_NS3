@@ -1,26 +1,26 @@
 # 环境与运行说明
 
-当前已接入ns-3 Wi-Fi，并完成过三机器人Gazebo完整有界运行；旧发布文档中的“未来再接入ns-3”不再描述当前main。当前状态见[项目说明](CURRENT_STATUS.md)。
+正式 v2.0.0 发布固定 ROS 直连 V4。后续本机 V4 在 A0、D0、D500、B 四种传输方式中都完成过合格的闭环运行，其中 B 的跨端关键业务实际通过 ns-3 Wi-Fi。[当前状态](CURRENT_STATUS.md) · [四路运行结果](../results/ns3-v4-four-transport/README.md)
 
-## CPU记录重放
+## CPU 记录重放
 
-Python3.10的已使用依赖为NumPy1.21.5、SciPy1.8.0和PyTorch2.12.0 CPU，见根`requirements-cpu.txt`。只加载本项目可信checkpoint。
+记录重放已使用 Python 3.10、NumPy 1.21.5、SciPy 1.8.0 和 PyTorch 2.12.0 CPU。依赖清单见 [requirements-cpu.txt](../requirements-cpu.txt)。只加载本项目的可信 checkpoint。
 
 ```bash
 python3 tools/replay_cpu.py --output outputs/current-cpu-replay.json
 ```
 
-它对包内三份真实观察做前向重放，核对编码、条件mask、logits和动作，不运行ROS、Gazebo、ns-3或训练。输出文件不可覆盖。
+重放核对包内三份真实观察的编码、条件 mask、logits 和动作。每次执行使用新的输出文件名。
 
 ## 当前机器上的联合系统
 
 当前环境沿用Ubuntu22.04、ROS 2 Humble、Gazebo Classic11.10.2和已有ns-3.40。打包SLAM、nav2_bringup与已安装Nav2子包的版本不是一个统一版本号，具体原始来源见`provenance/historical-dependency-inventory.json`及各包package.xml。
 
-[本机环境清单](LOCAL_ENVIRONMENT.md)列明rootfs、机器人build/install、native程序和13个库、插件与clock witness。它们已保留，未因缓存清理被删除。完整旧运行记录已外置，目录链接用于本机读取。
+[本机环境清单](LOCAL_ENVIRONMENT.md)列明 rootfs、机器人 build/install、原生网络程序与库、插件、时钟观测和原始记录位置。可用的运行入口、可视化及停止方式见[本机三机器人演示](DEMO.md)。
 
 ## 新机器重建
 
-本仓库不随Git传输整个ROS rootfs和编译环境。以下是依赖重建的基本步骤，不是已验证的一键Gazebo启动器：
+在新机器上需要准备原版本的 ROS 根文件系统和构建环境。以下命令是重建机器人工作区的基本步骤。
 
 ```bash
 source /opt/ros/humble/setup.bash
@@ -31,12 +31,12 @@ colcon build --symlink-install --packages-select \
 source install/setup.bash
 ```
 
-重建前应取得记录版本的ROS/Gazebo、TurtleBot3和Nav2依赖；不要用新安装包悄悄替换已冻结的驱动、SLAM或导航行为。原bwrap/`/project`脚本仍依赖本机目录，不会自动下载安装所缺环境。
+重建前取得记录版本的 ROS、Gazebo、TurtleBot3 和 Nav2 依赖，固定原驱动、SLAM 和导航行为。原 bwrap 调用使用本机目录绑定及容器内的 `/project`、`/mnt`，迁移时按清单重配。
 
-网络native程序及其库还需按当前源码与原构建身份重建/绑定。具体生产链为`net01e/followup01/production_host.py`经控制器适配进入`net01/host_run.py`、网络和场景入口；历史READY是已结束回合的记录，不应原样重用启动。
+原生网络程序及其库还需按当前源码与原构建版本重建和绑定。生产链为 `net01e/followup01/production_host.py` 经控制器适配进入 `net01/host_run.py`、网络和场景入口。新实验生成独立的 READY 工单。
 
 ## 模型和研究约束
 
-选定模型是继承已训练权重后追加训练的RL04 checkpoint-00512，原parent run完成2048联合决策。父summary、selection、process-exit及训练来源仍保留；这不代表仓库包含全部训练原始地图和轨迹。
+选定模型是继承已训练权重后追加训练的 RL04 checkpoint-00512，父运行完成 2048 次联合决策。Git 提供父运行记录、模型选择和进程退出证据。
 
 通信实验保持PPO、编码、Frontier、mask、目标生命周期、SLAM和Nav2不变。关键业务必须真实过网，安全与未知状态如实处理，不能将静态重放当作物理运行。新配置和实验应独立登记，而不是直接使用旧回合输出或重新训练模型。
