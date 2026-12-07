@@ -11,10 +11,31 @@ import sys
 import time
 from time_control_runtime import controlled_config
 from execution_profile import SIM_BUSINESS_PROFILE_ID,BUSINESS60_PROFILE_IDS,SIM_BUSINESS_PROFILE_FILES,FIXED_START_PROFILE_IDS,FIXED_START_ADAPTER_FILES,REPAIR120_PROFILE_ID,REPAIR_ADAPTER_FILES,REPAIR_PROFILE_IDS,COMPARISON40_PROFILE_IDS,COMPARISON_PROFILE_IDS,COMPARISON_ADAPTER_FILES,ROS_DELAY_PROFILE_ID,A0_CADENCE_PROFILE_ID,ROS_LOCAL_NAV_PROFILE_IDS,ROS_DELAY_V1_PROFILE_ID,ROS_DELAY_V2_PROFILE_ID,ROS_DELAY_ADAPTER_FILES,PHYSICS_DELAY_PROFILE_ID,PHYSICS_DELAY_ADAPTER_FILES
+from execution_profile import WALL_TRANSPORT_PROFILE_ID,WALL_TRANSPORT_ADAPTER_FILES,load_profile
 
 HERE=Path(__file__).resolve().parent
 sys.path[:0]=[str(HERE.parent/"workspace/gz01"),str(HERE.parent/"workspace/src/multi_robot_exploration")]
 import boot as frozen
+
+
+def validate_wall_transport(net, direct, raw_destination, capture):
+    expected = {'A0': ('A', True, {'condition': 'A0', 'one_way_wall_ms': None}),
+        'A1': ('A', False, {'condition': 'D0', 'one_way_wall_ms': 0}),
+        'B': ('B', False, None)}
+    delay = net.get('ros_delay')
+    composition = expected.get(net.get('comparison_condition'))
+    if net.get('comparison_condition') == 'A1' and delay == {'condition': 'D500', 'one_way_wall_ms': 500}:
+        composition = ('A', False, {'condition': 'D500', 'one_way_wall_ms': 500})
+    if ((net['mode'], direct, delay) != composition
+            or (delay is not None and delay['one_way_wall_ms'] is not None
+                and type(delay['one_way_wall_ms']) is not int)
+            or net.get('physical_delay') is not None
+            or net.get('native_profile') != 'B' or net.get('native_transport') != 'tcp-mtu-v2'
+            or not raw_destination or not capture):
+        raise ValueError('V4 transport comparison permits only literal A0, wall D0/D500 or native B')
+    for key in ('native_rng_seed','native_rng_run'):
+        if type(net.get(key)) is not int or net[key] <= 0:
+            raise ValueError('V4 transport comparison requires explicit ' + key)
 
 
 def main():
@@ -23,6 +44,7 @@ def main():
     args=parser.parse_args()
     ready=frozen.validate_ready(args.ready)
     net=ready["network"]
+    wall_transport=net.get('execution_profile')==WALL_TRANSPORT_PROFILE_ID
     if net.get('execution_profile') in (ROS_DELAY_V1_PROFILE_ID,ROS_DELAY_V2_PROFILE_ID):
         raise ValueError('ROS delay v1/v2 are preserved retired evidence, not executable cohorts')
     if ready.get("authorized_net01_execution") is not True:raise ValueError("No NET-01 root admission")
@@ -60,6 +82,8 @@ def main():
             required.update(COMPARISON_ADAPTER_FILES)
         if net.get('execution_profile') in ROS_LOCAL_NAV_PROFILE_IDS:
             required.update(ROS_DELAY_ADAPTER_FILES)
+        if wall_transport:
+            required.update(WALL_TRANSPORT_ADAPTER_FILES)
         if net.get('execution_profile') == PHYSICS_DELAY_PROFILE_ID:
             required.update(PHYSICS_DELAY_ADAPTER_FILES)
         if not required.issubset(net['adapter_sha256']):
@@ -113,6 +137,8 @@ def main():
             raise ValueError('ROS wall delay differs from declared literal/proxy composition')
         for key in ('native_rng_seed','native_rng_run'):
             if type(net.get(key)) is not int or net[key]<=0:raise ValueError('ROS delay requires explicit '+key)
+    if wall_transport:
+        validate_wall_transport(net, direct_reference, raw_destination, capture)
     if net.get('execution_profile') == PHYSICS_DELAY_PROFILE_ID:
         delay=net['physical_delay']
         expected={'D0':0,'P500':500_000_000}[delay['condition']]
@@ -124,21 +150,22 @@ def main():
             raise ValueError('Physical delay differs from declared ACK FIFO composition')
         for key in ('native_rng_seed','native_rng_run'):
             if type(net.get(key)) is not int or net[key]<=0:raise ValueError('Physical delay requires explicit '+key)
+    direct_navigation = net.get('execution_profile') in ROS_LOCAL_NAV_PROFILE_IDS and direct_reference
+    v4_navigation = direct_navigation or wall_transport
     navigation_progress = net.get('navigation_progress')
     if navigation_progress is not None:
         from nav_progress_guard import VERSION, CONTRACT_FILE, load_contract
-        if (net.get('execution_profile') not in ROS_LOCAL_NAV_PROFILE_IDS or not direct_reference
-                or navigation_progress != {'revision': VERSION}):
-            raise ValueError('Owned Goal progress revision requires explicit ROSDelayV3 literalA0')
+        if not v4_navigation or navigation_progress != {'revision': VERSION}:
+            raise ValueError('Owned Goal progress revision requires an explicit navigation profile')
         if not {'nav_progress_guard.py', CONTRACT_FILE}.issubset(net['adapter_sha256']):
             raise ValueError('Navigation progress helper/contract must be source-bound')
         load_contract(navigation_progress['revision'])
     navigation_recovery = net.get('navigation_recovery')
     if navigation_recovery is not None:
-        if (net.get('execution_profile') not in ROS_LOCAL_NAV_PROFILE_IDS or not direct_reference
+        if (not v4_navigation
                 or navigation_progress != {'revision': 'owned-goal-source-odom-progress-v1'}
                 or navigation_recovery != {'revision': 'followpath-context-backup-v2'}):
-            raise ValueError('Navigation recovery requires explicit progress-v1 literalA0')
+            raise ValueError('Navigation recovery requires the explicit progress-v1 baseline')
         if not {'nav2_recovery_launch.py',
                 'config/NAVIGATE_TO_POSE_CONTEXT_BACKUP_V2.xml',
                 'config/NAVIGATION_RECOVERY_CONTEXT_BACKUP_V2.json'}.issubset(net['adapter_sha256']):
@@ -146,42 +173,42 @@ def main():
     navigation_peer_geometry = net.get('navigation_peer_geometry')
     if navigation_peer_geometry is not None:
         from peer_geometry import CONTRACT_FILES as GEOMETRY_CONTRACTS, load_contract as load_geometry_contract
-        if (net.get('execution_profile') not in ROS_LOCAL_NAV_PROFILE_IDS or not direct_reference
+        if (not v4_navigation
                 or navigation_recovery != {'revision': 'followpath-context-backup-v2'}
                 or set(navigation_peer_geometry) != {'revision'}
                 or navigation_peer_geometry['revision'] not in GEOMETRY_CONTRACTS):
-            raise ValueError('Peer geometry requires explicit recovery-v2 literalA0')
+            raise ValueError('Peer geometry requires the explicit recovery-v2 baseline')
         GEOMETRY_CONTRACT=GEOMETRY_CONTRACTS[navigation_peer_geometry['revision']]
         if not {'peer_geometry.py','nav2_peer_geometry_launch.py',GEOMETRY_CONTRACT}.issubset(net['adapter_sha256']):
             raise ValueError('Peer geometry helper/launch/contract must be source-bound')
         load_geometry_contract(navigation_peer_geometry['revision'])
     navigation_planner = net.get('navigation_planner')
     if navigation_planner is not None:
-        if (net.get('execution_profile') not in ROS_LOCAL_NAV_PROFILE_IDS or not direct_reference
+        if (not v4_navigation
                 or navigation_peer_geometry not in ({'revision': 'peer-body-postfilter-inflation-v3'},
                                                     {'revision': 'peer-body-postfilter-circumscribed-v5'})
                 or navigation_planner != {'revision': 'smac2d-floor-planner-v4'}):
-            raise ValueError('Smac planner requires explicit geometry-v3/v5 literalA0')
+            raise ValueError('Smac planner requires the explicit geometry-v3/v5 baseline')
         if not {'nav2_smac_launch.py','config/NAVIGATION_SMAC2D_FLOOR_V4.json','nav2_goal_guard.py'}.issubset(net['adapter_sha256']):
             raise ValueError('Smac planner launch/contract/goal guard must be source-bound')
     spawn_reply_qos = net.get('spawn_reply_qos')
     if spawn_reply_qos is not None:
-        if (net.get('execution_profile') not in ROS_LOCAL_NAV_PROFILE_IDS or not direct_reference
+        if (not v4_navigation
                 or navigation_peer_geometry != {'revision': 'peer-body-postfilter-inflation-v3'}
                 or navigation_planner != {'revision': 'smac2d-floor-planner-v4'}
                 or spawn_reply_qos != {'revision': 'gazebo-spawn-reply-maxblocking1s-v1'}):
-            raise ValueError('Spawn reply QoS requires explicit conservative geometry-v3/Smac-v4 literalA0')
+            raise ValueError('Spawn reply QoS requires the explicit conservative geometry-v3/Smac-v4 baseline')
         if not {'net_scene_launch.py','config/SPAWN_REPLY_QOS_V1.json',
                 'config/SPAWN_REPLY_MAXBLOCK_1S_V1.xml'}.issubset(net['adapter_sha256']):
             raise ValueError('Spawn reply QoS source/contract/XML must be bound')
     navigation_controller = net.get('navigation_controller')
     if navigation_controller is not None:
-        if (net.get('execution_profile') not in ROS_LOCAL_NAV_PROFILE_IDS or not direct_reference
+        if (not v4_navigation
                 or navigation_peer_geometry != {'revision': 'peer-body-postfilter-inflation-v3'}
                 or navigation_planner != {'revision': 'smac2d-floor-planner-v4'}
                 or spawn_reply_qos != {'revision': 'gazebo-spawn-reply-maxblocking1s-v1'}
                 or navigation_controller != {'revision': 'dwb-padded-footprint-obstacle-prevention-v1'}):
-            raise ValueError('Footprint critic requires explicit conservative q literalA0')
+            raise ValueError('Footprint critic requires the explicit conservative geometry-v3/Smac-v4/spawn QoS baseline')
         if not {'nav2_footprint_critic_launch.py',
                 'config/NAVIGATION_DWB_FOOTPRINT_PREVENTION_V1.json'}.issubset(net['adapter_sha256']):
             raise ValueError('Footprint critic launch/contract must be source-bound')
@@ -190,13 +217,13 @@ def main():
         ACTIVE_ROUTE_VERSION, ENV as SHARED_MAP_ENV, SEED_ROUTE_ENV, SEED_ROUTE_VERSION,
         VERSIONS as SHARED_MAP_VERSIONS)
     if navigation_shared_map is not None:
-        if (net.get('execution_profile') != ROS_DELAY_PROFILE_ID or not direct_reference
+        if ((not wall_transport and (net.get('execution_profile') != ROS_DELAY_PROFILE_ID or not direct_reference))
                 or navigation_controller != {'revision': 'dwb-padded-footprint-obstacle-prevention-v1'}
                 or navigation_shared_map not in ({'revision': revision} for revision in SHARED_MAP_VERSIONS)
                 or any(net.get(key) is not None for key in ('navigation_goal_checker',
                     'navigation_intent', 'navigation_pair_coordination', 'navigation_nominal_budget',
                     'navigation_frontier_representative'))):
-            raise ValueError('Shared navigation maps require the explicit A0 footprint baseline')
+            raise ValueError('Shared navigation maps require the explicit footprint baseline and navigation profile')
         if not {'shared_navigation_map.py','nav2_footprint_critic_launch.py','net_scene_launch.py',
                 'exploration_controller_bootstrap.py','nav2_goal_guard.py','consumer_trace.py',
                 '../workspace/src/merge_map/merge_map/merge_map.py'}.issubset(net['adapter_sha256']):
@@ -208,10 +235,19 @@ def main():
             raise ValueError('Active Nav2 route guard and allocator must be source-bound')
     navigation_seed_route = net.get('navigation_seed_route')
     if navigation_seed_route is not None:
-        if (not direct_reference or navigation_shared_map != {'revision': ACTIVE_ROUTE_VERSION}
+        if ((not direct_reference and not wall_transport) or navigation_shared_map != {'revision': ACTIVE_ROUTE_VERSION}
                 or navigation_seed_route != {'revision': SEED_ROUTE_VERSION}
                 or '../workspace/gz01/seed_connection_ros.py' not in net['adapter_sha256']):
-            raise ValueError('Approved seed routing requires the source-bound A0 active-route revision')
+            raise ValueError('Approved seed routing requires the source-bound active-route revision')
+    if wall_transport:
+        profile=load_profile(WALL_TRANSPORT_PROFILE_ID)
+        if (navigation_shared_map != {'revision': ACTIVE_ROUTE_VERSION}
+                or navigation_seed_route != {'revision': SEED_ROUTE_VERSION}
+                or ready.get('joint_participation') is not True
+                or ready.get('joint_assignment_rule') != 'maximum-participation-v1'
+                or ready.get('decision_limit') != 130
+                or ready.get('startup_contract') != profile['startup_contract']):
+            raise ValueError('V4 transport comparison requires the complete V4 navigation and fixed allocation contract')
     navigation_intent = net.get('navigation_intent')
     if navigation_intent is not None:
         from shared_frontier_reservation import VERSION as INTENT_VERSION, CONTRACT_FILE as INTENT_CONTRACT, load_contract as load_intent_contract
@@ -264,7 +300,6 @@ def main():
             raise ValueError('Nominal budget helper/contract/fixed gate/bootstrap must be source-bound')
         load_budget_contract(navigation_nominal_budget['revision'])
     if net.get('execution_profile') == A0_CADENCE_PROFILE_ID:
-        from execution_profile import load_profile
         cadence_profile=load_profile(A0_CADENCE_PROFILE_ID)
         required_navigation={
             'navigation_progress':'owned-goal-source-odom-progress-v1',
@@ -415,7 +450,7 @@ def main():
     os.environ['NET01_RAW_DESTINATION']='1' if raw_destination else '0'
     os.environ['NET01_ADAPTER_QOS_EVENTS']=qos_events
     os.environ['NET01_CAPTURE_CENTRAL_MAP']='1' if capture else '0'
-    if net.get('execution_profile') in ROS_LOCAL_NAV_PROFILE_IDS:
+    if net.get('execution_profile') in ROS_LOCAL_NAV_PROFILE_IDS or (wall_transport and net['mode']=='A'):
         os.environ['NET01_ROS_DELAY_WALL_MS']=str(0 if direct_reference else net['ros_delay']['one_way_wall_ms'])
     else:os.environ.pop('NET01_ROS_DELAY_WALL_MS',None)
     if net.get('execution_profile') == PHYSICS_DELAY_PROFILE_ID:

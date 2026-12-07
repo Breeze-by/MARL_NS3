@@ -1,0 +1,193 @@
+{
+  "tag": "MR3-NAVIGATION-STAGE-v2.0.0",
+  "evidence_scope": "ROS direct A0",
+  "map_order": [
+    "Rooms6101-Wide-v1",
+    "Zigzag-Baffle-Wide-v1",
+    "pillar-pocket-gallery"
+  ],
+  "maps": {
+    "Rooms6101-Wide-v1": {
+      "scene": "inputs/scenes/navigation-stage-v1/rooms6101-wide-v1.json",
+      "world": "inputs/worlds/navigation-stage-v1/rooms6101-wide-v1.sdf",
+      "world_sha256": "fbbadf9f7491d699505e560f92bd19c8d37c9fe50108a96a614ee1ebf7253242",
+      "reference_free_cells": 42260,
+      "robots": [
+        {
+          "name": "tb1",
+          "x": -3.45,
+          "y": -3.85,
+          "yaw": 0.0
+        },
+        {
+          "name": "tb2",
+          "x": -3.9,
+          "y": 3.875,
+          "yaw": 0.0
+        },
+        {
+          "name": "tb3",
+          "x": 5.4,
+          "y": -3.55,
+          "yaw": 0.0
+        }
+      ]
+    },
+    "Zigzag-Baffle-Wide-v1": {
+      "scene": "inputs/scenes/navigation-stage-v1/zigzag-baffle-wide-v1.json",
+      "world": "inputs/worlds/navigation-stage-v1/zigzag-baffle-wide-v1.sdf",
+      "world_sha256": "184d4ba0a64791560ffd6b5dd786d36c69d7a7abaf91c428e60ace52c9d21785",
+      "reference_free_cells": 40045,
+      "robots": [
+        {
+          "name": "tb1",
+          "x": -4.55,
+          "y": 0.85,
+          "yaw": 0.0
+        },
+        {
+          "name": "tb2",
+          "x": 0.425,
+          "y": -0.725,
+          "yaw": 0.0
+        },
+        {
+          "name": "tb3",
+          "x": 5.775,
+          "y": -2.1,
+          "yaw": 0.0
+        }
+      ]
+    },
+    "pillar-pocket-gallery": {
+      "scene": "inputs/scenes/navigation-stage-v1/pillar-pocket-gallery.json",
+      "world": "inputs/worlds/navigation-stage-v1/pillar-pocket-gallery.sdf",
+      "world_sha256": "ae6062694018139eeb219340ea565cec0944ef777fcbd7709e353068059ecd99",
+      "reference_free_cells": 38758,
+      "robots": [
+        {
+          "name": "tb1",
+          "x": -4.725,
+          "y": -0.75,
+          "yaw": 0.0
+        },
+        {
+          "name": "tb2",
+          "x": -3.725,
+          "y": 1.65,
+          "yaw": 0.0
+        },
+        {
+          "name": "tb3",
+          "x": -0.125,
+          "y": -1.65,
+          "yaw": 0.0
+        }
+      ]
+    }
+  },
+  "budget": {
+    "sim_budget": 120,
+    "autonomy_start_G": 20,
+    "autonomy_end_G": 140,
+    "decision_slots_G": [
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      75,
+      80,
+      85,
+      90,
+      95,
+      100,
+      105,
+      110,
+      115,
+      120,
+      125,
+      130,
+      135
+    ],
+    "physics_quantum_ms": 10,
+    "absolute_token_wall_ms": 40,
+    "startup_wall": 180,
+    "autonomous_wall": 720,
+    "outer_wall": 1000,
+    "cleanup_wall": 90,
+    "ready_decision_limit": 130,
+    "scene_maximum_decisions": 23
+  },
+  "default_selector": {
+    "revision": "room-observed-gain-rate-v1",
+    "bootstrap": "net01/navigation_stage/plain_bootstrap.py"
+  },
+  "alternative_selector": {
+    "revision": "MR3-RL-POLICY-v1.1.0",
+    "bootstrap": "net01/navigation_stage/ppo_bootstrap.py",
+    "checkpoint": "policy/checkpoint-00512.pt",
+    "checkpoint_sha256": "6d4c51ba6f96737ccd89393c9738a888acb82606770483f97dd562051ee01d5d"
+  },
+  "localization": {
+    "revision": "slam-toolbox-continuous-local-v1",
+    "launcher": "net01/navigation_stage/continuous_slam_launch.py",
+    "do_loop_closing": false,
+    "use_scan_matching": true
+  },
+  "coordination_revision": "room-counterflow-v1",
+  "ready_fields": {
+    "joint_participation": true,
+    "joint_assignment_rule": "maximum-participation-v1",
+    "system_variant": "peer-compact-v1",
+    "sim_budget": 120,
+    "decision_limit": 130,
+    "startup_wall": 180,
+    "autonomous_wall": 720,
+    "outer_wall": 1000,
+    "cleanup_wall": 90
+  },
+  "network": {
+    "mode": "A",
+    "direct_reference": true,
+    "ros_delay": {
+      "condition": "A0",
+      "one_way_wall_ms": null
+    },
+    "execution_profile": "controlled1000-clock100-q10ms-pace40-raster-simhealth-business-v1-120sim-exploration-repair-v1-ros-delay-wall-v3-four-arm-v1",
+    "comparison_condition": "A0",
+    "navigation_progress": {
+      "revision": "owned-goal-source-odom-progress-v1"
+    },
+    "navigation_recovery": {
+      "revision": "followpath-context-backup-v2"
+    },
+    "navigation_peer_geometry": {
+      "revision": "peer-body-postfilter-inflation-v3"
+    },
+    "navigation_planner": {
+      "revision": "smac2d-floor-planner-v4"
+    },
+    "spawn_reply_qos": {
+      "revision": "gazebo-spawn-reply-maxblocking1s-v1"
+    },
+    "navigation_controller": {
+      "revision": "dwb-padded-footprint-obstacle-prevention-v1"
+    },
+    "navigation_shared_map": {
+      "revision": "a0-shared-navigation-active-route-v3"
+    },
+    "navigation_seed_route": {
+      "revision": "a0-approved-shared-seed-route-v1"
+    }
+  },
+  "workstation_bootstrap_origins": {
+    "net01/navigation_stage/plain_bootstrap.py": "local-runs/base26/bootstrap.py",
+    "net01/navigation_stage/ppo_bootstrap.py": "local-runs/base26-ppo/bootstrap.py"
+  }
+}

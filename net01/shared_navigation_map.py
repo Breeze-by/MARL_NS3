@@ -1,4 +1,4 @@
-"""Literal ROS-direct navigation maps made from the three received SLAM grids."""
+"""Navigation maps made from the three received SLAM grids."""
 import json
 import math
 import os
@@ -20,15 +20,28 @@ MAX_SOURCE_AGE_SIM_S = 4.0
 ROBOTS = ('tb1', 'tb2', 'tb3')
 
 
+def link_transport(environment):
+    from execution_profile import WALL_TRANSPORT_PROFILE_ID
+    return environment.get('NET01_EXECUTION_PROFILE') == WALL_TRANSPORT_PROFILE_ID
+
+
 def selected(environment):
     revision = environment.get(ENV)
-    if revision and (revision not in VERSIONS or environment.get('NET01_DIRECT_REFERENCE') != '1'):
-        raise ValueError('Shared navigation maps require the explicit literal A0 revision')
+    transported = link_transport(environment)
+    if transported and revision != ACTIVE_ROUTE_VERSION:
+        raise ValueError('The four-arm profile requires staged shared navigation with active routes')
+    if revision and (revision not in VERSIONS or
+            (not transported and environment.get('NET01_DIRECT_REFERENCE') != '1')):
+        raise ValueError('Shared navigation maps require literal A0 or the explicit four-arm profile')
     return revision
 
 
 def topic(robot):
     return f'/{robot}/shared_navigation/map'
+
+
+def link_topic(robot):
+    return f'/{robot}/shared_navigation/link_map'
 
 
 def stamp(grid):
@@ -38,6 +51,48 @@ def stamp(grid):
 def load_stamp_ns(grid):
     value = grid.info.map_load_time
     return value.sec * 1_000_000_000 + value.nanosec
+
+
+def install_robot_relay(node, trace):
+    """Relay own SLAM at startup, then use only the marked map at the R endpoint."""
+    from nav_msgs.msg import OccupancyGrid
+    from rclpy.qos import QoSProfile, DurabilityPolicy
+
+    qos = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
+    publishers = {robot: node.create_publisher(OccupancyGrid, topic(robot), qos) for robot in ROBOTS}
+    switched = set()
+    activation = None
+
+    def publish(robot, message, phase, source):
+        publisher = publishers[robot]
+        publisher.publish(message)
+        trace.write(json.dumps(dict(pid=os.getpid(), kind='navigation_map_relay_published',
+            robot=robot, source=source, topic=publisher.topic_name, phase=phase,
+            sim=node.get_clock().now().nanoseconds / 1e9, map_stamp=stamp(message),
+            map_load_sim_ns=load_stamp_ns(message),
+            origin=[message.info.origin.position.x, message.info.origin.position.y],
+            width=message.info.width, height=message.info.height, resolution=message.info.resolution)) + '\n')
+
+    def receive_own(message, robot):
+        if robot not in switched:
+            publish(robot, message, 'own_slam', f'/{robot}/map')
+
+    def receive_fused(message, robot):
+        nonlocal activation
+        marker = load_stamp_ns(message)
+        if marker <= 0 or message.header.frame_id != 'map' or message.info.origin.orientation.w != 1.0:
+            return
+        if activation is None:
+            activation = marker
+        if marker == activation:
+            switched.add(robot)
+            publish(robot, message, 'shared_navigation', link_topic(robot))
+
+    for robot in ROBOTS:
+        node.create_subscription(OccupancyGrid, f'/{robot}/map',
+            lambda message, robot=robot: receive_own(message, robot), qos)
+        node.create_subscription(OccupancyGrid, link_topic(robot),
+            lambda message, robot=robot: receive_fused(message, robot), qos)
 
 
 def robot_navigation_map(grids, calibrations, receiver, merge_maps):
@@ -75,7 +130,7 @@ def goal_map_evidence(node, event):
         return dict(phase='own_slam', source=f'/{robot}/map',
             own_slam_cell=costmap_floor_cell(own, *request_xy), own_slam_stamp=stamp(own))
     grid = node.shared_navigation_maps[robot]
-    return dict(phase='shared_navigation', source=topic(robot), map_stamp=stamp(grid),
+    return dict(phase='shared_navigation', source=node.shared_navigation_map_topics[robot], map_stamp=stamp(grid),
         map_load_sim_ns=load_stamp_ns(grid),
         shared_navigation_cell=costmap_floor_cell(grid, *request_xy),
         own_slam_cell=costmap_floor_cell(own, *request_xy), own_slam_stamp=stamp(own))
@@ -94,6 +149,8 @@ def install_hq(node, revision):
 
     node.shared_navigation_maps = {}
     node.shared_navigation_map_active = False
+    consumer_topic = link_topic if link_transport(os.environ) else topic
+    node.shared_navigation_map_topics = {robot: consumer_topic(robot) for robot in ROBOTS}
     original_seed = node.allocator.seed_connection
     staged = revision != VERSION
     seed_options = ({'use_approved_shared_route': True}
@@ -156,7 +213,7 @@ def install_hq(node, revision):
             np.asarray(grid.data).reshape(grid.info.height, grid.info.width),
             grid.info.resolution, (origin.x, origin.y, 0.0), local_from_shared, shared)
         node.record(dict(kind='shared_navigation_grid', sim=node.now(), robot=robot,
-            source=topic(robot), frame=grid.header.frame_id, map_stamp=stamp(grid),
+            source=node.shared_navigation_map_topics[robot], frame=grid.header.frame_id, map_stamp=stamp(grid),
             shared_version=shared['version'], local_from_shared=local_from_shared,
             resolution=grid.info.resolution, shape=[grid.info.height, grid.info.width],
             known_free_cells=int(np.count_nonzero(projected == 0))))
@@ -182,24 +239,20 @@ def install_hq(node, revision):
             node.allocator.seed_connection = seed_connection
         node.shared_navigation_map_active = True
 
-    for robot in ROBOTS:
+    for robot, source_topic in node.shared_navigation_map_topics.items():
         node.subscriptions_kept.append(node.create_subscription(OccupancyGrid,
-            topic(robot), lambda message, robot=robot: receive(message, robot), latched))
+            source_topic, lambda message, robot=robot: receive(message, robot), latched))
     if not staged:
         enable()
     node.record(dict(kind='shared_navigation_map_applied', sim=node.now(), pid=os.getpid(),
-        revision=revision, topics={robot: topic(robot) for robot in ROBOTS},
+        revision=revision, topics=node.shared_navigation_map_topics,
         initial_phase='own_slam' if staged else 'shared_navigation',
         maximum_source_age_sim_s=MAX_SOURCE_AGE_SIM_S, own_seed_evidence_preserved=True,
         **({'navigation_seed_route_revision': SEED_ROUTE_VERSION} if seed_options else {})))
 
 
-def main():
-    revision = selected(os.environ)
-    if not revision:
-        raise ValueError('A0 shared map publisher requires its explicit revision')
+def merge_node(revision, transported):
     staged = revision != VERSION
-    import rclpy
     from nav_msgs.msg import OccupancyGrid
     from rclpy.qos import QoSProfile, DurabilityPolicy
     from std_msgs.msg import String
@@ -212,7 +265,8 @@ def main():
         def __init__(self):
             super().__init__()
             qos = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
-            self.navigation = [self.create_publisher(OccupancyGrid, topic(robot), qos)
+            output_topic = link_topic if transported else topic
+            self.navigation = [self.create_publisher(OccupancyGrid, output_topic(robot), qos)
                                for robot in ROBOTS]
             self.trace = (Path(os.environ['BASE01_RUN_DIR']) /
                           'shared-navigation-map-publication.jsonl').open('x', buffering=1)
@@ -230,7 +284,7 @@ def main():
                 self.publish_shared_navigation()
 
         def map_callback(self, message, index):
-            if staged and not self.fused:
+            if staged and not transported and not self.fused:
                 self.publish_navigation(index, message, 'own_slam',
                     {ROBOTS[index]: stamp(message)})
             super().map_callback(message, index)
@@ -269,10 +323,32 @@ def main():
             self.trace.close()
             return super().destroy_node()
 
+    return SharedNavigationMerge()
+
+
+def main():
+    import rclpy
+
+    revision = selected(os.environ)
+    if not revision:
+        raise ValueError('Shared map publisher requires an explicit revision')
+    transported = link_transport(os.environ)
+    relay = sys.argv[1:2] == ['--relay']
+    if relay:
+        sys.argv.pop(1)
+        if not transported or os.environ.get('ROS_DOMAIN_ID') != '92':
+            raise ValueError('The navigation relay belongs to the four-arm R endpoint')
+
     rclpy.init()
-    node = SharedNavigationMerge()
+    node = rclpy.create_node('shared_navigation_relay') if relay else merge_node(revision, transported)
     try:
-        rclpy.spin(node)
+        if relay:
+            path = Path(os.environ['BASE01_RUN_DIR']) / 'shared-navigation-relay.jsonl'
+            with path.open('x', buffering=1) as trace:
+                install_robot_relay(node, trace)
+                rclpy.spin(node)
+        else:
+            rclpy.spin(node)
     except KeyboardInterrupt:
         pass
     finally:

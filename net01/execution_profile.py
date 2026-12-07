@@ -26,16 +26,19 @@ ROS_DELAY_V3_PROFILE_ID=REPAIR120_PROFILE_ID+'-ros-delay-wall-v3'
 ROS_DELAY_V3_PROFILE_FILE='EXECUTION_PROFILE_ROS_DELAY_WALL_V3_120SIM.json'
 ROS_DELAY_PROFILE_ID=ROS_DELAY_V3_PROFILE_ID
 ROS_DELAY_PROFILE_FILE=ROS_DELAY_V3_PROFILE_FILE
+WALL_TRANSPORT_PROFILE_ID=ROS_DELAY_PROFILE_ID+'-four-arm-v1'
+WALL_DELAY_PROXY_PROFILE_IDS=(ROS_DELAY_PROFILE_ID,WALL_TRANSPORT_PROFILE_ID)
 A0_CADENCE_PROFILE_ID=ROS_DELAY_PROFILE_ID+'-a0-cadence2p5-v1'
 A0_CADENCE_PROFILE_FILE='EXECUTION_PROFILE_A0_CADENCE2P5_V1_120SIM.json'
 ROS_LOCAL_NAV_PROFILE_IDS=(ROS_DELAY_PROFILE_ID,A0_CADENCE_PROFILE_ID)
 PHYSICS_DELAY_PROFILE_ID=REPAIR120_PROFILE_ID+'-ros-delay-physical-v1'
 PHYSICS_DELAY_PROFILE_FILE='EXECUTION_PROFILE_ROS_DELAY_PHYSICAL_V1_120SIM.json'
-DELAY_FRESHNESS_PROFILE_IDS=(*ROS_LOCAL_NAV_PROFILE_IDS,PHYSICS_DELAY_PROFILE_ID)
+DELAY_FRESHNESS_PROFILE_IDS=(*ROS_LOCAL_NAV_PROFILE_IDS,PHYSICS_DELAY_PROFILE_ID,WALL_TRANSPORT_PROFILE_ID)
 COMPARISON40_PROFILE_IDS=(COMPARISON40_PROFILE_ID,COMPARISON40_V2_PROFILE_ID,COMPARISON40_V3_PROFILE_ID)
-COMPARISON_PROFILE_IDS=(*COMPARISON40_PROFILE_IDS,*ROS_LOCAL_NAV_PROFILE_IDS,PHYSICS_DELAY_PROFILE_ID)
+COMPARISON_PROFILE_IDS=(*COMPARISON40_PROFILE_IDS,*DELAY_FRESHNESS_PROFILE_IDS)
 REPAIR_PROFILE_IDS=(REPAIR120_PROFILE_ID,*COMPARISON_PROFILE_IDS)
 ROS_DELAY_ADAPTER_FILES=('ros_delay_runtime.py','ros_delay_gateway.py')
+WALL_TRANSPORT_ADAPTER_FILES=(*ROS_DELAY_ADAPTER_FILES,'topic_wire.py')
 PHYSICS_DELAY_ADAPTER_FILES=(*ROS_DELAY_ADAPTER_FILES,'physical_delay_runtime.py','physical_delay_gateway.py','physical_delay_observation.py','time_controller.py')
 COMPARISON_ADAPTER_FILES=('comparison_measurement.py','comparison_topic_wire.py','comparison_direct_gateway.py')
 BUSINESS60_PROFILE_IDS=(SIM_BUSINESS60_PROFILE_ID,FIXED_START60_PROFILE_ID)
@@ -52,6 +55,7 @@ SIM_BUSINESS_PROFILE_FILES={SIM_BUSINESS_PROFILE_ID:SIM_BUSINESS_PROFILE_FILE,
     ROS_DELAY_V1_PROFILE_ID:ROS_DELAY_V1_PROFILE_FILE,
     ROS_DELAY_V2_PROFILE_ID:ROS_DELAY_V2_PROFILE_FILE,
     ROS_DELAY_PROFILE_ID:ROS_DELAY_PROFILE_FILE,
+    WALL_TRANSPORT_PROFILE_ID:ROS_DELAY_PROFILE_FILE,
     A0_CADENCE_PROFILE_ID:A0_CADENCE_PROFILE_FILE,
     PHYSICS_DELAY_PROFILE_ID:PHYSICS_DELAY_PROFILE_FILE}
 
@@ -77,4 +81,16 @@ CONTROLLED_PROFILE_IDS=("controlled1000-clock100-q10ms","controlled1000-clock100
 def load_profile(identifier):
     if identifier is None:return None
     if identifier not in PROFILE_FILES:raise ValueError("Unknown NET01 execution profile: "+identifier)
-    return json.loads((Path(__file__).with_name("config")/PROFILE_FILES[identifier]).read_text())
+    profile=json.loads((Path(__file__).with_name("config")/PROFILE_FILES[identifier]).read_text())
+    if identifier==WALL_TRANSPORT_PROFILE_ID:
+        if profile['id']!=ROS_DELAY_PROFILE_ID:
+            raise ValueError('Four-arm wall transport comparison requires the original wall-v3 base profile')
+        profile.update(id=identifier,predecessor=ROS_DELAY_PROFILE_ID,
+            scope='Common V4 navigation with wall-v3 timing, freshness and stop. Explicit literal A0, '
+                  'local FIFO D0/D500 and native Wi-Fi B.')
+        profile['ros_delay'].update(one_way_wall_ms_options=[0,500],
+            scope='D0/D500 cross-domain Topic/BoundMask/Action frames, including shared navigation maps and plans. '
+                  'Native clock, models, administration and independent emergency stop stay on their own paths.')
+        profile['source_freshness']['scope']='All four V4 transport conditions use the original wall-v3 source-age policy.'
+        profile['receipt_freshness']['scope']='All four V4 transport conditions use the original wall-v3 receipt-age policy.'
+    return profile

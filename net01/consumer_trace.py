@@ -12,13 +12,14 @@ import time
 
 SOURCE_REF_SCOPE = ('Latest successfully applied state/cache provenance; cached inputs may be '
                     'rejected or unused. Original read records show the executed observation branches.')
+SHARED_MAP_SUFFIXES = ('/shared_navigation/map', '/shared_navigation/link_map')
 
 
 def input_topic(topic):
     return (topic in ('/merge_map', '/peer_keepout_state') or
             any(topic == f'/tb{r}/{suffix}' for r in (1, 2, 3)
                 for suffix in ('odom', 'map', 'tf', 'tf_static', 'local_costmap/costmap',
-                               'shared_navigation/map')))
+                               'shared_navigation/map', 'shared_navigation/link_map')))
 
 
 def stamp_ns(stamp):
@@ -92,7 +93,7 @@ class ConsumerTrace:
                     header_stamp_ns=None if header is None else stamp_ns(header.stamp),
                     header_frame=None if header is None else header.frame_id,
                     header_stamp_semantics=('oldest_contributing_input_stamp_not_generation'
-                        if topic == '/merge_map' or topic.endswith('/shared_navigation/map')
+                        if topic == '/merge_map' or topic.endswith(SHARED_MAP_SUFFIXES)
                         else 'original_source_header_stamp'),
                     generated_sim_ns=None, generated_time_status='UNMEASURED',
                     shared_map_applied=False, valid_pose_applied=False)
@@ -110,7 +111,7 @@ class ConsumerTrace:
                 with self.diagnostic():
                     if row['original_returned']:
                         robot = topic.split('/')[1]
-                        if topic.endswith('/shared_navigation/map'):
+                        if topic.endswith(SHARED_MAP_SUFFIXES):
                             if self.node.shared_navigation_maps.get(robot) is message:
                                 self.sources['shared_navigation_map:' + robot] = row['event_id']
                         elif topic.endswith('/map') and topic != '/merge_map':

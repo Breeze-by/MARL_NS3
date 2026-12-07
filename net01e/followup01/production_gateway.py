@@ -59,7 +59,7 @@ def main():
     parser.add_argument('--execution-profile', required=True)
     selected, _ = parser.parse_known_args()
     sys.path.insert(0,str(REPO/'net01'))
-    from execution_profile import SIM_BUSINESS_PROFILE_FILES,FIXED_START_PROFILE_IDS,COMPARISON_PROFILE_IDS,COMPARISON40_V3_PROFILE_ID,ROS_DELAY_PROFILE_ID,PHYSICS_DELAY_PROFILE_ID,DELAY_FRESHNESS_PROFILE_IDS,load_profile
+    from execution_profile import SIM_BUSINESS_PROFILE_FILES,FIXED_START_PROFILE_IDS,COMPARISON_PROFILE_IDS,COMPARISON40_V3_PROFILE_ID,PHYSICS_DELAY_PROFILE_ID,DELAY_FRESHNESS_PROFILE_IDS,WALL_TRANSPORT_PROFILE_ID,load_profile
     if selected.execution_profile in SIM_BUSINESS_PROFILE_FILES:
         expected_profile=selected.execution_profile
         expected_controller='net01e-graceful-v1'
@@ -93,7 +93,7 @@ def main():
         if selected.execution_profile == PHYSICS_DELAY_PROFILE_ID:
             from physical_delay_gateway import PhysicalDelayGateway
             original_factory = PhysicalDelayGateway
-        elif delay_profile:
+        elif delay_profile and (selected.execution_profile != WALL_TRANSPORT_PROFILE_ID or os.environ['NET01_MODE'] == 'A'):
             from ros_delay_gateway import ROSDelayGateway
             original_factory = ROSDelayGateway
         else:
