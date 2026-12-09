@@ -1,0 +1,342 @@
+{
+  "provenance": "provenance.json",
+  "plan": "local-runs/stage-v2-transport/RESULTS_PLAN.json",
+  "budget_sim_s": 120.0,
+  "groups": [
+    {
+      "map": "Rooms6101-Wide-v1",
+      "block": 1,
+      "figures": {
+        "coverage": "coverage.png",
+        "trajectories": "trajectories.png",
+        "network": "network.png"
+      },
+      "arms": {
+        "A0": {
+          "id": "a0s",
+          "row_available": true,
+          "batch_classification": "QUALIFIED_REACHED_CONTINUE",
+          "driver_state": "QUALIFIED_REACHED_CONTINUE",
+          "task_metric_status": "CONFIRMED_REACHED",
+          "t95_sim_s": 51.519999999999996,
+          "actual_window": [
+            20.0,
+            140.0
+          ],
+          "full_engineering_qualified": true,
+          "task_window_measurement_qualified": true,
+          "coverage": {
+            "central_merged": {
+              "status": "available",
+              "total_samples": 289,
+              "valid_samples": 289,
+              "malformed_rows": 0,
+              "last_valid": {
+                "elapsed_sim_s": 119.97999999999999,
+                "coverage": 0.9983199242782773
+              }
+            },
+            "local_union": {
+              "status": "available",
+              "total_samples": 289,
+              "valid_samples": 289,
+              "malformed_rows": 0,
+              "last_valid": {
+                "elapsed_sim_s": 119.97,
+                "coverage": 1.0
+              }
+            },
+            "robot_received": {
+              "status": "available",
+              "total_samples": 289,
+              "valid_samples": 289,
+              "malformed_rows": 0,
+              "last_valid": {
+                "elapsed_sim_s": 119.97999999999999,
+                "coverage": 0.9983199242782773
+              }
+            }
+          },
+          "network": {
+            "source_delivery_rate": 0.9038675513063545,
+            "source_to_hq_p95_wall_ms": 961.786166
+          },
+          "issues": [],
+          "navigation_transport": {
+            "status": "observed",
+            "shared_activation_sim_s": 25.450000000000003,
+            "shared_activation_elapsed_sim_s": 5.450000000000003,
+            "active_route_snapshots": 22,
+            "issue": null
+          },
+          "trajectories": {
+            "scope": "observed_window",
+            "malformed_rows": 0,
+            "issue": null,
+            "robots": {
+              "tb1": {
+                "samples": 1201,
+                "first_sim_s": 20.0,
+                "last_sim_s": 140.0
+              },
+              "tb2": {
+                "samples": 1201,
+                "first_sim_s": 20.0,
+                "last_sim_s": 140.0
+              },
+              "tb3": {
+                "samples": 1201,
+                "first_sim_s": 20.0,
+                "last_sim_s": 140.0
+              }
+            },
+            "wall_overlay_issue": null
+          }
+        },
+        "D0": {
+          "id": "d0",
+          "row_available": true,
+          "batch_classification": "QUALIFIED_REACHED_CONTINUE",
+          "driver_state": "QUALIFIED_REACHED_CONTINUE",
+          "task_metric_status": "CONFIRMED_REACHED",
+          "t95_sim_s": 41.79,
+          "actual_window": [
+            20.0,
+            140.0
+          ],
+          "full_engineering_qualified": true,
+          "task_window_measurement_qualified": true,
+          "coverage": {
+            "central_merged": {
+              "status": "available",
+              "total_samples": 289,
+              "valid_samples": 289,
+              "malformed_rows": 0,
+              "last_valid": {
+                "elapsed_sim_s": 119.30000000000001,
+                "coverage": 0.9991008045433034
+              }
+            },
+            "local_union": {
+              "status": "available",
+              "total_samples": 289,
+              "valid_samples": 289,
+              "malformed_rows": 0,
+              "last_valid": {
+                "elapsed_sim_s": 119.21000000000001,
+                "coverage": 1.0
+              }
+            },
+            "robot_received": {
+              "status": "available",
+              "total_samples": 289,
+              "valid_samples": 289,
+              "malformed_rows": 0,
+              "last_valid": {
+                "elapsed_sim_s": 119.30000000000001,
+                "coverage": 0.9991008045433034
+              }
+            }
+          },
+          "network": {
+            "source_delivery_rate": 0.8980342461519442,
+            "source_to_hq_p95_wall_ms": 959.197178
+          },
+          "issues": [],
+          "navigation_transport": {
+            "status": "observed",
+            "shared_activation_sim_s": 25.450000000000003,
+            "shared_activation_elapsed_sim_s": 5.450000000000003,
+            "active_route_snapshots": 22,
+            "issue": null
+          },
+          "trajectories": {
+            "scope": "observed_window",
+            "malformed_rows": 0,
+            "issue": null,
+            "robots": {
+              "tb1": {
+                "samples": 1201,
+                "first_sim_s": 20.0,
+                "last_sim_s": 140.0
+              },
+              "tb2": {
+                "samples": 1201,
+                "first_sim_s": 20.0,
+                "last_sim_s": 140.0
+              },
+              "tb3": {
+                "samples": 1201,
+                "first_sim_s": 20.0,
+                "last_sim_s": 140.0
+              }
+            },
+            "wall_overlay_issue": null
+          }
+        },
+        "D500": {
+          "id": "d500",
+          "row_available": true,
+          "batch_classification": "QUALIFIED_REACHED_CONTINUE",
+          "driver_state": "QUALIFIED_REACHED_CONTINUE",
+          "task_metric_status": "CONFIRMED_REACHED",
+          "t95_sim_s": 54.11,
+          "actual_window": [
+            20.0,
+            140.0
+          ],
+          "full_engineering_qualified": true,
+          "task_window_measurement_qualified": true,
+          "coverage": {
+            "central_merged": {
+              "status": "available",
+              "total_samples": 289,
+              "valid_samples": 289,
+              "malformed_rows": 0,
+              "last_valid": {
+                "elapsed_sim_s": 119.15,
+                "coverage": 0.9977283483199243
+              }
+            },
+            "local_union": {
+              "status": "available",
+              "total_samples": 289,
+              "valid_samples": 289,
+              "malformed_rows": 0,
+              "last_valid": {
+                "elapsed_sim_s": 118.99000000000001,
+                "coverage": 1.0
+              }
+            },
+            "robot_received": {
+              "status": "available",
+              "total_samples": 289,
+              "valid_samples": 289,
+              "malformed_rows": 0,
+              "last_valid": {
+                "elapsed_sim_s": 119.28,
+                "coverage": 0.9977283483199243
+              }
+            }
+          },
+          "network": {
+            "source_delivery_rate": 0.8913684037007273,
+            "source_to_hq_p95_wall_ms": 1458.57295
+          },
+          "issues": [],
+          "navigation_transport": {
+            "status": "observed",
+            "shared_activation_sim_s": 25.930000000000003,
+            "shared_activation_elapsed_sim_s": 5.930000000000003,
+            "active_route_snapshots": 22,
+            "issue": null
+          },
+          "trajectories": {
+            "scope": "observed_window",
+            "malformed_rows": 0,
+            "issue": null,
+            "robots": {
+              "tb1": {
+                "samples": 1201,
+                "first_sim_s": 20.0,
+                "last_sim_s": 140.0
+              },
+              "tb2": {
+                "samples": 1201,
+                "first_sim_s": 20.0,
+                "last_sim_s": 140.0
+              },
+              "tb3": {
+                "samples": 1201,
+                "first_sim_s": 20.0,
+                "last_sim_s": 140.0
+              }
+            },
+            "wall_overlay_issue": null
+          }
+        },
+        "B": {
+          "id": "b",
+          "row_available": true,
+          "batch_classification": "QUALIFIED_REACHED_CONTINUE",
+          "driver_state": "QUALIFIED_REACHED_CONTINUE",
+          "task_metric_status": "CONFIRMED_REACHED",
+          "t95_sim_s": 44.22,
+          "actual_window": [
+            20.0,
+            140.0
+          ],
+          "full_engineering_qualified": true,
+          "task_window_measurement_qualified": true,
+          "coverage": {
+            "central_merged": {
+              "status": "available",
+              "total_samples": 289,
+              "valid_samples": 289,
+              "malformed_rows": 0,
+              "last_valid": {
+                "elapsed_sim_s": 119.21000000000001,
+                "coverage": 0.9981542830099385
+              }
+            },
+            "local_union": {
+              "status": "available",
+              "total_samples": 289,
+              "valid_samples": 289,
+              "malformed_rows": 0,
+              "last_valid": {
+                "elapsed_sim_s": 119.16999999999999,
+                "coverage": 0.9999763369616659
+              }
+            },
+            "robot_received": {
+              "status": "available",
+              "total_samples": 289,
+              "valid_samples": 289,
+              "malformed_rows": 0,
+              "last_valid": {
+                "elapsed_sim_s": 119.22999999999999,
+                "coverage": 0.9981542830099385
+              }
+            }
+          },
+          "network": {
+            "source_delivery_rate": 0.9078733180853475,
+            "source_to_hq_p95_wall_ms": 956.099354
+          },
+          "issues": [],
+          "navigation_transport": {
+            "status": "observed",
+            "shared_activation_sim_s": 25.48,
+            "shared_activation_elapsed_sim_s": 5.48,
+            "active_route_snapshots": 22,
+            "issue": null
+          },
+          "trajectories": {
+            "scope": "observed_window",
+            "malformed_rows": 0,
+            "issue": null,
+            "robots": {
+              "tb1": {
+                "samples": 1201,
+                "first_sim_s": 20.0,
+                "last_sim_s": 140.0
+              },
+              "tb2": {
+                "samples": 1201,
+                "first_sim_s": 20.0,
+                "last_sim_s": 140.0
+              },
+              "tb3": {
+                "samples": 1201,
+                "first_sim_s": 20.0,
+                "last_sim_s": 140.0
+              }
+            },
+            "wall_overlay_issue": null
+          }
+        }
+      }
+    }
+  ]
+}

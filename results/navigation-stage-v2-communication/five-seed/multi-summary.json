@@ -1,0 +1,2197 @@
+{
+  "provenance": "../provenance.json",
+  "schema": "stage-v2-transport-multi-v1",
+  "plan": "local-runs/stage-v2-transport-five/RESULTS_PLAN.json",
+  "status": "complete",
+  "batch_state": "COMPLETE",
+  "counts": {
+    "planned": 20,
+    "terminal": 20,
+    "host_started": 20,
+    "full_qualified": 20,
+    "engineering_failure": 0,
+    "task_early_stop": 0,
+    "poststop_exit_failure": 0,
+    "excluded": 0,
+    "pending": 0,
+    "incomplete_evidence": 0,
+    "reached": 20,
+    "miss": 0,
+    "unknown": 0,
+    "coverage_curves": 20
+  },
+  "budget_sim_s": 120.0,
+  "coverage_grid_csv": "coverage-grid.csv",
+  "method": {
+    "qualification": "Both row qualification flags, full planned window and positive post-exit proof.",
+    "t95": "Saved central metric. Only explicit misses with full qualification receive the cap.",
+    "coverage": "Quality-valid central only. LOCF within first and last valid observations; pointwise mean across supported seeds. CSV n reports pointwise support.",
+    "coverage_grid_step_sim_s": 0.25,
+    "pairing": "Same map and Gazebo physics seed. Each contrast requires both full known times.",
+    "sd": "Sample SD. Null for fewer than two values.",
+    "transport": "TopicWire denominator is capture, source receipt latency is matched wall time, native service is simulated time, and hold excludes close drain."
+  },
+  "maps": {
+    "Rooms6101-Wide-v1": {
+      "status": "complete",
+      "counts": {
+        "planned": 20,
+        "terminal": 20,
+        "host_started": 20,
+        "full_qualified": 20,
+        "engineering_failure": 0,
+        "task_early_stop": 0,
+        "poststop_exit_failure": 0,
+        "excluded": 0,
+        "pending": 0,
+        "incomplete_evidence": 0,
+        "reached": 20,
+        "miss": 0,
+        "unknown": 0,
+        "coverage_curves": 20
+      },
+      "figures": {
+        "coverage": "coverage.png",
+        "paired_t95": "paired-t95.png",
+        "transport": "transport.png"
+      },
+      "arms": {
+        "A0": {
+          "counts": {
+            "planned": 5,
+            "terminal": 5,
+            "host_started": 5,
+            "full_qualified": 5,
+            "engineering_failure": 0,
+            "task_early_stop": 0,
+            "poststop_exit_failure": 0,
+            "excluded": 0,
+            "pending": 0,
+            "incomplete_evidence": 0,
+            "reached": 5,
+            "miss": 0,
+            "unknown": 0,
+            "coverage_curves": 5
+          },
+          "runs": [
+            {
+              "id": "f12",
+              "logical_slot": "f12",
+              "block": 3,
+              "physics_seed": 21642159,
+              "state": "full_qualified",
+              "host_started": true,
+              "batch_classification": "QUALIFIED_REACHED_CONTINUE",
+              "driver_state": "FULL_WINDOW_REACHED",
+              "resolved_state": "FULL_WINDOW_REACHED",
+              "q418_classification": "QUALIFIED_REACHED_CONTINUE",
+              "engineering_error": null,
+              "full_qualified": true,
+              "full_engineering_qualified": true,
+              "task_window_measurement_qualified": true,
+              "actual_window": {
+                "start": 20.0,
+                "end": 140.0,
+                "duration": 120.0
+              },
+              "task_metric_status": "CONFIRMED_REACHED",
+              "task_metric_unknown_reason": null,
+              "outcome": "reached",
+              "reported_t95_sim_s": 45.269999999999996,
+              "t95_sim_s": 45.269999999999996,
+              "restricted_time_sim_s": 45.269999999999996,
+              "coverage_valid_samples": 289,
+              "coverage_span_sim_s": [
+                0.0,
+                119.11000000000001
+              ],
+              "last_valid_coverage": 0.997870326549929,
+              "transport": {
+                "wire": null,
+                "shared_navigation_wire": [],
+                "source_delivery_rate": 0.9239344329854422,
+                "source_to_hq_wall_ms": {
+                  "n": 89678,
+                  "mean": 99.01479153415553,
+                  "p95": 921.449423
+                },
+                "tb1_odom_source_to_hq_wall_ms": {
+                  "n": 3217,
+                  "p50": 1.949749,
+                  "p95": 519.918934
+                },
+                "injected_hold_wall_ms": null,
+                "native_service_samples": null,
+                "native_service_p95_sim_ms": null,
+                "physical_rtf": 0.2500024762249879,
+                "pacing_lateness_p95_wall_ms": 1.9532673999999999
+              },
+              "issues": []
+            },
+            {
+              "id": "f01",
+              "logical_slot": "f01",
+              "block": 1,
+              "physics_seed": 264465088,
+              "state": "full_qualified",
+              "host_started": true,
+              "batch_classification": "QUALIFIED_REACHED_CONTINUE",
+              "driver_state": "FULL_WINDOW_REACHED",
+              "resolved_state": "FULL_WINDOW_REACHED",
+              "q418_classification": "QUALIFIED_REACHED_CONTINUE",
+              "engineering_error": null,
+              "full_qualified": true,
+              "full_engineering_qualified": true,
+              "task_window_measurement_qualified": true,
+              "actual_window": {
+                "start": 20.0,
+                "end": 140.0,
+                "duration": 120.0
+              },
+              "task_metric_status": "CONFIRMED_REACHED",
+              "task_metric_unknown_reason": null,
+              "outcome": "reached",
+              "reported_t95_sim_s": 46.42,
+              "t95_sim_s": 46.42,
+              "restricted_time_sim_s": 46.42,
+              "coverage_valid_samples": 289,
+              "coverage_span_sim_s": [
+                0.0,
+                119.12
+              ],
+              "last_valid_coverage": 0.9986985328916232,
+              "transport": {
+                "wire": null,
+                "shared_navigation_wire": [],
+                "source_delivery_rate": 0.9134058642929261,
+                "source_to_hq_wall_ms": {
+                  "n": 88657,
+                  "mean": 102.93439892276977,
+                  "p95": 958.031825
+                },
+                "tb1_odom_source_to_hq_wall_ms": {
+                  "n": 3178,
+                  "p50": 2.3300745,
+                  "p95": 540.624082
+                },
+                "injected_hold_wall_ms": null,
+                "native_service_samples": null,
+                "native_service_p95_sim_ms": null,
+                "physical_rtf": 0.25000129529014786,
+                "pacing_lateness_p95_wall_ms": 2.0726311499999994
+              },
+              "issues": []
+            },
+            {
+              "id": "f07",
+              "logical_slot": "f07",
+              "block": 2,
+              "physics_seed": 492977375,
+              "state": "full_qualified",
+              "host_started": true,
+              "batch_classification": "QUALIFIED_REACHED_CONTINUE",
+              "driver_state": "FULL_WINDOW_REACHED",
+              "resolved_state": "FULL_WINDOW_REACHED",
+              "q418_classification": "QUALIFIED_REACHED_CONTINUE",
+              "engineering_error": null,
+              "full_qualified": true,
+              "full_engineering_qualified": true,
+              "task_window_measurement_qualified": true,
+              "actual_window": {
+                "start": 20.0,
+                "end": 140.0,
+                "duration": 120.0
+              },
+              "task_metric_status": "CONFIRMED_REACHED",
+              "task_metric_unknown_reason": null,
+              "outcome": "reached",
+              "reported_t95_sim_s": 45.480000000000004,
+              "t95_sim_s": 45.480000000000004,
+              "restricted_time_sim_s": 45.480000000000004,
+              "coverage_valid_samples": 289,
+              "coverage_span_sim_s": [
+                0.0,
+                119.36000000000001
+              ],
+              "last_valid_coverage": 0.9982962612399432,
+              "transport": {
+                "wire": null,
+                "shared_navigation_wire": [],
+                "source_delivery_rate": 0.8945530222638904,
+                "source_to_hq_wall_ms": {
+                  "n": 86828,
+                  "mean": 103.79250850753213,
+                  "p95": 957.919429
+                },
+                "tb1_odom_source_to_hq_wall_ms": {
+                  "n": 3116,
+                  "p50": 2.1259785,
+                  "p95": 568.477498
+                },
+                "injected_hold_wall_ms": null,
+                "native_service_samples": null,
+                "native_service_p95_sim_ms": null,
+                "physical_rtf": 0.2500019313295871,
+                "pacing_lateness_p95_wall_ms": 2.01268625
+              },
+              "issues": []
+            },
+            {
+              "id": "f14",
+              "logical_slot": "f14",
+              "block": 4,
+              "physics_seed": 799711895,
+              "state": "full_qualified",
+              "host_started": true,
+              "batch_classification": "QUALIFIED_REACHED_CONTINUE",
+              "driver_state": "FULL_WINDOW_REACHED",
+              "resolved_state": "FULL_WINDOW_REACHED",
+              "q418_classification": "QUALIFIED_REACHED_CONTINUE",
+              "engineering_error": null,
+              "full_qualified": true,
+              "full_engineering_qualified": true,
+              "task_window_measurement_qualified": true,
+              "actual_window": {
+                "start": 20.0,
+                "end": 140.0,
+                "duration": 120.0
+              },
+              "task_metric_status": "CONFIRMED_REACHED",
+              "task_metric_unknown_reason": null,
+              "outcome": "reached",
+              "reported_t95_sim_s": 46.44,
+              "t95_sim_s": 46.44,
+              "restricted_time_sim_s": 46.44,
+              "coverage_valid_samples": 289,
+              "coverage_span_sim_s": [
+                0.0,
+                119.02000000000001
+              ],
+              "last_valid_coverage": 0.9976573592049219,
+              "transport": {
+                "wire": null,
+                "shared_navigation_wire": [],
+                "source_delivery_rate": 0.9138179720178855,
+                "source_to_hq_wall_ms": {
+                  "n": 88697,
+                  "mean": 99.08651285886783,
+                  "p95": 944.169115
+                },
+                "tb1_odom_source_to_hq_wall_ms": {
+                  "n": 3181,
+                  "p50": 1.957579,
+                  "p95": 520.496333
+                },
+                "injected_hold_wall_ms": null,
+                "native_service_samples": null,
+                "native_service_p95_sim_ms": null,
+                "physical_rtf": 0.25000161517213215,
+                "pacing_lateness_p95_wall_ms": 2.1123724999999998
+              },
+              "issues": []
+            },
+            {
+              "id": "f17",
+              "logical_slot": "f17",
+              "block": 5,
+              "physics_seed": 2002580963,
+              "state": "full_qualified",
+              "host_started": true,
+              "batch_classification": "QUALIFIED_REACHED_CONTINUE",
+              "driver_state": "FULL_WINDOW_REACHED",
+              "resolved_state": "FULL_WINDOW_REACHED",
+              "q418_classification": "QUALIFIED_REACHED_CONTINUE",
+              "engineering_error": null,
+              "full_qualified": true,
+              "full_engineering_qualified": true,
+              "task_window_measurement_qualified": true,
+              "actual_window": {
+                "start": 20.0,
+                "end": 140.0,
+                "duration": 120.0
+              },
+              "task_metric_status": "CONFIRMED_REACHED",
+              "task_metric_unknown_reason": null,
+              "outcome": "reached",
+              "reported_t95_sim_s": 41.84,
+              "t95_sim_s": 41.84,
+              "restricted_time_sim_s": 41.84,
+              "coverage_valid_samples": 289,
+              "coverage_span_sim_s": [
+                0.0,
+                119.34
+              ],
+              "last_valid_coverage": 0.9977520113582584,
+              "transport": {
+                "wire": null,
+                "shared_navigation_wire": [],
+                "source_delivery_rate": 0.9142601044703846,
+                "source_to_hq_wall_ms": {
+                  "n": 88739,
+                  "mean": 100.40619244449452,
+                  "p95": 945.761516
+                },
+                "tb1_odom_source_to_hq_wall_ms": {
+                  "n": 3186,
+                  "p50": 2.127224,
+                  "p95": 543.339919
+                },
+                "injected_hold_wall_ms": null,
+                "native_service_samples": null,
+                "native_service_p95_sim_ms": null,
+                "physical_rtf": 0.25000130534853626,
+                "pacing_lateness_p95_wall_ms": 2.1116429
+              },
+              "issues": []
+            }
+          ],
+          "t95_reached_only": {
+            "n": 5,
+            "mean": 45.09,
+            "sd": 1.8933039903829483
+          },
+          "restricted_time": {
+            "n": 5,
+            "mean": 45.09,
+            "sd": 1.8933039903829483
+          },
+          "wire_totals": null
+        },
+        "D0": {
+          "counts": {
+            "planned": 5,
+            "terminal": 5,
+            "host_started": 5,
+            "full_qualified": 5,
+            "engineering_failure": 0,
+            "task_early_stop": 0,
+            "poststop_exit_failure": 0,
+            "excluded": 0,
+            "pending": 0,
+            "incomplete_evidence": 0,
+            "reached": 5,
+            "miss": 0,
+            "unknown": 0,
+            "coverage_curves": 5
+          },
+          "runs": [
+            {
+              "id": "f11",
+              "logical_slot": "f11",
+              "block": 3,
+              "physics_seed": 21642159,
+              "state": "full_qualified",
+              "host_started": true,
+              "batch_classification": "QUALIFIED_REACHED_CONTINUE",
+              "driver_state": "FULL_WINDOW_REACHED",
+              "resolved_state": "FULL_WINDOW_REACHED",
+              "q418_classification": "QUALIFIED_REACHED_CONTINUE",
+              "engineering_error": null,
+              "full_qualified": true,
+              "full_engineering_qualified": true,
+              "task_window_measurement_qualified": true,
+              "actual_window": {
+                "start": 20.0,
+                "end": 140.0,
+                "duration": 120.0
+              },
+              "task_metric_status": "CONFIRMED_REACHED",
+              "task_metric_unknown_reason": null,
+              "outcome": "reached",
+              "reported_t95_sim_s": 44.08,
+              "t95_sim_s": 44.08,
+              "restricted_time_sim_s": 44.08,
+              "coverage_valid_samples": 289,
+              "coverage_span_sim_s": [
+                0.0,
+                119.08000000000001
+              ],
+              "last_valid_coverage": 0.998651206814955,
+              "transport": {
+                "wire": {
+                  "captured": 122941,
+                  "matched": 122941,
+                  "fraction": 1.0
+                },
+                "shared_navigation_wire": [
+                  {
+                    "topic": "/tb1/shared_navigation/link_map",
+                    "robot": 1,
+                    "captured": 274,
+                    "matched": 274,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb2/shared_navigation/link_map",
+                    "robot": 2,
+                    "captured": 274,
+                    "matched": 274,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb3/shared_navigation/link_map",
+                    "robot": 3,
+                    "captured": 274,
+                    "matched": 274,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb1/plan",
+                    "robot": 1,
+                    "captured": 404,
+                    "matched": 404,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb2/plan",
+                    "robot": 2,
+                    "captured": 268,
+                    "matched": 268,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb3/plan",
+                    "robot": 3,
+                    "captured": 239,
+                    "matched": 239,
+                    "fraction": 1.0
+                  }
+                ],
+                "source_delivery_rate": 0.9157136675526982,
+                "source_to_hq_wall_ms": {
+                  "n": 88881,
+                  "mean": 111.68637452367773,
+                  "p95": 979.121474
+                },
+                "tb1_odom_source_to_hq_wall_ms": {
+                  "n": 3189,
+                  "p50": 5.693137,
+                  "p95": 594.365755
+                },
+                "injected_hold_wall_ms": {
+                  "n": 122941,
+                  "mean": 0.07653557715489544,
+                  "p95": 0.108785,
+                  "nominal": 0
+                },
+                "native_service_samples": null,
+                "native_service_p95_sim_ms": null,
+                "physical_rtf": 0.25000179821056123,
+                "pacing_lateness_p95_wall_ms": 1.9605918499999997
+              },
+              "issues": []
+            },
+            {
+              "id": "f02",
+              "logical_slot": "f02",
+              "block": 1,
+              "physics_seed": 264465088,
+              "state": "full_qualified",
+              "host_started": true,
+              "batch_classification": "QUALIFIED_REACHED_CONTINUE",
+              "driver_state": "FULL_WINDOW_REACHED",
+              "resolved_state": "FULL_WINDOW_REACHED",
+              "q418_classification": "QUALIFIED_REACHED_CONTINUE",
+              "engineering_error": null,
+              "full_qualified": true,
+              "full_engineering_qualified": true,
+              "task_window_measurement_qualified": true,
+              "actual_window": {
+                "start": 20.0,
+                "end": 140.0,
+                "duration": 120.0
+              },
+              "task_metric_status": "CONFIRMED_REACHED",
+              "task_metric_unknown_reason": null,
+              "outcome": "reached",
+              "reported_t95_sim_s": 44.209999999999994,
+              "t95_sim_s": 44.209999999999994,
+              "restricted_time_sim_s": 44.209999999999994,
+              "coverage_valid_samples": 289,
+              "coverage_span_sim_s": [
+                0.0,
+                119.28999999999999
+              ],
+              "last_valid_coverage": 0.9983199242782773,
+              "transport": {
+                "wire": {
+                  "captured": 116444,
+                  "matched": 116444,
+                  "fraction": 1.0
+                },
+                "shared_navigation_wire": [
+                  {
+                    "topic": "/tb1/shared_navigation/link_map",
+                    "robot": 1,
+                    "captured": 256,
+                    "matched": 256,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb2/shared_navigation/link_map",
+                    "robot": 2,
+                    "captured": 256,
+                    "matched": 256,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb3/shared_navigation/link_map",
+                    "robot": 3,
+                    "captured": 256,
+                    "matched": 256,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb1/plan",
+                    "robot": 1,
+                    "captured": 206,
+                    "matched": 206,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb2/plan",
+                    "robot": 2,
+                    "captured": 228,
+                    "matched": 228,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb3/plan",
+                    "robot": 3,
+                    "captured": 188,
+                    "matched": 188,
+                    "fraction": 1.0
+                  }
+                ],
+                "source_delivery_rate": 0.8923059487750098,
+                "source_to_hq_wall_ms": {
+                  "n": 86609,
+                  "mean": 103.59303998576361,
+                  "p95": 919.934393
+                },
+                "tb1_odom_source_to_hq_wall_ms": {
+                  "n": 3111,
+                  "p50": 5.026385,
+                  "p95": 567.179192
+                },
+                "injected_hold_wall_ms": {
+                  "n": 116444,
+                  "mean": 0.07705375691319433,
+                  "p95": 0.107065,
+                  "nominal": 0
+                },
+                "native_service_samples": null,
+                "native_service_p95_sim_ms": null,
+                "physical_rtf": 0.25000264250051596,
+                "pacing_lateness_p95_wall_ms": 1.9810706999999999
+              },
+              "issues": []
+            },
+            {
+              "id": "f05",
+              "logical_slot": "f05",
+              "block": 2,
+              "physics_seed": 492977375,
+              "state": "full_qualified",
+              "host_started": true,
+              "batch_classification": "QUALIFIED_REACHED_CONTINUE",
+              "driver_state": "FULL_WINDOW_REACHED",
+              "resolved_state": "FULL_WINDOW_REACHED",
+              "q418_classification": "QUALIFIED_REACHED_CONTINUE",
+              "engineering_error": null,
+              "full_qualified": true,
+              "full_engineering_qualified": true,
+              "task_window_measurement_qualified": true,
+              "actual_window": {
+                "start": 20.0,
+                "end": 140.0,
+                "duration": 120.0
+              },
+              "task_metric_status": "CONFIRMED_REACHED",
+              "task_metric_unknown_reason": null,
+              "outcome": "reached",
+              "reported_t95_sim_s": 43.88,
+              "t95_sim_s": 43.88,
+              "restricted_time_sim_s": 43.88,
+              "coverage_valid_samples": 289,
+              "coverage_span_sim_s": [
+                0.0,
+                118.97
+              ],
+              "last_valid_coverage": 0.997468054898249,
+              "transport": {
+                "wire": {
+                  "captured": 117241,
+                  "matched": 117241,
+                  "fraction": 1.0
+                },
+                "shared_navigation_wire": [
+                  {
+                    "topic": "/tb1/shared_navigation/link_map",
+                    "robot": 1,
+                    "captured": 274,
+                    "matched": 274,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb2/shared_navigation/link_map",
+                    "robot": 2,
+                    "captured": 274,
+                    "matched": 274,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb3/shared_navigation/link_map",
+                    "robot": 3,
+                    "captured": 274,
+                    "matched": 274,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb1/plan",
+                    "robot": 1,
+                    "captured": 192,
+                    "matched": 192,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb2/plan",
+                    "robot": 2,
+                    "captured": 181,
+                    "matched": 181,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb3/plan",
+                    "robot": 3,
+                    "captured": 274,
+                    "matched": 274,
+                    "fraction": 1.0
+                  }
+                ],
+                "source_delivery_rate": 0.89929117471307,
+                "source_to_hq_wall_ms": {
+                  "n": 87287,
+                  "mean": 107.175185823181,
+                  "p95": 949.925352
+                },
+                "tb1_odom_source_to_hq_wall_ms": {
+                  "n": 3132,
+                  "p50": 5.0321169999999995,
+                  "p95": 562.629758
+                },
+                "injected_hold_wall_ms": {
+                  "n": 117241,
+                  "mean": 0.07936402506802227,
+                  "p95": 0.113676,
+                  "nominal": 0
+                },
+                "native_service_samples": null,
+                "native_service_p95_sim_ms": null,
+                "physical_rtf": 0.25000041499802816,
+                "pacing_lateness_p95_wall_ms": 1.9705848499999998
+              },
+              "issues": []
+            },
+            {
+              "id": "f16",
+              "logical_slot": "f16",
+              "block": 4,
+              "physics_seed": 799711895,
+              "state": "full_qualified",
+              "host_started": true,
+              "batch_classification": "QUALIFIED_REACHED_CONTINUE",
+              "driver_state": "FULL_WINDOW_REACHED",
+              "resolved_state": "FULL_WINDOW_REACHED",
+              "q418_classification": "QUALIFIED_REACHED_CONTINUE",
+              "engineering_error": null,
+              "full_qualified": true,
+              "full_engineering_qualified": true,
+              "task_window_measurement_qualified": true,
+              "actual_window": {
+                "start": 20.0,
+                "end": 140.0,
+                "duration": 120.0
+              },
+              "task_metric_status": "CONFIRMED_REACHED",
+              "task_metric_unknown_reason": null,
+              "outcome": "reached",
+              "reported_t95_sim_s": 44.18000000000001,
+              "t95_sim_s": 44.18000000000001,
+              "restricted_time_sim_s": 44.18000000000001,
+              "coverage_valid_samples": 289,
+              "coverage_span_sim_s": [
+                0.0,
+                119.18
+              ],
+              "last_valid_coverage": 0.9979413156649314,
+              "transport": {
+                "wire": {
+                  "captured": 117703,
+                  "matched": 117703,
+                  "fraction": 1.0
+                },
+                "shared_navigation_wire": [
+                  {
+                    "topic": "/tb1/shared_navigation/link_map",
+                    "robot": 1,
+                    "captured": 274,
+                    "matched": 274,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb2/shared_navigation/link_map",
+                    "robot": 2,
+                    "captured": 274,
+                    "matched": 274,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb3/shared_navigation/link_map",
+                    "robot": 3,
+                    "captured": 274,
+                    "matched": 274,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb1/plan",
+                    "robot": 1,
+                    "captured": 224,
+                    "matched": 224,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb2/plan",
+                    "robot": 2,
+                    "captured": 207,
+                    "matched": 207,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb3/plan",
+                    "robot": 3,
+                    "captured": 226,
+                    "matched": 226,
+                    "fraction": 1.0
+                  }
+                ],
+                "source_delivery_rate": 0.9184541839236776,
+                "source_to_hq_wall_ms": {
+                  "n": 89147,
+                  "mean": 100.06411614256228,
+                  "p95": 897.344446
+                },
+                "tb1_odom_source_to_hq_wall_ms": {
+                  "n": 3201,
+                  "p50": 5.14125,
+                  "p95": 504.180142
+                },
+                "injected_hold_wall_ms": {
+                  "n": 117703,
+                  "mean": 0.07942033988088663,
+                  "p95": 0.113007,
+                  "nominal": 0
+                },
+                "native_service_samples": null,
+                "native_service_p95_sim_ms": null,
+                "physical_rtf": 0.25000058276093745,
+                "pacing_lateness_p95_wall_ms": 1.9382820999999995
+              },
+              "issues": []
+            },
+            {
+              "id": "f18",
+              "logical_slot": "f18",
+              "block": 5,
+              "physics_seed": 2002580963,
+              "state": "full_qualified",
+              "host_started": true,
+              "batch_classification": "QUALIFIED_REACHED_CONTINUE",
+              "driver_state": "FULL_WINDOW_REACHED",
+              "resolved_state": "FULL_WINDOW_REACHED",
+              "q418_classification": "QUALIFIED_REACHED_CONTINUE",
+              "engineering_error": null,
+              "full_qualified": true,
+              "full_engineering_qualified": true,
+              "task_window_measurement_qualified": true,
+              "actual_window": {
+                "start": 20.0,
+                "end": 140.0,
+                "duration": 120.0
+              },
+              "task_metric_status": "CONFIRMED_REACHED",
+              "task_metric_unknown_reason": null,
+              "outcome": "reached",
+              "reported_t95_sim_s": 44.019999999999996,
+              "t95_sim_s": 44.019999999999996,
+              "restricted_time_sim_s": 44.019999999999996,
+              "coverage_valid_samples": 289,
+              "coverage_span_sim_s": [
+                0.0,
+                119.12
+              ],
+              "last_valid_coverage": 0.9986038807382868,
+              "transport": {
+                "wire": {
+                  "captured": 122483,
+                  "matched": 122483,
+                  "fraction": 1.0
+                },
+                "shared_navigation_wire": [
+                  {
+                    "topic": "/tb1/shared_navigation/link_map",
+                    "robot": 1,
+                    "captured": 256,
+                    "matched": 256,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb2/shared_navigation/link_map",
+                    "robot": 2,
+                    "captured": 256,
+                    "matched": 256,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb3/shared_navigation/link_map",
+                    "robot": 3,
+                    "captured": 256,
+                    "matched": 256,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb1/plan",
+                    "robot": 1,
+                    "captured": 366,
+                    "matched": 366,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb2/plan",
+                    "robot": 2,
+                    "captured": 237,
+                    "matched": 237,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb3/plan",
+                    "robot": 3,
+                    "captured": 283,
+                    "matched": 283,
+                    "fraction": 1.0
+                  }
+                ],
+                "source_delivery_rate": 0.9061939791061383,
+                "source_to_hq_wall_ms": {
+                  "n": 87957,
+                  "mean": 107.3987302164353,
+                  "p95": 947.509582
+                },
+                "tb1_odom_source_to_hq_wall_ms": {
+                  "n": 3156,
+                  "p50": 5.048373,
+                  "p95": 540.470937
+                },
+                "injected_hold_wall_ms": {
+                  "n": 122483,
+                  "mean": 0.07733454809238834,
+                  "p95": 0.108922,
+                  "nominal": 0
+                },
+                "native_service_samples": null,
+                "native_service_p95_sim_ms": null,
+                "physical_rtf": 0.25000050912404426,
+                "pacing_lateness_p95_wall_ms": 2.15503865
+              },
+              "issues": []
+            }
+          ],
+          "t95_reached_only": {
+            "n": 5,
+            "mean": 44.074,
+            "sd": 0.13258959235173698
+          },
+          "restricted_time": {
+            "n": 5,
+            "mean": 44.074,
+            "sd": 0.13258959235173698
+          },
+          "wire_totals": {
+            "n_runs": 5,
+            "captured": 596812,
+            "matched": 596812,
+            "fraction": 1.0
+          }
+        },
+        "D500": {
+          "counts": {
+            "planned": 5,
+            "terminal": 5,
+            "host_started": 5,
+            "full_qualified": 5,
+            "engineering_failure": 0,
+            "task_early_stop": 0,
+            "poststop_exit_failure": 0,
+            "excluded": 0,
+            "pending": 0,
+            "incomplete_evidence": 0,
+            "reached": 5,
+            "miss": 0,
+            "unknown": 0,
+            "coverage_curves": 5
+          },
+          "runs": [
+            {
+              "id": "f09",
+              "logical_slot": "f09",
+              "block": 3,
+              "physics_seed": 21642159,
+              "state": "full_qualified",
+              "host_started": true,
+              "batch_classification": "QUALIFIED_REACHED_CONTINUE",
+              "driver_state": "FULL_WINDOW_REACHED",
+              "resolved_state": "FULL_WINDOW_REACHED",
+              "q418_classification": "QUALIFIED_REACHED_CONTINUE",
+              "engineering_error": null,
+              "full_qualified": true,
+              "full_engineering_qualified": true,
+              "task_window_measurement_qualified": true,
+              "actual_window": {
+                "start": 20.0,
+                "end": 140.0,
+                "duration": 120.0
+              },
+              "task_metric_status": "CONFIRMED_REACHED",
+              "task_metric_unknown_reason": null,
+              "outcome": "reached",
+              "reported_t95_sim_s": 43.04,
+              "t95_sim_s": 43.04,
+              "restricted_time_sim_s": 43.04,
+              "coverage_valid_samples": 289,
+              "coverage_span_sim_s": [
+                0.0,
+                119.38
+              ],
+              "last_valid_coverage": 0.9980359678182679,
+              "transport": {
+                "wire": {
+                  "captured": 118560,
+                  "matched": 118455,
+                  "fraction": 0.9991143724696356
+                },
+                "shared_navigation_wire": [
+                  {
+                    "topic": "/tb1/shared_navigation/link_map",
+                    "robot": 1,
+                    "captured": 274,
+                    "matched": 274,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb2/shared_navigation/link_map",
+                    "robot": 2,
+                    "captured": 274,
+                    "matched": 274,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb3/shared_navigation/link_map",
+                    "robot": 3,
+                    "captured": 274,
+                    "matched": 274,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb1/plan",
+                    "robot": 1,
+                    "captured": 272,
+                    "matched": 272,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb2/plan",
+                    "robot": 2,
+                    "captured": 192,
+                    "matched": 192,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb3/plan",
+                    "robot": 3,
+                    "captured": 248,
+                    "matched": 248,
+                    "fraction": 1.0
+                  }
+                ],
+                "source_delivery_rate": 0.915868207949558,
+                "source_to_hq_wall_ms": {
+                  "n": 88896,
+                  "mean": 602.5422687717332,
+                  "p95": 1417.835091
+                },
+                "tb1_odom_source_to_hq_wall_ms": {
+                  "n": 3186,
+                  "p50": 506.053742,
+                  "p95": 999.861704
+                },
+                "injected_hold_wall_ms": {
+                  "n": 118455,
+                  "mean": 500.83995363202905,
+                  "p95": 502.085959,
+                  "nominal": 500
+                },
+                "native_service_samples": null,
+                "native_service_p95_sim_ms": null,
+                "physical_rtf": 0.2500012500894987,
+                "pacing_lateness_p95_wall_ms": 1.9400494499999998
+              },
+              "issues": []
+            },
+            {
+              "id": "f04",
+              "logical_slot": "f04",
+              "block": 1,
+              "physics_seed": 264465088,
+              "state": "full_qualified",
+              "host_started": true,
+              "batch_classification": "QUALIFIED_REACHED_CONTINUE",
+              "driver_state": "FULL_WINDOW_REACHED",
+              "resolved_state": "FULL_WINDOW_REACHED",
+              "q418_classification": "QUALIFIED_REACHED_CONTINUE",
+              "engineering_error": null,
+              "full_qualified": true,
+              "full_engineering_qualified": true,
+              "task_window_measurement_qualified": true,
+              "actual_window": {
+                "start": 20.0,
+                "end": 140.0,
+                "duration": 120.0
+              },
+              "task_metric_status": "CONFIRMED_REACHED",
+              "task_metric_unknown_reason": null,
+              "outcome": "reached",
+              "reported_t95_sim_s": 49.09,
+              "t95_sim_s": 49.09,
+              "restricted_time_sim_s": 49.09,
+              "coverage_valid_samples": 289,
+              "coverage_span_sim_s": [
+                0.0,
+                119.34
+              ],
+              "last_valid_coverage": 0.9983672503549456,
+              "transport": {
+                "wire": {
+                  "captured": 117539,
+                  "matched": 117435,
+                  "fraction": 0.9991151872995346
+                },
+                "shared_navigation_wire": [
+                  {
+                    "topic": "/tb1/shared_navigation/link_map",
+                    "robot": 1,
+                    "captured": 274,
+                    "matched": 274,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb2/shared_navigation/link_map",
+                    "robot": 2,
+                    "captured": 274,
+                    "matched": 274,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb3/shared_navigation/link_map",
+                    "robot": 3,
+                    "captured": 274,
+                    "matched": 274,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb1/plan",
+                    "robot": 1,
+                    "captured": 213,
+                    "matched": 213,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb2/plan",
+                    "robot": 2,
+                    "captured": 234,
+                    "matched": 234,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb3/plan",
+                    "robot": 3,
+                    "captured": 215,
+                    "matched": 215,
+                    "fraction": 1.0
+                  }
+                ],
+                "source_delivery_rate": 0.886835218726175,
+                "source_to_hq_wall_ms": {
+                  "n": 86078,
+                  "mean": 606.2820944489881,
+                  "p95": 1463.944954
+                },
+                "tb1_odom_source_to_hq_wall_ms": {
+                  "n": 3083,
+                  "p50": 506.012889,
+                  "p95": 1028.148897
+                },
+                "injected_hold_wall_ms": {
+                  "n": 117434,
+                  "mean": 500.78441511273564,
+                  "p95": 501.971881,
+                  "nominal": 500
+                },
+                "native_service_samples": null,
+                "native_service_p95_sim_ms": null,
+                "physical_rtf": 0.250000892955274,
+                "pacing_lateness_p95_wall_ms": 2.0065117
+              },
+              "issues": []
+            },
+            {
+              "id": "f06",
+              "logical_slot": "f06",
+              "block": 2,
+              "physics_seed": 492977375,
+              "state": "full_qualified",
+              "host_started": true,
+              "batch_classification": "QUALIFIED_REACHED_CONTINUE",
+              "driver_state": "FULL_WINDOW_REACHED",
+              "resolved_state": "FULL_WINDOW_REACHED",
+              "q418_classification": "QUALIFIED_REACHED_CONTINUE",
+              "engineering_error": null,
+              "full_qualified": true,
+              "full_engineering_qualified": true,
+              "task_window_measurement_qualified": true,
+              "actual_window": {
+                "start": 20.0,
+                "end": 140.0,
+                "duration": 120.0
+              },
+              "task_metric_status": "CONFIRMED_REACHED",
+              "task_metric_unknown_reason": null,
+              "outcome": "reached",
+              "reported_t95_sim_s": 46.989999999999995,
+              "t95_sim_s": 46.989999999999995,
+              "restricted_time_sim_s": 46.989999999999995,
+              "coverage_valid_samples": 289,
+              "coverage_span_sim_s": [
+                0.0,
+                119.47999999999999
+              ],
+              "last_valid_coverage": 0.9989588263132986,
+              "transport": {
+                "wire": {
+                  "captured": 118098,
+                  "matched": 117994,
+                  "fraction": 0.9991193754339617
+                },
+                "shared_navigation_wire": [
+                  {
+                    "topic": "/tb1/shared_navigation/link_map",
+                    "robot": 1,
+                    "captured": 274,
+                    "matched": 274,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb2/shared_navigation/link_map",
+                    "robot": 2,
+                    "captured": 274,
+                    "matched": 274,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb3/shared_navigation/link_map",
+                    "robot": 3,
+                    "captured": 274,
+                    "matched": 274,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb1/plan",
+                    "robot": 1,
+                    "captured": 193,
+                    "matched": 193,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb2/plan",
+                    "robot": 2,
+                    "captured": 285,
+                    "matched": 285,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb3/plan",
+                    "robot": 3,
+                    "captured": 209,
+                    "matched": 209,
+                    "fraction": 1.0
+                  }
+                ],
+                "source_delivery_rate": 0.889853907811502,
+                "source_to_hq_wall_ms": {
+                  "n": 86371,
+                  "mean": 604.2910742355189,
+                  "p95": 1437.825939
+                },
+                "tb1_odom_source_to_hq_wall_ms": {
+                  "n": 3092,
+                  "p50": 506.141342,
+                  "p95": 1017.4529
+                },
+                "injected_hold_wall_ms": {
+                  "n": 117993,
+                  "mean": 500.8257402512861,
+                  "p95": 502.084594,
+                  "nominal": 500
+                },
+                "native_service_samples": null,
+                "native_service_p95_sim_ms": null,
+                "physical_rtf": 0.2500022909503508,
+                "pacing_lateness_p95_wall_ms": 1.9562966499999996
+              },
+              "issues": []
+            },
+            {
+              "id": "f15",
+              "logical_slot": "f15",
+              "block": 4,
+              "physics_seed": 799711895,
+              "state": "full_qualified",
+              "host_started": true,
+              "batch_classification": "QUALIFIED_REACHED_CONTINUE",
+              "driver_state": "FULL_WINDOW_REACHED",
+              "resolved_state": "FULL_WINDOW_REACHED",
+              "q418_classification": "QUALIFIED_REACHED_CONTINUE",
+              "engineering_error": null,
+              "full_qualified": true,
+              "full_engineering_qualified": true,
+              "task_window_measurement_qualified": true,
+              "actual_window": {
+                "start": 20.0,
+                "end": 140.0,
+                "duration": 120.0
+              },
+              "task_metric_status": "CONFIRMED_REACHED",
+              "task_metric_unknown_reason": null,
+              "outcome": "reached",
+              "reported_t95_sim_s": 47.31,
+              "t95_sim_s": 47.31,
+              "restricted_time_sim_s": 47.31,
+              "coverage_valid_samples": 289,
+              "coverage_span_sim_s": [
+                0.0,
+                119.99000000000001
+              ],
+              "last_valid_coverage": 0.9990534784666352,
+              "transport": {
+                "wire": {
+                  "captured": 123876,
+                  "matched": 123762,
+                  "fraction": 0.9990797248861765
+                },
+                "shared_navigation_wire": [
+                  {
+                    "topic": "/tb1/shared_navigation/link_map",
+                    "robot": 1,
+                    "captured": 275,
+                    "matched": 275,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb2/shared_navigation/link_map",
+                    "robot": 2,
+                    "captured": 275,
+                    "matched": 275,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb3/shared_navigation/link_map",
+                    "robot": 3,
+                    "captured": 275,
+                    "matched": 275,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb1/plan",
+                    "robot": 1,
+                    "captured": 319,
+                    "matched": 319,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb2/plan",
+                    "robot": 2,
+                    "captured": 300,
+                    "matched": 300,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb3/plan",
+                    "robot": 3,
+                    "captured": 294,
+                    "matched": 294,
+                    "fraction": 1.0
+                  }
+                ],
+                "source_delivery_rate": 0.889327330235625,
+                "source_to_hq_wall_ms": {
+                  "n": 86319,
+                  "mean": 610.4427349442997,
+                  "p95": 1485.736924
+                },
+                "tb1_odom_source_to_hq_wall_ms": {
+                  "n": 3090,
+                  "p50": 506.43575250000004,
+                  "p95": 1074.262972
+                },
+                "injected_hold_wall_ms": {
+                  "n": 123759,
+                  "mean": 500.8466813202999,
+                  "p95": 502.142442,
+                  "nominal": 500
+                },
+                "native_service_samples": null,
+                "native_service_p95_sim_ms": null,
+                "physical_rtf": 0.250001039236137,
+                "pacing_lateness_p95_wall_ms": 2.06550925
+              },
+              "issues": []
+            },
+            {
+              "id": "f19",
+              "logical_slot": "f19",
+              "block": 5,
+              "physics_seed": 2002580963,
+              "state": "full_qualified",
+              "host_started": true,
+              "batch_classification": "QUALIFIED_REACHED_CONTINUE",
+              "driver_state": "FULL_WINDOW_REACHED",
+              "resolved_state": "FULL_WINDOW_REACHED",
+              "q418_classification": "QUALIFIED_REACHED_CONTINUE",
+              "engineering_error": null,
+              "full_qualified": true,
+              "full_engineering_qualified": true,
+              "task_window_measurement_qualified": true,
+              "actual_window": {
+                "start": 20.0,
+                "end": 140.0,
+                "duration": 120.0
+              },
+              "task_metric_status": "CONFIRMED_REACHED",
+              "task_metric_unknown_reason": null,
+              "outcome": "reached",
+              "reported_t95_sim_s": 46.97,
+              "t95_sim_s": 46.97,
+              "restricted_time_sim_s": 46.97,
+              "coverage_valid_samples": 289,
+              "coverage_span_sim_s": [
+                0.0,
+                119.47
+              ],
+              "last_valid_coverage": 0.9983435873166114,
+              "transport": {
+                "wire": {
+                  "captured": 121976,
+                  "matched": 121861,
+                  "fraction": 0.9990571915786712
+                },
+                "shared_navigation_wire": [
+                  {
+                    "topic": "/tb1/shared_navigation/link_map",
+                    "robot": 1,
+                    "captured": 274,
+                    "matched": 274,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb2/shared_navigation/link_map",
+                    "robot": 2,
+                    "captured": 274,
+                    "matched": 274,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb3/shared_navigation/link_map",
+                    "robot": 3,
+                    "captured": 274,
+                    "matched": 274,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb1/plan",
+                    "robot": 1,
+                    "captured": 210,
+                    "matched": 210,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb2/plan",
+                    "robot": 2,
+                    "captured": 381,
+                    "matched": 380,
+                    "fraction": 0.9973753280839895
+                  },
+                  {
+                    "topic": "/tb3/plan",
+                    "robot": 3,
+                    "captured": 241,
+                    "matched": 241,
+                    "fraction": 1.0
+                  }
+                ],
+                "source_delivery_rate": 0.9094702355195649,
+                "source_to_hq_wall_ms": {
+                  "n": 88275,
+                  "mean": 603.2501305936448,
+                  "p95": 1418.262147
+                },
+                "tb1_odom_source_to_hq_wall_ms": {
+                  "n": 3168,
+                  "p50": 506.098502,
+                  "p95": 1025.130472
+                },
+                "injected_hold_wall_ms": {
+                  "n": 121859,
+                  "mean": 500.89637831019456,
+                  "p95": 502.215883,
+                  "nominal": 500
+                },
+                "native_service_samples": null,
+                "native_service_p95_sim_ms": null,
+                "physical_rtf": 0.25000015286117205,
+                "pacing_lateness_p95_wall_ms": 2.0218828499999995
+              },
+              "issues": []
+            }
+          ],
+          "t95_reached_only": {
+            "n": 5,
+            "mean": 46.68,
+            "sd": 2.2155586203032422
+          },
+          "restricted_time": {
+            "n": 5,
+            "mean": 46.68,
+            "sd": 2.2155586203032422
+          },
+          "wire_totals": {
+            "n_runs": 5,
+            "captured": 600049,
+            "matched": 599507,
+            "fraction": 0.9990967404328647
+          }
+        },
+        "B": {
+          "counts": {
+            "planned": 5,
+            "terminal": 5,
+            "host_started": 5,
+            "full_qualified": 5,
+            "engineering_failure": 0,
+            "task_early_stop": 0,
+            "poststop_exit_failure": 0,
+            "excluded": 0,
+            "pending": 0,
+            "incomplete_evidence": 0,
+            "reached": 5,
+            "miss": 0,
+            "unknown": 0,
+            "coverage_curves": 5
+          },
+          "runs": [
+            {
+              "id": "f10",
+              "logical_slot": "f10",
+              "block": 3,
+              "physics_seed": 21642159,
+              "state": "full_qualified",
+              "host_started": true,
+              "batch_classification": "QUALIFIED_REACHED_CONTINUE",
+              "driver_state": "FULL_WINDOW_REACHED",
+              "resolved_state": "FULL_WINDOW_REACHED",
+              "q418_classification": "QUALIFIED_REACHED_CONTINUE",
+              "engineering_error": null,
+              "full_qualified": true,
+              "full_engineering_qualified": true,
+              "task_window_measurement_qualified": true,
+              "actual_window": {
+                "start": 20.0,
+                "end": 140.0,
+                "duration": 120.0
+              },
+              "task_metric_status": "CONFIRMED_REACHED",
+              "task_metric_unknown_reason": null,
+              "outcome": "reached",
+              "reported_t95_sim_s": 46.480000000000004,
+              "t95_sim_s": 46.480000000000004,
+              "restricted_time_sim_s": 46.480000000000004,
+              "coverage_valid_samples": 289,
+              "coverage_span_sim_s": [
+                0.0,
+                119.1
+              ],
+              "last_valid_coverage": 0.9984145764316138,
+              "transport": {
+                "wire": {
+                  "captured": 119442,
+                  "matched": 119436,
+                  "fraction": 0.9999497664138243
+                },
+                "shared_navigation_wire": [
+                  {
+                    "topic": "/tb1/shared_navigation/link_map",
+                    "robot": 1,
+                    "captured": 274,
+                    "matched": 274,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb2/shared_navigation/link_map",
+                    "robot": 2,
+                    "captured": 274,
+                    "matched": 274,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb3/shared_navigation/link_map",
+                    "robot": 3,
+                    "captured": 274,
+                    "matched": 274,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb1/plan",
+                    "robot": 1,
+                    "captured": 258,
+                    "matched": 258,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb2/plan",
+                    "robot": 2,
+                    "captured": 203,
+                    "matched": 203,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb3/plan",
+                    "robot": 3,
+                    "captured": 282,
+                    "matched": 282,
+                    "fraction": 1.0
+                  }
+                ],
+                "source_delivery_rate": 0.9135492113207159,
+                "source_to_hq_wall_ms": {
+                  "n": 88670,
+                  "mean": 148.20468607544828,
+                  "p95": 982.887073
+                },
+                "tb1_odom_source_to_hq_wall_ms": {
+                  "n": 3183,
+                  "p50": 39.000722,
+                  "p95": 574.462057
+                },
+                "injected_hold_wall_ms": null,
+                "native_service_samples": 119436,
+                "native_service_p95_sim_ms": 6.214788,
+                "physical_rtf": 0.25000300547616755,
+                "pacing_lateness_p95_wall_ms": 3.576000099999987
+              },
+              "issues": []
+            },
+            {
+              "id": "f03",
+              "logical_slot": "f03",
+              "block": 1,
+              "physics_seed": 264465088,
+              "state": "full_qualified",
+              "host_started": true,
+              "batch_classification": "QUALIFIED_REACHED_CONTINUE",
+              "driver_state": "FULL_WINDOW_REACHED",
+              "resolved_state": "FULL_WINDOW_REACHED",
+              "q418_classification": "QUALIFIED_REACHED_CONTINUE",
+              "engineering_error": null,
+              "full_qualified": true,
+              "full_engineering_qualified": true,
+              "task_window_measurement_qualified": true,
+              "actual_window": {
+                "start": 20.0,
+                "end": 140.0,
+                "duration": 120.0
+              },
+              "task_metric_status": "CONFIRMED_REACHED",
+              "task_metric_unknown_reason": null,
+              "outcome": "reached",
+              "reported_t95_sim_s": 41.47,
+              "t95_sim_s": 41.47,
+              "restricted_time_sim_s": 41.47,
+              "coverage_valid_samples": 289,
+              "coverage_span_sim_s": [
+                0.0,
+                119.27000000000001
+              ],
+              "last_valid_coverage": 0.9989824893516327,
+              "transport": {
+                "wire": {
+                  "captured": 117928,
+                  "matched": 117928,
+                  "fraction": 1.0
+                },
+                "shared_navigation_wire": [
+                  {
+                    "topic": "/tb1/shared_navigation/link_map",
+                    "robot": 1,
+                    "captured": 276,
+                    "matched": 276,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb2/shared_navigation/link_map",
+                    "robot": 2,
+                    "captured": 276,
+                    "matched": 276,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb3/shared_navigation/link_map",
+                    "robot": 3,
+                    "captured": 276,
+                    "matched": 276,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb1/plan",
+                    "robot": 1,
+                    "captured": 206,
+                    "matched": 206,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb2/plan",
+                    "robot": 2,
+                    "captured": 309,
+                    "matched": 309,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb3/plan",
+                    "robot": 3,
+                    "captured": 162,
+                    "matched": 162,
+                    "fraction": 1.0
+                  }
+                ],
+                "source_delivery_rate": 0.9140746540835145,
+                "source_to_hq_wall_ms": {
+                  "n": 88721,
+                  "mean": 146.11153297846056,
+                  "p95": 958.150184
+                },
+                "tb1_odom_source_to_hq_wall_ms": {
+                  "n": 3186,
+                  "p50": 36.0995195,
+                  "p95": 582.173007
+                },
+                "injected_hold_wall_ms": null,
+                "native_service_samples": 117928,
+                "native_service_p95_sim_ms": 6.445421,
+                "physical_rtf": 0.2500025173281785,
+                "pacing_lateness_p95_wall_ms": 2.749250299999998
+              },
+              "issues": []
+            },
+            {
+              "id": "f08",
+              "logical_slot": "f08",
+              "block": 2,
+              "physics_seed": 492977375,
+              "state": "full_qualified",
+              "host_started": true,
+              "batch_classification": "QUALIFIED_REACHED_CONTINUE",
+              "driver_state": "FULL_WINDOW_REACHED",
+              "resolved_state": "FULL_WINDOW_REACHED",
+              "q418_classification": "QUALIFIED_REACHED_CONTINUE",
+              "engineering_error": null,
+              "full_qualified": true,
+              "full_engineering_qualified": true,
+              "task_window_measurement_qualified": true,
+              "actual_window": {
+                "start": 20.0,
+                "end": 140.0,
+                "duration": 120.0
+              },
+              "task_metric_status": "CONFIRMED_REACHED",
+              "task_metric_unknown_reason": null,
+              "outcome": "reached",
+              "reported_t95_sim_s": 49.2,
+              "t95_sim_s": 49.2,
+              "restricted_time_sim_s": 49.2,
+              "coverage_valid_samples": 289,
+              "coverage_span_sim_s": [
+                0.0,
+                119.24000000000001
+              ],
+              "last_valid_coverage": 0.998651206814955,
+              "transport": {
+                "wire": {
+                  "captured": 119053,
+                  "matched": 119053,
+                  "fraction": 1.0
+                },
+                "shared_navigation_wire": [
+                  {
+                    "topic": "/tb1/shared_navigation/link_map",
+                    "robot": 1,
+                    "captured": 275,
+                    "matched": 275,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb2/shared_navigation/link_map",
+                    "robot": 2,
+                    "captured": 275,
+                    "matched": 275,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb3/shared_navigation/link_map",
+                    "robot": 3,
+                    "captured": 275,
+                    "matched": 275,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb1/plan",
+                    "robot": 1,
+                    "captured": 205,
+                    "matched": 205,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb2/plan",
+                    "robot": 2,
+                    "captured": 296,
+                    "matched": 296,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb3/plan",
+                    "robot": 3,
+                    "captured": 240,
+                    "matched": 240,
+                    "fraction": 1.0
+                  }
+                ],
+                "source_delivery_rate": 0.8900702643671056,
+                "source_to_hq_wall_ms": {
+                  "n": 86392,
+                  "mean": 141.81221588581118,
+                  "p95": 962.492655
+                },
+                "tb1_odom_source_to_hq_wall_ms": {
+                  "n": 3102,
+                  "p50": 36.814735,
+                  "p95": 540.451541
+                },
+                "injected_hold_wall_ms": null,
+                "native_service_samples": 119053,
+                "native_service_p95_sim_ms": 5.985949,
+                "physical_rtf": 0.25000166384989714,
+                "pacing_lateness_p95_wall_ms": 3.1257402499999976
+              },
+              "issues": []
+            },
+            {
+              "id": "f13",
+              "logical_slot": "f13",
+              "block": 4,
+              "physics_seed": 799711895,
+              "state": "full_qualified",
+              "host_started": true,
+              "batch_classification": "QUALIFIED_REACHED_CONTINUE",
+              "driver_state": "FULL_WINDOW_REACHED",
+              "resolved_state": "FULL_WINDOW_REACHED",
+              "q418_classification": "QUALIFIED_REACHED_CONTINUE",
+              "engineering_error": null,
+              "full_qualified": true,
+              "full_engineering_qualified": true,
+              "task_window_measurement_qualified": true,
+              "actual_window": {
+                "start": 20.0,
+                "end": 140.0,
+                "duration": 120.0
+              },
+              "task_metric_status": "CONFIRMED_REACHED",
+              "task_metric_unknown_reason": null,
+              "outcome": "reached",
+              "reported_t95_sim_s": 41.46,
+              "t95_sim_s": 41.46,
+              "restricted_time_sim_s": 41.46,
+              "coverage_valid_samples": 289,
+              "coverage_span_sim_s": [
+                0.0,
+                119.96000000000001
+              ],
+              "last_valid_coverage": 0.9983909133932797,
+              "transport": {
+                "wire": {
+                  "captured": 116702,
+                  "matched": 116695,
+                  "fraction": 0.9999400181659269
+                },
+                "shared_navigation_wire": [
+                  {
+                    "topic": "/tb1/shared_navigation/link_map",
+                    "robot": 1,
+                    "captured": 275,
+                    "matched": 275,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb2/shared_navigation/link_map",
+                    "robot": 2,
+                    "captured": 275,
+                    "matched": 274,
+                    "fraction": 0.9963636363636363
+                  },
+                  {
+                    "topic": "/tb3/shared_navigation/link_map",
+                    "robot": 3,
+                    "captured": 274,
+                    "matched": 274,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb1/plan",
+                    "robot": 1,
+                    "captured": 197,
+                    "matched": 197,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb2/plan",
+                    "robot": 2,
+                    "captured": 248,
+                    "matched": 248,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb3/plan",
+                    "robot": 3,
+                    "captured": 175,
+                    "matched": 175,
+                    "fraction": 1.0
+                  }
+                ],
+                "source_delivery_rate": 0.9118080382439909,
+                "source_to_hq_wall_ms": {
+                  "n": 88501,
+                  "mean": 146.0249209659665,
+                  "p95": 978.08423
+                },
+                "tb1_odom_source_to_hq_wall_ms": {
+                  "n": 3177,
+                  "p50": 37.997432,
+                  "p95": 600.790753
+                },
+                "injected_hold_wall_ms": null,
+                "native_service_samples": 116695,
+                "native_service_p95_sim_ms": 5.667581,
+                "physical_rtf": 0.2500020759973459,
+                "pacing_lateness_p95_wall_ms": 4.398571999999989
+              },
+              "issues": []
+            },
+            {
+              "id": "f20",
+              "logical_slot": "f20",
+              "block": 5,
+              "physics_seed": 2002580963,
+              "state": "full_qualified",
+              "host_started": true,
+              "batch_classification": "QUALIFIED_REACHED_CONTINUE",
+              "driver_state": "FULL_WINDOW_REACHED",
+              "resolved_state": "FULL_WINDOW_REACHED",
+              "q418_classification": "QUALIFIED_REACHED_CONTINUE",
+              "engineering_error": null,
+              "full_qualified": true,
+              "full_engineering_qualified": true,
+              "task_window_measurement_qualified": true,
+              "actual_window": {
+                "start": 20.0,
+                "end": 140.0,
+                "duration": 120.0
+              },
+              "task_metric_status": "CONFIRMED_REACHED",
+              "task_metric_unknown_reason": null,
+              "outcome": "reached",
+              "reported_t95_sim_s": 41.6,
+              "t95_sim_s": 41.6,
+              "restricted_time_sim_s": 41.6,
+              "coverage_valid_samples": 289,
+              "coverage_span_sim_s": [
+                0.0,
+                119.28999999999999
+              ],
+              "last_valid_coverage": 0.9982252721249408,
+              "transport": {
+                "wire": {
+                  "captured": 120200,
+                  "matched": 120200,
+                  "fraction": 1.0
+                },
+                "shared_navigation_wire": [
+                  {
+                    "topic": "/tb1/shared_navigation/link_map",
+                    "robot": 1,
+                    "captured": 276,
+                    "matched": 276,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb2/shared_navigation/link_map",
+                    "robot": 2,
+                    "captured": 276,
+                    "matched": 276,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb3/shared_navigation/link_map",
+                    "robot": 3,
+                    "captured": 276,
+                    "matched": 276,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb1/plan",
+                    "robot": 1,
+                    "captured": 274,
+                    "matched": 274,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb2/plan",
+                    "robot": 2,
+                    "captured": 188,
+                    "matched": 188,
+                    "fraction": 1.0
+                  },
+                  {
+                    "topic": "/tb3/plan",
+                    "robot": 3,
+                    "captured": 315,
+                    "matched": 315,
+                    "fraction": 1.0
+                  }
+                ],
+                "source_delivery_rate": 0.9152294409758711,
+                "source_to_hq_wall_ms": {
+                  "n": 88834,
+                  "mean": 144.88389511177027,
+                  "p95": 966.930978
+                },
+                "tb1_odom_source_to_hq_wall_ms": {
+                  "n": 3190,
+                  "p50": 37.321168,
+                  "p95": 583.133841
+                },
+                "injected_hold_wall_ms": null,
+                "native_service_samples": 120200,
+                "native_service_p95_sim_ms": 5.670498,
+                "physical_rtf": 0.25000071004234753,
+                "pacing_lateness_p95_wall_ms": 2.3644273499999993
+              },
+              "issues": []
+            }
+          ],
+          "t95_reached_only": {
+            "n": 5,
+            "mean": 44.042,
+            "sd": 3.59840520230838
+          },
+          "restricted_time": {
+            "n": 5,
+            "mean": 44.042,
+            "sd": 3.59840520230838
+          },
+          "wire_totals": {
+            "n_runs": 5,
+            "captured": 593325,
+            "matched": 593312,
+            "fraction": 0.9999780895799099
+          }
+        }
+      },
+      "contrasts": {
+        "B-D0": {
+          "pairs": [
+            {
+              "physics_seed": 21642159,
+              "d0_id": "f11",
+              "comparison_id": "f10",
+              "d0_outcome": "reached",
+              "comparison_outcome": "reached",
+              "d0_t95_sim_s": 44.08,
+              "comparison_t95_sim_s": 46.480000000000004,
+              "d0_restricted_time_sim_s": 44.08,
+              "comparison_restricted_time_sim_s": 46.480000000000004,
+              "t95_delta_sim_s": 2.4000000000000057,
+              "restricted_time_delta_sim_s": 2.4000000000000057
+            },
+            {
+              "physics_seed": 264465088,
+              "d0_id": "f02",
+              "comparison_id": "f03",
+              "d0_outcome": "reached",
+              "comparison_outcome": "reached",
+              "d0_t95_sim_s": 44.209999999999994,
+              "comparison_t95_sim_s": 41.47,
+              "d0_restricted_time_sim_s": 44.209999999999994,
+              "comparison_restricted_time_sim_s": 41.47,
+              "t95_delta_sim_s": -2.739999999999995,
+              "restricted_time_delta_sim_s": -2.739999999999995
+            },
+            {
+              "physics_seed": 492977375,
+              "d0_id": "f05",
+              "comparison_id": "f08",
+              "d0_outcome": "reached",
+              "comparison_outcome": "reached",
+              "d0_t95_sim_s": 43.88,
+              "comparison_t95_sim_s": 49.2,
+              "d0_restricted_time_sim_s": 43.88,
+              "comparison_restricted_time_sim_s": 49.2,
+              "t95_delta_sim_s": 5.32,
+              "restricted_time_delta_sim_s": 5.32
+            },
+            {
+              "physics_seed": 799711895,
+              "d0_id": "f16",
+              "comparison_id": "f13",
+              "d0_outcome": "reached",
+              "comparison_outcome": "reached",
+              "d0_t95_sim_s": 44.18000000000001,
+              "comparison_t95_sim_s": 41.46,
+              "d0_restricted_time_sim_s": 44.18000000000001,
+              "comparison_restricted_time_sim_s": 41.46,
+              "t95_delta_sim_s": -2.720000000000006,
+              "restricted_time_delta_sim_s": -2.720000000000006
+            },
+            {
+              "physics_seed": 2002580963,
+              "d0_id": "f18",
+              "comparison_id": "f20",
+              "d0_outcome": "reached",
+              "comparison_outcome": "reached",
+              "d0_t95_sim_s": 44.019999999999996,
+              "comparison_t95_sim_s": 41.6,
+              "d0_restricted_time_sim_s": 44.019999999999996,
+              "comparison_restricted_time_sim_s": 41.6,
+              "t95_delta_sim_s": -2.4199999999999946,
+              "restricted_time_delta_sim_s": -2.4199999999999946
+            }
+          ],
+          "restricted_delta": {
+            "n": 5,
+            "mean": -0.0319999999999979,
+            "sd": 3.702015667173763
+          },
+          "t95_delta_reached_pairs": {
+            "n": 5,
+            "mean": -0.0319999999999979,
+            "sd": 3.702015667173763
+          }
+        },
+        "D500-D0": {
+          "pairs": [
+            {
+              "physics_seed": 21642159,
+              "d0_id": "f11",
+              "comparison_id": "f09",
+              "d0_outcome": "reached",
+              "comparison_outcome": "reached",
+              "d0_t95_sim_s": 44.08,
+              "comparison_t95_sim_s": 43.04,
+              "d0_restricted_time_sim_s": 44.08,
+              "comparison_restricted_time_sim_s": 43.04,
+              "t95_delta_sim_s": -1.0399999999999991,
+              "restricted_time_delta_sim_s": -1.0399999999999991
+            },
+            {
+              "physics_seed": 264465088,
+              "d0_id": "f02",
+              "comparison_id": "f04",
+              "d0_outcome": "reached",
+              "comparison_outcome": "reached",
+              "d0_t95_sim_s": 44.209999999999994,
+              "comparison_t95_sim_s": 49.09,
+              "d0_restricted_time_sim_s": 44.209999999999994,
+              "comparison_restricted_time_sim_s": 49.09,
+              "t95_delta_sim_s": 4.88000000000001,
+              "restricted_time_delta_sim_s": 4.88000000000001
+            },
+            {
+              "physics_seed": 492977375,
+              "d0_id": "f05",
+              "comparison_id": "f06",
+              "d0_outcome": "reached",
+              "comparison_outcome": "reached",
+              "d0_t95_sim_s": 43.88,
+              "comparison_t95_sim_s": 46.989999999999995,
+              "d0_restricted_time_sim_s": 43.88,
+              "comparison_restricted_time_sim_s": 46.989999999999995,
+              "t95_delta_sim_s": 3.1099999999999923,
+              "restricted_time_delta_sim_s": 3.1099999999999923
+            },
+            {
+              "physics_seed": 799711895,
+              "d0_id": "f16",
+              "comparison_id": "f15",
+              "d0_outcome": "reached",
+              "comparison_outcome": "reached",
+              "d0_t95_sim_s": 44.18000000000001,
+              "comparison_t95_sim_s": 47.31,
+              "d0_restricted_time_sim_s": 44.18000000000001,
+              "comparison_restricted_time_sim_s": 47.31,
+              "t95_delta_sim_s": 3.1299999999999955,
+              "restricted_time_delta_sim_s": 3.1299999999999955
+            },
+            {
+              "physics_seed": 2002580963,
+              "d0_id": "f18",
+              "comparison_id": "f19",
+              "d0_outcome": "reached",
+              "comparison_outcome": "reached",
+              "d0_t95_sim_s": 44.019999999999996,
+              "comparison_t95_sim_s": 46.97,
+              "d0_restricted_time_sim_s": 44.019999999999996,
+              "comparison_restricted_time_sim_s": 46.97,
+              "t95_delta_sim_s": 2.950000000000003,
+              "restricted_time_delta_sim_s": 2.950000000000003
+            }
+          ],
+          "restricted_delta": {
+            "n": 5,
+            "mean": 2.6060000000000003,
+            "sd": 2.1858247871227023
+          },
+          "t95_delta_reached_pairs": {
+            "n": 5,
+            "mean": 2.6060000000000003,
+            "sd": 2.1858247871227023
+          }
+        }
+      }
+    }
+  },
+  "predecessor_attempts": []
+}

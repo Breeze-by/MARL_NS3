@@ -1,0 +1,21 @@
+#!/usr/bin/python3 -B
+"""Expose the task shim only in the exact original network boot container."""
+
+import os
+import sys
+
+from scope import scope
+
+argv = sys.argv[1:]
+entry = '/mnt/net01/boot_network.py'
+if entry in argv:
+    slot, _ = scope()
+    offset = argv.index(entry)
+    if argv[offset:offset + 3] != [entry, '--ready', '/mnt/' + slot['ready_relative_repo']]:
+        raise RuntimeError('Unexpected READY at original network boot.')
+    suffix = '\nexec "$@"'
+    script, = (index for index, argument in enumerate(argv) if argument.endswith(suffix))
+    argv[script] = (argv[script][:-len(suffix)]
+                    + f'\nexport STAGE_V2_TRANSPORT_ARM={slot["id"]}'
+                    + '\nexport PATH=/mnt/local-runs/stage-v2-transport/shim:"$PATH"' + suffix)
+os.execv('/usr/bin/bwrap', ['/usr/bin/bwrap', *argv])

@@ -2,7 +2,7 @@
 
 三机器人协同探索与无线通信研究 · 项目导读
 
-2026 年 11 月 24 日，阶段导航底座 v2 在宽门房间、宽通道交替挡墙和侧龛柱廊各完成四轮 ROS 直连 A0 独立验收，12/12 达到 95% 有效覆盖。房间与柱廊的既往四路通信复验有 64 轮，两项工作各有运行配置和逐轮证据。[导航底座和地图](../results/navigation-stage-v2/README.md) · [四路通信复验](../results/rooms-pillar-communication/README.md)
+2026 年 12 月 8 日，宽门房间的阶段导航 v2 四路通信对照完成。简单规则和固定 PPO 各跑五组同种子四路配对，共 40 轮，全部达到中央 T95。11 月的独立 A0 导航验收覆盖三图，共 12/12 达标。既往 64 轮房间与柱廊通信复验使用 V4 导航配置，证据按原批次保留。[最新联合报告](../results/navigation-stage-v2-communication/README.md) · [导航底座和地图](../results/navigation-stage-v2/README.md) · [既往四路通信复验](../results/rooms-pillar-communication/README.md)
 
 [系统分工](#三台机器人如何协同) · [指标与发布基线](#怎样读结果和正式发布基线) · [本机四路实验](#发布之后的本机四种通信对照) · [下一步](#下一步如何查清通信影响) · [资料与恢复](#资料入口与环境恢复)
 
@@ -23,7 +23,7 @@
 
 ### 当前最值得做的事
 
-后续配对通信对照以 `Rooms6101-Wide-v1` 为主图，`Zigzag-Baffle-Wide-v1` 为第二图，侧龛柱廊作补充。先锁定地图、出发位置、选点和导航配置，并验收四路接线，再用相同随机种子比较四种通信方式。把关键消息的实际收件和使用证据与覆盖、耗时的变化对应起来。[导航定版与验收](../results/navigation-stage-v2/navigation-freeze-test-report.md)
+宽门房间已跑通四路接线并完成五种子配对。后续获授权的配对通信对照仍以 `Rooms6101-Wide-v1` 为主图，`Zigzag-Baffle-Wide-v1` 为第二图，侧龛柱廊作补充。把关键消息的实际收件和使用证据与覆盖、耗时的变化对应起来。[宽门房间四路结果](../results/navigation-stage-v2-communication/README.md) · [导航定版与验收](../results/navigation-stage-v2/navigation-freeze-test-report.md)
 
 **来源**　[项目研究路线](../PROJECT.md) · [项目现状](CURRENT_STATUS.md)
 
@@ -70,7 +70,7 @@ flowchart LR
 
 ### 已批准的阶段导航底座 v2
 
-基线为 `base26-v2`，中央采用确定性选择器 `room-observed-gain-rate-v1`。本版只验收 ROS 直连 A0，四路接线未纳入发布。发布标签为 `MR3-NAVIGATION-STAGE-v2.0.0`。[发布说明](releases/navigation-stage-v2.0.0.md) · [定版测试报告](../results/navigation-stage-v2/navigation-freeze-test-report.md)
+基线为 `base26-v2`，中央采用确定性选择器 `room-observed-gain-rate-v1`。标签 `MR3-NAVIGATION-STAGE-v2.0.0` 对应三图 A0 验收。后续通信发布另收录宽门房间四路入口、简单规则与 PPO 的配对证据。[导航发布说明](releases/navigation-stage-v2.0.0.md) · [通信发布说明](releases/stage-v2-communication-v1.0.0.md)
 
 ### 既有 NS-3 集成 v2.0.0 的 ROS 直连导航 V4
 
@@ -141,7 +141,7 @@ flowchart LR
 
 ### 第一步  固定可复验的四种通信配置
 
-用既往 V4 四路代码和 16 轮记录设计 `base26-v2` 的四路接线验收。把选点规则、地图、出生位置、保护、时钟、启动时刻、通信配置和评价工具版本写入新工单。为审阅整理配置片段和轻量逐轮证据。
+宽门房间的 `base26-v2` 四路接线已验收。新的配置需把选点规则、地图、出生位置、保护、时钟、启动时刻、通信配置和评价工具版本写入工单。[已验收的配置与交接](../tools/stage-v2-communication/README.md)
 
 每条路径都要能说明导航实际使用了哪一张图、中央是否收齐三机的带标记地图、是否收到相应目标的有效路线。各路固定使用 `room-observed-gain-rate-v1`，并保持候选和目标语义、SLAM/Nav2 与安全保护一致。缺收件就记录缺失、继续用合法阶段行为或按保护退出。
 

@@ -6,9 +6,9 @@
 
 | 阶段 | 已有基础与待完成工作 |
 | --- | --- |
-| 三机自主探索 | 已批准 `base26-v2` 搭配确定性选点 `room-observed-gain-rate-v1` 作为导航基线。ROS 直连 A0 三图各四轮独立验收，12/12 达到中央 T95。四路接线未纳入本版发布。发布标签为 `MR3-NAVIGATION-STAGE-v2.0.0`。[发布说明](docs/releases/navigation-stage-v2.0.0.md) · [定版测试报告](results/navigation-stage-v2/navigation-freeze-test-report.md) |
-| 固定学习策略 | PPO v1.1.0 保留为备选研究对照，沿用固定权重和 701 维观测。运行时不切换到 PPO。[历史审计](policy-audit-01/REPORT.md)记录了 PPO 的实际选点作用。 |
-| 通信影响与归因 | 关键业务已通过 ns-3 实际交付。房间、侧龛柱廊四路复验完成 64 轮，52 轮达标。房间 Wi-Fi 稳定退化的假设未获得本批支持，固定延时的影响随地图变化。 |
+| 三机自主探索 | 已批准 `base26-v2` 搭配确定性选点 `room-observed-gain-rate-v1` 作为默认导航基线。`MR3-NAVIGATION-STAGE-v2.0.0` 的 ROS 直连 A0 原验收为三图各四轮，12/12 达到中央 T95。[发布说明](docs/releases/navigation-stage-v2.0.0.md) · [定版测试报告](results/navigation-stage-v2/navigation-freeze-test-report.md) |
+| 固定学习策略 | PPO v1.1.0 作为显式选择的研究对照，沿用固定权重和 701 维观测，以确定性 CPU 推理运行。宽门房间四路测试中，简单规则和固定 PPO 各 20/20 达标，PPO 在 20 对中 16 对较慢。报告含三车逐轮行驶距离。[联合报告](results/navigation-stage-v2-communication/README.md) · [历史策略审计](policy-audit-01/REPORT.md) |
+| 通信影响与归因 | 阶段导航 v2 在 `Rooms6101-Wide-v1` 完成四路先导，另保留一次 A0 自主前启动失败。随后完成五组同种子、同链路的策略配对。B 路径实际经 ns-3 TCP/Wi-Fi 交付业务。固定持留对照与整路径对照分别解释，结果限于本地图和本批种子。[通信发布说明](docs/releases/stage-v2-communication-v1.0.0.md) |
 | 通信优化 NET-02 | 找到和实际任务相关的业务瓶颈后，才进入优先级、发送调度或无线资源的单项优化。 |
 | 实机对照 | 还需拆分计算端点、共同定位和时钟校准、真实无线标定及本机断网保护。 |
 
@@ -16,7 +16,7 @@
 
 ## 下一项工作
 
-1. 后续任务级通信对照以 `Rooms6101-Wide-v1` 为主图，`Zigzag-Baffle-Wide-v1` 为第二图，侧龛柱廊作补充。四路比较前需验收各路径实际加载的导航配置和消息交付。每个种子固定地图、起点、确定性选点、SLAM、Nav2 和安全规则。[v2 验收和配置](results/navigation-stage-v2/navigation-freeze-test-report.md)
+1. 宽门房间已完成四路验收，可作为已验证的通信基线。若获授权扩展到 `Zigzag-Baffle-Wide-v1` 或侧龛柱廊，需在相应场景复核实际加载的导航配置和消息交付。每个种子固定地图、起点、确定性选点、SLAM、Nav2 和安全规则。[宽门房间四路验收](results/navigation-stage-v2-communication/pilot.md)
 2. 复用既有消息、发件时序和机器人轨迹做运输回放。在相同网关与 TCP/Wi-Fi 路径内单独改变一项无线因素，核对融合地图和真实 Nav2 路线的收件与使用，区分链路变化、信息过期和任务影响。[既有配对复验](results/rooms-pillar-communication/README.md)
 3. 困难布局的导航修复使用独立版本和直连对照。定位实际任务瓶颈后，依据证据选择通信优化或导航修复。
 

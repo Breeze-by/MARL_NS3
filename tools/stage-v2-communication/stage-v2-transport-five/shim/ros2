@@ -1,0 +1,14 @@
+#!/usr/bin/python3 -B
+"""Replace only the original controlled Nav2/SLAM launch entry."""
+
+import os
+import sys
+
+from scope import runtime_scope
+
+argv = sys.argv[1:]
+if argv[:3] == ['launch', '--noninteractive', '/mnt/net01/nav2_footprint_critic_launch.py']:
+    _, ready, case = runtime_scope()
+    argv[2] = '/mnt/' + ready['coordination_variant']['localization_launcher']
+    os.environ['NAVIGATION_STAGE_CONTINUOUS_SLAM_CASE'] = case
+os.execv('/opt/ros/humble/bin/ros2', ['/opt/ros/humble/bin/ros2', *argv])

@@ -1,10 +1,18 @@
 # MARL_NS3 当前状态
 
-三台 TurtleBot3 Waffle 已在 Gazebo、ROS 2 和 ns-3 中完成协同探索闭环。各机用雷达和 SLAM 生成局部地图，由 Nav2 控制运动。中央负责分配高层目标，既往通信实验使用固定 PPO v1.1.0，阶段导航底座 v2 使用确定性选择器。[图文导读](PROJECT_GUIDE.md) · [研究路线](../PROJECT.md)
+三台 TurtleBot3 Waffle 已在 Gazebo、ROS 2 和 ns-3 中完成协同探索闭环。各机用雷达和 SLAM 生成局部地图，由 Nav2 控制运动。中央负责分配高层目标，阶段导航底座 v2 默认使用确定性选点，固定 PPO v1.1.0 作为研究对照。[图文导读](PROJECT_GUIDE.md) · [研究路线](../PROJECT.md)
+
+## 阶段导航 v2 四路通信 v1.0.0
+
+2026 年 12 月 7 日，`Rooms6101-Wide-v1` 先导使用一组种子完成 A0、D0、D500、B 四条路径的接线验收。四轮均跑完整的 120 仿真秒自主窗口并达到中央 T95。首次 A0 在自主开始前发生时钟协调器启动超时，原记录保留，同种子补跑形成合格 A0 窗口。B 的三车融合图下行与 Nav2 路径上行均有原生 ns-3 收件和目的端发布证据。[先导报告](../results/navigation-stage-v2-communication/pilot.md)
+
+12 月 8 日，两种选点在同一宽门房间匹配五组 Gazebo 和 ns-3 种子、三车起点、四路执行顺序及导航设置。简单规则 20/20、固定 PPO 20/20 达到中央 T95，40 轮均通过完整窗口验收。PPO 在 20 对中 16 对较慢，四路等权平均多用 8.28 仿真秒。完整 120 仿真秒内，简单规则三车平均路程为 12.38、11.23、10.95 米，固定 PPO 为 14.45、15.39、14.94 米。达标前最短单车路程分别为 1.11 米和 0.95 米。简单规则先整批运行，PPO 后按相同顺序复跑，选点与批次时段相伴。[逐轮 T95、距离与业务投递](../results/navigation-stage-v2-communication/README.md)
+
+默认仍为确定性 `room-observed-gain-rate-v1`，固定 PPO v1.1.0 仅在显式选择的研究对照中使用。本轮配对证据限于单张宽门房间图和五组种子。发布标签为 `MR3-STAGE-V2-COMMUNICATION-v1.0.0`。[通信发布与运行交接](releases/stage-v2-communication-v1.0.0.md)
 
 ## 阶段导航底座 v2
 
-已批准的导航基线为 `base26-v2`，采用确定性选点 `room-observed-gain-rate-v1`。主图为 `Rooms6101-Wide-v1`，第二图为 `Zigzag-Baffle-Wide-v1`，侧龛柱廊作补充。PPO v1.1.0 保留为备选研究对照，运行时不切换到 PPO。仅 ROS 直连 A0 通过本版验收，四路接线未纳入本版发布。发布标签为 `MR3-NAVIGATION-STAGE-v2.0.0`。[发布说明](releases/navigation-stage-v2.0.0.md) · [定版测试报告](../results/navigation-stage-v2/navigation-freeze-test-report.md)
+已批准的导航基线为 `base26-v2`，采用确定性选点 `room-observed-gain-rate-v1`。主图为 `Rooms6101-Wide-v1`，第二图为 `Zigzag-Baffle-Wide-v1`，侧龛柱廊作补充。`MR3-NAVIGATION-STAGE-v2.0.0` 记录原 ROS 直连 A0 导航验收。[导航发布说明](releases/navigation-stage-v2.0.0.md) · [定版测试报告](../results/navigation-stage-v2/navigation-freeze-test-report.md)
 
 2026 年 11 月 24 日，三图各用四个独立新种子验收。12 次物理启动均完成 120 仿真秒观察、安全停止和数据闭合，并在 37.99–90.51 仿真秒达到中央 T95。v2 拓宽通行开口、分散三机起点，为短窗口关闭 SLAM 自动回环，保留实际雷达匹配和原定位保护。[配置、曲线和逐轮证据](../results/navigation-stage-v2/README.md)
 
@@ -53,7 +61,7 @@ V4 在三机分别完成首个导航目标后切换到中央融合导航图，�
 
 ## 下一步与实机差距
 
-1. 后续任务级通信试验按本页的地图顺序安排。四路配对前需验收每条路径的配置加载及实际业务消息交付。既有的 `/tb1/odom` 追踪和投递证据可用于运输回放，将固定额外延时、适配处理和原生 Wi-Fi 服务拆开。
+1. 若获授权扩展任务级通信试验，在新增地图上复核四路配置加载及实际业务投递。既有的 `/tb1/odom` 追踪和投递证据可用于运输回放，将固定额外延时、适配处理和原生 Wi-Fi 服务拆开。
 2. 如需估计具体射频条件的影响，在同一网关、TCP 与业务路径内只改变一项无线参数，并核对共享地图、真实路径、信息过期和任务结局。困难布局的导航诊断仍按独立版本进行。
 3. 找到与任务相关的瓶颈后组织通信优化。实机阶段还须验证独立计算端点、现场无线传播、定位和时钟配准以及断网时的本地安全停机。
 

@@ -1,0 +1,21 @@
+#!/usr/bin/python3 -B
+"""Replace only the original controlled HQ entry with its stage-v2 wrapper."""
+
+import json
+import os
+from pathlib import Path
+import sys
+
+from scope import runtime_scope
+
+argv = sys.argv[1:]
+if argv[:2] == ['-B', '/mnt/net01/exploration_controller_bootstrap.py']:
+    slot, ready, case = runtime_scope()
+    entry = ready['coordination_variant']['hq_bootstrap']
+    argv[1] = '/mnt/' + entry
+    os.environ.update(BASE26_SELECTION='ppo', BASE26_MAP=ready['map'])
+    with (Path(case) / 'base26-hq-bootstrap.json').open('x') as stream:
+        json.dump(dict(case=case, session_id=slot['session_id'], hq_bootstrap=entry, argv=argv,
+                       selection='ppo', map=ready['map'], arm=slot['experiment_condition']), stream, indent=2)
+        stream.write('\n')
+os.execv('/usr/bin/python3', ['/usr/bin/python3', *argv])

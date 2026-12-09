@@ -1,6 +1,6 @@
 # MARL_NS3 三机器人协同探索与无线通信研究
 
-三台模拟机器人各自用雷达建图、规划路线和避障。中央负责分配探索目标，既往通信实验使用固定 PPO 策略，阶段导航底座 v2 使用确定性选点。关键消息可以走 ROS 直连、本地代理或 ns-3 模拟 Wi-Fi，便于研究通信怎样改变探索表现。
+三台模拟机器人各自用雷达建图、规划路线和避障。中央负责分配探索目标，阶段导航底座 v2 默认使用确定性简单选点，固定 PPO v1.1.0 作为研究对照。关键业务可走 ROS 直连、本地代理或 ns-3 模拟 Wi-Fi，便于研究通信怎样改变探索表现。
 
 ## 从这里开始
 
@@ -8,14 +8,16 @@
 | --- | --- |
 | 从零了解项目、已有结果和下一步 | [图文项目指南](docs/PROJECT_GUIDE.md) |
 | 查当前版本、证据边界、待办 | [当前状态](docs/CURRENT_STATUS.md) · [研究路线](PROJECT.md) |
+| 看阶段导航 v2 的四路通信发布和运行交接 | [通信发布说明](docs/releases/stage-v2-communication-v1.0.0.md) |
 | 看逐批结果、图表和原始记录位置 | [结果索引](results/README.md) |
 | 检查本机环境或进行演示 | [环境与复现](docs/SETUP.md) · [本机运行目录](docs/LOCAL_ENVIRONMENT.md) · [演示命令](docs/DEMO.md) |
 | 找历史报告或恢复备份 | [历史归档与备份](archive/README.md) |
 
 ## 当前基线和结果
 
-- **已批准的阶段导航底座 v2**采用 `base26-v2` 和确定性选点 `room-observed-gain-rate-v1`。首选 `Rooms6101-Wide-v1`，次选 `Zigzag-Baffle-Wide-v1`，侧龛柱廊用于补充。仅 ROS 直连 A0 通过本版验收，三图各四个独立种子，12/12 达到中央 T95，最慢 90.51 仿真秒。四路接线未纳入本版发布。PPO v1.1.0 保留为备选研究对照，运行时不切换到 PPO。发布标签为 `MR3-NAVIGATION-STAGE-v2.0.0`。[发布说明](docs/releases/navigation-stage-v2.0.0.md) · [导航定版测试报告](results/navigation-stage-v2/navigation-freeze-test-report.md)
-- **最新房间与侧龛柱廊四路复验**每图 8 个独立种子，64 轮全部合格，52 轮达中央 T95。房间 Wi-Fi B 达标 7/8、无额外延时代理 D0 达标 4/8。两张图各有 4 对 B 更快、4 对更慢，未复现稳定退化。柱廊在同一代理增加单向 500 真实毫秒时，8 对中 7 对更慢。[数据与消息追踪](results/rooms-pillar-communication/README.md)
+- **阶段导航 v2 四路通信 v1.0.0**汇总宽门房间 `Rooms6101-Wide-v1` 的已完成试验。先导四轮均达中央 T95，另保留一次 A0 自主前启动失败。五组匹配种子中，简单规则 20/20、固定 PPO 20/20 达标。PPO 在 20 对中 16 对较慢，平均多用 8.28 仿真秒。逐轮报告含三车在达标前和完整窗口内的行驶距离。默认仍为简单规则，配对结果限于该地图和五组种子。发布标签为 `MR3-STAGE-V2-COMMUNICATION-v1.0.0`。[发布说明](docs/releases/stage-v2-communication-v1.0.0.md) · [联合报告](results/navigation-stage-v2-communication/README.md)
+- **已批准的阶段导航底座 v2**采用 `base26-v2` 和确定性选点 `room-observed-gain-rate-v1`。首选 `Rooms6101-Wide-v1`，次选 `Zigzag-Baffle-Wide-v1`，侧龛柱廊用于补充。ROS 直连 A0 的原发布验收在三张图各用四个独立种子，12/12 达到中央 T95，最慢 90.51 仿真秒。发布标签为 `MR3-NAVIGATION-STAGE-v2.0.0`。[发布说明](docs/releases/navigation-stage-v2.0.0.md) · [导航定版测试报告](results/navigation-stage-v2/navigation-freeze-test-report.md)
+- **既有房间与侧龛柱廊四路复验**每图 8 个独立种子，64 轮全部合格，52 轮达中央 T95。房间 Wi-Fi B 达标 7/8、无额外延时代理 D0 达标 4/8。两张图各有 4 对 B 更快、4 对更慢，未复现稳定退化。柱廊在同一代理增加单向 500 真实毫秒时，8 对中 7 对更慢。[数据与消息追踪](results/rooms-pillar-communication/README.md)
 - **既有 NS-3 集成发布 v2.0.0**固定 ROS 直连 A0 导航 V4。三图两种子共有 6 个合格窗口，5 个达到中央 T95，OpenRing 有 1 个完整窗口未达。另保留 1 次启动失败。[发布与证据](docs/releases/ns3-integration-v2.0.0.md)
 - **较早的房间与走廊四路 V4**有 16 个合格窗口和 13 次达标。房间两轮 B 未达标，这一发现促成上述独立复验。见[原批次结果](results/ns3-v4-four-transport/README.md)。
 - **本机困难地图诊断**在 ROS 直连下独立开展。隔断走廊的试验前后都未达标，立柱凹区单对复验更快但规划失败更多。见[导航诊断](results/navigation-diagnostics/README.md)。

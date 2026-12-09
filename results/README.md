@@ -4,7 +4,8 @@
 
 | 用途 | 结果入口 | 简况 |
 | --- | --- | --- |
-| 已批准的阶段导航基线 | [定版测试报告](navigation-stage-v2/navigation-freeze-test-report.md) · [导航验收与曲线](navigation-stage-v2/README.md) · [发布说明](../docs/releases/navigation-stage-v2.0.0.md) | `base26-v2` 使用确定性 `room-observed-gain-rate-v1`。`Rooms6101-Wide-v1` 为主图，`Zigzag-Baffle-Wide-v1` 为第二图，侧龛柱廊作补充。仅 A0 验收，12/12 达到中央 T95。四路接线未纳入发布。发布标签为 `MR3-NAVIGATION-STAGE-v2.0.0`。 |
+| 阶段导航 v2 四路通信 | [发布说明](../docs/releases/stage-v2-communication-v1.0.0.md) · [简单规则与固定 PPO 联合报告](navigation-stage-v2-communication/README.md) · [先导验收](navigation-stage-v2-communication/pilot.md) | `Rooms6101-Wide-v1` 先导四轮达中央 T95，另保留一次 A0 自主前启动失败。五组同种子配对中，简单规则 20/20、固定 PPO 20/20 达标。PPO 在 20 对中 16 对较慢。联合报告含三车达标前及完整窗口的逐轮行驶距离。 |
+| 已批准的阶段导航基线 | [定版测试报告](navigation-stage-v2/navigation-freeze-test-report.md) · [导航验收与曲线](navigation-stage-v2/README.md) · [发布说明](../docs/releases/navigation-stage-v2.0.0.md) | `base26-v2` 使用确定性 `room-observed-gain-rate-v1`。`Rooms6101-Wide-v1` 为主图，`Zigzag-Baffle-Wide-v1` 为第二图，侧龛柱廊作补充。原 ROS 直连 A0 验收 12/12 达到中央 T95，发布标签为 `MR3-NAVIGATION-STAGE-v2.0.0`。 |
 | 同一导航底座上比较 PPO 和简单规则 | [v2 的 PPO 配对实跑](navigation-stage-v2/ppo-comparison.md) | 沿用原种子和导航配置，PPO v1.1.0 达标 11/12，确定性规则达标 12/12。PPO 保留为备选研究对照，运行时不切换到 PPO。 |
 | 简单规则换地图后表现如何 | [五地图三种子复验](plain-selector-multimap/README.md) | 15 轮全部合格，10 轮达标。分岔走廊与侧龛柱廊各 3/3，交替挡墙走廊 0/3。 |
 | 防止同批派车路线交会，比较 PPO 与简单分配 | [房间通行协调与目标分配](room-coordination/README.md) | 九轮合格。共同协调配置下，简单规则 3/3 达标，固定 PPO 1/3。 |
