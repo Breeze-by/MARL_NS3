@@ -1,28 +1,34 @@
 # MARL_NS3 三机器人协同探索与无线通信研究
 
-三台模拟机器人各自用雷达建图、规划路线和避障。中央负责分配探索目标，阶段导航底座 v2 默认使用确定性简单选点，固定 PPO v1.1.0 作为研究对照。关键业务可走 ROS 直连、本地代理或 ns-3 模拟 Wi-Fi，便于研究通信怎样改变探索表现。
+**[Waffle 导航底座 v3.0.0](docs/releases/navigation-stage-v3.0.0.md) 固定 F1 + A2 + C0。** 三台 TurtleBot3 Waffle 在 Gazebo 中用雷达建图，各自通过 Nav2 规划和避障。中央用双波前检测寻找可达前沿，依次分配目标时折减重复探索的效用，继续检查邻机路线和在途任务。C1、C2 预约研究暂停。
+
+新任务使用[定版入口 `tools.tb_t98.baseline`](tools/tb_t98/README.md)。从 G20 起，只记录中央首次收到的质量合格地图达到 95% 和 98% 正确覆盖所用的仿真秒数。T95 只记时，T98 触发正常停机，未达时最迟在 G140 结束自主探索。安全保护始终优先。
+
+本版为后续通信研究固定 ROS 直连的导航条件。此前完成的四路通信对照使用旧导航版本，v3 的通信效果尚待测量。
 
 ## 从这里开始
 
 | 想了解什么 | 入口 |
 | --- | --- |
-| 从零了解项目、已有结果和下一步 | [图文项目指南](docs/PROJECT_GUIDE.md) |
-| 查当前版本、证据边界、待办 | [当前状态](docs/CURRENT_STATUS.md) · [研究路线](PROJECT.md) |
+| 一次读完从 EXP-01 到十图确认的导航研究 | **[TurtleBot3 Waffle 协同探索与导航底座研究总报告](NAVIGATION_BASE_REPORT.md)** |
+| 了解系统分工和既往通信研究 | [图文项目指南](docs/PROJECT_GUIDE.md) |
+| 查看 v3 的选型依据 | [三套配置十图确认](results/tb-final/README.md) · [共同区组汇总](results/tb-final/summary.csv) · [运行与复核](tools/tb_final/README.md) |
+| 比较 Waffle 的八种探索配置 | [四图三种子对照](results/tb-compare/README.md) · [折线挡墙未达复盘](results/tb-compare/zigzag.md) · [复现与审计](tools/tb_compare/README.md) |
+| 比较 C1、C2 和无预约通行 | [十字路口与侧袋窄道专项](results/tb-passage/README.md) · [复现入口](results/tb-passage/protocol.md#复现入口) |
+| 复查已暂停的通行预约研究 | [EXP-08 探索先导与固定通行记录](results/exploration-exp08/README.md) · [预登记方案与验收步骤](docs/EXP08_COORDINATION_STUDY.md) |
+| 回顾 EXP-01 至 EXP-07 的结果与失败 | [三机器人协同探索与路径协调研究报告](EXPLORATION_EXP01_TO_07.md) |
+| 查阅历史探索与路径协调阶段计划 | [下一阶段执行计划](NEXT_STAGE_EXPLORATION_PLAN.md) |
+| 查当前版本、证据边界与历史待办 | [当前状态](docs/CURRENT_STATUS.md) · [研究路线](PROJECT.md) |
 | 看阶段导航 v2 的四路通信发布和运行交接 | [通信发布说明](docs/releases/stage-v2-communication-v1.0.0.md) |
 | 看逐批结果、图表和原始记录位置 | [结果索引](results/README.md) |
-| 检查本机环境或进行演示 | [环境与复现](docs/SETUP.md) · [本机运行目录](docs/LOCAL_ENVIRONMENT.md) · [演示命令](docs/DEMO.md) |
+| 检查本机环境或复现旧版演示 | [环境与复现](docs/SETUP.md) · [本机运行目录](docs/LOCAL_ENVIRONMENT.md) · [演示命令](docs/DEMO.md) |
 | 找历史报告或恢复备份 | [历史归档与备份](archive/README.md) |
 
 ## 当前基线和结果
 
-- **阶段导航 v2 四路通信 v1.0.0**汇总宽门房间 `Rooms6101-Wide-v1` 的已完成试验。先导四轮均达中央 T95，另保留一次 A0 自主前启动失败。五组匹配种子中，简单规则 20/20、固定 PPO 20/20 达标。PPO 在 20 对中 16 对较慢，平均多用 8.28 仿真秒。逐轮报告含三车在达标前和完整窗口内的行驶距离。默认仍为简单规则，配对结果限于该地图和五组种子。发布标签为 `MR3-STAGE-V2-COMMUNICATION-v1.0.0`。[发布说明](docs/releases/stage-v2-communication-v1.0.0.md) · [联合报告](results/navigation-stage-v2-communication/README.md)
-- **已批准的阶段导航底座 v2**采用 `base26-v2` 和确定性选点 `room-observed-gain-rate-v1`。首选 `Rooms6101-Wide-v1`，次选 `Zigzag-Baffle-Wide-v1`，侧龛柱廊用于补充。ROS 直连 A0 的原发布验收在三张图各用四个独立种子，12/12 达到中央 T95，最慢 90.51 仿真秒。发布标签为 `MR3-NAVIGATION-STAGE-v2.0.0`。[发布说明](docs/releases/navigation-stage-v2.0.0.md) · [导航定版测试报告](results/navigation-stage-v2/navigation-freeze-test-report.md)
-- **既有房间与侧龛柱廊四路复验**每图 8 个独立种子，64 轮全部合格，52 轮达中央 T95。房间 Wi-Fi B 达标 7/8、无额外延时代理 D0 达标 4/8。两张图各有 4 对 B 更快、4 对更慢，未复现稳定退化。柱廊在同一代理增加单向 500 真实毫秒时，8 对中 7 对更慢。[数据与消息追踪](results/rooms-pillar-communication/README.md)
-- **既有 NS-3 集成发布 v2.0.0**固定 ROS 直连 A0 导航 V4。三图两种子共有 6 个合格窗口，5 个达到中央 T95，OpenRing 有 1 个完整窗口未达。另保留 1 次启动失败。[发布与证据](docs/releases/ns3-integration-v2.0.0.md)
-- **较早的房间与走廊四路 V4**有 16 个合格窗口和 13 次达标。房间两轮 B 未达标，这一发现促成上述独立复验。见[原批次结果](results/ns3-v4-four-transport/README.md)。
-- **本机困难地图诊断**在 ROS 直连下独立开展。隔断走廊的试验前后都未达标，立柱凹区单对复验更快但规划失败更多。见[导航诊断](results/navigation-diagnostics/README.md)。
+[十图对照](results/tb-final/README.md)在相同地图、起点和物理种子下比较三套配置。三方均可评价的 32 组中，F1 + A2 + C0 有 30 组达到中央 T95。F1 + A1 + C0 为 27 组，F0 + A0 + C0 为 26 组。这批试验使用固定窗口，不能据此推算新入口的 T98 命中率。[逐组数据](results/tb-final/pairs.csv) · [启动失败与适用范围](docs/releases/navigation-stage-v3.0.0.md)
 
-T95 是自主探索开始后首次观察到质量有效、覆盖达到 95% 的仿真用时。启动失败、缺测、预算内未达和达标分别记录。
+[EXP-08](results/exploration-exp08/README.md)保留通行预约、工程失败及监测缺口的原始判定。历史试验按各自工单和时长复核，F0 + A0 + C0 仅用于历史对照与回退。新仿真、训练和通信实验均需单独授权。
 
 ## 目录
 
@@ -30,7 +36,7 @@ T95 是自主探索开始后首次观察到质量有效、覆盖达到 95% 的�
 | --- | --- |
 | `docs/` | 指南、运行说明、设计与正式发布说明 |
 | `results/` | 当前结果索引、轻量汇总和逐轮小表 |
-| `local-runs/` | 本机实验原始记录、配置绑定和运行输出 |
+| `local-runs/` | 少量随源码发布的运行依赖，以及仅在本机保留的原始实验记录和运行输出 |
 | `workspace/`、`policy/`、`config/`、`inputs/`、`assets/` | 冻结机器人、模型、配置、回放输入与仿真资产 |
 | `net01/`、`net01d/`、`net01e/`、`tools/` | 运行适配、原生链路、评价和本机演示 |
 | `archive/`、`provenance/` | 历史入口、版本来源、备份与恢复说明 |
@@ -39,11 +45,10 @@ T95 是自主探索开始后首次观察到质量有效、覆盖达到 95% 的�
 
 ## 无仿真启动检查
 
-以下命令在已有的本机 V4 工作区运行。演示检查使用原 q418 模板、运行依赖和[已备份的演示脚本](https://github.com/Breeze-by/MARL_NS3/blob/3c3f46bf108ffbccce78deb4b332f48f66a241b3/tools/demo.sh)。
+从项目根目录查看定版工单参数，不建单、不启动 Gazebo。
 
 ```bash
-bash tools/demo.sh --check --mode b --map rooms
-python3 tools/replay_cpu.py --output outputs/current-cpu-replay.json
+python3 -B -m tools.tb_t98.baseline --help
 ```
 
-第一条检查本机模板、源码和资源。第二条复核三份固定策略观察，输出路径须使用新文件名。正式运行请按[环境与复现说明](docs/SETUP.md)新建配置和记录。
+[运行和离线验证](tools/tb_t98/README.md)列出环境要求、建单和审计步骤。旧版 [V4 演示](docs/DEMO.md)与 [PPO 记录重放](docs/SETUP.md#cpu-记录重放)各有独立入口。

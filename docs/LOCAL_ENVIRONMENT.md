@@ -2,6 +2,8 @@
 
 本机联合仿真依赖以下实际运行使用的目录。Git 管理代码、模型、CPU 重放输入以及精选证据和图表。完整 ROS 根文件系统、原生构建产物和原始记录另存于本机。
 
+v3 源码包按原相对路径保留 `local-runs/` 下建单与审计所需的少量源文件、静态场景、世界文件和驱动校准依据。不要按目录名整批删除。完整仿真记录和原始录包留在原工作区，文中指向历史运行的链接仅在保留相应记录的工作区可用。
+
 ## 当前机器的依赖位置
 
 工作区根为 `/home/zhuyulab/ns3-workspace`。当前 Git 工程实际路径为 `net-01d/workspace`，同级 `MARL_NS3` 指向该目录。
@@ -18,17 +20,20 @@
 |原步进插件依赖|`net-01/build/time-control-followup04-lifetime/libnet01_time_control.so`|
 |时钟观测程序|`net-01/workspace/build/clock-witness-followup04/net01-clock-witness`|
 |ns-3.40 原源码及 ns3-gym|`ns-allinone-3.40/ns-3.40`。|
-|四路对照的原始记录和演示依赖|当前工程 `local-runs/q418/`。演示从 `ready/` 读取模板，加载 `post_case.py` 等检查程序。四路的开发检查还读取 `local-runs/direct-nav-shared-seed-route-corrected-20261118/ready/u2.json`。|
+|v3 启动依赖与旧版四路记录|当前工程 `local-runs/q418/`。v3 直接绑定其中的 `post_case.py` 和 `run_batch.py`，需保留其原始相对路径。演示从 `ready/` 读取模板，加载 `post_case.py` 等检查程序。四路的开发检查还读取 `local-runs/direct-nav-shared-seed-route-corrected-20261118/ready/u2.json`。|
 |新地图诊断原始记录|当前工程 `local-runs/navmaps19/` 至 `local-runs/navmaps22/`。|
-|完整旧记录与原始数据|`/home/zhuyulab/ns3-workspace-archive/2026-11-13/research-data`，可通过已保留的路径别名读取。|
+|旧通信批次及早期实验|原项目内的 `net01d/`、`net01e/` 和 `local-runs/`。早期 BASE、Gazebo、策略实验原件在 [local-runs/pre-net01/](../local-runs/pre-net01/) 下的同名阶段目录。|
 |Git 对象公共库|`net-01/workspace/.git`，为当前工程 worktree 提供 Git 对象和引用。|
 |BASE、RL、GZ 的 Git 公共库|`base-01-econ/upstream/.git`，为相关源码 worktree 提供 Git 对象和引用。|
+|旧启动诊断仓库|`net-01/gz-startup-followup03/.git`，保留两次独立启动诊断的提交。|
 
 ## 运行和归档路径
 
 生产入口 `net01e/followup01/production_host.py` 经控制器适配进入 `net01/host_run.py`，再启动网络与场景组件。部分运行目标和构建库仍使用旧阶段编号或绑定绝对路径。重建时要沿着真实入口核对这些依赖。
 
-新回合在 `local-runs/` 中使用独立工单和日志目录、明确配置及预算。历史 READY 保存原运行的配置及证据。[结果索引](../results/README.md)集中提供摘要、图表和原始记录位置。[归档说明](../archive/README.md)登记可恢复的旧资料。
+[阶段导航底座 v2.0.0](releases/navigation-stage-v2.0.0.md)和[四路通信发布](releases/stage-v2-communication-v1.0.0.md)保留原冻结配置。新增 Waffle 常规探索使用 [v3 定版入口](../tools/tb_t98/README.md)，在 `local-runs/` 下单独建工单。历史 READY 和[结果索引](../results/README.md)记录原配置与证据位置。
+
+2026 年 12 月 18 日按用户要求删除外层 `ns3-workspace-archive`，208 处旧别名已在项目原路径换回原件。旧本地 bundle 和三份过期状态页已清除。[归档说明](../archive/README.md)列出早期分支、插件和恢复方法。11 月部分旧工单的大型抓包与账本已在原目录冷存，复核前先检查同名 `.zst`，需要原文件名时再[按文件或工单恢复](../archive/README.md#查看和恢复冷存数据)。
 
 ## 可复现范围
 

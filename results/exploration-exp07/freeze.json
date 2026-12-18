@@ -1,0 +1,558 @@
+{
+  "default_and_rollback": "F0+A0+C0",
+  "candidate": "F0+A2+C0",
+  "automatic_switch": false,
+  "common": {
+    "runtime_base": "a1df96ac7fea05a1ed3bddaf285a234c7f7f79c0",
+    "hq": "tools/exp05/maps_hq.py",
+    "localization": "slam-toolbox-continuous-local-v1",
+    "C0": "room-counterflow-v1",
+    "transport": {
+      "condition": "A0",
+      "one_way_wall_ms": null
+    },
+    "navigation": {
+      "navigation_controller": "dwb-padded-footprint-obstacle-prevention-v1",
+      "navigation_planner": "smac2d-floor-planner-v4",
+      "navigation_progress": "owned-goal-source-odom-progress-v1",
+      "navigation_recovery": "followpath-context-backup-v2",
+      "navigation_peer_geometry": "peer-body-postfilter-inflation-v3",
+      "navigation_shared_map": "a0-shared-navigation-active-route-v3",
+      "navigation_seed_route": "a0-approved-shared-seed-route-v1"
+    },
+    "window_g": [
+      20,
+      140
+    ],
+    "F0": "rl04_approach_v2",
+    "H11": false
+  },
+  "A0": {
+    "revision": "room-observed-gain-rate-v1",
+    "speed_m_s": 0.26,
+    "overlap_m": 2.0,
+    "period_s": 5.0
+  },
+  "A2": {
+    "revision": "exp05-f0-c0-v1",
+    "radius_m": 10.0,
+    "beta_per_m": 0.2
+  },
+  "sources_sha256": {
+    "tools/exp02/run.py": "2799ff5a6a941e8f97e10621979a2ecc8d15fb0df5efe41286c1f1a51f6d6e2b",
+    "tools/exp02/fixed_goal_bootstrap.py": "91168393bf8db5e42a44d2aa1cc8116a1082cff6f7c63dd7dda5fe081712f8ee",
+    "tools/exp02/observe.py": "7437cc453272dd74bf78cc6adce968694fc3e469a272dd82cffe081dec4db03f",
+    "tools/exp02/native_contacts.py": "c8b632f549cbe0edb0ef4d906e62dbedde5077f464658137a821b6dce8aa9d7e",
+    "tools/exp02/native_contacts.cc": "f5692cf080cdb36ef4e9cb2c45f55107ae6263e3c80572e2598a00c1e3559f8f",
+    "tools/exp05/maps_prepare.py": "47263f6e9c81a8f582100deed5380098b79874b569ab2564e36323ea42318e0f",
+    "tools/exp05/maps_hq.py": "c2a731262dca600bbd5414faa687e5f21965baa054a4bd0eeeb6e8f8c09721b8",
+    "workspace/src/multi_robot_exploration/multi_robot_exploration/allocation.py": "dc885855a17c75acdbf29e7a011c295a1e8632ee2a6bfd6907f403c71b8cf50d",
+    "workspace/src/multi_robot_exploration/multi_robot_exploration/joint.py": "57a0ab884d7bf5ecb11f5cf705adec2fc328dc5c43a3948f185a1629dcecd9ca",
+    "workspace/gz01/headquarters.py": "1eaabefd9fd7b91b9d5e2bfc32af9dc6ef0e9c580f321799d25453acee60b4d6",
+    "net01/room_coordination/route_admission.py": "b0bbcdca6bd59f3e666dc5b1968176b78bbe4e37aaf8b01449c713517eec4cd2",
+    "net01/room_coordination/plain_selector.py": "32c7a0cf13e390b96d827615eea6cb99126527a61ef7e67736907e0f2cba14d2",
+    "tools/exp05/rooms_hq.py": "2514e8fa5d6fc95df82696446df673c527f34fff6be876b76c128154424fa721",
+    "tools/exp05/assignment.py": "6442b3da3433eed05324a90ca81fe9c7386a9589e6613b3cf7bdbabcaaeb3b30",
+    "tools/exp06/prepare.py": "ecec0c2301d8ebac6669228a97b08f906be176a58a069ffca84e9d06c9d4caac"
+  },
+  "pairs": {
+    "z": {
+      "map": "Zigzag-Baffle-Wide-v1",
+      "scene": "local-runs/e05maps/scenes/z0.json",
+      "seeds": {
+        "physics_seed": 1049898582,
+        "network_seed": 479204223,
+        "native_rng_run": 1
+      },
+      "starts": [
+        [
+          -4.55,
+          0.85,
+          0.0
+        ],
+        [
+          0.425,
+          -0.725,
+          0.0
+        ],
+        [
+          5.775,
+          -2.1,
+          0.0
+        ]
+      ],
+      "cells": 40045,
+      "A0": {
+        "id": "z0",
+        "session": 2026123901,
+        "order": "local-runs/e05maps/workorders/z0.json",
+        "ready": "local-runs/e05maps/ready/z0.json",
+        "audit": "local-runs/e05maps/audit/z0.json",
+        "source_snapshot": "local-runs/e05maps/z0-src",
+        "decisions": 23,
+        "T95_s": 32.93,
+        "last": 0.9995754775877138,
+        "contact": {
+          "ros_qualified": true,
+          "ros": {},
+          "native_qualified": true,
+          "native": 0
+        }
+      },
+      "A2": {
+        "id": "z2",
+        "session": 2026123907,
+        "order": "local-runs/e05maps/workorders/z2.json",
+        "ready": "local-runs/e05maps/ready/z2.json",
+        "audit": "local-runs/e05maps/audit/z2.json",
+        "source_snapshot": "local-runs/e05maps/z2-src",
+        "decisions": 23,
+        "T95_s": 48.91,
+        "last": 0.9996753652141341,
+        "contact": {
+          "ros_qualified": true,
+          "ros": {},
+          "native_qualified": true,
+          "native": 0
+        }
+      }
+    },
+    "w": {
+      "map": "Rooms6101-Wide-v1",
+      "scene": "local-runs/e05maps/scenes/w0r.json",
+      "seeds": {
+        "physics_seed": 1430640880,
+        "network_seed": 431753813,
+        "native_rng_run": 1
+      },
+      "starts": [
+        [
+          -3.45,
+          -3.85,
+          0.0
+        ],
+        [
+          -3.9,
+          3.875,
+          0.0
+        ],
+        [
+          5.4,
+          -3.55,
+          0.0
+        ]
+      ],
+      "cells": 42260,
+      "A0": {
+        "id": "w0r",
+        "session": 2026123913,
+        "order": "local-runs/e05maps/workorders/w0r.json",
+        "ready": "local-runs/e05maps/ready/w0r.json",
+        "audit": "local-runs/e05maps/audit/w0r.json",
+        "source_snapshot": "local-runs/e05maps/w0r-src",
+        "decisions": 23,
+        "T95_s": 41.8,
+        "last": 0.9987931850449597,
+        "contact": {
+          "ros_qualified": true,
+          "ros": {},
+          "native_qualified": false,
+          "native": 0
+        }
+      },
+      "A2": {
+        "id": "w2",
+        "session": 2026123905,
+        "order": "local-runs/e05maps/workorders/w2.json",
+        "ready": "local-runs/e05maps/ready/w2.json",
+        "audit": "local-runs/e05maps/audit/w2.json",
+        "source_snapshot": "local-runs/e05maps/w2-src",
+        "decisions": 23,
+        "T95_s": 45.489999999999995,
+        "last": 0.9984382394699479,
+        "contact": {
+          "ros_qualified": true,
+          "ros": {},
+          "native_qualified": true,
+          "native": 0
+        }
+      }
+    },
+    "p": {
+      "map": "pillar-pocket-gallery",
+      "scene": "local-runs/e05maps/scenes/p0.json",
+      "seeds": {
+        "physics_seed": 1915211945,
+        "network_seed": 62770511,
+        "native_rng_run": 1
+      },
+      "starts": [
+        [
+          -4.725,
+          -0.75,
+          0.0
+        ],
+        [
+          -3.725,
+          1.65,
+          0.0
+        ],
+        [
+          -0.125,
+          -1.65,
+          0.0
+        ]
+      ],
+      "cells": 38758,
+      "A0": {
+        "id": "p0",
+        "session": 2026123909,
+        "order": "local-runs/e05maps/workorders/p0.json",
+        "ready": "local-runs/e05maps/ready/p0.json",
+        "audit": "local-runs/e05maps/audit/p0.json",
+        "source_snapshot": "local-runs/e05maps/p0-src",
+        "decisions": 23,
+        "T95_s": 87.78,
+        "last": 0.9984261313793281,
+        "contact": {
+          "ros_qualified": true,
+          "ros": {},
+          "native_qualified": true,
+          "native": 0
+        }
+      },
+      "A2": {
+        "id": "p2",
+        "session": 2026123903,
+        "order": "local-runs/e05maps/workorders/p2.json",
+        "ready": "local-runs/e05maps/ready/p2.json",
+        "audit": "local-runs/e05maps/audit/p2.json",
+        "source_snapshot": "local-runs/e05maps/p2-src",
+        "decisions": 23,
+        "T95_s": 47.84,
+        "last": 0.9986583415036896,
+        "contact": {
+          "ros_qualified": true,
+          "ros": {},
+          "native_qualified": true,
+          "native": 0
+        }
+      }
+    },
+    "o": {
+      "map": "navmaps19-offset-rooms",
+      "scene": "local-runs/e06maps/scenes/o0.json",
+      "seeds": {
+        "physics_seed": 2026111905,
+        "network_seed": 2026124100,
+        "native_rng_run": 1
+      },
+      "starts": [
+        [
+          -0.825,
+          -0.125,
+          0.0
+        ],
+        [
+          0.025,
+          -0.125,
+          0.0
+        ],
+        [
+          0.875,
+          -0.125,
+          0.0
+        ]
+      ],
+      "cells": 38492,
+      "A0": {
+        "id": "o0",
+        "session": 2026124001,
+        "order": "local-runs/e06maps/workorders/o0.json",
+        "ready": "local-runs/e06maps/ready/o0.json",
+        "audit": "local-runs/e06maps/audit/o0.json",
+        "source_snapshot": "local-runs/e06maps/o0-src",
+        "decisions": 23,
+        "T95_s": 109.15,
+        "last": 0.9749298555544009,
+        "contact": {
+          "ros_qualified": true,
+          "ros": {},
+          "native_qualified": true,
+          "native": 0
+        }
+      },
+      "A2": {
+        "id": "o2",
+        "session": 2026124004,
+        "order": "local-runs/e06maps/workorders/o2.json",
+        "ready": "local-runs/e06maps/ready/o2.json",
+        "audit": "local-runs/e06maps/audit/o2.json",
+        "source_snapshot": "local-runs/e06maps/o2-src",
+        "decisions": 23,
+        "T95_s": 106.6,
+        "last": 0.9725397485191728,
+        "contact": {
+          "ros_qualified": false,
+          "ros": {},
+          "native_qualified": true,
+          "native": 0
+        }
+      }
+    },
+    "x": {
+      "map": "navmaps19-cross-corridors",
+      "scene": "local-runs/e06maps/scenes/x0.json",
+      "seeds": {
+        "physics_seed": 2026111905,
+        "network_seed": 2026124100,
+        "native_rng_run": 1
+      },
+      "starts": [
+        [
+          -2.125,
+          -1.225,
+          0.0
+        ],
+        [
+          -2.625,
+          -1.925,
+          0.0
+        ],
+        [
+          -1.775,
+          -1.925,
+          0.0
+        ]
+      ],
+      "cells": 11991,
+      "A0": {
+        "id": "x0",
+        "session": 2026124005,
+        "order": "local-runs/e06maps/workorders/x0.json",
+        "ready": "local-runs/e06maps/ready/x0.json",
+        "audit": "local-runs/e06maps/audit/x0.json",
+        "source_snapshot": "local-runs/e06maps/x0-src",
+        "decisions": 23,
+        "T95_s": 50.41,
+        "last": 0.9964139771495288,
+        "contact": {
+          "ros_qualified": true,
+          "ros": {},
+          "native_qualified": true,
+          "native": 0
+        }
+      },
+      "A2": {
+        "id": "x2",
+        "session": 2026124002,
+        "order": "local-runs/e06maps/workorders/x2.json",
+        "ready": "local-runs/e06maps/ready/x2.json",
+        "audit": "local-runs/e06maps/audit/x2.json",
+        "source_snapshot": "local-runs/e06maps/x2-src",
+        "decisions": 23,
+        "T95_s": 44.05,
+        "last": 0.9973313318322075,
+        "contact": {
+          "ros_qualified": true,
+          "ros": {},
+          "native_qualified": true,
+          "native": 0
+        }
+      }
+    },
+    "r": {
+      "map": "direct-nav-followup-c2",
+      "scene": "local-runs/e06maps/scenes/r0.json",
+      "seeds": {
+        "physics_seed": 1414454988,
+        "network_seed": 2026124100,
+        "native_rng_run": 1
+      },
+      "starts": [
+        [
+          -4.292113299282114,
+          0.09126247063870929,
+          0.0
+        ],
+        [
+          -4.667113299282114,
+          -0.5587375293612907,
+          0.0
+        ],
+        [
+          -3.9171132992821143,
+          -0.5587375293612907,
+          0.0
+        ]
+      ],
+      "cells": 40707,
+      "A0": {
+        "id": "r0",
+        "session": 2026124003,
+        "order": "local-runs/e06maps/workorders/r0.json",
+        "ready": "local-runs/e06maps/ready/r0.json",
+        "audit": "local-runs/e06maps/audit/r0.json",
+        "source_snapshot": "local-runs/e06maps/r0-src",
+        "decisions": 23,
+        "T95_s": null,
+        "last": 0.8846144397769425,
+        "contact": {
+          "ros_qualified": true,
+          "ros": {},
+          "native_qualified": true,
+          "native": 0
+        }
+      },
+      "A2": {
+        "id": "r2",
+        "session": 2026124006,
+        "order": "local-runs/e06maps/workorders/r2.json",
+        "ready": "local-runs/e06maps/ready/r2.json",
+        "audit": "local-runs/e06maps/audit/r2.json",
+        "source_snapshot": "local-runs/e06maps/r2-src",
+        "decisions": 23,
+        "T95_s": 89.11,
+        "last": 0.9990173680202422,
+        "contact": {
+          "ros_qualified": true,
+          "ros": {},
+          "native_qualified": true,
+          "native": 0
+        }
+      }
+    },
+    "h": {
+      "map": "exp06-open-hall",
+      "scene": "local-runs/e06maps/scenes/h0r.json",
+      "seeds": {
+        "physics_seed": 2026124101,
+        "network_seed": 2026124100,
+        "native_rng_run": 1
+      },
+      "starts": [
+        [
+          -4.125,
+          -0.925,
+          0.0
+        ],
+        [
+          -3.775,
+          0.025,
+          0.0
+        ],
+        [
+          -4.125,
+          0.975,
+          0.0
+        ]
+      ],
+      "cells": 46782,
+      "A0": {
+        "id": "h0r",
+        "session": 2026124011,
+        "order": "local-runs/e06maps/workorders/h0r.json",
+        "ready": "local-runs/e06maps/ready/h0r.json",
+        "audit": "local-runs/e06maps/audit/h0r.json",
+        "source_snapshot": "local-runs/e06maps/h0r-src",
+        "decisions": 23,
+        "T95_s": 52.230000000000004,
+        "last": 0.9982258133470138,
+        "contact": {
+          "ros_qualified": false,
+          "ros": {},
+          "native_qualified": false,
+          "native": 0
+        }
+      },
+      "A2": {
+        "id": "h2",
+        "session": 2026124007,
+        "order": "local-runs/e06maps/workorders/h2.json",
+        "ready": "local-runs/e06maps/ready/h2.json",
+        "audit": "local-runs/e06maps/audit/h2.json",
+        "source_snapshot": "local-runs/e06maps/h2-src",
+        "decisions": 23,
+        "T95_s": 47.84,
+        "last": 0.9990380915736822,
+        "contact": {
+          "ros_qualified": true,
+          "ros": {},
+          "native_qualified": true,
+          "native": 0
+        }
+      }
+    },
+    "b": {
+      "map": "exp06-yield-bottleneck",
+      "scene": "local-runs/e06maps/scenes/b0.json",
+      "seeds": {
+        "physics_seed": 2026124102,
+        "network_seed": 2026124100,
+        "native_rng_run": 1
+      },
+      "starts": [
+        [
+          -3.775,
+          2.325,
+          0.0
+        ],
+        [
+          -3.375,
+          -2.575,
+          0.0
+        ],
+        [
+          5.325,
+          0.025,
+          0.0
+        ]
+      ],
+      "cells": 30062,
+      "A0": {
+        "id": "b0",
+        "session": 2026124008,
+        "order": "local-runs/e06maps/workorders/b0.json",
+        "ready": "local-runs/e06maps/ready/b0.json",
+        "audit": "local-runs/e06maps/audit/b0.json",
+        "source_snapshot": "local-runs/e06maps/b0-src",
+        "decisions": 23,
+        "T95_s": 12.700000000000003,
+        "last": 0.9798416605681591,
+        "contact": {
+          "ros_qualified": true,
+          "ros": {},
+          "native_qualified": true,
+          "native": 0
+        }
+      },
+      "A2": {
+        "id": "b2",
+        "session": 2026124010,
+        "order": "local-runs/e06maps/workorders/b2.json",
+        "ready": "local-runs/e06maps/ready/b2.json",
+        "audit": "local-runs/e06maps/audit/b2.json",
+        "source_snapshot": "local-runs/e06maps/b2-src",
+        "decisions": 23,
+        "T95_s": 11.59,
+        "last": 0.9992016499234915,
+        "contact": {
+          "ros_qualified": true,
+          "ros": {},
+          "native_qualified": true,
+          "native": 0
+        }
+      }
+    }
+  },
+  "startup_failures": [
+    {
+      "result": "local-runs/e05maps/w0/result.json",
+      "replacement": "w0r"
+    },
+    {
+      "result": "local-runs/e06maps/h0/result.json",
+      "replacement": "h0r"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+--- a/local-runs/tb8pns18/t98-runner.py
++++ b/local-runs/tb8pns18/t98-runner.py
+@@ -843,6 +843,10 @@
+                 'simulation_budget' if result['sim_elapsed'] >= args.sim_seconds else 'wall_timeout')
+             observer.event('smoke_bound', sim_elapsed=result['sim_elapsed'],
+                            wall_elapsed=result['wall_elapsed'], reason=result['end_reason'])
++            if result['end_reason'] == 't98_reached':
++                with (args.directory/'t98-stop-request.json').open('x') as stream:
++                    json.dump(dict(session_id=ready['network']['session_id'], pid=control.pid,
++                                   bound_ns=round(observer.sim * 1e9), requested_ns=time.monotonic_ns()), stream)
+             if args.active_cancel_check and result['end_reason'] != 'active_cancel_trigger':
+                 raise RuntimeError('No three-robot active moving goal interval within bounded cancel check')
+             if not args.active_cancel_check and result['end_reason'] not in ('simulation_budget','decision_budget','t98_reached'):

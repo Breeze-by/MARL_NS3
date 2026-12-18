@@ -1,0 +1,58 @@
+{
+  "id": "tb-final-staggered-shelves-v1",
+  "category": "staggered-shelves-v1",
+  "split": "TB_FINAL_NEW_LAYOUT",
+  "world_relative_phase": "inputs/worlds/tb-final/staggered-shelves-v1.sdf",
+  "world_sha256": "9ac2aa4ce90beffdcc7f48874de92d0478de7ec3952424928c4076f8e234d464",
+  "source_provenance": {
+    "generator": "workspace/rl02/maps.py::write_sdf",
+    "layout_source": "tools/tb_final/maps.py",
+    "layout_id": "s"
+  },
+  "physics_seed": 2026121602,
+  "robots": [
+    {
+      "name": "tb1",
+      "x": -4.575,
+      "y": 2.025,
+      "yaw": 0.0
+    },
+    {
+      "name": "tb2",
+      "x": -1.125,
+      "y": -2.625,
+      "yaw": 0.0
+    },
+    {
+      "name": "tb3",
+      "x": 6.025,
+      "y": 2.925,
+      "yaw": 0.0
+    }
+  ],
+  "wheel_contact_slip": 1e-05,
+  "ode_solver_type": "quick",
+  "rotation_shim": false,
+  "peer_timing": false,
+  "maximum_autonomy_sim_s": 120,
+  "maximum_decisions": 23,
+  "reference_bounds": [
+    -5.800000000000001,
+    -5.6000000000000005,
+    7.25,
+    5.300000000000001
+  ],
+  "reference_boundary_connections": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "reference_area_m2": 86.99250000000002,
+  "spawn_clearance_m": [
+    1.0146446609406727,
+    1.0146446609406727,
+    1.0146446609406727
+  ],
+  "minimum_spawn_pair_m": 5.790077719685635
+}

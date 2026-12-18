@@ -1,0 +1,337 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.6">
+  <world name="rl02_office_loops_v1_2026121601">
+    <gravity>0 0 -9.8</gravity>
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="ground">
+        <collision name="ground">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+        </collision>
+        <visual name="ground">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="my_floor">
+      <static>true</static>
+      <link name="wall_000">
+        <pose>0.725 -5.5 1.25 0 0 0</pose>
+        <collision name="collision_0">
+          <geometry>
+            <box>
+              <size>13 0.15 2.5</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual_0">
+          <geometry>
+            <box>
+              <size>13 0.15 2.5</size>
+            </box>
+          </geometry>
+        </visual>
+      </link>
+      <link name="wall_001">
+        <pose>0.725 5.2 1.25 0 0 0</pose>
+        <collision name="collision_1">
+          <geometry>
+            <box>
+              <size>13 0.15 2.5</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual_1">
+          <geometry>
+            <box>
+              <size>13 0.15 2.5</size>
+            </box>
+          </geometry>
+        </visual>
+      </link>
+      <link name="wall_002">
+        <pose>-5.7 -0.15 1.25 0 0 0</pose>
+        <collision name="collision_2">
+          <geometry>
+            <box>
+              <size>0.15 10.85 2.5</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual_2">
+          <geometry>
+            <box>
+              <size>0.15 10.85 2.5</size>
+            </box>
+          </geometry>
+        </visual>
+      </link>
+      <link name="wall_003">
+        <pose>7.15 -0.15 1.25 0 0 0</pose>
+        <collision name="collision_3">
+          <geometry>
+            <box>
+              <size>0.15 10.85 2.5</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual_3">
+          <geometry>
+            <box>
+              <size>0.15 10.85 2.5</size>
+            </box>
+          </geometry>
+        </visual>
+      </link>
+      <link name="wall_004">
+        <pose>-1.975 -3.35 1.25 0 0 0</pose>
+        <collision name="collision_4">
+          <geometry>
+            <box>
+              <size>3.3 0.15 2.5</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual_4">
+          <geometry>
+            <box>
+              <size>3.3 0.15 2.5</size>
+            </box>
+          </geometry>
+        </visual>
+      </link>
+      <link name="wall_005">
+        <pose>-1.975 3.05 1.25 0 0 0</pose>
+        <collision name="collision_5">
+          <geometry>
+            <box>
+              <size>3.3 0.15 2.5</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual_5">
+          <geometry>
+            <box>
+              <size>3.3 0.15 2.5</size>
+            </box>
+          </geometry>
+        </visual>
+      </link>
+      <link name="wall_006">
+        <pose>-1.975 -0.15 1.25 0 0 0</pose>
+        <collision name="collision_6">
+          <geometry>
+            <box>
+              <size>3.3 0.15 2.5</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual_6">
+          <geometry>
+            <box>
+              <size>3.3 0.15 2.5</size>
+            </box>
+          </geometry>
+        </visual>
+      </link>
+      <link name="wall_007">
+        <pose>-3.55 -1.3875 1.25 0 0 0</pose>
+        <collision name="collision_7">
+          <geometry>
+            <box>
+              <size>0.15 3.775 2.5</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual_7">
+          <geometry>
+            <box>
+              <size>0.15 3.775 2.5</size>
+            </box>
+          </geometry>
+        </visual>
+      </link>
+      <link name="wall_008">
+        <pose>-3.55 2.6875 1.25 0 0 0</pose>
+        <collision name="collision_8">
+          <geometry>
+            <box>
+              <size>0.15 0.575 2.5</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual_8">
+          <geometry>
+            <box>
+              <size>0.15 0.575 2.5</size>
+            </box>
+          </geometry>
+        </visual>
+      </link>
+      <link name="wall_009">
+        <pose>-0.4 -3.0875 1.25 0 0 0</pose>
+        <collision name="collision_9">
+          <geometry>
+            <box>
+              <size>0.15 0.375 2.5</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual_9">
+          <geometry>
+            <box>
+              <size>0.15 0.375 2.5</size>
+            </box>
+          </geometry>
+        </visual>
+      </link>
+      <link name="wall_010">
+        <pose>-0.4 0.9875 1.25 0 0 0</pose>
+        <collision name="collision_10">
+          <geometry>
+            <box>
+              <size>0.15 3.975 2.5</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual_10">
+          <geometry>
+            <box>
+              <size>0.15 3.975 2.5</size>
+            </box>
+          </geometry>
+        </visual>
+      </link>
+      <link name="wall_011">
+        <pose>3.425 -3.35 1.25 0 0 0</pose>
+        <collision name="collision_11">
+          <geometry>
+            <box>
+              <size>3.3 0.15 2.5</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual_11">
+          <geometry>
+            <box>
+              <size>3.3 0.15 2.5</size>
+            </box>
+          </geometry>
+        </visual>
+      </link>
+      <link name="wall_012">
+        <pose>3.425 3.05 1.25 0 0 0</pose>
+        <collision name="collision_12">
+          <geometry>
+            <box>
+              <size>3.3 0.15 2.5</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual_12">
+          <geometry>
+            <box>
+              <size>3.3 0.15 2.5</size>
+            </box>
+          </geometry>
+        </visual>
+      </link>
+      <link name="wall_013">
+        <pose>3.425 -0.15 1.25 0 0 0</pose>
+        <collision name="collision_13">
+          <geometry>
+            <box>
+              <size>3.3 0.15 2.5</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual_13">
+          <geometry>
+            <box>
+              <size>3.3 0.15 2.5</size>
+            </box>
+          </geometry>
+        </visual>
+      </link>
+      <link name="wall_014">
+        <pose>1.85 -1.2375 1.25 0 0 0</pose>
+        <collision name="collision_14">
+          <geometry>
+            <box>
+              <size>0.15 4.075 2.5</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual_14">
+          <geometry>
+            <box>
+              <size>0.15 4.075 2.5</size>
+            </box>
+          </geometry>
+        </visual>
+      </link>
+      <link name="wall_015">
+        <pose>1.85 2.8375 1.25 0 0 0</pose>
+        <collision name="collision_15">
+          <geometry>
+            <box>
+              <size>0.15 0.275 2.5</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual_15">
+          <geometry>
+            <box>
+              <size>0.15 0.275 2.5</size>
+            </box>
+          </geometry>
+        </visual>
+      </link>
+      <link name="wall_016">
+        <pose>5 -2.9125 1.25 0 0 0</pose>
+        <collision name="collision_16">
+          <geometry>
+            <box>
+              <size>0.15 0.725 2.5</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual_16">
+          <geometry>
+            <box>
+              <size>0.15 0.725 2.5</size>
+            </box>
+          </geometry>
+        </visual>
+      </link>
+      <link name="wall_017">
+        <pose>5 1.1625 1.25 0 0 0</pose>
+        <collision name="collision_17">
+          <geometry>
+            <box>
+              <size>0.15 3.625 2.5</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual_17">
+          <geometry>
+            <box>
+              <size>0.15 3.625 2.5</size>
+            </box>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <state world_name="rl02_office_loops_v1_2026121601" />
+  </world>
+</sdf>

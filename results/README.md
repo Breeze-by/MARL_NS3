@@ -1,9 +1,24 @@
 # 实验结果
 
-这里集中存放当前实验的可读结果。表内的批次 ID 对应 `local-runs/` 中的本机原始记录。各批次沿用自己的运行条件和评价口径。
+**[Waffle 导航底座 v3.0.0](../docs/releases/navigation-stage-v3.0.0.md) 固定 F1 + A2 + C0。** 授权后按[定版入口](../tools/tb_t98/README.md)建单。C1、C2 已暂停，旧配置与计划仅供历史复现。
+
+截至十图确认的研究脉络见[三台 TurtleBot3 Waffle 的协同探索与导航底座研究总报告](../NAVIGATION_BASE_REPORT.md)。下表按原批次列出可复查的详细记录。
+
+表内的批次 ID 对应 `local-runs/` 中的本机原始记录。指向原始数据的链接仅在保留相应记录的工作区可用。各批次沿用自己的运行条件和评价口径。
 
 | 用途 | 结果入口 | 简况 |
 | --- | --- | --- |
+| Waffle 通行预约与恢复（已暂停） | [固定与探索先导](exploration-exp08/README.md) · [压力先导](exploration-exp08/pressure.md) | 固定通行工程退出 8/8，研究验收 5/8。未知地图中，C2 核实一次严格交接，C1 未核实。正式 72 轮未启动。 |
+| Waffle 三套配置十图确认 | [确认报告](tb-final/README.md) · [逐窗数据](tb-final/attempts.csv) · [共同区组](tb-final/summary.csv) · [复现](../tools/tb_final/README.md) | `tbfinal16` 在三方可评价的 32 组中，F0A0、F1A1、F1A2 均固定 C0，依次达标 26、27、30 次，平均限制用时 68.44、64.14、59.77 仿真秒。该批结果用于 v3 选型。保留 16 次启动失败、4 个缺测位置及[宿主可信度限制](../local-runs/tbfinal16/host-load-note.md)。 |
+| Waffle 八种探索配置 | [四图三种子对照](tb-compare/README.md) · [折线挡墙复盘](tb-compare/zigzag.md) · [复现](../tools/tb_compare/README.md) | `tbcmp15` 的 96 个计划位置共启动 103 次，93 个可评价窗口中 85 个达到 T95，78 个双源监测合格。与当时默认的 F0 + A0 + C0 比，F0 + A2 + C0 在 11 对中 3 快 8 慢。F1 + A1 + C0 取得 12/12 达标，11 对中 6 快 5 慢，平均限制用时少 14.35 仿真秒，列为候选。 |
+| Waffle 预约通行专项 | [十字与窄道 18 轮](tb-passage/README.md) · [复现](tb-passage/protocol.md#复现入口) | `tbpass15` 比较无预约、C1 与 C2。十字六轮预约均核实双车依序穿越和交还。窄道两种算法同序，六轮预约仅一轮完整通过。固定任务与探索 T95 分开计分。 |
+| 传统探索配置冻结与回退 | [EXP-07 八图与重放](exploration-exp07/README.md) · [冻结清单](exploration-exp07/freeze.json) · [复现入口](../tools/exp07/README.md) | F0 + A0 + C0 保持默认，A2 为研究候选。历史 368 拍离线核验通过。首批重放严格验收 0/2，独立宿主流程诊断 2/2，保留原失败。 |
+| 单种子逐图配对 | [EXP-06 五图结果与轨迹](exploration-exp06/README.md) · [复现与审计](../tools/exp06/README.md) | 复用三张开发图，另在三张正式图与两张留出图比较 A0、A2。11 次新增尝试含 h0 启动失败，10 个完整窗口中 9 个达中央 T95，仅环廊房间 r0 未达。o2 的 ROS 和 h0r 的两路接触记录有缺口。未调参，无多种子推断，F2 搁置。 |
+| 目标分配的三图闭环扩展 | [EXP-05 三图结果](exploration-exp05/maps.md) · [复现入口](../tools/exp05/README.md#三图闭环扩展) | 13 次尝试含 w0 启动失败。12 个完整窗口中 11 个达中央 T95，p3 未达。A0 在折线挡墙、宽门房间最先达标，A2 在柱廊最先达标。w0r 原生接触监测和 w1 的 ROS 接触监测有缺口。每图一个配对种子，未开展 EXP-06 正式多种子评测。 |
+| 目标分配的离线与紧凑 Rooms H1.1 先导 | [EXP-05 同拍分配对照](exploration-exp05/README.md) · [Rooms 闭环先导](exploration-exp05/README.md#rooms-闭环先导) · [复现入口](../tools/exp05/README.md) | 2026-12-12，A1、A2、A3 三轮均合格，中央 T95 分别为 115.11、92.76、95.31 仿真秒，末次有效覆盖 95.85%、99.89%、99.89%。两路接触监测完整且未见接触。单图同种子各一轮，保留 F0/A0 默认对照。 |
+| 传统探索阶段的前沿候选 | [EXP-04 四图对照及 Rooms 先导](exploration-exp04/README.md) · [复现入口](../tools/exp04/README.md) | F0 保持默认，F1 达中央 T95 用时 94.22 仿真秒，保留为独立对照。F2 首测受阻，无有效覆盖样本。等价加速复测 f2b 首目标不同，全窗合格，ROS 与原生监测未见接触，末覆盖 87.75%，未达 T90 或 T95。EXP-04 已收尾，F2 搁置。 |
+| 传统探索阶段的多机器人路径协调 | [EXP-03 固定任务](exploration-exp03/README.md) · [Rooms 初测](exploration-exp03/follow-path.md#rooms-收尾) · [断续停车修复](exploration-exp03/follow-path.md#rooms-断续停车修复) | Rooms 的 r01–r06 未核实穿越。修复后的同种子 r07、r08 各核实一次过门及清空释放，中央 T95 分别为 87.75、79.24 仿真秒。 |
+| 传统探索阶段的碰撞、互阻与死锁专项 | [EXP-02 接触标定和通行结果](exploration-exp02/README.md) | ROS 直连 A0，冻结导航底座 v2。接触标定、固定目标通行和原探索策略复现分开记录。 |
 | 阶段导航 v2 四路通信 | [发布说明](../docs/releases/stage-v2-communication-v1.0.0.md) · [简单规则与固定 PPO 联合报告](navigation-stage-v2-communication/README.md) · [先导验收](navigation-stage-v2-communication/pilot.md) | `Rooms6101-Wide-v1` 先导四轮达中央 T95，另保留一次 A0 自主前启动失败。五组同种子配对中，简单规则 20/20、固定 PPO 20/20 达标。PPO 在 20 对中 16 对较慢。联合报告含三车达标前及完整窗口的逐轮行驶距离。 |
 | 已批准的阶段导航基线 | [定版测试报告](navigation-stage-v2/navigation-freeze-test-report.md) · [导航验收与曲线](navigation-stage-v2/README.md) · [发布说明](../docs/releases/navigation-stage-v2.0.0.md) | `base26-v2` 使用确定性 `room-observed-gain-rate-v1`。`Rooms6101-Wide-v1` 为主图，`Zigzag-Baffle-Wide-v1` 为第二图，侧龛柱廊作补充。原 ROS 直连 A0 验收 12/12 达到中央 T95，发布标签为 `MR3-NAVIGATION-STAGE-v2.0.0`。 |
 | 同一导航底座上比较 PPO 和简单规则 | [v2 的 PPO 配对实跑](navigation-stage-v2/ppo-comparison.md) | 沿用原种子和导航配置，PPO v1.1.0 达标 11/12，确定性规则达标 12/12。PPO 保留为备选研究对照，运行时不切换到 PPO。 |

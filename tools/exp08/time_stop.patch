@@ -1,0 +1,37 @@
+--- a/net01/time_controller.py
++++ b/net01/time_controller.py
+@@ -22,6 +22,7 @@
+ from std_msgs.msg import String
+ from std_srvs.srv import Trigger,SetBool
+ from execution_profile import load_profile,CONTROLLED_PROFILE_IDS
++from tools.exp08.stop_barrier import retire
+ from time_control_state import TimeControlState,QUANTUM_NS
+ 
+ 
+@@ -37,6 +38,7 @@
+                 self.execution_profile['startup_contract'])
+         if self.execution_profile.get('startup_spawn_gate',{}).get('id')=='all-spawn-exit0-factory-cycle-fence-v1':
+             self.state.configure_startup_spawn_gate(session_id,self.execution_profile['id'])
++        self.retired_barrier=None
+         self.hold_waiters=[]
+         self.output=Path(output);self.records=[]
+         self.first_physical_token_wall_ns=None;self.first_physical_before_ns=None
+@@ -85,7 +87,8 @@
+             native_ACK_progress_monotonic_ns=self.state.native_progress_ns,
+             physical_RPC_issued_monotonic_ns=self.state.inflight_since_ns,
+             execution_profile=self.execution_profile['id'],
+-            attempt_entry_barrier=self.state.attempt_barrier,
++            exp08_stop_revision='t98-spin-exit-v1',
++            attempt_entry_barrier=self.state.attempt_barrier or self.retired_barrier,
+             attempt_entry_barrier_wait_monotonic_ns=self.state.attempt_barrier_wait_ns,
+             startup_spawn_gate=self.state.startup_spawn_gate,
+             token_wall_period_ns=self.state.token_wall_period_ns,
+@@ -233,6 +236,8 @@
+         previous_failure=self.state.failure
+         self.state.check_progress(time.monotonic_ns())
+         self.finish_step()
++        if self.state.attempt_barrier_wait_ns is not None:
++            retire(self)
+         if self.progress_wall_timeout_ns is not None:
+             waiting=[]
+             for waiter,pending in self.hold_waiters:

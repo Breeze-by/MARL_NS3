@@ -1,0 +1,28 @@
+name: Publish Waffle navigation v3.0.0
+on:
+  push:
+    tags:
+      - MR3-NAVIGATION-STAGE-v3.0.0
+permissions: {}
+jobs:
+  release:
+    if: github.repository == 'Breeze-by/MARL_NS3'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Read versioned release notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh api -H "Accept: application/vnd.github.raw+json"
+          "repos/Breeze-by/MARL_NS3/contents/docs/releases/navigation-stage-v3.0.0.md?ref=$GITHUB_SHA"
+          > "$RUNNER_TEMP/navigation-stage-v3.md"
+      - name: Publish the verified navigation tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh release create MR3-NAVIGATION-STAGE-v3.0.0
+          --verify-tag --latest --repo Breeze-by/MARL_NS3
+          --title "Waffle 导航底座 v3.0.0 · F1 + A2 + C0"
+          --notes-file "$RUNNER_TEMP/navigation-stage-v3.md"

@@ -1,0 +1,61 @@
+{
+  "id": "navmaps19-offset-rooms",
+  "split": "PREDECLARED_NEW_GEOMETRY_ROS_DIRECT",
+  "category": "offset_door_rooms",
+  "world_relative_phase": "local-runs/navmaps19/maps/offset-rooms/world.sdf",
+  "world_sha256": "6e9333868194748548764b7e736526ebccc87cf6891212a37c39cf3840001c94",
+  "source_provenance": {
+    "generator": "workspace/rl02/maps.py::write_sdf",
+    "layout_source": "local-runs/navmaps19/maps/generate.py",
+    "topology": "Five uneven rooms open to an east-west hall through offset doors. Two northern rooms have a separate inter-room door, and two rooms have partial partitions that hide portions of the interior from the hall.",
+    "layout_id": 2,
+    "exposure": "New deterministic layout fixed from geometry before any simulation or policy output"
+  },
+  "physics_seed": 2026111905,
+  "robots": [
+    {
+      "name": "tb1",
+      "x": -0.825,
+      "y": -0.125,
+      "yaw": 0.0
+    },
+    {
+      "name": "tb2",
+      "x": 0.025,
+      "y": -0.125,
+      "yaw": 0.0
+    },
+    {
+      "name": "tb3",
+      "x": 0.875,
+      "y": -0.125,
+      "yaw": 0.0
+    }
+  ],
+  "wheel_contact_slip": 1e-05,
+  "ode_solver_type": "quick",
+  "rotation_shim": false,
+  "peer_timing": false,
+  "reference_bounds": [
+    -5.800000000000001,
+    -5.6000000000000005,
+    7.25,
+    5.300000000000001
+  ],
+  "reference_area_m2": 96.23000000000002,
+  "reference_boundary_connections": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "spawn_clearance_m": [
+    0.6646446609406726,
+    0.6646446609406726,
+    0.6646446609406726
+  ],
+  "minimum_spawn_pair_m": 0.85,
+  "maximum_autonomy_sim_s": 120,
+  "maximum_decisions": 23,
+  "qualification": "Static collision, spawn and closed reachable reference checks"
+}

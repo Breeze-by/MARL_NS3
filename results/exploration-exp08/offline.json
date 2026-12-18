@@ -1,0 +1,173 @@
+{
+  "scope": "EXP-08 preparation, no simulation, node, fresh seed or timing outcome",
+  "existing_tests_utc": "2026-12-18T04:08:47Z",
+  "existing_tests": [
+    [
+      "python3 -B -m unittest tools.exp03.test_planning tools.exp03.test_cbs tools.exp03.test_analyze",
+      32
+    ],
+    [
+      "python3 -B -m unittest tools.tb_passage.test_workorder",
+      4
+    ],
+    [
+      "python3 -B -m unittest tools.tb_t98.test_audit",
+      6
+    ],
+    [
+      "bash net01/ros-python.sh -m unittest tools.tb_t98.test_thresholds tools.tb_t98.test_runtime",
+      10
+    ]
+  ],
+  "existing_passed": 52,
+  "existing_failures": 0,
+  "compatibility_utc": "2026-12-18T04:12:05Z",
+  "command": "bash net01/ros-python.sh -m tools.exp08.experiment_replay",
+  "inputs": "local-runs/tbfinal16/<case> planner CDRs, seed and peer receipts, central and own grids, goal history, selected original navigation-grid source stamps",
+  "meaning": "Exact F1 candidate and observed state reconstruction; A1 or A2 and C0 selection, conditional masks, original 701 vector and all active-route vetoes matched at each slot. These are historical decisions only.",
+  "replay": [
+    {
+      "case": "r1f1a1",
+      "session": 2026129029,
+      "arm": "F1A1C0",
+      "decisions": 23,
+      "selected": 12,
+      "keep": 27,
+      "wait": 30,
+      "candidates": 152,
+      "shared": 21,
+      "route_checks": 15,
+      "route_vetoes": 1,
+      "raw_conflict_pairs": 1
+    },
+    {
+      "case": "d3f1a1",
+      "session": 2026129079,
+      "arm": "F1A1C0",
+      "decisions": 23,
+      "selected": 10,
+      "keep": 30,
+      "wait": 29,
+      "candidates": 190,
+      "shared": 20,
+      "route_checks": 15,
+      "route_vetoes": 5,
+      "raw_conflict_pairs": 0
+    },
+    {
+      "case": "d3f1a2",
+      "session": 2026129080,
+      "arm": "F1A2C0",
+      "decisions": 23,
+      "selected": 17,
+      "keep": 50,
+      "wait": 2,
+      "candidates": 341,
+      "shared": 20,
+      "route_checks": 71,
+      "route_vetoes": 6,
+      "raw_conflict_pairs": 0
+    },
+    {
+      "case": "h1f1a2",
+      "session": 2026129017,
+      "arm": "F1A2C0",
+      "decisions": 23,
+      "selected": 11,
+      "keep": 28,
+      "wait": 30,
+      "candidates": 180,
+      "shared": 20,
+      "route_checks": 30,
+      "route_vetoes": 0,
+      "raw_conflict_pairs": 0
+    }
+  ],
+  "route_capture": {
+    "command": "bash net01/ros-python.sh -m tools.exp08.experiment_replay --routes",
+    "utc": "2026-12-18T04:13:27Z",
+    "observations_checked": 92,
+    "purpose": "Original local predecessors and in-flight paths extracted using the EXP-03 capture interface; observed states and active-route checks unchanged."
+  },
+  "host": {
+    "utc": "2026-12-18T04:07:29Z",
+    "automatic": false,
+    "protected": false,
+    "cpu_pct": 7.2,
+    "free_memory_GiB": 108.7,
+    "logical_cpus": 80,
+    "total_memory_GiB": 125.5,
+    "disk_free_GiB": 655.5,
+    "shm_free_GiB": 63,
+    "cpuset": "0-79",
+    "resource_limits_changed": false,
+    "scope": "Local engineering results on a previously compromised host. Trust has not been restored."
+  },
+  "new_stage_checks": [
+    {
+      "utc": "2026-12-18T04:32:42Z",
+      "command": "python3 -B -m unittest -v tools.exp08.test_plan tools.exp08.test_passage_audit tools.exp08.test_analysis",
+      "passed": 14,
+      "failures": 0,
+      "duration_s": 0.557,
+      "scope": "Seven plan/queue checks, five post-exit verification checks and two paired-contrast tests. Temporary fixture used historical prebuilt contact observer instead of compiling; all 12 primary orders and one same-condition +100 successor remained unreleased. No pilot data were produced."
+    },
+    {
+      "utc": "2026-12-18T04:32:51Z",
+      "scope": "ROS isolated import of tools.exp08.audit, batch, passage_audit, plan, analysis, report and HQ without nodes. The import resolved 26 additional bound sources and twelve preregistered formal blocks.",
+      "exit_code": 0
+    },
+    {
+      "utc": "2026-12-18T04:54:43Z",
+      "command": "python3 -B -m unittest tools.exp08.test_plan tools.exp08.test_passage_audit tools.exp08.test_analysis",
+      "scope": "Added current parking and rejection records to solver checks. Latest protocol retest; counts do not add to those at 04:32.",
+      "duration_s": 0.597,
+      "passed": 14,
+      "failures": 0,
+      "synthetic_interface": {
+        "fixture": "tools.exp08.test_coordinator.Pipeline.test_two_actual_commands_ordered",
+        "modules": [
+          "tools.exp08.passage_audit.verify_solution",
+          "tools.exp03.analyze.release_samples",
+          "tools.exp08.passage_audit.waits"
+        ],
+        "order": [
+          "tb1",
+          "tb2"
+        ],
+        "matching_fresh_samples": [
+          3,
+          3
+        ],
+        "delay_s": 6.3,
+        "note": "Only synthetic event schema and sequence, no physical entrance credited."
+      }
+    },
+    {
+      "utc": "2026-12-18T05:53:00Z",
+      "command": "python3 -B -m unittest -v tools.exp08.test_plan tools.exp08.test_passage_audit tools.exp08.test_analysis",
+      "passed": 16,
+      "failures": 0,
+      "duration_s": 0.626,
+      "scope": "Retest including prior 14 items, plus commitment identity and reporting unrun slots. Temporary plans only. No live dispatch."
+    },
+    {
+      "utc": "2026-12-18T05:55:43Z",
+      "command": "python3 -B -m unittest -v tools.exp08.test_plan.ScheduleTests.test_original_s02_review_blocks_all_real_exploration",
+      "passed": 1,
+      "failures": 0,
+      "duration_s": 0.105,
+      "scope": "All three exploration phases halted by the eight original experiment gates before host launch. Function intercepted in the test. Diagnostic reviews alone do not provide qualification.",
+      "stage": [
+        "pilot",
+        "pressure",
+        "formal"
+      ],
+      "blocked": [
+        "n1b",
+        "n1a",
+        "n1n"
+      ]
+    }
+  ]
+}

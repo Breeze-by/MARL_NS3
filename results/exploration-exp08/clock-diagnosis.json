@@ -1,0 +1,528 @@
+{
+  "scope": "EXP-08 timestamp diagnosis and same-seed validation on completed pilots. Neither a formal arm comparison nor an authorization.",
+  "when_utc": "2026-12-18 09:06:33 UTC",
+  "task": "local-runs/tb8pil18",
+  "sources": {
+    "relay": "<case>/exp08-relay.jsonl",
+    "decisions": "<case>/controller/startup_gate.json",
+    "closure": "post-exit/<case>/proof.json",
+    "producer": "workspace/src/multi_robot_exploration/multi_robot_exploration/control.py:64–65, tools/exp08/coordinator.py:809–840",
+    "consumer": "tools/exp03/exploration_relay.py:79–80,712–732,848–856,894–898,944–969,1023–1047",
+    "permission": "tools/exp08/relay.py:DriveState.received_permit"
+  },
+  "evidence": {
+    "sim_clock": "Integer ROS nanoseconds. The original HQ computes g = ns * 1e-9. The relay computes g = ns / 1_000_000_000. On some ticks the first is one representable double larger than the second, violating issued_g <= now_g for the very same instant.",
+    "nominal_ticks": "range(25_000_000_000, 140_000_000_000, 10_000_000)",
+    "nominal_tick_count": 11500,
+    "same_tick_rejected_by_float": 4733,
+    "other_nominal_ticks": 6767,
+    "example": {
+      "ns": 34980000000,
+      "issued_g_original": 34.980000000000004,
+      "relay_now_g": 34.98,
+      "corresponding_delta_ns": 0,
+      "strict_interval_old": false,
+      "strict_interval_aligned": true
+    },
+    "effect": "The old newest-permit assignment replaces the previous permission, then immediately rechecks the moving car. A false denial enforces a zero command and may require fresh evidence from the real driver before movement can resume.",
+    "limitations": "Only the arithmetic predicate is reproduced exactly. Individual original heartbeat payloads were not persisted. Real message order or loss and delayed HQ callbacks can also deny permission. Association is not unique attribution, and these counts differ from measured actuator stops. No comparison of algorithm performance is implied."
+  },
+  "measurement": {
+    "scope": "For each vehicle order all motion rows by journal order. Include starts G25 inclusive through smoke_bound exclusive. Integrate each state to the next motion row or stop, without filtering by action status. This measures relay state dwell, not drive-sample zero time.",
+    "counts": {
+      "all.n": "Starts of permit_unavailable",
+      "all.stop": "Such starts immediately preceded by allowed=true",
+      "all.then_driver_zero": "Such starts immediately followed by driver_zero_unverified",
+      "all.s": "Total vehicle-sim-seconds in this relay state",
+      "risk.*": "Subset where round(g*10^9)*1e-9 > g using the relay clock g",
+      "tie.*": "Other starts",
+      "*_in_call.*": "Event starts within a decision_attempt monotonic_ns to callback_return_monotonic_ns interval, inclusive. Dwell is assigned by start, not intersected with the interval.",
+      "*_outside_call.*": "Starts outside those callback intervals",
+      "zero_count": "All driver_zero_unverified starts",
+      "zero_prec_permit_count": "Such starts immediately preceded by permit_unavailable",
+      "moving_ticks": "For each allowed=true interval (g0,g1], count 10ms ticks in range(g0_ns+10_000_000,g1_ns+1,10_000_000), by robot",
+      "moving_risk": "Subset where t_ns*1e-9 > t_ns/10^9",
+      "shared_g": "Number of distinct G timestamps with exactly 1,2,3 robots beginning permit_unavailable",
+      "examples": "[robot, relay_g, previous_reason, next_reason, dwell_s, risk, inside_call]"
+    }
+  },
+  "observations": [
+    {
+      "case": "d1f1a1c1",
+      "end_g": 140,
+      "slots": 23,
+      "stats": {
+        "zero_count": 2052,
+        "zero_prec_permit_count": 1644,
+        "moving_ticks": 18767,
+        "moving_risk": 8508,
+        "all.n": 2750,
+        "all.s": 62.96,
+        "all.stop": 2508,
+        "risk.n": 2706,
+        "risk.s": 48.3,
+        "risk.stop": 2478,
+        "risk_outside_call.n": 2667,
+        "risk_outside_call.s": 34.07,
+        "risk_outside_call.stop": 2447,
+        "all.then_driver_zero": 1644,
+        "risk.then_driver_zero": 1620,
+        "risk_outside_call.then_driver_zero": 1593,
+        "tie.n": 44,
+        "tie.s": 14.66,
+        "tie.stop": 30,
+        "tie.then_driver_zero": 24,
+        "tie_in_call.n": 35,
+        "tie_in_call.s": 13.86,
+        "tie_in_call.stop": 21,
+        "tie_in_call.then_driver_zero": 21,
+        "risk_in_call.n": 39,
+        "risk_in_call.s": 14.23,
+        "tie_outside_call.n": 9,
+        "tie_outside_call.s": 0.8,
+        "tie_outside_call.stop": 9,
+        "risk_in_call.stop": 31,
+        "risk_in_call.then_driver_zero": 27,
+        "tie_outside_call.then_driver_zero": 3
+      },
+      "shared_g": {
+        "1": 335,
+        "2": 450,
+        "3": 505
+      },
+      "examples": [
+        [
+          "tb3",
+          25.63,
+          "forward_smoother",
+          "forward_smoother",
+          0.01,
+          true,
+          false
+        ],
+        [
+          "tb3",
+          25.68,
+          "forward_smoother",
+          "driver_zero_unverified",
+          0.01,
+          true,
+          false
+        ],
+        [
+          "tb3",
+          25.83,
+          "forward_smoother",
+          "forward_smoother",
+          0.01,
+          true,
+          false
+        ],
+        [
+          "tb3",
+          26.13,
+          "forward_smoother",
+          "driver_zero_unverified",
+          0.01,
+          true,
+          false
+        ],
+        [
+          "tb3",
+          26.18,
+          "forward_smoother",
+          "driver_zero_unverified",
+          0.01,
+          true,
+          false
+        ],
+        [
+          "tb3",
+          26.38,
+          "forward_smoother",
+          "driver_zero_unverified",
+          0.01,
+          true,
+          false
+        ],
+        [
+          "tb3",
+          26.58,
+          "forward_smoother",
+          "forward_smoother",
+          0.01,
+          true,
+          false
+        ],
+        [
+          "tb2",
+          34.98,
+          "forward_smoother",
+          "driver_zero_unverified",
+          0.01,
+          true,
+          false
+        ],
+        [
+          "tb1",
+          34.98,
+          "forward_smoother",
+          "forward_smoother",
+          0.01,
+          true,
+          false
+        ]
+      ],
+      "rates": {
+        "risk_fraction_among_permit_unavailable": 0.984,
+        "risk_fraction_among_permit_unavailable_outside_HQ": 0.9966367713004485,
+        "risk_fraction_among_previous_forward_ticks": 0.45334896360633026,
+        "permit_preceded_driver_zero_fraction": 0.8011695906432749
+      }
+    },
+    {
+      "case": "d1f1a2c2",
+      "end_g": 140,
+      "slots": 23,
+      "stats": {
+        "zero_count": 1963,
+        "zero_prec_permit_count": 1574,
+        "moving_ticks": 16051,
+        "moving_risk": 7220,
+        "all.n": 2857,
+        "all.s": 72.3,
+        "all.stop": 2521,
+        "risk.n": 2799,
+        "risk.s": 61.36,
+        "risk.stop": 2501,
+        "risk_outside_call.n": 2739,
+        "risk_outside_call.s": 39.87,
+        "risk_outside_call.stop": 2465,
+        "all.then_driver_zero": 1574,
+        "risk.then_driver_zero": 1558,
+        "risk_outside_call.then_driver_zero": 1526,
+        "risk_in_call.n": 60,
+        "risk_in_call.s": 21.49,
+        "risk_in_call.stop": 36,
+        "risk_in_call.then_driver_zero": 32,
+        "tie.n": 58,
+        "tie.s": 10.94,
+        "tie.stop": 20,
+        "tie_outside_call.n": 9,
+        "tie_outside_call.s": 0.81,
+        "tie_outside_call.stop": 8,
+        "tie.then_driver_zero": 16,
+        "tie_in_call.n": 49,
+        "tie_in_call.s": 10.13,
+        "tie_in_call.stop": 12,
+        "tie_in_call.then_driver_zero": 13,
+        "tie_outside_call.then_driver_zero": 3
+      },
+      "shared_g": {
+        "1": 404,
+        "2": 517,
+        "3": 473
+      },
+      "examples": [
+        [
+          "tb3",
+          25.49,
+          "forward_smoother",
+          "forward_smoother",
+          0.02,
+          true,
+          false
+        ],
+        [
+          "tb3",
+          25.54,
+          "forward_smoother",
+          "driver_zero_unverified",
+          0.02,
+          true,
+          false
+        ],
+        [
+          "tb3",
+          25.79,
+          "forward_smoother",
+          "forward_smoother",
+          0.02,
+          true,
+          false
+        ],
+        [
+          "tb3",
+          25.99,
+          "forward_smoother",
+          "forward_smoother",
+          0.02,
+          true,
+          false
+        ],
+        [
+          "tb3",
+          26.04,
+          "forward_smoother",
+          "forward_smoother",
+          0.02,
+          true,
+          false
+        ],
+        [
+          "tb3",
+          26.24,
+          "forward_smoother",
+          "forward_smoother",
+          0.02,
+          true,
+          false
+        ],
+        [
+          "tb3",
+          26.29,
+          "forward_smoother",
+          "driver_zero_unverified",
+          0.02,
+          true,
+          false
+        ]
+      ],
+      "rates": {
+        "risk_fraction_among_permit_unavailable": 0.9796989849492475,
+        "risk_fraction_among_permit_unavailable_outside_HQ": 0.9967248908296943,
+        "risk_fraction_among_previous_forward_ticks": 0.4498162108279858,
+        "permit_preceded_driver_zero_fraction": 0.8018339276617422
+      }
+    }
+  ],
+  "change": {
+    "id": "exact-ros-ns-v2",
+    "scope": "permit_issue_request_expiry",
+    "patch": "tools/exp08/coordinator_clock.patch",
+    "effect": "Canonicalize only the three outgoing wire times by round(g*10^9)/10^9. Compute expiry from the issued integer plus exactly 250_000_000 ns. Preserve the original clocks, real actions, native records, solver, TF, motion, pose, wall age and receiver checks. No tolerance band added.",
+    "tests": "bash net01/ros-python.sh -m unittest -v tools.exp08.test_clock",
+    "passed": 4,
+    "checks": "Real unchanged relay interval for all 11,500 ticks with observation offsets -1, 0, +1, +249999999, +250000000 nanoseconds. Wall-clock future and 350ms boundary, active UUID revocation, G140, sealed identity mismatch, matching install evidence and production JSON roundtrip at G34.98.",
+    "test_notes": "The initial in-memory test loader omitted the transient dataclass module registration. Only the test harness was corrected before running the four cases."
+  },
+  "after": {
+    "task": "local-runs/tb8pns18",
+    "checked_utc": "2026-12-18 09:32:48 UTC",
+    "revision": "exact-ros-ns-v2",
+    "observations": [
+      {
+        "case": "d1f1a1c1",
+        "end_g": 140,
+        "slots": 23,
+        "stats": {
+          "zero_count": 349,
+          "zero_prec_permit_count": 25,
+          "moving_ticks": 13936,
+          "moving_risk": 5854,
+          "all.n": 44,
+          "all.s": 16.45,
+          "all.stop": 41,
+          "all.then_driver_zero": 25,
+          "tie.n": 17,
+          "tie.s": 5.56,
+          "tie.stop": 17,
+          "tie.then_driver_zero": 10,
+          "tie_in_call.n": 10,
+          "tie_in_call.s": 5.45,
+          "tie_in_call.stop": 10,
+          "tie_in_call.then_driver_zero": 7,
+          "tie_outside_call.n": 7,
+          "tie_outside_call.s": 0.11,
+          "tie_outside_call.stop": 7,
+          "tie_outside_call.then_driver_zero": 3,
+          "risk.n": 27,
+          "risk.s": 10.89,
+          "risk_outside_call.n": 7,
+          "risk_outside_call.s": 0.34,
+          "risk.stop": 24,
+          "risk.then_driver_zero": 15,
+          "risk_in_call.n": 20,
+          "risk_in_call.s": 10.55,
+          "risk_in_call.stop": 18,
+          "risk_in_call.then_driver_zero": 13,
+          "risk_outside_call.stop": 6,
+          "risk_outside_call.then_driver_zero": 2
+        },
+        "shared_g": {
+          "1": 25,
+          "2": 5,
+          "3": 3
+        },
+        "examples": [
+          [
+            "tb3",
+            30.07,
+            "forward_smoother",
+            "driver_zero_unverified",
+            0.6,
+            false,
+            true
+          ],
+          [
+            "tb3",
+            34.25,
+            "forward_smoother",
+            "driver_zero_unverified",
+            0.01,
+            false,
+            false
+          ],
+          [
+            "tb3",
+            86.32,
+            "fence_denied",
+            "forward_smoother",
+            0.09,
+            true,
+            false
+          ],
+          [
+            "tb3",
+            90.07,
+            "forward_smoother",
+            "driver_zero_unverified",
+            0.45,
+            true,
+            true
+          ],
+          [
+            "tb3",
+            95.07,
+            "forward_smoother",
+            "unverified_action",
+            0.3,
+            true,
+            true
+          ],
+          [
+            "tb3",
+            100.07,
+            "forward_smoother",
+            "driver_zero_unverified",
+            0.4,
+            true,
+            true
+          ],
+          [
+            "tb3",
+            110.08,
+            "forward_smoother",
+            "driver_zero_unverified",
+            0.99,
+            true,
+            true
+          ]
+        ],
+        "rates": {
+          "risk_fraction_among_permit_unavailable": 0.6136363636363636,
+          "risk_fraction_among_permit_unavailable_outside_HQ": 0.5,
+          "risk_fraction_among_previous_forward_ticks": 0.42006314580941445,
+          "permit_preceded_driver_zero_fraction": 0.07163323782234957
+        }
+      }
+    ],
+    "interpretation": "For d1f1a1c1 the previous elevated denial concentration at mathematically equal but differently represented ticks largely disappears. The remainder is disproportionately associated with HQ callbacks, whose interaction with the original wall freshness check is unchanged. The observed reduction does not by itself establish improved route sharing or coverage.",
+    "action_windows": {
+      "method": "For each accepted UUID, clip each pair of successive per-robot motion rows to [response_g, minimum(terminal_g or cutoff, cutoff)]. Non-forwarding includes every reason except forward_smoother and forward_behavior. Durations omit portions without a succeeding sample. The monotonic wall comparison intersects positive-overlap permit_unavailable state intervals with actual fixed-start decision callback intervals; these outcomes are independent of physical velocity measurement.",
+      "measurements": [
+        {
+          "task": "tb8pil18",
+          "case": "d1f1a1c1",
+          "accepted": 15,
+          "action_s": 304.90000000000003,
+          "represented_s": 304.84000000000003,
+          "reason_s": {
+            "driver_zero_unverified": 39.969999999997896,
+            "forward_smoother": 147.94999999999126,
+            "permit_unavailable": 62.950000000014,
+            "unverified_action": 7.079999999999686,
+            "input_zero": 5.799999999999933,
+            "forward_behavior": 39.7199999999974,
+            "odom_window": 0.04999999999996163,
+            "fence_denied": 1.3199999999998937
+          },
+          "forward_to_denial_positive_intervals": 2937,
+          "permit_unavailable_wall_s": 242.12860193685628,
+          "hq_overlap_wall_s": 107.6770443393616,
+          "no_forward_s": 117.17000000001137,
+          "no_forward_fraction": 0.38428993112499626,
+          "hq_overlap_wall_fraction": 0.4447101394796896
+        },
+        {
+          "task": "tb8pns18",
+          "case": "d1f1a1c1",
+          "accepted": 11,
+          "action_s": 176.53,
+          "represented_s": 176.47000000000003,
+          "reason_s": {
+            "driver_zero_unverified": 7.300000000000196,
+            "forward_smoother": 127.68,
+            "unverified_action": 6.569999999999812,
+            "fence_denied": 3.6000000000000156,
+            "permit_unavailable": 16.45000000000002,
+            "input_zero": 1.6999999999999673,
+            "navigation_lease_revoked": 0.029999999999986926,
+            "forward_behavior": 11.68,
+            "tf_window": 1.4600000000000222
+          },
+          "forward_to_denial_positive_intervals": 598,
+          "permit_unavailable_wall_s": 65.54701743030455,
+          "hq_overlap_wall_s": 60.86780898633879,
+          "no_forward_s": 37.11000000000002,
+          "no_forward_fraction": 0.2102192261938482,
+          "hq_overlap_wall_fraction": 0.9286129464404522
+        }
+      ]
+    },
+    "passage": {
+      "case": "d1f1a1c1",
+      "grant_g": 35,
+      "robot": "tb1",
+      "waiting_robot": "tb3",
+      "parking_minimum_m": 3.1091219630592972,
+      "resource": "2026135102:3:tb1-tb3",
+      "bounds": [
+        -0.25,
+        -4.232533295245339,
+        0.425,
+        -2.33
+      ],
+      "intended_sides": [
+        "ymin",
+        "xmin"
+      ],
+      "occupied_from_g": 41.2,
+      "occupied_to_g": 56.2,
+      "confirmed_clear_g": 56.4,
+      "actual_direction_verified": false,
+      "first_canceled_g": 61.95,
+      "queue_withdrawn_g": 70,
+      "continuation_request_g": 85,
+      "second_canceled_g": 105.78,
+      "relay_reasons_s_during_lease": {
+        "input_zero": 60.11,
+        "forward_smoother": 21.29,
+        "forward_behavior": 11.68,
+        "permit_unavailable": 4.92,
+        "unverified_action": 3.94,
+        "driver_zero_unverified": 2.39,
+        "tf_window": 0.57,
+        "fence_denied": 0.07,
+        "navigation_lease_revoked": 0.03
+      },
+      "last_common_center_xy_approx_m": [
+        -0.316,
+        -4.289
+      ],
+      "west_release_requires_x_lt_m": -0.56,
+      "clearance_radius_m": 0.31,
+      "interpretation": "The measured body grazed the southwest corner. Departure of the true collision box did not establish a west departure or satisfy the online disk criterion. The holder retained its lease at cutoff. No rejection for a replacement into the waiting position was seen. The follower was withdrawn before the single continuation was launched. No strict handoff."
+    }
+  }
+}

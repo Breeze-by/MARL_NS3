@@ -1,0 +1,55 @@
+{
+  "scope": "tb8pil18 initial exploratory diagnosis before any experimental changes. Do not count as a comparison of reservation throughput.",
+  "source": "local-runs/tb8pil18/<identity>/drive_diagnostics.csv",
+  "window_g": [
+    25,
+    140
+  ],
+  "method": "For each robot, use consecutive original driver_sim timestamps inside the closed window with 0 < dt <= .05 seconds. Attribute each interval to its first observation. Zero requires target_x == target_rot == 0. Count direct nonzero-to-zero transitions on those same intervals. Sum observed durations across three robots. No interpolation beyond gaps or imputation.",
+  "d1f1a1c0": {
+    "observed_robot_s": 344.862,
+    "zero_robot_s": 61.982,
+    "motion_to_zero": 41
+  },
+  "d1f1a1c1": {
+    "observed_robot_s": 344.862,
+    "zero_robot_s": 179.35,
+    "motion_to_zero": 2076
+  },
+  "d1f1a1c1_relay": {
+    "source": "local-runs/tb8pil18/d1f1a1c1/exp08-relay.jsonl",
+    "method": "Sum intervals between consecutive motion rows per robot in the same G25 to G140 window by preceding reason. Counts include every row in the window. This is an event-based estimate of relay state duration, not a direct measurement of drive or occupancy.",
+    "permit_unavailable": {
+      "rows": 2750,
+      "robot_s": 62.51
+    },
+    "driver_zero_unverified": {
+      "rows": 2052,
+      "robot_s": 40.0
+    }
+  },
+  "d1f1a2c2": {
+    "observed_robot_s": 344.862,
+    "zero_robot_s": 205.734,
+    "motion_to_zero": 1999
+  },
+  "tb8pns18_v2": {
+    "source": "local-runs/tb8pns18/<identity>/drive_diagnostics.csv",
+    "method": "Same G25-G140 measurement on v2 only. Both initial windows were completed before diagnosis.",
+    "d1f1a1c0": {
+      "observed_robot_s": 344.862,
+      "zero_robot_s": 42.874,
+      "motion_to_zero": 41
+    },
+    "d1f1a1c1": {
+      "observed_robot_s": 344.862,
+      "zero_robot_s": 208.59,
+      "motion_to_zero": 549
+    },
+    "d1f1a2c2": {
+      "observed_robot_s": 344.862,
+      "zero_robot_s": 131.376,
+      "motion_to_zero": 846
+    }
+  }
+}

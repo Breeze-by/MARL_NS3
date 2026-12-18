@@ -1,0 +1,182 @@
+{
+  "metric": "first observed quality-valid coverage >= 0.95",
+  "case": "/mnt/local-runs/e02/s04r07",
+  "start_sim": 20.0,
+  "observed_end_sim": 140.0,
+  "maximum_budget_sim_s": 120.0,
+  "observed_window_sim_s": 120.0,
+  "end_reason": "simulation_budget",
+  "original_run_error": null,
+  "original_run_integrity": true,
+  "reference_free_cells": 40076,
+  "reference_free_area_m2": 100.19000000000003,
+  "boundary_connected_cells": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "input_counts": {
+    "bag_maps": {
+      "/merge_map": 334,
+      "/tb1/map": 112,
+      "/tb2/map": 112,
+      "/tb3/map": 112
+    },
+    "central_captures": 334
+  },
+  "views": {
+    "local_union": {
+      "status": "reached",
+      "T95_sim_s": 110.33000000000001,
+      "threshold_observation": {
+        "observation_sim": 130.33,
+        "elapsed_sim_s": 110.33000000000001,
+        "coverage": 0.9540622816648369,
+        "map_quality_valid": true,
+        "map_quality_warnings": [],
+        "sources": [
+          {
+            "topic": "/tb1/map",
+            "header_stamp_sim": 130.21,
+            "observation_sim": 130.33,
+            "timing": "R bag receipt; not source generation"
+          },
+          {
+            "topic": "/tb2/map",
+            "header_stamp_sim": 130.01,
+            "observation_sim": 130.2,
+            "timing": "R bag receipt; not source generation"
+          },
+          {
+            "topic": "/tb3/map",
+            "header_stamp_sim": 130.01,
+            "observation_sim": 130.17,
+            "timing": "R bag receipt; not source generation"
+          }
+        ]
+      },
+      "task_coverage_complete": true,
+      "initial_sample_available": true,
+      "samples_including_baseline": 289,
+      "missing_sources": [],
+      "last_observation": {
+        "observation_sim": 139.08,
+        "elapsed_sim_s": 119.08000000000001,
+        "coverage": 0.9733755863858669,
+        "map_quality_valid": true,
+        "map_quality_warnings": [],
+        "sources": [
+          {
+            "topic": "/tb1/map",
+            "header_stamp_sim": 139.01,
+            "observation_sim": 139.08,
+            "timing": "R bag receipt; not source generation"
+          },
+          {
+            "topic": "/tb2/map",
+            "header_stamp_sim": 138.81,
+            "observation_sim": 138.95,
+            "timing": "R bag receipt; not source generation"
+          },
+          {
+            "topic": "/tb3/map",
+            "header_stamp_sim": 138.81,
+            "observation_sim": 138.92,
+            "timing": "R bag receipt; not source generation"
+          }
+        ]
+      },
+      "natural_completion_verified": false
+    },
+    "central_merged": {
+      "status": "reached",
+      "T95_sim_s": 110.34,
+      "threshold_observation": {
+        "observation_sim": 130.34,
+        "elapsed_sim_s": 110.34,
+        "coverage": 0.9528396047509732,
+        "map_quality_valid": true,
+        "map_quality_warnings": [],
+        "sources": [
+          {
+            "topic": "/merge_map",
+            "header_stamp_sim": 130.01,
+            "observation_sim": 130.34,
+            "cdr_file": "000312.cdr",
+            "timing": "Central application callback side=R, domain=92; not merge generation or policy consumption"
+          }
+        ]
+      },
+      "task_coverage_complete": true,
+      "initial_sample_available": true,
+      "samples_including_baseline": 289,
+      "missing_sources": [],
+      "last_observation": {
+        "observation_sim": 139.09,
+        "elapsed_sim_s": 119.09,
+        "coverage": 0.9722527198323186,
+        "map_quality_valid": true,
+        "map_quality_warnings": [],
+        "sources": [
+          {
+            "topic": "/merge_map",
+            "header_stamp_sim": 138.81,
+            "observation_sim": 139.09,
+            "cdr_file": "000333.cdr",
+            "timing": "Central application callback side=R, domain=92; not merge generation or policy consumption"
+          }
+        ]
+      },
+      "natural_completion_verified": false
+    },
+    "robot_received": {
+      "status": "reached",
+      "T95_sim_s": 110.34,
+      "threshold_observation": {
+        "observation_sim": 130.34,
+        "elapsed_sim_s": 110.34,
+        "coverage": 0.9528396047509732,
+        "map_quality_valid": true,
+        "map_quality_warnings": [],
+        "sources": [
+          {
+            "topic": "/merge_map",
+            "header_stamp_sim": 130.01,
+            "observation_sim": 130.34,
+            "timing": "R bag receipt; not source generation"
+          }
+        ]
+      },
+      "task_coverage_complete": true,
+      "initial_sample_available": true,
+      "samples_including_baseline": 289,
+      "missing_sources": [],
+      "last_observation": {
+        "observation_sim": 139.09,
+        "elapsed_sim_s": 119.09,
+        "coverage": 0.9722527198323186,
+        "map_quality_valid": true,
+        "map_quality_warnings": [],
+        "sources": [
+          {
+            "topic": "/merge_map",
+            "header_stamp_sim": 138.81,
+            "observation_sim": 139.09,
+            "timing": "R bag receipt; not source generation"
+          }
+        ]
+      },
+      "natural_completion_verified": false
+    }
+  },
+  "semantics": [
+    "Observation times are separate from map header stamps; no backdating.",
+    "Local union uses each robot latest recorded map, not an ever-seen accumulation.",
+    "Quality gates and declared common alignment reuse workspace/gz01/metrics.py.",
+    "T95 is sampled threshold attainment, not exact continuous crossing or natural termination.",
+    "Reached T95 does not erase later run failures; missing and unreached remain explicit.",
+    "Central callback is at the declared application domain; direct A0 has no modeled downlink. It is not merge producer or policy consumer.",
+    "No interpolation, tail extension, source-time inference or policy input changes."
+  ]
+}

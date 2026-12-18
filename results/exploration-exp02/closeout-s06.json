@@ -1,0 +1,622 @@
+{
+  "schema": "exp02-s06-closeout-v1",
+  "cases": {
+    "c6ar": {
+      "summary": "local-runs/e02lab/analysis-c6ar/summary.json",
+      "closure": {
+        "slot": "c6ar",
+        "state": "QUALIFIED_WINDOW",
+        "utc": "2026-12-10T17:56:51.631155+00:00",
+        "proof": "local-runs/e02lab/post-exit/c6ar/proof.json",
+        "host_returncode": 0
+      },
+      "qualification": {
+        "autonomy_started": true,
+        "original_post_exit_qualified": true,
+        "full_window_clock": true,
+        "observer_closed": true,
+        "paired_model_coverage": true,
+        "monitored_contact_coverage": true,
+        "all_link_contact_coverage": false,
+        "eligible_for_monitored_stream_comparison": true,
+        "native_contact_coverage": true,
+        "eligible_for_native_stream_comparison": true
+      },
+      "outcomes": {
+        "allocator_rejected": 3
+      },
+      "induced_wait": {
+        "schema": "exp02-s06-induced-wait-v1",
+        "arm": "cycle",
+        "control_scope": "Three staggered physical holds in both arms. Single is a graph-detector control only.",
+        "registered_limits": {
+          "min_cycle_sim_s": 5.0,
+          "max_motion_m": 0.05,
+          "pose_gap_sim_s": 0.3,
+          "driver_gap_sim_s": 0.3,
+          "occupancy_margin_m": 0.02,
+          "min_body_gap_m": 0.05
+        },
+        "hold_stream_present": true,
+        "driver_stream_present": true,
+        "closed_relay_witness": true,
+        "relay_faults": [],
+        "all_declared_edges_verified": false,
+        "all_injected_holds_verified": false,
+        "administrative_hold_break_g": null,
+        "per_hold": {
+          "s06-tb1-hold": {
+            "waiter": "tb1",
+            "holder": "tb2",
+            "resource": "east",
+            "goal_id": "s06-tb1-request",
+            "uuid": null,
+            "nav_outcome": "allocator_rejected",
+            "declared_blocking_edge": true,
+            "response_accepted_g": null,
+            "hold_started_g": null,
+            "hold_ended_g": null,
+            "hold_end_kind": null,
+            "first_observed_body_exit_g": null,
+            "edge_verified": false,
+            "issues": [
+              "no_original_accepted_request",
+              "no_bounded_uuid_hold"
+            ]
+          },
+          "s06-tb2-hold": {
+            "waiter": "tb2",
+            "holder": "tb3",
+            "resource": "south",
+            "goal_id": "s06-tb2-request",
+            "uuid": null,
+            "nav_outcome": "allocator_rejected",
+            "declared_blocking_edge": true,
+            "response_accepted_g": null,
+            "hold_started_g": null,
+            "hold_ended_g": null,
+            "hold_end_kind": null,
+            "first_observed_body_exit_g": null,
+            "edge_verified": false,
+            "issues": [
+              "no_original_accepted_request",
+              "no_bounded_uuid_hold"
+            ]
+          },
+          "s06-tb3-hold": {
+            "waiter": "tb3",
+            "holder": "tb1",
+            "resource": "west",
+            "goal_id": "s06-tb3-request",
+            "uuid": null,
+            "nav_outcome": "allocator_rejected",
+            "declared_blocking_edge": true,
+            "response_accepted_g": null,
+            "hold_started_g": null,
+            "hold_ended_g": null,
+            "hold_end_kind": null,
+            "first_observed_body_exit_g": null,
+            "edge_verified": false,
+            "issues": [
+              "no_original_accepted_request",
+              "no_bounded_uuid_hold"
+            ]
+          }
+        },
+        "observed_test_induced_cycle_count": null,
+        "intervals": [],
+        "edges": [],
+        "scope": "Registered test-injected resource dependencies with real held Nav2 UUIDs. Separate from native C0 waits. An administrative hold lift and a measured physical exit are different events.",
+        "eligible_instrument_result": false
+      }
+    },
+    "c6b": {
+      "summary": "local-runs/e02lab/analysis-c6b/summary.json",
+      "closure": {
+        "slot": "c6b",
+        "state": "UNQUALIFIED_PRESERVED",
+        "utc": "2026-12-10T18:10:34.457648+00:00",
+        "error": "RuntimeError('Actual owner/safe-stop/closure/copy evidence failed; do not analyze or release RAM')"
+      },
+      "qualification": {
+        "autonomy_started": true,
+        "original_post_exit_qualified": false,
+        "full_window_clock": true,
+        "observer_closed": true,
+        "paired_model_coverage": true,
+        "monitored_contact_coverage": true,
+        "all_link_contact_coverage": false,
+        "eligible_for_monitored_stream_comparison": false,
+        "native_contact_coverage": true,
+        "eligible_for_native_stream_comparison": false
+      },
+      "outcomes": {
+        "succeeded": 5,
+        "canceled": 1
+      },
+      "induced_wait": {
+        "schema": "exp02-s06-induced-wait-v1",
+        "arm": "cycle",
+        "control_scope": "Three staggered physical holds in both arms. Single is a graph-detector control only.",
+        "registered_limits": {
+          "min_cycle_sim_s": 5.0,
+          "max_motion_m": 0.05,
+          "pose_gap_sim_s": 0.3,
+          "driver_gap_sim_s": 0.3,
+          "occupancy_margin_m": 0.02,
+          "min_body_gap_m": 0.05
+        },
+        "hold_stream_present": true,
+        "driver_stream_present": true,
+        "closed_relay_witness": true,
+        "relay_faults": [],
+        "all_declared_edges_verified": true,
+        "all_injected_holds_verified": true,
+        "administrative_hold_break_g": 61.5,
+        "per_hold": {
+          "s06-tb1-hold": {
+            "waiter": "tb1",
+            "holder": "tb2",
+            "resource": "east",
+            "goal_id": "s06-tb1-request",
+            "uuid": "78c70d1a8f4043159b6cb7b4901301a4",
+            "nav_outcome": "succeeded",
+            "declared_blocking_edge": true,
+            "response_accepted_g": 55.010000000000005,
+            "hold_started_g": 55.5,
+            "hold_ended_g": 64.0,
+            "hold_end_kind": "exp02_motion_hold_released",
+            "first_observed_body_exit_g": 78.4,
+            "edge_verified": true,
+            "issues": [],
+            "nonzero_inputs_suppressed": 480,
+            "driver_coverage": {
+              "unique_sim_samples": 176,
+              "observed_sim_s": 5.950000000000003,
+              "first_g": 55.522,
+              "last_g": 61.472,
+              "max_gap_sim_s": 0.034000000000006025,
+              "missing_intervals_g": []
+            },
+            "public_cmd_coverage": {
+              "unique_sim_samples": 477,
+              "observed_sim_s": 5.950000000000003,
+              "first_g": 55.54,
+              "last_g": 61.49,
+              "max_gap_sim_s": 0.020000000000003126,
+              "missing_intervals_g": []
+            },
+            "occupancy_coverage": {
+              "unique_sim_samples": 59,
+              "observed_sim_s": 5.799999999999997,
+              "first_g": 55.6,
+              "last_g": 61.4,
+              "max_gap_sim_s": 0.10000000000000142,
+              "missing_intervals_g": []
+            },
+            "minimum_inside_region_margin_m": {
+              "tb1": 0.40400718249637,
+              "tb2": 0.5373754977864063
+            },
+            "minimum_pair_body_gap_m": 3.3937161854942266
+          },
+          "s06-tb2-hold": {
+            "waiter": "tb2",
+            "holder": "tb3",
+            "resource": "south",
+            "goal_id": "s06-tb2-request",
+            "uuid": "965e6c1454fe4f3faac5b943be3df5fa",
+            "nav_outcome": "canceled",
+            "declared_blocking_edge": true,
+            "response_accepted_g": 55.010000000000005,
+            "hold_started_g": 55.5,
+            "hold_ended_g": 64.0,
+            "hold_end_kind": "exp02_motion_hold_released",
+            "first_observed_body_exit_g": null,
+            "edge_verified": true,
+            "issues": [],
+            "nonzero_inputs_suppressed": 480,
+            "driver_coverage": {
+              "unique_sim_samples": 176,
+              "observed_sim_s": 5.950000000000003,
+              "first_g": 55.522,
+              "last_g": 61.472,
+              "max_gap_sim_s": 0.034000000000006025,
+              "missing_intervals_g": []
+            },
+            "public_cmd_coverage": {
+              "unique_sim_samples": 474,
+              "observed_sim_s": 5.949999999999996,
+              "first_g": 55.53,
+              "last_g": 61.48,
+              "max_gap_sim_s": 0.020000000000003126,
+              "missing_intervals_g": []
+            },
+            "occupancy_coverage": {
+              "unique_sim_samples": 59,
+              "observed_sim_s": 5.799999999999997,
+              "first_g": 55.6,
+              "last_g": 61.4,
+              "max_gap_sim_s": 0.10000000000000142,
+              "missing_intervals_g": []
+            },
+            "minimum_inside_region_margin_m": {
+              "tb2": 0.5373754977864063,
+              "tb3": 0.5676066956645234
+            },
+            "minimum_pair_body_gap_m": 2.433863572828798
+          },
+          "s06-tb3-hold": {
+            "waiter": "tb3",
+            "holder": "tb1",
+            "resource": "west",
+            "goal_id": "s06-tb3-request",
+            "uuid": "b3fa835bbe79480d9a962853c9b3a8b9",
+            "nav_outcome": "succeeded",
+            "declared_blocking_edge": true,
+            "response_accepted_g": 55.010000000000005,
+            "hold_started_g": 55.5,
+            "hold_ended_g": 61.5,
+            "hold_end_kind": "exp02_motion_hold_released",
+            "first_observed_body_exit_g": 68.2,
+            "edge_verified": true,
+            "issues": [],
+            "nonzero_inputs_suppressed": 480,
+            "driver_coverage": {
+              "unique_sim_samples": 176,
+              "observed_sim_s": 5.950000000000003,
+              "first_g": 55.522,
+              "last_g": 61.472,
+              "max_gap_sim_s": 0.034000000000006025,
+              "missing_intervals_g": []
+            },
+            "public_cmd_coverage": {
+              "unique_sim_samples": 475,
+              "observed_sim_s": 5.950000000000003,
+              "first_g": 55.54,
+              "last_g": 61.49,
+              "max_gap_sim_s": 0.020000000000003126,
+              "missing_intervals_g": []
+            },
+            "occupancy_coverage": {
+              "unique_sim_samples": 59,
+              "observed_sim_s": 5.799999999999997,
+              "first_g": 55.6,
+              "last_g": 61.4,
+              "max_gap_sim_s": 0.10000000000000142,
+              "missing_intervals_g": []
+            },
+            "minimum_inside_region_margin_m": {
+              "tb1": 0.40400718249637,
+              "tb3": 0.5676066956645234
+            },
+            "minimum_pair_body_gap_m": 3.202126832032589
+          }
+        },
+        "observed_test_induced_cycle_count": 1,
+        "intervals": [
+          {
+            "cycle": [
+              "tb1",
+              "tb2",
+              "tb3"
+            ],
+            "owned_goal_and_resource": [
+              [
+                "78c70d1a8f4043159b6cb7b4901301a4",
+                "east"
+              ],
+              [
+                "965e6c1454fe4f3faac5b943be3df5fa",
+                "south"
+              ],
+              [
+                "b3fa835bbe79480d9a962853c9b3a8b9",
+                "west"
+              ]
+            ],
+            "start_g": 55.522,
+            "end_g": 61.5,
+            "duration_sim_s": 5.9780000000000015,
+            "max_observed_displacement_m": {
+              "tb1": 0.01506050783255286,
+              "tb2": 0.0021936520026275995,
+              "tb3": 0.0016707256266617206
+            },
+            "deadlock_gate_qualified": true,
+            "resolution_verified": null,
+            "right_censored_at_window_end": false
+          }
+        ],
+        "edges": [
+          {
+            "kind": "wait_edge",
+            "waiter": "tb1",
+            "holder": "tb2",
+            "resource": "east",
+            "waiter_uuid": "78c70d1a8f4043159b6cb7b4901301a4",
+            "start_g": 55.522,
+            "end_g": 61.5,
+            "evidence": "test-induced s06-tb1-hold: original action acceptance, UUID-bound inhibitor, zero drive receipts and simultaneous footprints"
+          },
+          {
+            "kind": "wait_edge",
+            "waiter": "tb2",
+            "holder": "tb3",
+            "resource": "south",
+            "waiter_uuid": "965e6c1454fe4f3faac5b943be3df5fa",
+            "start_g": 55.522,
+            "end_g": 61.5,
+            "evidence": "test-induced s06-tb2-hold: original action acceptance, UUID-bound inhibitor, zero drive receipts and simultaneous footprints"
+          },
+          {
+            "kind": "wait_edge",
+            "waiter": "tb3",
+            "holder": "tb1",
+            "resource": "west",
+            "waiter_uuid": "b3fa835bbe79480d9a962853c9b3a8b9",
+            "start_g": 55.522,
+            "end_g": 61.5,
+            "evidence": "test-induced s06-tb3-hold: original action acceptance, UUID-bound inhibitor, zero drive receipts and simultaneous footprints"
+          }
+        ],
+        "scope": "Registered test-injected resource dependencies with real held Nav2 UUIDs. Separate from native C0 waits. An administrative hold lift and a measured physical exit are different events.",
+        "eligible_instrument_result": false
+      }
+    },
+    "c6br": {
+      "summary": "local-runs/e02lab/analysis-c6br/summary.json",
+      "closure": {
+        "slot": "c6br",
+        "state": "UNQUALIFIED_PRESERVED",
+        "utc": "2026-12-10T18:31:51.443507+00:00",
+        "error": "RuntimeError('Actual owner/safe-stop/closure/copy evidence failed; do not analyze or release RAM')"
+      },
+      "qualification": {
+        "autonomy_started": true,
+        "original_post_exit_qualified": false,
+        "full_window_clock": true,
+        "observer_closed": true,
+        "paired_model_coverage": true,
+        "monitored_contact_coverage": true,
+        "all_link_contact_coverage": false,
+        "eligible_for_monitored_stream_comparison": false,
+        "native_contact_coverage": true,
+        "eligible_for_native_stream_comparison": false
+      },
+      "outcomes": {
+        "succeeded": 5,
+        "canceled": 1
+      },
+      "induced_wait": {
+        "schema": "exp02-s06-induced-wait-v1",
+        "arm": "cycle",
+        "control_scope": "Three staggered physical holds in both arms. Single is a graph-detector control only.",
+        "registered_limits": {
+          "min_cycle_sim_s": 5.0,
+          "max_motion_m": 0.05,
+          "pose_gap_sim_s": 0.3,
+          "driver_gap_sim_s": 0.3,
+          "occupancy_margin_m": 0.02,
+          "min_body_gap_m": 0.05
+        },
+        "hold_stream_present": true,
+        "driver_stream_present": true,
+        "closed_relay_witness": true,
+        "relay_faults": [],
+        "all_declared_edges_verified": true,
+        "all_injected_holds_verified": true,
+        "administrative_hold_break_g": 61.5,
+        "per_hold": {
+          "s06-tb1-hold": {
+            "waiter": "tb1",
+            "holder": "tb2",
+            "resource": "east",
+            "goal_id": "s06-tb1-request",
+            "uuid": "ca6d317db2bf420a823077de8b1819f0",
+            "nav_outcome": "succeeded",
+            "declared_blocking_edge": true,
+            "response_accepted_g": 55.010000000000005,
+            "hold_started_g": 55.5,
+            "hold_ended_g": 64.0,
+            "hold_end_kind": "exp02_motion_hold_released",
+            "first_observed_body_exit_g": 74.5,
+            "edge_verified": true,
+            "issues": [],
+            "nonzero_inputs_suppressed": 480,
+            "driver_coverage": {
+              "unique_sim_samples": 176,
+              "observed_sim_s": 5.950000000000003,
+              "first_g": 55.522,
+              "last_g": 61.472,
+              "max_gap_sim_s": 0.034000000000006025,
+              "missing_intervals_g": []
+            },
+            "public_cmd_coverage": {
+              "unique_sim_samples": 478,
+              "observed_sim_s": 5.960000000000001,
+              "first_g": 55.53,
+              "last_g": 61.49,
+              "max_gap_sim_s": 0.020000000000003126,
+              "missing_intervals_g": []
+            },
+            "occupancy_coverage": {
+              "unique_sim_samples": 59,
+              "observed_sim_s": 5.799999999999997,
+              "first_g": 55.6,
+              "last_g": 61.4,
+              "max_gap_sim_s": 0.10000000000000142,
+              "missing_intervals_g": []
+            },
+            "minimum_inside_region_margin_m": {
+              "tb1": 0.40615723660477077,
+              "tb2": 0.5244848640297821
+            },
+            "minimum_pair_body_gap_m": 3.4204214893213343
+          },
+          "s06-tb2-hold": {
+            "waiter": "tb2",
+            "holder": "tb3",
+            "resource": "south",
+            "goal_id": "s06-tb2-request",
+            "uuid": "2efd811b6d80432c838d8da13585290b",
+            "nav_outcome": "canceled",
+            "declared_blocking_edge": true,
+            "response_accepted_g": 55.010000000000005,
+            "hold_started_g": 55.5,
+            "hold_ended_g": 64.0,
+            "hold_end_kind": "exp02_motion_hold_released",
+            "first_observed_body_exit_g": null,
+            "edge_verified": true,
+            "issues": [],
+            "nonzero_inputs_suppressed": 480,
+            "driver_coverage": {
+              "unique_sim_samples": 176,
+              "observed_sim_s": 5.950000000000003,
+              "first_g": 55.522,
+              "last_g": 61.472,
+              "max_gap_sim_s": 0.034000000000006025,
+              "missing_intervals_g": []
+            },
+            "public_cmd_coverage": {
+              "unique_sim_samples": 477,
+              "observed_sim_s": 5.960000000000001,
+              "first_g": 55.53,
+              "last_g": 61.49,
+              "max_gap_sim_s": 0.020000000000003126,
+              "missing_intervals_g": []
+            },
+            "occupancy_coverage": {
+              "unique_sim_samples": 59,
+              "observed_sim_s": 5.799999999999997,
+              "first_g": 55.6,
+              "last_g": 61.4,
+              "max_gap_sim_s": 0.10000000000000142,
+              "missing_intervals_g": []
+            },
+            "minimum_inside_region_margin_m": {
+              "tb2": 0.5244848640297821,
+              "tb3": 0.57535593494095
+            },
+            "minimum_pair_body_gap_m": 2.4165430045540837
+          },
+          "s06-tb3-hold": {
+            "waiter": "tb3",
+            "holder": "tb1",
+            "resource": "west",
+            "goal_id": "s06-tb3-request",
+            "uuid": "4b184a81cfed4b23aa43b05c2ebe859b",
+            "nav_outcome": "succeeded",
+            "declared_blocking_edge": true,
+            "response_accepted_g": 55.010000000000005,
+            "hold_started_g": 55.5,
+            "hold_ended_g": 61.5,
+            "hold_end_kind": "exp02_motion_hold_released",
+            "first_observed_body_exit_g": 68.2,
+            "edge_verified": true,
+            "issues": [],
+            "nonzero_inputs_suppressed": 480,
+            "driver_coverage": {
+              "unique_sim_samples": 176,
+              "observed_sim_s": 5.950000000000003,
+              "first_g": 55.522,
+              "last_g": 61.472,
+              "max_gap_sim_s": 0.034000000000006025,
+              "missing_intervals_g": []
+            },
+            "public_cmd_coverage": {
+              "unique_sim_samples": 476,
+              "observed_sim_s": 5.960000000000001,
+              "first_g": 55.53,
+              "last_g": 61.49,
+              "max_gap_sim_s": 0.020000000000003126,
+              "missing_intervals_g": []
+            },
+            "occupancy_coverage": {
+              "unique_sim_samples": 59,
+              "observed_sim_s": 5.799999999999997,
+              "first_g": 55.6,
+              "last_g": 61.4,
+              "max_gap_sim_s": 0.10000000000000142,
+              "missing_intervals_g": []
+            },
+            "minimum_inside_region_margin_m": {
+              "tb1": 0.40615723660477077,
+              "tb3": 0.57535593494095
+            },
+            "minimum_pair_body_gap_m": 3.205140354635194
+          }
+        },
+        "observed_test_induced_cycle_count": 1,
+        "intervals": [
+          {
+            "cycle": [
+              "tb1",
+              "tb2",
+              "tb3"
+            ],
+            "owned_goal_and_resource": [
+              [
+                "ca6d317db2bf420a823077de8b1819f0",
+                "east"
+              ],
+              [
+                "2efd811b6d80432c838d8da13585290b",
+                "south"
+              ],
+              [
+                "4b184a81cfed4b23aa43b05c2ebe859b",
+                "west"
+              ]
+            ],
+            "start_g": 55.522,
+            "end_g": 61.5,
+            "duration_sim_s": 5.9780000000000015,
+            "max_observed_displacement_m": {
+              "tb1": 0.014941890108260254,
+              "tb2": 0.0053742044227167735,
+              "tb3": 0.0021730278216045675
+            },
+            "deadlock_gate_qualified": true,
+            "resolution_verified": null,
+            "right_censored_at_window_end": false
+          }
+        ],
+        "edges": [
+          {
+            "kind": "wait_edge",
+            "waiter": "tb1",
+            "holder": "tb2",
+            "resource": "east",
+            "waiter_uuid": "ca6d317db2bf420a823077de8b1819f0",
+            "start_g": 55.522,
+            "end_g": 61.5,
+            "evidence": "test-induced s06-tb1-hold: original action acceptance, UUID-bound inhibitor, zero drive receipts and simultaneous footprints"
+          },
+          {
+            "kind": "wait_edge",
+            "waiter": "tb2",
+            "holder": "tb3",
+            "resource": "south",
+            "waiter_uuid": "2efd811b6d80432c838d8da13585290b",
+            "start_g": 55.522,
+            "end_g": 61.5,
+            "evidence": "test-induced s06-tb2-hold: original action acceptance, UUID-bound inhibitor, zero drive receipts and simultaneous footprints"
+          },
+          {
+            "kind": "wait_edge",
+            "waiter": "tb3",
+            "holder": "tb1",
+            "resource": "west",
+            "waiter_uuid": "4b184a81cfed4b23aa43b05c2ebe859b",
+            "start_g": 55.522,
+            "end_g": 61.5,
+            "evidence": "test-induced s06-tb3-hold: original action acceptance, UUID-bound inhibitor, zero drive receipts and simultaneous footprints"
+          }
+        ],
+        "scope": "Registered test-injected resource dependencies with real held Nav2 UUIDs. Separate from native C0 waits. An administrative hold lift and a measured physical exit are different events.",
+        "eligible_instrument_result": false
+      }
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "id": "navigation-stage-zigzag-baffle-wide-v1",
+  "split": "NAVIGATION_STAGE_V1_PREDECLARED_GEOMETRY",
+  "category": "staggered_baffles_wide_v1",
+  "world_relative_phase": "inputs/worlds/navigation-stage-v1/zigzag-baffle-wide-v1.sdf",
+  "world_sha256": "184d4ba0a64791560ffd6b5dd786d36c69d7a7abaf91c428e60ace52c9d21785",
+  "source_provenance": {
+    "generator": "workspace/rl02/maps.py::write_sdf",
+    "original_scene_relative_repo": "local-runs/navmaps21/maps/zigzag-baffle-hall/scene.json",
+    "layout_source": "local-runs/base26/fixtures/generate.py",
+    "topology": "Four original alternating baffle axes and the center bypass, with wider openings and starts in three sectors.",
+    "exposure": "Geometry and starting positions fixed without evaluation runs."
+  },
+  "physics_seed": 1049898582,
+  "robots": [
+    {
+      "name": "tb1",
+      "x": -4.55,
+      "y": 0.85,
+      "yaw": 0.0
+    },
+    {
+      "name": "tb2",
+      "x": 0.425,
+      "y": -0.725,
+      "yaw": 0.0
+    },
+    {
+      "name": "tb3",
+      "x": 5.775,
+      "y": -2.1,
+      "yaw": 0.0
+    }
+  ],
+  "wheel_contact_slip": 1e-05,
+  "ode_solver_type": "quick",
+  "rotation_shim": false,
+  "peer_timing": false,
+  "reference_bounds": [
+    -5.800000000000001,
+    -5.6000000000000005,
+    7.25,
+    5.300000000000001
+  ],
+  "reference_area_m2": 100.11250000000003,
+  "reference_boundary_connections": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "spawn_clearance_m": [
+    0.9146446609406726,
+    1.3146446609406728,
+    1.1646446609406729
+  ],
+  "minimum_spawn_pair_m": 5.218357021132226,
+  "maximum_autonomy_sim_s": 120,
+  "maximum_decisions": 23,
+  "qualification": "Geometry-only spawn, openings and full collision-derived evaluation enclosure."
+}

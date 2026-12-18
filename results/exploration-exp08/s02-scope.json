@@ -1,0 +1,40 @@
+{
+  "id": "exp08-tb8fix18-s02-prerequisite-20261218",
+  "date": "2026-12-18",
+  "timezone": "Asia/Shanghai",
+  "decision": "用户要求不再重复此窄道，直接开展下一步。本次仅免除 tb8fix18 的三项 S02 研究验收前置条件，保留全部 REVIEW_REQUIRED、原始动作及监测缺口。",
+  "scope": "允许按原文档开始 d/r 探索先导。任何后续探索不得继承 S02 的监测或工程例外。正式 72 个位置仍需 C1 和 C2 各自真实改变放行、实际穿越、车身清空和后车交接，另须有无竞争的正常派发证据。",
+  "task": "tb8fix18",
+  "reviews": "local-runs/tb8fix18/fixed-reviews.jsonl",
+  "waived_research_prerequisites": {
+    "n1b": {
+      "session": 2026130104,
+      "uuid": "df9e7dc98218492181264dca9698acb2",
+      "gate_failures": ["action_evidence_gap","passage_or_handoff_unverified"]
+    },
+    "n1a": {
+      "session": 2026130105,
+      "uuid": "f017164cc81846b784419e065bd02720",
+      "gate_failures": ["contact_stream_gap","passage_or_handoff_unverified"],
+      "native_last_sim_ns": 26334000000
+    },
+    "n1n": {
+      "session": 2026130106,
+      "uuid": "fb0cf7e03f624879958468dd2a855ce7",
+      "gate_failures": ["action_evidence_gap"]
+    }
+  },
+  "fixed_pass": ["i1n","i1a","i1b","d1a","d1b"],
+  "required_for_all_eight": "真实工单和会话、完整原安全闭合、动作所有权回收、七项工程检查、归档成功、无未授权入区或接触阳性。",
+  "formal_released": false,
+  "fixed_retrial_authorized": false,
+  "host_check": {
+    "utc": "2026-12-18T08:27:09Z",
+    "automatic": false,
+    "protected": false,
+    "memory_available_GiB": 108.6,
+    "disk_free_GiB": 649,
+    "shm_free_GiB": 63,
+    "cpuset": "0-79"
+  }
+}

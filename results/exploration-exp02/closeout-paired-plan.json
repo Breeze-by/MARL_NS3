@@ -1,0 +1,72 @@
+{
+  "transport": "A0",
+  "purpose": "EXP-02 closeout pairs, alternating arm order",
+  "prior_pair": {
+    "intersection": [
+      "s01sv4r01",
+      "s01wv4"
+    ],
+    "corridor": [
+      "s02sv4",
+      "s02yv4"
+    ]
+  },
+  "plan": [
+    {
+      "case": "x2s",
+      "source": "s01sv4",
+      "physics_seed": 1752129123,
+      "native_seed": 714437029,
+      "session": 2026122101
+    },
+    {
+      "case": "n2r",
+      "source": "s02yv4",
+      "physics_seed": 825642301,
+      "native_seed": 1871205707,
+      "session": 2026122102
+    },
+    {
+      "case": "x2w",
+      "source": "s01wv4",
+      "physics_seed": 1752129123,
+      "native_seed": 714437029,
+      "session": 2026122103
+    },
+    {
+      "case": "n2s",
+      "source": "s02sv4",
+      "physics_seed": 825642301,
+      "native_seed": 1871205707,
+      "session": 2026122104
+    },
+    {
+      "case": "x3w",
+      "source": "s01wv4",
+      "physics_seed": 1623856041,
+      "native_seed": 400740481,
+      "session": 2026122105
+    },
+    {
+      "case": "n3s",
+      "source": "s02sv4",
+      "physics_seed": 1392729017,
+      "native_seed": 1961763301,
+      "session": 2026122106
+    },
+    {
+      "case": "x3s",
+      "source": "s01sv4",
+      "physics_seed": 1623856041,
+      "native_seed": 400740481,
+      "session": 2026122107
+    },
+    {
+      "case": "n3r",
+      "source": "s02yv4",
+      "physics_seed": 1392729017,
+      "native_seed": 1961763301,
+      "session": 2026122108
+    }
+  ]
+}

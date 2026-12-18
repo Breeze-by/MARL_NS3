@@ -1,0 +1,312 @@
+{
+  "scope": "Offline assembly and route eligibility only. No motion, Gazebo, passage claim or authorization.",
+  "checked_utc": "2026-12-18T04:54:27Z",
+  "tests": [
+    {
+      "module": "tools.exp08.test_hq",
+      "passed": 3,
+      "details": "Real F1+C0 selector installation through the opt-in entry for both A1/A2; unchanged candidate lists, decisions and masks in a separated fixture. Empty frontier, release identity, launch remaps and local Nav2 plan TF projection."
+    },
+    {
+      "module": "tools.exp08.test_relay",
+      "passed": 4,
+      "details": "Private velocity sources, accepted UUID, lifetime, replacement path, command and odometry checks, nonowner envelope and waiting-position clearance."
+    },
+    {
+      "module": "tools.exp08.test_coordinator",
+      "passed": 14,
+      "details": "Real allocator reservation, C1/C2 free and committed ordering, same-token queue dispatch or withdrawal, no unknown waiting cell, exact own-body exemptions, ACK and three-sample release, timeout, continuation and shutdown."
+    }
+  ],
+  "command": "bash net01/ros-python.sh -m unittest -v tools.exp08.test_hq tools.exp08.test_relay tools.exp08.test_coordinator",
+  "run_notes": "21 distinct test cases passed across three runs. The first queue harness sent a Python tuple directly to the decoder. The harness was corrected to serialize updates over JSON as in production. After adding the wait-site checks the affected relay case, all coordinator cases, and the three HQ integration cases passed.",
+  "screening": {
+    "restore_command": "bash net01/ros-python.sh -m tools.exp08.experiment_replay --routes | bash net01/ros-python.sh -m tools.exp08.explore_screen",
+    "input": "local-runs/tbfinal16 C0 observations. Only the original routes and paired receipts at each independent decision are assessed. Stateful treatment effects, earlier deferrals, replans, alternate owners and physical clearance are not reproduced.",
+    "decisions": {
+      "r1f1a1": 23,
+      "d3f1a1": 23,
+      "d3f1a2": 23,
+      "h1f1a2": 23
+    },
+    "eligible_slots_per_variant": 1,
+    "activated_example": "d3f1a1 G40 has a previously committed tb2; both variants would park tb3 until that prior owner cleared.",
+    "other_slots": "r1f1a1 G40 waiting point too close; d3f1a1 G45 and d3f1a2 G125 occupied approach envelope; d3f1a2 G50 unavailable common pose; h1f1a2 no two-sided crossing.",
+    "budget": {
+      "horizon": 8,
+      "c1_expansions": 100,
+      "c2_high": 100,
+      "c2_low": 1000,
+      "wall_s": 0.02
+    },
+    "max_observed_search_wall_s": 9.557604789733887e-05,
+    "max_observed_scope": "Only four independent solver invocations from two old decisions. No runtime bound inferred.",
+    "checks": [
+      {
+        "case": "r1f1a1",
+        "g": 40.0,
+        "variant": "C1",
+        "fresh": true,
+        "committed": [
+          "tb1",
+          "tb2"
+        ],
+        "decision": {
+          "tb3": [
+            "defer",
+            "waiting_position_blocks_approach"
+          ]
+        },
+        "proposed_order": null,
+        "solver_status": [
+          "solved"
+        ],
+        "solver_wall_s": [
+          8.352298755198717e-05
+        ],
+        "parking": [
+          {
+            "robot": "tb3",
+            "known": true,
+            "stationary": true,
+            "minimum_separation_m": 0.648970665743749,
+            "required_m": 0.74
+          }
+        ]
+      },
+      {
+        "case": "r1f1a1",
+        "g": 40.0,
+        "variant": "C2",
+        "fresh": true,
+        "committed": [
+          "tb1",
+          "tb2"
+        ],
+        "decision": {
+          "tb3": [
+            "defer",
+            "waiting_position_blocks_approach"
+          ]
+        },
+        "proposed_order": null,
+        "solver_status": [
+          "optimal_within_horizon"
+        ],
+        "solver_wall_s": [
+          9.557604789733887e-05
+        ],
+        "parking": [
+          {
+            "robot": "tb3",
+            "known": true,
+            "stationary": true,
+            "minimum_separation_m": 0.648970665743749,
+            "required_m": 0.74
+          }
+        ]
+      },
+      {
+        "case": "d3f1a1",
+        "g": 40.0,
+        "variant": "C1",
+        "fresh": true,
+        "committed": [
+          "tb1",
+          "tb2"
+        ],
+        "decision": {
+          "tb3": [
+            "queued",
+            "prior_owner"
+          ]
+        },
+        "proposed_order": [
+          "tb2",
+          "tb3"
+        ],
+        "solver_status": [
+          "solved"
+        ],
+        "solver_wall_s": [
+          6.551691330969334e-05
+        ],
+        "parking": [
+          {
+            "robot": "tb3",
+            "known": true,
+            "stationary": true,
+            "minimum_separation_m": 2.324678970246508,
+            "required_m": 0.74
+          }
+        ]
+      },
+      {
+        "case": "d3f1a1",
+        "g": 40.0,
+        "variant": "C2",
+        "fresh": true,
+        "committed": [
+          "tb1",
+          "tb2"
+        ],
+        "decision": {
+          "tb3": [
+            "queued",
+            "prior_owner"
+          ]
+        },
+        "proposed_order": [
+          "tb2",
+          "tb3"
+        ],
+        "solver_status": [
+          "optimal_within_horizon"
+        ],
+        "solver_wall_s": [
+          8.253101259469986e-05
+        ],
+        "parking": [
+          {
+            "robot": "tb3",
+            "known": true,
+            "stationary": true,
+            "minimum_separation_m": 2.324678970246508,
+            "required_m": 0.74
+          }
+        ]
+      },
+      {
+        "case": "d3f1a1",
+        "g": 45.0,
+        "variant": "C1",
+        "fresh": true,
+        "committed": [
+          "tb2",
+          "tb3"
+        ],
+        "decision": {
+          "tb1": [
+            "defer",
+            "interference_area_not_clear"
+          ]
+        },
+        "proposed_order": null,
+        "solver_status": [],
+        "solver_wall_s": [],
+        "parking": []
+      },
+      {
+        "case": "d3f1a1",
+        "g": 45.0,
+        "variant": "C2",
+        "fresh": true,
+        "committed": [
+          "tb2",
+          "tb3"
+        ],
+        "decision": {
+          "tb1": [
+            "defer",
+            "interference_area_not_clear"
+          ]
+        },
+        "proposed_order": null,
+        "solver_status": [],
+        "solver_wall_s": [],
+        "parking": []
+      },
+      {
+        "case": "d3f1a2",
+        "g": 50.0,
+        "variant": "C1",
+        "fresh": false,
+        "committed": [
+          "tb1",
+          "tb3"
+        ],
+        "decision": {
+          "tb2": [
+            "defer",
+            "common_pose_unavailable"
+          ]
+        },
+        "proposed_order": null,
+        "solver_status": [],
+        "solver_wall_s": [],
+        "parking": []
+      },
+      {
+        "case": "d3f1a2",
+        "g": 50.0,
+        "variant": "C2",
+        "fresh": false,
+        "committed": [
+          "tb1",
+          "tb3"
+        ],
+        "decision": {
+          "tb2": [
+            "defer",
+            "common_pose_unavailable"
+          ]
+        },
+        "proposed_order": null,
+        "solver_status": [],
+        "solver_wall_s": [],
+        "parking": []
+      },
+      {
+        "case": "d3f1a2",
+        "g": 125.00000000000001,
+        "variant": "C1",
+        "fresh": true,
+        "committed": [
+          "tb2",
+          "tb3"
+        ],
+        "decision": {
+          "tb1": [
+            "defer",
+            "interference_area_not_clear"
+          ]
+        },
+        "proposed_order": null,
+        "solver_status": [],
+        "solver_wall_s": [],
+        "parking": []
+      },
+      {
+        "case": "d3f1a2",
+        "g": 125.00000000000001,
+        "variant": "C2",
+        "fresh": true,
+        "committed": [
+          "tb2",
+          "tb3"
+        ],
+        "decision": {
+          "tb1": [
+            "defer",
+            "interference_area_not_clear"
+          ]
+        },
+        "proposed_order": null,
+        "solver_status": [],
+        "solver_wall_s": [],
+        "parking": []
+      }
+    ],
+    "limits": {
+      "body_m": 0.31,
+      "stop_travel_m": 0.12,
+      "waiting_m": 0.74,
+      "pose_age_s": 0.12,
+      "plan_age_s": 2.0,
+      "queued_lifetime_s": 35.0,
+      "source": "local-runs/e03fix/ready/r07.json#exp03_rooms.bound, local-runs/e03dec12/analysis-c11r-calibration.json",
+      "meaning": "Standing and moving vehicle centerline clearance = 2 x (0.25 m nominal Nav2 radius + 0.06 m observed localization margin) + 0.12 m stopping allowance. The H1.1 screen is provisional for these simulated layouts. It is not a physical guarantee for turns, reversals, other terrain or real robots.",
+      "search": "The 8-step, 100 CA* and 100/1000 CBS expansion caps match the fixed work-order graph protocol. A contracted one-resource graph uses at most seven vertices for three robots. A 20 ms wall acceptance cutoff for solver work reserves half of a nominal 40 ms paced clock quantum (10 ms of simulation at 0.25 real-time factor). A late result is rejected even if solved. This does not bound all HQ, relay or physics computation; the original independent stopping chain is unchanged."
+    }
+  }
+}

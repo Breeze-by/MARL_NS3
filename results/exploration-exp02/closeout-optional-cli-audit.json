@@ -1,0 +1,865 @@
+{
+  "schema": "exp02-optional-cli-audit-v1",
+  "verifier": "local-runs/q418/post_case.py",
+  "cleanup_source": "net01/cli_daemon_cleanup.py",
+  "scan_scope": "One archived post-run /proc identity scan, represented by both cleanup files. It targets the host UID and exact ROS CLI argv, case/session/domain/RMW markers visible at scan time. It cannot establish earlier absence, other process identities or processes outside /proc visibility.",
+  "audit_scope": "Substitute only the daemon target-exited predicate for validated zero-match archives. Both verifier invocations capture proof in memory. Original qualification, contact-stream scope and RAM release remain governed by their original records.",
+  "cases": [
+    {
+      "case": "local-runs/e02lab/c6b",
+      "provenance": {
+        "prepared": "local-runs/e02lab/prepared/c6b.json",
+        "ready": "local-runs/e02lab/ready/c6b.json",
+        "daemon_before": "local-runs/e02lab/c6b.cli-daemon-cleanup/before.json",
+        "daemon_result": "local-runs/e02lab/c6b.cli-daemon-cleanup/result.json",
+        "host_exit": "local-runs/e02lab/c6b.host-exit.json",
+        "run_result": "local-runs/e02lab/c6b/result.json",
+        "network_result": "local-runs/e02lab/c6b.network/result.json",
+        "network_integrity": "local-runs/e02lab/c6b.network-integrity.json",
+        "runner_journal": "local-runs/e02lab/execution.jsonl",
+        "runtime_events": "local-runs/e02lab/c6b/events.jsonl",
+        "recorded_processes": "local-runs/e02lab/c6b/owned_processes.jsonl",
+        "original_proof": "local-runs/e02lab/post-exit/c6b/proof.json"
+      },
+      "original": {
+        "closure": {
+          "slot": "c6b",
+          "state": "UNQUALIFIED_PRESERVED",
+          "utc": "2026-12-10T18:10:34.457648+00:00",
+          "error": "RuntimeError('Actual owner/safe-stop/closure/copy evidence failed; do not analyze or release RAM')"
+        },
+        "replay_error": "Actual owner/safe-stop/closure/copy evidence failed; do not analyze or release RAM",
+        "proof_present": false,
+        "engineering_checks_emitted": false,
+        "host_exit": {
+          "slot": "c6b",
+          "state": "HOST_EXITED",
+          "utc": "2026-12-10T18:10:33.457708+00:00",
+          "returncode": 0,
+          "observer_returncode": 0,
+          "native_observer_returncode": 0
+        }
+      },
+      "archived_scan": {
+        "status": "NO_MATCH_AT_ARCHIVED_SCAN",
+        "session_id": 2026122144,
+        "domain_id": 92,
+        "start_utc": "2026-12-10T18:10:32.945616+00:00",
+        "end_utc": "2026-12-10T18:10:32.946001+00:00",
+        "matches": [],
+        "signals": [],
+        "target_process_exited": null,
+        "cleanup_pass": true,
+        "recorded_pids_gone": true,
+        "recorded_pid_count": 58
+      },
+      "auxiliary": {
+        "pass_": true,
+        "applies_to_original_status": false,
+        "closure_gates": {
+          "all_owners_writers_gone": true,
+          "original_safe_stop": true,
+          "owned_requests_closed": true,
+          "copy_complete": true,
+          "disk_raw_retained": true
+        },
+        "engineering_gates": {
+          "identity_config_source": true,
+          "clock": true,
+          "pacing": true,
+          "actual_attempt_timing": true,
+          "adapter_process": true,
+          "independent_wall_progress": true,
+          "evidence_complete": true
+        },
+        "run_stop_network_window_predicate": true,
+        "actual_window": {
+          "start": 20.0,
+          "end": 140.0,
+          "duration": 120.0
+        },
+        "actual_attempt_count": 23,
+        "startup_initialization": true,
+        "decision_boundary_barrier": true
+      },
+      "observed": {
+        "end_reason": "simulation_budget",
+        "run_integrity": true,
+        "observed_stop": true,
+        "lifecycle_pause_healthy": true,
+        "authority_stopped": true,
+        "request_count": 6,
+        "owned_uuid_counts": {
+          "tb1": 2,
+          "tb2": 2,
+          "tb3": 2
+        },
+        "unresolved_requests": [],
+        "unterminated_uuids": {
+          "tb1": [],
+          "tb2": [],
+          "tb3": []
+        },
+        "record_errors": [],
+        "hub_exit": 0,
+        "runner_exit": 0,
+        "native_exit": 0,
+        "clock_integrity": true,
+        "remaining_owned_groups": [],
+        "native_copy_bytes": {
+          "source": 9954575,
+          "copied": 9954575
+        }
+      }
+    },
+    {
+      "case": "local-runs/e02lab/c6br",
+      "provenance": {
+        "prepared": "local-runs/e02lab/prepared/c6br.json",
+        "ready": "local-runs/e02lab/ready/c6br.json",
+        "daemon_before": "local-runs/e02lab/c6br.cli-daemon-cleanup/before.json",
+        "daemon_result": "local-runs/e02lab/c6br.cli-daemon-cleanup/result.json",
+        "host_exit": "local-runs/e02lab/c6br.host-exit.json",
+        "run_result": "local-runs/e02lab/c6br/result.json",
+        "network_result": "local-runs/e02lab/c6br.network/result.json",
+        "network_integrity": "local-runs/e02lab/c6br.network-integrity.json",
+        "runner_journal": "local-runs/e02lab/execution.jsonl",
+        "runtime_events": "local-runs/e02lab/c6br/events.jsonl",
+        "recorded_processes": "local-runs/e02lab/c6br/owned_processes.jsonl",
+        "original_proof": "local-runs/e02lab/post-exit/c6br/proof.json"
+      },
+      "original": {
+        "closure": {
+          "slot": "c6br",
+          "state": "UNQUALIFIED_PRESERVED",
+          "utc": "2026-12-10T18:31:51.443507+00:00",
+          "error": "RuntimeError('Actual owner/safe-stop/closure/copy evidence failed; do not analyze or release RAM')"
+        },
+        "replay_error": "Actual owner/safe-stop/closure/copy evidence failed; do not analyze or release RAM",
+        "proof_present": false,
+        "engineering_checks_emitted": false,
+        "host_exit": {
+          "slot": "c6br",
+          "state": "HOST_EXITED",
+          "utc": "2026-12-10T18:31:50.775028+00:00",
+          "returncode": 0,
+          "observer_returncode": 0,
+          "native_observer_returncode": 0
+        }
+      },
+      "archived_scan": {
+        "status": "NO_MATCH_AT_ARCHIVED_SCAN",
+        "session_id": 2026122152,
+        "domain_id": 92,
+        "start_utc": "2026-12-10T18:31:50.358631+00:00",
+        "end_utc": "2026-12-10T18:31:50.359031+00:00",
+        "matches": [],
+        "signals": [],
+        "target_process_exited": null,
+        "cleanup_pass": true,
+        "recorded_pids_gone": true,
+        "recorded_pid_count": 58
+      },
+      "auxiliary": {
+        "pass_": true,
+        "applies_to_original_status": false,
+        "closure_gates": {
+          "all_owners_writers_gone": true,
+          "original_safe_stop": true,
+          "owned_requests_closed": true,
+          "copy_complete": true,
+          "disk_raw_retained": true
+        },
+        "engineering_gates": {
+          "identity_config_source": true,
+          "clock": true,
+          "pacing": true,
+          "actual_attempt_timing": true,
+          "adapter_process": true,
+          "independent_wall_progress": true,
+          "evidence_complete": true
+        },
+        "run_stop_network_window_predicate": true,
+        "actual_window": {
+          "start": 20.0,
+          "end": 140.0,
+          "duration": 120.0
+        },
+        "actual_attempt_count": 23,
+        "startup_initialization": true,
+        "decision_boundary_barrier": true
+      },
+      "observed": {
+        "end_reason": "simulation_budget",
+        "run_integrity": true,
+        "observed_stop": true,
+        "lifecycle_pause_healthy": true,
+        "authority_stopped": true,
+        "request_count": 6,
+        "owned_uuid_counts": {
+          "tb1": 2,
+          "tb2": 2,
+          "tb3": 2
+        },
+        "unresolved_requests": [],
+        "unterminated_uuids": {
+          "tb1": [],
+          "tb2": [],
+          "tb3": []
+        },
+        "record_errors": [],
+        "hub_exit": 0,
+        "runner_exit": 0,
+        "native_exit": 0,
+        "clock_integrity": true,
+        "remaining_owned_groups": [],
+        "native_copy_bytes": {
+          "source": 9947405,
+          "copied": 9947405
+        }
+      }
+    },
+    {
+      "case": "local-runs/e02close/x2wr",
+      "provenance": {
+        "prepared": "local-runs/e02close/prepared/x2wr.json",
+        "ready": "local-runs/e02close/ready/x2wr.json",
+        "daemon_before": "local-runs/e02close/x2wr.cli-daemon-cleanup/before.json",
+        "daemon_result": "local-runs/e02close/x2wr.cli-daemon-cleanup/result.json",
+        "host_exit": "local-runs/e02close/x2wr.host-exit.json",
+        "run_result": "local-runs/e02close/x2wr/result.json",
+        "network_result": "local-runs/e02close/x2wr.network/result.json",
+        "network_integrity": "local-runs/e02close/x2wr.network-integrity.json",
+        "runner_journal": "local-runs/e02close/execution.jsonl",
+        "runtime_events": "local-runs/e02close/x2wr/events.jsonl",
+        "recorded_processes": "local-runs/e02close/x2wr/owned_processes.jsonl",
+        "original_proof": "local-runs/e02close/post-exit/x2wr/proof.json"
+      },
+      "original": {
+        "closure": {
+          "slot": "x2wr",
+          "state": "UNQUALIFIED_PRESERVED",
+          "utc": "2026-12-10T18:21:22.536617+00:00",
+          "error": "RuntimeError('Actual owner/safe-stop/closure/copy evidence failed; do not analyze or release RAM')"
+        },
+        "replay_error": "Actual owner/safe-stop/closure/copy evidence failed; do not analyze or release RAM",
+        "proof_present": false,
+        "engineering_checks_emitted": false,
+        "host_exit": {
+          "slot": "x2wr",
+          "state": "HOST_EXITED",
+          "utc": "2026-12-10T18:21:21.323877+00:00",
+          "returncode": 0,
+          "observer_returncode": 0,
+          "native_observer_returncode": 1
+        }
+      },
+      "archived_scan": {
+        "status": "NO_MATCH_AT_ARCHIVED_SCAN",
+        "session_id": 2026122151,
+        "domain_id": 92,
+        "start_utc": "2026-12-10T18:21:20.918811+00:00",
+        "end_utc": "2026-12-10T18:21:20.919219+00:00",
+        "matches": [],
+        "signals": [],
+        "target_process_exited": null,
+        "cleanup_pass": true,
+        "recorded_pids_gone": true,
+        "recorded_pid_count": 57
+      },
+      "auxiliary": {
+        "pass_": true,
+        "applies_to_original_status": false,
+        "closure_gates": {
+          "all_owners_writers_gone": true,
+          "original_safe_stop": true,
+          "owned_requests_closed": true,
+          "copy_complete": true,
+          "disk_raw_retained": true
+        },
+        "engineering_gates": {
+          "identity_config_source": true,
+          "clock": true,
+          "pacing": true,
+          "actual_attempt_timing": true,
+          "adapter_process": true,
+          "independent_wall_progress": true,
+          "evidence_complete": true
+        },
+        "run_stop_network_window_predicate": true,
+        "actual_window": {
+          "start": 20.0,
+          "end": 140.0,
+          "duration": 120.0
+        },
+        "actual_attempt_count": 23,
+        "startup_initialization": true,
+        "decision_boundary_barrier": true
+      },
+      "observed": {
+        "end_reason": "simulation_budget",
+        "run_integrity": true,
+        "observed_stop": true,
+        "lifecycle_pause_healthy": true,
+        "authority_stopped": true,
+        "request_count": 5,
+        "owned_uuid_counts": {
+          "tb1": 2,
+          "tb2": 2,
+          "tb3": 1
+        },
+        "unresolved_requests": [],
+        "unterminated_uuids": {
+          "tb1": [],
+          "tb2": [],
+          "tb3": []
+        },
+        "record_errors": [],
+        "hub_exit": 0,
+        "runner_exit": 0,
+        "native_exit": 0,
+        "clock_integrity": true,
+        "remaining_owned_groups": [],
+        "native_copy_bytes": {
+          "source": 9954401,
+          "copied": 9954401
+        }
+      }
+    },
+    {
+      "case": "local-runs/e02close/n2s",
+      "provenance": {
+        "prepared": "local-runs/e02close/prepared/n2s.json",
+        "ready": "local-runs/e02close/ready/n2s.json",
+        "daemon_before": "local-runs/e02close/n2s.cli-daemon-cleanup/before.json",
+        "daemon_result": "local-runs/e02close/n2s.cli-daemon-cleanup/result.json",
+        "host_exit": "local-runs/e02close/n2s.host-exit.json",
+        "run_result": "local-runs/e02close/n2s/result.json",
+        "network_result": "local-runs/e02close/n2s.network/result.json",
+        "network_integrity": "local-runs/e02close/n2s.network-integrity.json",
+        "runner_journal": "local-runs/e02close/execution.jsonl",
+        "runtime_events": "local-runs/e02close/n2s/events.jsonl",
+        "recorded_processes": "local-runs/e02close/n2s/owned_processes.jsonl",
+        "original_proof": "local-runs/e02close/post-exit/n2s/proof.json"
+      },
+      "original": {
+        "closure": {
+          "slot": "n2s",
+          "state": "UNQUALIFIED_PRESERVED",
+          "utc": "2026-12-10T18:42:36.084759+00:00",
+          "error": "RuntimeError('Actual owner/safe-stop/closure/copy evidence failed; do not analyze or release RAM')"
+        },
+        "replay_error": "Actual owner/safe-stop/closure/copy evidence failed; do not analyze or release RAM",
+        "proof_present": false,
+        "engineering_checks_emitted": false,
+        "host_exit": {
+          "slot": "n2s",
+          "state": "HOST_EXITED",
+          "utc": "2026-12-10T18:42:35.565334+00:00",
+          "returncode": 0,
+          "observer_returncode": 0,
+          "native_observer_returncode": 0
+        }
+      },
+      "archived_scan": {
+        "status": "NO_MATCH_AT_ARCHIVED_SCAN",
+        "session_id": 2026122104,
+        "domain_id": 92,
+        "start_utc": "2026-12-10T18:42:35.155263+00:00",
+        "end_utc": "2026-12-10T18:42:35.155618+00:00",
+        "matches": [],
+        "signals": [],
+        "target_process_exited": null,
+        "cleanup_pass": true,
+        "recorded_pids_gone": true,
+        "recorded_pid_count": 57
+      },
+      "auxiliary": {
+        "pass_": true,
+        "applies_to_original_status": false,
+        "closure_gates": {
+          "all_owners_writers_gone": true,
+          "original_safe_stop": true,
+          "owned_requests_closed": true,
+          "copy_complete": true,
+          "disk_raw_retained": true
+        },
+        "engineering_gates": {
+          "identity_config_source": true,
+          "clock": true,
+          "pacing": true,
+          "actual_attempt_timing": true,
+          "adapter_process": true,
+          "independent_wall_progress": true,
+          "evidence_complete": true
+        },
+        "run_stop_network_window_predicate": true,
+        "actual_window": {
+          "start": 20.0,
+          "end": 140.0,
+          "duration": 120.0
+        },
+        "actual_attempt_count": 23,
+        "startup_initialization": true,
+        "decision_boundary_barrier": true
+      },
+      "observed": {
+        "end_reason": "simulation_budget",
+        "run_integrity": true,
+        "observed_stop": true,
+        "lifecycle_pause_healthy": true,
+        "authority_stopped": true,
+        "request_count": 5,
+        "owned_uuid_counts": {
+          "tb1": 2,
+          "tb2": 2,
+          "tb3": 1
+        },
+        "unresolved_requests": [],
+        "unterminated_uuids": {
+          "tb1": [],
+          "tb2": [],
+          "tb3": []
+        },
+        "record_errors": [],
+        "hub_exit": 0,
+        "runner_exit": 0,
+        "native_exit": 0,
+        "clock_integrity": true,
+        "remaining_owned_groups": [],
+        "native_copy_bytes": {
+          "source": 9946114,
+          "copied": 9946114
+        }
+      }
+    },
+    {
+      "case": "local-runs/e02close/x3w",
+      "provenance": {
+        "prepared": "local-runs/e02close/prepared/x3w.json",
+        "ready": "local-runs/e02close/ready/x3w.json",
+        "daemon_before": "local-runs/e02close/x3w.cli-daemon-cleanup/before.json",
+        "daemon_result": "local-runs/e02close/x3w.cli-daemon-cleanup/result.json",
+        "host_exit": "local-runs/e02close/x3w.host-exit.json",
+        "run_result": "local-runs/e02close/x3w/result.json",
+        "network_result": "local-runs/e02close/x3w.network/result.json",
+        "network_integrity": "local-runs/e02close/x3w.network-integrity.json",
+        "runner_journal": "local-runs/e02close/execution.jsonl",
+        "runtime_events": "local-runs/e02close/x3w/events.jsonl",
+        "recorded_processes": "local-runs/e02close/x3w/owned_processes.jsonl",
+        "original_proof": "local-runs/e02close/post-exit/x3w/proof.json"
+      },
+      "original": {
+        "closure": {
+          "slot": "x3w",
+          "state": "UNQUALIFIED_PRESERVED",
+          "utc": "2026-12-10T18:53:09.527880+00:00",
+          "error": "RuntimeError('Actual owner/safe-stop/closure/copy evidence failed; do not analyze or release RAM')"
+        },
+        "replay_error": "Actual owner/safe-stop/closure/copy evidence failed; do not analyze or release RAM",
+        "proof_present": false,
+        "engineering_checks_emitted": false,
+        "host_exit": {
+          "slot": "x3w",
+          "state": "HOST_EXITED",
+          "utc": "2026-12-10T18:53:09.045532+00:00",
+          "returncode": 0,
+          "observer_returncode": 0,
+          "native_observer_returncode": 0
+        }
+      },
+      "archived_scan": {
+        "status": "NO_MATCH_AT_ARCHIVED_SCAN",
+        "session_id": 2026122105,
+        "domain_id": 92,
+        "start_utc": "2026-12-10T18:53:08.479504+00:00",
+        "end_utc": "2026-12-10T18:53:08.479942+00:00",
+        "matches": [],
+        "signals": [],
+        "target_process_exited": null,
+        "cleanup_pass": true,
+        "recorded_pids_gone": true,
+        "recorded_pid_count": 57
+      },
+      "auxiliary": {
+        "pass_": true,
+        "applies_to_original_status": false,
+        "closure_gates": {
+          "all_owners_writers_gone": true,
+          "original_safe_stop": true,
+          "owned_requests_closed": true,
+          "copy_complete": true,
+          "disk_raw_retained": true
+        },
+        "engineering_gates": {
+          "identity_config_source": true,
+          "clock": true,
+          "pacing": true,
+          "actual_attempt_timing": true,
+          "adapter_process": true,
+          "independent_wall_progress": true,
+          "evidence_complete": true
+        },
+        "run_stop_network_window_predicate": true,
+        "actual_window": {
+          "start": 20.0,
+          "end": 140.0,
+          "duration": 120.0
+        },
+        "actual_attempt_count": 23,
+        "startup_initialization": true,
+        "decision_boundary_barrier": true
+      },
+      "observed": {
+        "end_reason": "simulation_budget",
+        "run_integrity": true,
+        "observed_stop": true,
+        "lifecycle_pause_healthy": true,
+        "authority_stopped": true,
+        "request_count": 5,
+        "owned_uuid_counts": {
+          "tb1": 2,
+          "tb2": 2,
+          "tb3": 1
+        },
+        "unresolved_requests": [],
+        "unterminated_uuids": {
+          "tb1": [],
+          "tb2": [],
+          "tb3": []
+        },
+        "record_errors": [],
+        "hub_exit": 0,
+        "runner_exit": 0,
+        "native_exit": 0,
+        "clock_integrity": true,
+        "remaining_owned_groups": [],
+        "native_copy_bytes": {
+          "source": 9944448,
+          "copied": 9944448
+        }
+      }
+    },
+    {
+      "case": "local-runs/e02close/x3s",
+      "provenance": {
+        "prepared": "local-runs/e02close/prepared/x3s.json",
+        "ready": "local-runs/e02close/ready/x3s.json",
+        "daemon_before": "local-runs/e02close/x3s.cli-daemon-cleanup/before.json",
+        "daemon_result": "local-runs/e02close/x3s.cli-daemon-cleanup/result.json",
+        "host_exit": "local-runs/e02close/x3s.host-exit.json",
+        "run_result": "local-runs/e02close/x3s/result.json",
+        "network_result": "local-runs/e02close/x3s.network/result.json",
+        "network_integrity": "local-runs/e02close/x3s.network-integrity.json",
+        "runner_journal": "local-runs/e02close/execution.jsonl",
+        "runtime_events": "local-runs/e02close/x3s/events.jsonl",
+        "recorded_processes": "local-runs/e02close/x3s/owned_processes.jsonl",
+        "original_proof": "local-runs/e02close/post-exit/x3s/proof.json"
+      },
+      "original": {
+        "closure": {
+          "slot": "x3s",
+          "state": "UNQUALIFIED_PRESERVED",
+          "utc": "2026-12-10T19:07:21.686712+00:00",
+          "error": "RuntimeError('Actual owner/safe-stop/closure/copy evidence failed; do not analyze or release RAM')"
+        },
+        "replay_error": "Actual owner/safe-stop/closure/copy evidence failed; do not analyze or release RAM",
+        "proof_present": false,
+        "engineering_checks_emitted": false,
+        "host_exit": {
+          "slot": "x3s",
+          "state": "HOST_EXITED",
+          "utc": "2026-12-10T19:07:21.187539+00:00",
+          "returncode": 0,
+          "observer_returncode": 0,
+          "native_observer_returncode": 0
+        }
+      },
+      "archived_scan": {
+        "status": "NO_MATCH_AT_ARCHIVED_SCAN",
+        "session_id": 2026122107,
+        "domain_id": 92,
+        "start_utc": "2026-12-10T19:07:20.718150+00:00",
+        "end_utc": "2026-12-10T19:07:20.718583+00:00",
+        "matches": [],
+        "signals": [],
+        "target_process_exited": null,
+        "cleanup_pass": true,
+        "recorded_pids_gone": true,
+        "recorded_pid_count": 57
+      },
+      "auxiliary": {
+        "pass_": true,
+        "applies_to_original_status": false,
+        "closure_gates": {
+          "all_owners_writers_gone": true,
+          "original_safe_stop": true,
+          "owned_requests_closed": true,
+          "copy_complete": true,
+          "disk_raw_retained": true
+        },
+        "engineering_gates": {
+          "identity_config_source": true,
+          "clock": true,
+          "pacing": true,
+          "actual_attempt_timing": true,
+          "adapter_process": true,
+          "independent_wall_progress": true,
+          "evidence_complete": true
+        },
+        "run_stop_network_window_predicate": true,
+        "actual_window": {
+          "start": 20.0,
+          "end": 140.0,
+          "duration": 120.0
+        },
+        "actual_attempt_count": 23,
+        "startup_initialization": true,
+        "decision_boundary_barrier": true
+      },
+      "observed": {
+        "end_reason": "simulation_budget",
+        "run_integrity": true,
+        "observed_stop": true,
+        "lifecycle_pause_healthy": true,
+        "authority_stopped": true,
+        "request_count": 5,
+        "owned_uuid_counts": {
+          "tb1": 2,
+          "tb2": 2,
+          "tb3": 1
+        },
+        "unresolved_requests": [],
+        "unterminated_uuids": {
+          "tb1": [],
+          "tb2": [],
+          "tb3": []
+        },
+        "record_errors": [],
+        "hub_exit": 0,
+        "runner_exit": 0,
+        "native_exit": 0,
+        "clock_integrity": true,
+        "remaining_owned_groups": [],
+        "native_copy_bytes": {
+          "source": 9940355,
+          "copied": 9940355
+        }
+      }
+    },
+    {
+      "case": "local-runs/e02close/n3r",
+      "provenance": {
+        "prepared": "local-runs/e02close/prepared/n3r.json",
+        "ready": "local-runs/e02close/ready/n3r.json",
+        "daemon_before": "local-runs/e02close/n3r.cli-daemon-cleanup/before.json",
+        "daemon_result": "local-runs/e02close/n3r.cli-daemon-cleanup/result.json",
+        "host_exit": "local-runs/e02close/n3r.host-exit.json",
+        "run_result": "local-runs/e02close/n3r/result.json",
+        "network_result": "local-runs/e02close/n3r.network/result.json",
+        "network_integrity": "local-runs/e02close/n3r.network-integrity.json",
+        "runner_journal": "local-runs/e02close/execution.jsonl",
+        "runtime_events": "local-runs/e02close/n3r/events.jsonl",
+        "recorded_processes": "local-runs/e02close/n3r/owned_processes.jsonl",
+        "original_proof": "local-runs/e02close/post-exit/n3r/proof.json"
+      },
+      "original": {
+        "closure": {
+          "slot": "n3r",
+          "state": "UNQUALIFIED_PRESERVED",
+          "utc": "2026-12-10T19:17:55.091830+00:00",
+          "error": "RuntimeError('Actual owner/safe-stop/closure/copy evidence failed; do not analyze or release RAM')"
+        },
+        "replay_error": "Actual owner/safe-stop/closure/copy evidence failed; do not analyze or release RAM",
+        "proof_present": false,
+        "engineering_checks_emitted": false,
+        "host_exit": {
+          "slot": "n3r",
+          "state": "HOST_EXITED",
+          "utc": "2026-12-10T19:17:54.430538+00:00",
+          "returncode": 0,
+          "observer_returncode": 0,
+          "native_observer_returncode": 0
+        }
+      },
+      "archived_scan": {
+        "status": "NO_MATCH_AT_ARCHIVED_SCAN",
+        "session_id": 2026122108,
+        "domain_id": 92,
+        "start_utc": "2026-12-10T19:17:53.919869+00:00",
+        "end_utc": "2026-12-10T19:17:53.920268+00:00",
+        "matches": [],
+        "signals": [],
+        "target_process_exited": null,
+        "cleanup_pass": true,
+        "recorded_pids_gone": true,
+        "recorded_pid_count": 57
+      },
+      "auxiliary": {
+        "pass_": true,
+        "applies_to_original_status": false,
+        "closure_gates": {
+          "all_owners_writers_gone": true,
+          "original_safe_stop": true,
+          "owned_requests_closed": true,
+          "copy_complete": true,
+          "disk_raw_retained": true
+        },
+        "engineering_gates": {
+          "identity_config_source": true,
+          "clock": true,
+          "pacing": true,
+          "actual_attempt_timing": true,
+          "adapter_process": true,
+          "independent_wall_progress": true,
+          "evidence_complete": true
+        },
+        "run_stop_network_window_predicate": true,
+        "actual_window": {
+          "start": 20.0,
+          "end": 140.0,
+          "duration": 120.0
+        },
+        "actual_attempt_count": 23,
+        "startup_initialization": true,
+        "decision_boundary_barrier": true
+      },
+      "observed": {
+        "end_reason": "simulation_budget",
+        "run_integrity": true,
+        "observed_stop": true,
+        "lifecycle_pause_healthy": true,
+        "authority_stopped": true,
+        "request_count": 9,
+        "owned_uuid_counts": {
+          "tb1": 3,
+          "tb2": 5,
+          "tb3": 1
+        },
+        "unresolved_requests": [],
+        "unterminated_uuids": {
+          "tb1": [],
+          "tb2": [],
+          "tb3": []
+        },
+        "record_errors": [],
+        "hub_exit": 0,
+        "runner_exit": 0,
+        "native_exit": 0,
+        "clock_integrity": true,
+        "remaining_owned_groups": [],
+        "native_copy_bytes": {
+          "source": 9933340,
+          "copied": 9933340
+        }
+      }
+    },
+    {
+      "case": "local-runs/e02close/n3sr",
+      "provenance": {
+        "prepared": "local-runs/e02close/prepared/n3sr.json",
+        "ready": "local-runs/e02close/ready/n3sr.json",
+        "daemon_before": "local-runs/e02close/n3sr.cli-daemon-cleanup/before.json",
+        "daemon_result": "local-runs/e02close/n3sr.cli-daemon-cleanup/result.json",
+        "host_exit": "local-runs/e02close/n3sr.host-exit.json",
+        "run_result": "local-runs/e02close/n3sr/result.json",
+        "network_result": "local-runs/e02close/n3sr.network/result.json",
+        "network_integrity": "local-runs/e02close/n3sr.network-integrity.json",
+        "runner_journal": "local-runs/e02close/execution.jsonl",
+        "runtime_events": "local-runs/e02close/n3sr/events.jsonl",
+        "recorded_processes": "local-runs/e02close/n3sr/owned_processes.jsonl",
+        "original_proof": "local-runs/e02close/post-exit/n3sr/proof.json"
+      },
+      "original": {
+        "closure": {
+          "slot": "n3sr",
+          "state": "UNQUALIFIED_PRESERVED",
+          "utc": "2026-12-10T19:28:28.797496+00:00",
+          "error": "RuntimeError('Actual owner/safe-stop/closure/copy evidence failed; do not analyze or release RAM')"
+        },
+        "replay_error": "Actual owner/safe-stop/closure/copy evidence failed; do not analyze or release RAM",
+        "proof_present": false,
+        "engineering_checks_emitted": false,
+        "host_exit": {
+          "slot": "n3sr",
+          "state": "HOST_EXITED",
+          "utc": "2026-12-10T19:28:28.309082+00:00",
+          "returncode": 0,
+          "observer_returncode": 0,
+          "native_observer_returncode": 0
+        }
+      },
+      "archived_scan": {
+        "status": "NO_MATCH_AT_ARCHIVED_SCAN",
+        "session_id": 2026122153,
+        "domain_id": 92,
+        "start_utc": "2026-12-10T19:28:27.898766+00:00",
+        "end_utc": "2026-12-10T19:28:27.899147+00:00",
+        "matches": [],
+        "signals": [],
+        "target_process_exited": null,
+        "cleanup_pass": true,
+        "recorded_pids_gone": true,
+        "recorded_pid_count": 57
+      },
+      "auxiliary": {
+        "pass_": true,
+        "applies_to_original_status": false,
+        "closure_gates": {
+          "all_owners_writers_gone": true,
+          "original_safe_stop": true,
+          "owned_requests_closed": true,
+          "copy_complete": true,
+          "disk_raw_retained": true
+        },
+        "engineering_gates": {
+          "identity_config_source": true,
+          "clock": true,
+          "pacing": true,
+          "actual_attempt_timing": true,
+          "adapter_process": true,
+          "independent_wall_progress": true,
+          "evidence_complete": true
+        },
+        "run_stop_network_window_predicate": true,
+        "actual_window": {
+          "start": 20.0,
+          "end": 140.0,
+          "duration": 120.0
+        },
+        "actual_attempt_count": 23,
+        "startup_initialization": true,
+        "decision_boundary_barrier": true
+      },
+      "observed": {
+        "end_reason": "simulation_budget",
+        "run_integrity": true,
+        "observed_stop": true,
+        "lifecycle_pause_healthy": true,
+        "authority_stopped": true,
+        "request_count": 5,
+        "owned_uuid_counts": {
+          "tb1": 2,
+          "tb2": 2,
+          "tb3": 1
+        },
+        "unresolved_requests": [],
+        "unterminated_uuids": {
+          "tb1": [],
+          "tb2": [],
+          "tb3": []
+        },
+        "record_errors": [],
+        "hub_exit": 0,
+        "runner_exit": 0,
+        "native_exit": 0,
+        "clock_integrity": true,
+        "remaining_owned_groups": [],
+        "native_copy_bytes": {
+          "source": 9941837,
+          "copied": 9941837
+        }
+      }
+    }
+  ]
+}

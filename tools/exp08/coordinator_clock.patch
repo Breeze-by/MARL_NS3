@@ -1,0 +1,89 @@
+--- a/tools/exp08/coordinator.py
++++ b/tools/exp08/coordinator.py
+@@ -10,6 +10,7 @@
+ import json
+ import math
+ import os
++from pathlib import Path
+ 
+ from tools.exp03.resource_leasing import ROBOTS, MONITOR_PERIOD_S, CLEAR_SAMPLES, NAV_RADIUS_M
+ from .execution import may_grant, action_closed, advance_clear, may_clear_once
+@@ -17,6 +18,11 @@
+                              MAX_PLAN_AGE, MAX_SAMPLE_AGE, MAX_WAIT, GOAL_TOLERANCE, PARK_CLEARANCE)
+ from .geometry import gap, beyond, conflict, crossing_sides, touches, path_distance
+ from .solver import solve
++
++CLOCK_REVISION = 'exact-ros-ns-v2'
++CLOCK_SCOPE = 'permit_issue_request_expiry'
++NS = 1_000_000_000
++LIFETIME_NS = 250_000_000
+ 
+ 
+ @dataclass
+@@ -259,6 +265,7 @@
+         self.wait_edges, self.withdrawals, self.rejections, self.deferred = {}, {}, {}, {}
+         self.passage = None
+         self.seq = 0
++        self.clock_changes = 0
+         self.closed = False
+         self.dispatch_choices = None
+         self.original_apply = self.allocator.apply
+@@ -826,7 +833,14 @@
+                             for r in ROBOTS if r != task.robot))
+                 if owner_ok:
+                     waiting_xy = [peer['poses'][t.robot] for t in p.waiting]
++            # The original ROS time is integral nanoseconds. Match the
++            # subscriber's stamp conversion at the serialization boundary.
++            # Preserve unmodified native action, queue and safety timestamps.
++            issued_ns = round(now * NS)
++            issued_g = issued_ns / NS
++            expires_g = (issued_ns + LIFETIME_NS) / NS
+             self.seq += 1
++            self.clock_changes += int(issued_g != now)
+             for robot in ROBOTS:
+                 state = self.state(robot)
+                 task = self.resolve(robot)
+@@ -834,9 +848,10 @@
+                 if (enabled and task and task.live(state)
+                         and self.node.request_uuids.get((robot,task.token)) == task.uuid
+                         and (not lease or lease.task.robot != robot or (lease.task is task and owner_ok))):
+-                    action = dict(uuid=task.uuid,token=task.token,target=task.target,request_g=task.request_g)
++                    action = dict(uuid=task.uuid,token=task.token,target=task.target,
++                                  request_g=round(task.request_g * NS) / NS)
+                 self.publish(dict(version=VERSION,session_id=self.session,robot=robot,
+-                                  issued_g=now,expires_g=now+.25,seq=self.seq,lease=wire,
++                                  issued_g=issued_g,expires_g=expires_g,seq=self.seq,lease=wire,
+                                   waiting_xy=waiting_xy,action=action))
+ 
+     def close(self, reason):
+@@ -851,7 +866,8 @@
+                 self.lease_event('retained', reason='stop_without_release',
+                                  entry=self.passage.lease.entry, terminal=self.passage.lease.task.terminal)
+         self.heartbeat()
+-        self.log('closed', reason=reason, retained_leases=retained)
++        self.log('closed', reason=reason, retained_leases=retained,
++                 permit_epochs=self.seq, normalized_issue_epochs=self.clock_changes)
+ 
+ 
+ def install(node, startup, session, variant):
+@@ -859,6 +875,13 @@
+     from rclpy.clock import Clock, ClockType
+     from std_msgs.msg import String
+ 
++    ready = json.loads(Path(os.environ['EXP02_READY']).read_text())
++    order = json.loads(Path(os.environ['EXP02_WORKORDER']).read_text())
++    runner = (Path(ready['case_relative_phase']).parent/'clock-coordinator.py').as_posix()
++    clock = ready['exp08_clock']
++    if (clock != order['exp08_clock'] or clock['id'] != CLOCK_REVISION
++            or clock['scope'] != CLOCK_SCOPE or clock['runner'] != runner):
++        raise ValueError('Wrong permit clock release or work order')
+     pub = node.create_publisher(String,PERMIT_TOPIC,len(ROBOTS))
+ 
+     def publish(row):
+@@ -877,5 +900,5 @@
+                     max_sample_age_s=MAX_SAMPLE_AGE, body_radius_m=BODY, stop_travel_m=STOP_TRAVEL,
+                     max_plan_age_s=MAX_PLAN_AGE, max_queue_wait_s=MAX_WAIT,
+                     clear_samples=CLEAR_SAMPLES, parking_clearance_m=PARK_CLEARANCE,
+-                    permit_topic=PERMIT_TOPIC)
++                    permit_topic=PERMIT_TOPIC, clock_revision=CLOCK_REVISION, clock_scope=CLOCK_SCOPE)
+     return coordinator

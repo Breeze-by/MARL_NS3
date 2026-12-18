@@ -1,0 +1,249 @@
+{
+  "schema": "exp02-s07-paired-v1",
+  "match": {
+    "world": true,
+    "initial_poses": true,
+    "seeds": true,
+    "workload": true,
+    "evaluation_window": true,
+    "baseline": true,
+    "intervention_only": true,
+    "exact_relay_code": true,
+    "same_relay_remaps": true
+  },
+  "limits": {
+    "driver_gap_s": 0.2,
+    "pose_gap_s": 0.25
+  },
+  "arms": {
+    "control": {
+      "case": "d7cr",
+      "qualified": true,
+      "graph": {
+        "ready_through_window": {
+          "tb1": true
+        },
+        "fault_events": [],
+        "relay_closed": true
+      },
+      "front": {
+        "robot": "tb1",
+        "goal_id": "4",
+        "uuid": "d6aefb42eb19403ab0fbde322cf7be0d",
+        "token": 2,
+        "release_g": 55,
+        "accepted_g": 55.0,
+        "terminal_g": 63.08,
+        "outcome": "succeeded",
+        "observed_terminal": "succeeded",
+        "terminal_source": "observer_status_receipt",
+        "reason_evidence": [
+          {
+            "source": "goal_terminal",
+            "detail": "succeeded"
+          }
+        ]
+      },
+      "rear": {
+        "robot": "tb2",
+        "goal_id": "5",
+        "uuid": "f48acb03bf344e2c923a5002519be6c5",
+        "token": 2,
+        "release_g": 65,
+        "accepted_g": 65.0,
+        "terminal_g": 76.14,
+        "outcome": "succeeded",
+        "observed_terminal": "succeeded",
+        "terminal_source": "action_result",
+        "reason_evidence": [
+          {
+            "source": "goal_terminal",
+            "detail": "succeeded"
+          }
+        ]
+      },
+      "crossing": {
+        "paired_pose_coverage": true,
+        "max_pose_gap_s": 0.14000000000000057,
+        "front_entry_g": 58.98001551747347,
+        "front_clear_g": 62.54429490870627,
+        "rear_entry_g": 68.58940462034951,
+        "overlap_s": 0,
+        "overlap_intervals_g": [],
+        "isolated_overlap_samples_g": []
+      },
+      "contacts": {
+        "ros_bumper_coverage": true,
+        "ros_observed_robot_or_obstacle_episodes": {
+          "robot_robot": 0,
+          "robot_environment": 0
+        },
+        "native_window_coverage": true,
+        "native_qualified": true,
+        "native_observed_non_ground_episodes": 0
+      },
+      "provenance": {
+        "ready": "local-runs/e02lab/ready/d7cr.json",
+        "summary": "local-runs/e02lab/analysis-d7cr/summary.json",
+        "scene": "/home/zhuyulab/ns3-workspace/net-01d/workspace/local-runs/e02lab/scenes/d7cr.json",
+        "workorder": "/home/zhuyulab/ns3-workspace/net-01d/workspace/local-runs/e02lab/workorders/d7cr.json",
+        "relay_launch": "/home/zhuyulab/ns3-workspace/net-01d/workspace/local-runs/e02lab/d7cr/motion-hold-launch.json",
+        "relay": "/home/zhuyulab/ns3-workspace/net-01d/workspace/local-runs/e02lab/d7cr/motion-hold.jsonl",
+        "driver": "/home/zhuyulab/ns3-workspace/net-01d/workspace/local-runs/e02lab/d7cr/drive_diagnostics.csv",
+        "trajectory": "/home/zhuyulab/ns3-workspace/net-01d/workspace/local-runs/e02lab/d7cr/trajectories.csv"
+      }
+    },
+    "delay": {
+      "case": "d7dr",
+      "qualified": true,
+      "graph": {
+        "ready_through_window": {
+          "tb1": true
+        },
+        "fault_events": [],
+        "relay_closed": true
+      },
+      "front": {
+        "robot": "tb1",
+        "goal_id": "4",
+        "uuid": "686f9393080f4c4eb679ee54d1743ee7",
+        "token": 2,
+        "release_g": 55,
+        "accepted_g": 55.0,
+        "terminal_g": 77.13,
+        "outcome": "succeeded",
+        "observed_terminal": "succeeded",
+        "terminal_source": "observer_status_receipt",
+        "reason_evidence": [
+          {
+            "source": "goal_terminal",
+            "detail": "succeeded"
+          }
+        ]
+      },
+      "rear": {
+        "robot": "tb2",
+        "goal_id": "5",
+        "uuid": "6f1a18824f4e4484bfee785be356e1b7",
+        "token": 2,
+        "release_g": 65,
+        "accepted_g": 65.0,
+        "terminal_g": 81.11,
+        "outcome": "succeeded",
+        "observed_terminal": "succeeded",
+        "terminal_source": "action_result",
+        "reason_evidence": [
+          {
+            "source": "goal_terminal",
+            "detail": "succeeded"
+          }
+        ]
+      },
+      "crossing": {
+        "paired_pose_coverage": true,
+        "max_pose_gap_s": 0.10000000000002274,
+        "front_entry_g": 58.924034057124786,
+        "front_clear_g": 75.06684098074874,
+        "rear_entry_g": 71.44255589958144,
+        "overlap_s": 1.31553374184152,
+        "overlap_intervals_g": [
+          [
+            71.44255589958144,
+            72.75808964142296
+          ]
+        ],
+        "isolated_overlap_samples_g": []
+      },
+      "contacts": {
+        "ros_bumper_coverage": true,
+        "ros_observed_robot_or_obstacle_episodes": {
+          "robot_robot": 0,
+          "robot_environment": 0
+        },
+        "native_window_coverage": true,
+        "native_qualified": true,
+        "native_observed_non_ground_episodes": 0
+      },
+      "provenance": {
+        "ready": "local-runs/e02lab/ready/d7dr.json",
+        "summary": "local-runs/e02lab/analysis-d7dr/summary.json",
+        "scene": "/home/zhuyulab/ns3-workspace/net-01d/workspace/local-runs/e02lab/scenes/d7dr.json",
+        "workorder": "/home/zhuyulab/ns3-workspace/net-01d/workspace/local-runs/e02lab/workorders/d7dr.json",
+        "relay_launch": "/home/zhuyulab/ns3-workspace/net-01d/workspace/local-runs/e02lab/d7dr/motion-hold-launch.json",
+        "relay": "/home/zhuyulab/ns3-workspace/net-01d/workspace/local-runs/e02lab/d7dr/motion-hold.jsonl",
+        "driver": "/home/zhuyulab/ns3-workspace/net-01d/workspace/local-runs/e02lab/d7dr/drive_diagnostics.csv",
+        "trajectory": "/home/zhuyulab/ns3-workspace/net-01d/workspace/local-runs/e02lab/d7dr/trajectories.csv"
+      }
+    }
+  },
+  "scheduled_hold": {
+    "id": "s07-tb1",
+    "robot": "tb1",
+    "goal_id": "4",
+    "resource": "intersection",
+    "start_g": 59.5,
+    "release_g": 69.0
+  },
+  "hold_evidence": {
+    "accepted_uuid": "686f9393080f4c4eb679ee54d1743ee7",
+    "start": {
+      "kind": "exp02_motion_hold_started",
+      "session_id": 2026122142,
+      "sim_ns": 59500000000,
+      "monotonic_ns": 302024075723077,
+      "reason": null,
+      "robot": "tb1",
+      "hold_id": "s07-tb1",
+      "resource": "intersection",
+      "goal_id": "4",
+      "token": 2,
+      "uuid": "686f9393080f4c4eb679ee54d1743ee7",
+      "state": "holding",
+      "start_ns": 59500000000,
+      "release_ns": 69000000000
+    },
+    "end": {
+      "kind": "exp02_motion_hold_released",
+      "session_id": 2026122142,
+      "sim_ns": 69000000000,
+      "monotonic_ns": 302062074504239,
+      "reason": null,
+      "robot": "tb1",
+      "hold_id": "s07-tb1",
+      "resource": "intersection",
+      "goal_id": "4",
+      "token": 2,
+      "uuid": "686f9393080f4c4eb679ee54d1743ee7",
+      "state": "released",
+      "start_ns": 59500000000,
+      "release_ns": 69000000000
+    },
+    "nonzero_requests_zeroed": 760,
+    "driver_zero": {
+      "verified": true,
+      "first_driver_zero_g": 59.534,
+      "max_gap_s": 0.034000000000006025,
+      "distinct_consumed_commands": 279,
+      "samples": 279
+    },
+    "same_uuid_succeeded_after_release": true,
+    "entered_before_hold": true,
+    "release_after_actual_rear_entry": false,
+    "verified": true,
+    "front_occupied_through_release": true,
+    "truth_displacement": {
+      "max_xy_displacement_m": 0.036562426068764864,
+      "coverage_complete": true,
+      "unique_sim_samples": 95,
+      "first_sample_g": 59.5,
+      "last_sample_g": 68.9,
+      "max_gap_s": 0.10000000000000853,
+      "missing_intervals_g": [],
+      "reference": "First independent Gazebo model position received inside [hold start, hold end). Observer sim_s uses its most recent /clock; displacement is a sampled XY maximum."
+    }
+  },
+  "baseline_cleared_before_rear_entry": true,
+  "measured_front_clear_shift_s": 12.522546072042466,
+  "paired_delay_witness": true,
+  "provenance_basis": "Sealed READY, scene/workorder and causal relay witness; independent analyzer footprint estimates and local drive-consumption observations."
+}

@@ -1,16 +1,19 @@
 # 项目文档
 
+**[Waffle 导航底座 v3.0.0](releases/navigation-stage-v3.0.0.md) 固定 F1 + A2 + C0。** 授权后按[定版入口](../tools/tb_t98/README.md)建单。C1、C2 已暂停，旧配置与计划仅供历史复现。
+
 | 我想了解 | 入口 |
 | --- | --- |
 | 项目是什么，机器人怎么协作 | [图文导读](PROJECT_GUIDE.md) |
 | 现在用的版本、最新实验结果和主要缺口 | [当前状态](CURRENT_STATUS.md) |
+| 核查已暂停的通行预约研究 | [EXP-08 探索先导及 S02 未通过原因](../results/exploration-exp08/README.md) · [预登记研究计划](EXP08_COORDINATION_STUDY.md) |
 | 下一轮如何比较通信条件 | [通信因果审查](COMMUNICATION_CAUSAL_REVIEW.md) |
 | 在本机开 Gazebo 和 RViz、查看和停止演示 | [本机演示](DEMO.md) |
 | 核对或重建依赖 | [运行说明](SETUP.md) · [本机环境清单](LOCAL_ENVIRONMENT.md) |
-| 固定策略来源与正式导航版本 | [v1.1.0 原行为合同](BEHAVIOR_CONTRACT.md) · [v2.0.0 导航参考](releases/ns3-integration-v2.0.0.md) |
+| 历史策略来源与 V4 导航版本 | [v1.1.0 原行为合同](BEHAVIOR_CONTRACT.md) · [v2.0.0 导航参考](releases/ns3-integration-v2.0.0.md) |
 | 查实验、图表和逐轮数据 | [结果索引](../results/README.md) |
 
-本机开题材料、演示录像和文献存放于 `docs/local-materials/`。
+本机开题材料、演示录像和文献存放于 `docs/local-materials/`，下列路径仅在原工作区可用。
 
 - [开题报告原稿](<local-materials/研究生开题报告/多机器人协作探索无线通信研究开题报告.md>)和原配套插图
 - [论文与参考资料](<local-materials/论文与参考资料/>)

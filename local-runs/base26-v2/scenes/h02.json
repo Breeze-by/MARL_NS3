@@ -1,0 +1,61 @@
+{
+  "id": "navigation-stage-rooms6101-wide-v1",
+  "split": "NAVIGATION_STAGE_V1_PREDECLARED_GEOMETRY",
+  "category": "partition_grid_wide_v1",
+  "world_relative_phase": "inputs/worlds/navigation-stage-v1/rooms6101-wide-v1.sdf",
+  "world_sha256": "fbbadf9f7491d699505e560f92bd19c8d37c9fe50108a96a614ee1ebf7253242",
+  "source_provenance": {
+    "generator": "workspace/rl02/maps.py::write_sdf",
+    "original_scene_relative_repo": "inputs/scenes/regression-rooms-common-6101-dwb-v1.json",
+    "layout_source": "local-runs/base26/fixtures/generate.py",
+    "topology": "Nine obstructed rooms on the Rooms6101 axes, with all centered doorways widened from 1.40 m.",
+    "exposure": "Geometry and starting positions fixed without evaluation runs."
+  },
+  "physics_seed": 1430640880,
+  "robots": [
+    {
+      "name": "tb1",
+      "x": -3.45,
+      "y": -3.85,
+      "yaw": 0.0
+    },
+    {
+      "name": "tb2",
+      "x": -3.9,
+      "y": 3.875,
+      "yaw": 0.0
+    },
+    {
+      "name": "tb3",
+      "x": 5.4,
+      "y": -3.55,
+      "yaw": 0.0
+    }
+  ],
+  "wheel_contact_slip": 1e-05,
+  "ode_solver_type": "quick",
+  "rotation_shim": false,
+  "peer_timing": false,
+  "reference_bounds": [
+    -5.800000000000001,
+    -5.6000000000000005,
+    7.25,
+    5.300000000000001
+  ],
+  "reference_area_m2": 105.65000000000002,
+  "reference_boundary_connections": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "spawn_clearance_m": [
+    1.5646446609406728,
+    1.2146446609406727,
+    1.6146446609406728
+  ],
+  "minimum_spawn_pair_m": 7.738095695970682,
+  "maximum_autonomy_sim_s": 120,
+  "maximum_decisions": 23,
+  "qualification": "Geometry-only spawn, openings and full collision-derived evaluation enclosure."
+}

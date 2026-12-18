@@ -1,0 +1,52 @@
+{
+  "physical": {
+    "source": "local-runs/e02/fixtures-v2/S02-no-bay/fixed-goals.json",
+    "working_conditions": {
+      "expectation": "Physical order reversal impossible; frozen Nav2 may reject either task sooner.",
+      "static_serial_witness": false,
+      "physical_exchange_infeasible": true,
+      "static_and_hq_clearance_exchange_infeasible": true,
+      "eligible_for_a0": false,
+      "coverage_reference_applicable": false,
+      "required_static_center_clearance_m": 0.345355,
+      "hq_peer_clearance_m": 0.55,
+      "parked_peer_witness_clearance_m": 0.9,
+      "localization_xy_allowance_m": 0.05,
+      "runtime_validated": false,
+      "scope": "Static route and scan-line witnesses, not Nav2/SLAM admission or execution results."
+    },
+    "certificate": {
+      "channel_width_m": 0.52,
+      "disconnected_garage": true,
+      "maximum_padded_nav_center_span_m": 0.0,
+      "hq_minimum_pair_center_distance_m": 0.55,
+      "minimum_common_cross_section_for_two_main_boxes_m": 0.53,
+      "physical_order_preserved": true
+    }
+  },
+  "frozen_envelope": {
+    "source": "local-runs/e02/fixtures-v2/S02-no-bay-policy/fixed-goals.json",
+    "working_conditions": {
+      "expectation": "Bay-only ablation; exchange incompatible with the registered C0 envelope.",
+      "static_serial_witness": false,
+      "physical_exchange_infeasible": false,
+      "static_and_hq_clearance_exchange_infeasible": true,
+      "eligible_for_a0": true,
+      "coverage_reference_applicable": true,
+      "required_static_center_clearance_m": 0.345355,
+      "hq_peer_clearance_m": 0.55,
+      "parked_peer_witness_clearance_m": 0.9,
+      "localization_xy_allowance_m": 0.05,
+      "runtime_validated": false,
+      "scope": "Static route and scan-line witnesses, not Nav2/SLAM admission or execution results."
+    },
+    "certificate": {
+      "channel_width_m": 0.9,
+      "disconnected_garage": true,
+      "maximum_padded_nav_center_span_m": 0.38,
+      "hq_minimum_pair_center_distance_m": 0.55,
+      "minimum_common_cross_section_for_two_main_boxes_m": 0.53,
+      "physical_order_preserved": false
+    }
+  }
+}

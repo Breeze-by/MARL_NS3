@@ -2,30 +2,79 @@
 
 日常工程从[项目入口](../README.md)开始。文档在[docs](../docs/README.md)，结果在[results](../results/README.md)。较早的实验按原版本、预算和失败分母阅读。
 
-## 当前 Git 备份
+## 2026 年 12 月 18 日归档调整
 
-- 本机完整 Git 包为 `/home/zhuyulab/ns3-workspace-archive/2026-11-22/git/MARL_NS3-20261122.bundle`。它包含备份时的 30 个分支、3 个标签和工作快照 `3c3f46b`，已用独立克隆恢复验证。
-- [GitHub 工作快照](https://github.com/Breeze-by/MARL_NS3/tree/backup/worktree-20261122)指向同一个提交。备份只覆盖纳入 Git 的内容，实际运行所需的本机环境见[运行环境清单](../docs/LOCAL_ENVIRONMENT.md)。
+按用户要求删除了外层目录 `/home/zhuyulab/ns3-workspace-archive`。11 月 13 日[原归档清单](../provenance/cleanup-20261113/ARCHIVE_MANIFEST.json)中的 **208 处别名已在项目内原路径换回同名实物文件或目录**。三份已过期的 11 月 10 日、12 日状态页及旧本地 bundle 已清除。[当时的清理记录](../provenance/cleanup-20261113/CLEANUP_RESULT.json)保留原文，其中的外部路径已失效。
+
+## 从本机 Git 库复查版本
+
+11 月 22 日完整包的 30 个分支、3 个标签所指对象在 `net-01/workspace/.git` 均可达，包括[工作快照](https://github.com/Breeze-by/MARL_NS3/tree/backup/worktree-20261122) `3c3f46b`。其中 7 个旧分支名已退役，旧 `main` 指向 `68799f670e3`。[RETIRED_BACKUPS.md](../local-runs/pre-net01/RETIRED_BACKUPS.md) 仅作原引用与对象编号索引，其中的旧文件链接已失效。两个独立启动诊断提交 `443b8814`、`d5528e2e` 在 `net-01/gz-startup-followup03` 的 `master` 历史中。
+
+在本机复查，或将快照克隆到全新目录，均无需访问远端。
 
 ```bash
-git clone --single-branch -b backup/worktree-20261122 \
-  /home/zhuyulab/ns3-workspace-archive/2026-11-22/git/MARL_NS3-20261122.bundle \
-  MARL_NS3-restored
+ws=/home/zhuyulab/ns3-workspace
+git -C "$ws/net-01/workspace" show -s --oneline 3c3f46b
+git -C "$ws/net-01/gz-startup-followup03" show -s --oneline 443b8814 d5528e2e
+git clone --local --no-hardlinks --single-branch -b backup/worktree-20261122 \
+  "$ws/net-01/workspace" "$ws/MARL_NS3-restored"
 ```
 
-2026-11-22 整理删除了 `net-01/backups/` 和 `net-01d/backups/` 中 46 个重复 bundle，合计 1,147,697,215 字节。7 个旧本地备份分支也已移除，各分支引用及旧 bundle 的提交可从上述完整包恢复。原文件名、引用和恢复提交列在同目录的 `RETIRED_BACKUPS.md`，原回执另存。两个包含独立历史的启动诊断 bundle 保存在该目录的 `unique-startup-diagnostics/`。
+## 早期 BASE、Gazebo 和策略实验
 
-## 外层工作区归档
+原始记录、失败证据、输入、身份清单和日志已移至 [local-runs/pre-net01/](../local-runs/pre-net01/) 下的同名阶段目录。经检查，15 棵旧工作树没有未提交的源码变动，已用 Git 非强制移除。原分支和提交保留在 `base-01-econ/upstream/.git`，其余 7 棵工作树登记未变。
 
-`/home/zhuyulab/ns3-workspace-archive/2026-11-22/` 下保留以下材料。
+| 阶段目录 | 分支 | 归档时提交 |
+| --- | --- | --- |
+| `base-02-central` | `base-02/central-interface` | `3eef0e17` |
+| `base-02-tf-fix` | `base-02/tf-readiness-fix` | `672ef4ad` |
+| `gz-01-followup-01` 至 `-05` | `gz-01/followup-01` 至 `-05` | 依次为 `c743e934`、`576d18a0`、`f78b0be7`、`96ce530b`、`6f3d6267` |
+| `gz-01-followup-06` 至 `-10` | `gz-01/followup-06` 至 `-10` | 依次为 `6b0e19d4`、`49bfa836`、`1a290a2b`、`77cb8476`、`ea377a17` |
+| `policy-freeze-01` | `policy/freeze-lifecycle-v1` | `9c370331` |
+| `policy-release-01` | `policy/release-01` | `de8e5691` |
+| `rl-02-followup` | `rl-02/followup` | `b1b437e6` |
 
-| 目录 | 内容 |
-| --- | --- |
-| `legacy-workspaces/` | 两个 BASE-02 阶段、`gz-01-followup-01` 至 `10`、策略冻结与第一版打包、`rl-02-followup`。Git 工作树登记已修复，原分支和数据随目录保留。涉及绝对路径的历史程序如需重放，应先恢复原阶段路径并修复对应 Git 工作树登记。 |
-| `workspace-materials/` | 旧 `log/` 中的阶段报告和其他历史交付，以及已由当前指南替代的外层项目说明。 |
-| `git/` | 当前完整 Git 备份、旧备份引用索引、回执与独立启动诊断包。 |
+例如，`git -C "$ws/base-01-econ/upstream" show -s --oneline c743e934` 可查第一轮 Gazebo 跟进版本。需要源码时，可用上面的本地克隆命令，将来源改为 `"$ws/base-01-econ/upstream"`，选择表中分支并指定新目录。重现旧脚本时需恢复原阶段的 `workspace/` 相对布局并核对绝对路径。
 
-仍在使用的 BASE ROS 环境、网络工作树和公用 Git 库，以及仍有历史工具入口直接引用的 `gz-01`、`rl-01` 至 `rl-04` 和发布源仓库 `policy-release-02` 留在工作区原位。旧版状态文档的三个本机别名已从 `docs/` 移除，原件在下面的 2026-11-13 历史归档内。
+`gz-01-followup-01` 和 `gz-01-followup-02` 各自的 `evidence/retained-build/workspace/gz01/phase_probe/build/libgz01_phase_probe.so` 保留了当轮实际插件，按原相对路径放回对应版本。`gz-01-followup-06/diagnostic-slam/` 保留了诊断程序和输入输出。
+
+## 查看和恢复冷存数据
+
+11 月旧批次中，`local-runs/`、`net01d/`、`net01e/` 仅部分成功工单的大型抓包和账本等采用原位冷存。选取时避开现役依赖及直接绑定的文件。压缩件先在原目录落盘，解压流与原件用 `cmp` 逐字节比对通过，才由同名 `.zst` 替代未压缩件。复核前先查原名和同名 `.zst`，冷存文件仍是有效记录。
+
+下表按压缩前单文件至少 16 MiB 的选取范围统计。抓包原名为 `wifi-*-0.pcap`，账本为 `packet-ledger.jsonl`。
+
+| 项目内路径 | 入选文件 | 入选数量 |
+| --- | --- | --- |
+| `local-runs/{rp22,c42,causal-followup-20261113}/*.network/native/` | 抓包和账本 | 190 份 |
+| `net01d/followup04/runs/*.network/native/` | 仅抓包 | 8 份 |
+| `net01e/{followup03,followup04}/gz-runs/*.network/native/` | 抓包或账本 | 15 份 |
+| `local-runs/{rp22,c42,rd14c,cct16,rd14b}/<物理工单>/` | `network-gateway.json` 和 `controller/consumer-trace.jsonl` | 171 个成功窗口，共 342 份 |
+
+`net01d` 和 `net01e` 中另有 27 份直接绑定文件保留原样。旧脚本需要原名时，先恢复所需的各类文件。注意 `<物理工单>/` 和 `<物理工单>.network/` 是同级目录，后者的 `native/` 中另有抓包和账本。
+
+从项目根目录用 Bash 查看单个抓包的压缩信息。先确认文件存在，`zstd -l` 不会生成解压副本。
+
+```bash
+dir=local-runs/rp22/c04.network/native
+z="$dir/wifi-0-0.pcap.zst"
+[[ -f "$z" && ! -L "$z" ]] && zstd -l -- "$z"
+```
+
+若旧工具必须读取原文件名，确认磁盘空间后在同一终端选择单文件或该工单目录。下面的命令保留压缩件，跳过已存在的原名和链接。只在解压成功后复算。
+
+```bash
+files=("$z")
+# 若需该工单三处目录的压缩件，用以下两行替换上一行
+# job=local-runs/rp22/c04
+# files=("$job"/*.zst "$job"/controller/*.zst "${job}.network"/native/*.zst)
+for src in "${files[@]}"; do
+    [[ -f "$src" && ! -L "$src" ]] || continue
+    target=${src%.zst}
+    [[ ! -e "$target" && ! -L "$target" ]] || continue
+    zstd -dk -- "$src" </dev/null || break
+done
+```
 
 ## 较早实验与复查入口
 
@@ -37,41 +86,8 @@ git clone --single-branch -b backup/worktree-20261122 \
 | P500 仿真时间延时测试 | [本机原报告](../local-runs/communication-causal-test-20261116/REPORT.md) |
 | 探索修复单例及此前通信合同 | [B 单例](../local-runs/exploration-repair-20261113/REPORT.md) · [此前六例](../local-runs/causal-followup-20261113/REPORT.md) |
 
-## 2026-11-13 的 GitHub 完整历史备份
+## 远端历史与复算边界
 
-[backup/pre-cleanup-20261113](https://github.com/Breeze-by/MARL_NS3/tree/backup/pre-cleanup-20261113)保存清理前完整、自包含Git历史的4个分片。备份推送后，已从GitHub重新克隆、重组、核验并实际fetch恢复；原清理前提交、实际运行提交和v1.1.0标签均可找回，见[远端恢复记录](../provenance/cleanup-20261113/REMOTE_BACKUP_VERIFIED.json)。
+2026 年 11 月 13 日，因旧历史含超过 100 MB 的日志，清理前的 Git 历史曾分成 4 片存入 [backup/pre-cleanup-20261113](https://github.com/Breeze-by/MARL_NS3/tree/backup/pre-cleanup-20261113)。当时已从远端重新克隆、重组并核验，恢复了清理前提交、实跑提交和 v1.1.0 标签，详见[远端恢复记录](../provenance/cleanup-20261113/REMOTE_BACKUP_VERIFIED.json)。本次清理仅复查本机 Git 库。
 
-旧历史曾收进单个超过100MB的日志，因此采用分片bundle保存，避免为了清理重写或丢弃原历史。恢复：
-
-```bash
-git clone --single-branch --branch backup/pre-cleanup-20261113 \
-  git@github.com:Breeze-by/MARL_NS3.git project-backup
-cd project-backup
-cat complete-history.bundle.part-* > complete-history.bundle
-sha256sum -c SHA256SUMS
-git bundle verify complete-history.bundle
-git clone --branch backup/local-pre-cleanup-20261113 complete-history.bundle restored
-```
-
-日常main从保留的原发布提交建立当前代码快照，不携带这些大日志祖先；旧提交历史仍在备份中。原v1.1.0标签未修改，已有远端研究分支未改写，没有强推。
-
-## 2026-11-13 的本机原始数据归档
-
-目录：`/home/zhuyulab/ns3-workspace-archive/2026-11-13/research-data`。
-
-归档按原工程相对路径保存，逐项位置见[原归档清单](../provenance/cleanup-20261113/ARCHIVE_MANIFEST.json)。旧目录、文档和采集副本已移出，部分原路径仍留有本地访问链接。原始研究数据和失败记录仍在归档中。
-
-Git备份覆盖已追踪内容、额外找到的本地源文件和外层入口文档；此前未追踪/忽略的大型原始数据、ROS根环境和外部构建产物未上传。它们仍保留本地。不能把这个Git备份叫作全部工作目录的云端备份。
-
-链接仅保证本机宿主文件系统的读取，不保证新克隆或bwrap容器自动能看到外部归档。隔离容器若需重读旧原件，应明确只读绑定实际归档路径到原容器位置，或先按清单将该目录恢复到原位置；不从缺失文件猜测结果。当前生产启动链不依赖这些旧回合数据。
-
-## 2026-11-13 的清理记录
-
-- 保留：全部冻结机器人/PPO源码和配置、当前58项绑定、模型伴随记录、实际运行库/插件、ROS环境、Git公共库、最新六例小证据、中文图表与PPO审计。
-- 外置：旧诊断/试验输出、原始Gazebo/网络记录、过时阶段计划/报告和旧日期状态文档。失败原件原样保留，不改写为成功。
-- 删除：确认可再生成的APT/CMake/test缓存，以及与已追踪PDF逐字节相同的生成目录副本；用户桌面和文档目录的PDF正本保留。
-- 原入口文档旧字节还单独保存在本机归档`entry-documents/`；外层README/PROJECT/AGENTS已改为当前工程入口，原通用工程原则保留。
-
-具体范围与大小见[清理结果](../provenance/cleanup-20261113/CLEANUP_RESULT.json)。不要直接删除`net-01/workspace/.git`、`base-01-econ/upstream/.git`或现用build/install；它们仍被当前工程或其他worktree使用。
-
-后续新输出应放到新任务目录，例如`local-runs/`；不要继续往旧输出链接中写入。需要恢复某项历史时只恢复对应目录，不必把整套历史重新放回日常main。
+Git 快照不包含全部大体积实跑数据、ROS 根环境和外部构建产物。复算要核对[本机运行环境](../docs/LOCAL_ENVIRONMENT.md)、原运行绑定、原始输入及工具可见路径。缺少必要证据时不能补推结果，失败记录保留原判定。新任务使用独立的 `local-runs/` 子目录，保留现役 Git 公共库、BASE 安装和构建目录。

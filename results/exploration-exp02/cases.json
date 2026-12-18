@@ -1,0 +1,3485 @@
+{
+  "schema": "exp02-physical-case-index-v1",
+  "generated_local": "2026-12-11T00:49:47.136941+08:00",
+  "all_attempts": 15,
+  "engineering_qualified_windows": 14,
+  "native_whole_window_qualified": 8,
+  "cases": {
+    "s01s": {
+      "case_id": "s01s",
+      "scenario_id": "S01-simultaneous",
+      "status": "started_with_unmet_fixed_goals",
+      "execution_state": "QUALIFIED_WINDOW",
+      "evidence_class": "provisional",
+      "qualification": {
+        "autonomy_started": true,
+        "original_post_exit_qualified": true,
+        "full_window_clock": true,
+        "observer_closed": false,
+        "paired_model_coverage": true,
+        "monitored_contact_coverage": true,
+        "all_link_contact_coverage": false,
+        "eligible_for_monitored_stream_comparison": false,
+        "native_contact_coverage": false,
+        "eligible_for_native_stream_comparison": false
+      },
+      "goal_outcomes": {
+        "allocator_rejected": 2,
+        "succeeded": 1
+      },
+      "scheduled_goals": [
+        {
+          "goal_id": "1",
+          "robot": "tb1",
+          "release_g": 25,
+          "request_g": null,
+          "accepted_g": null,
+          "terminal_g": null,
+          "uuid": null,
+          "outcome": "allocator_rejected",
+          "target": [
+            1.65,
+            0.0
+          ],
+          "requested_merge_map_target": null
+        },
+        {
+          "goal_id": "2",
+          "robot": "tb2",
+          "release_g": 25,
+          "request_g": null,
+          "accepted_g": null,
+          "terminal_g": null,
+          "uuid": null,
+          "outcome": "allocator_rejected",
+          "target": [
+            0.0,
+            1.65
+          ],
+          "requested_merge_map_target": null
+        },
+        {
+          "goal_id": "3",
+          "robot": "tb3",
+          "release_g": 25,
+          "request_g": 25.0,
+          "accepted_g": 25.0,
+          "terminal_g": 27.59,
+          "uuid": "ca1a6b32f1eb46afba55a06ee7a38499",
+          "outcome": "succeeded",
+          "target": [
+            -1.6,
+            2.8
+          ],
+          "requested_merge_map_target": null
+        }
+      ],
+      "minimum_center_distance_m": 2.3334520424746987,
+      "minimum_base_clearance_m": 1.9586859995968198,
+      "distance_m": {
+        "tb1": 0.003552,
+        "tb2": 0.003552,
+        "tb3": 0.572844
+      },
+      "observed_contact_counts": {},
+      "native_observed_contact_counts": null,
+      "deadlock_count": null,
+      "livelock_count": null,
+      "resource_evidence": {
+        "intersection": {
+          "bounds": [
+            -0.65,
+            -0.65,
+            0.65,
+            0.65
+          ],
+          "base_in_region": {
+            "tb1": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            },
+            "tb2": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            },
+            "tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            }
+          },
+          "nominal_participants": [
+            "tb1",
+            "tb2"
+          ],
+          "observed_occupants": [],
+          "simultaneous_base_in_region": {
+            "tb1/tb2": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            },
+            "tb1/tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            },
+            "tb2/tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            }
+          }
+        }
+      },
+      "candidate_path_intersections": {},
+      "seeds": {
+        "physics_seed": 1008832943,
+        "network_seed": 818420037,
+        "native_rng_run": 1
+      },
+      "original_closure_proof": "local-runs/e02/post-exit/s01s/proof.json",
+      "full_analysis": "local-runs/e02/analysis-s01s/summary.json"
+    },
+    "s01sv2": {
+      "case_id": "s01sv2",
+      "scenario_id": "S01-v2-simultaneous",
+      "status": "started_with_unmet_fixed_goals",
+      "execution_state": "QUALIFIED_WINDOW",
+      "evidence_class": "qualified_monitored_stream",
+      "qualification": {
+        "autonomy_started": true,
+        "original_post_exit_qualified": true,
+        "full_window_clock": true,
+        "observer_closed": true,
+        "paired_model_coverage": true,
+        "monitored_contact_coverage": true,
+        "all_link_contact_coverage": false,
+        "eligible_for_monitored_stream_comparison": true,
+        "native_contact_coverage": false,
+        "eligible_for_native_stream_comparison": false
+      },
+      "goal_outcomes": {
+        "allocator_rejected": 2,
+        "canceled": 1,
+        "succeeded": 2
+      },
+      "scheduled_goals": [
+        {
+          "goal_id": "1",
+          "robot": "tb1",
+          "release_g": 25,
+          "request_g": null,
+          "accepted_g": null,
+          "terminal_g": null,
+          "uuid": null,
+          "outcome": "allocator_rejected",
+          "target": [
+            -1.11,
+            0.11
+          ],
+          "requested_merge_map_target": null
+        },
+        {
+          "goal_id": "2",
+          "robot": "tb2",
+          "release_g": 25,
+          "request_g": 25.0,
+          "accepted_g": 25.0,
+          "terminal_g": 31.75,
+          "uuid": "443e349ea27544e287529b4ea7e2db31",
+          "outcome": "canceled",
+          "target": [
+            -0.11,
+            -0.89
+          ],
+          "requested_merge_map_target": null
+        },
+        {
+          "goal_id": "3",
+          "robot": "tb3",
+          "release_g": 25,
+          "request_g": 25.0,
+          "accepted_g": 25.0,
+          "terminal_g": 27.6,
+          "uuid": "b8f026d852d043e7a4d3c805f85f3929",
+          "outcome": "succeeded",
+          "target": [
+            -1.6,
+            2.8
+          ],
+          "requested_merge_map_target": null
+        },
+        {
+          "goal_id": "4",
+          "robot": "tb1",
+          "release_g": 55,
+          "request_g": null,
+          "accepted_g": null,
+          "terminal_g": null,
+          "uuid": null,
+          "outcome": "allocator_rejected",
+          "target": [
+            0.86,
+            0.11
+          ],
+          "requested_merge_map_target": null
+        },
+        {
+          "goal_id": "5",
+          "robot": "tb2",
+          "release_g": 55,
+          "request_g": 55.0,
+          "accepted_g": 55.0,
+          "terminal_g": 66.28,
+          "uuid": "48417992a65141de9c8a3dbb2875ea03",
+          "outcome": "succeeded",
+          "target": [
+            -0.11,
+            0.86
+          ],
+          "requested_merge_map_target": null
+        }
+      ],
+      "minimum_center_distance_m": 2.1235300383955784,
+      "minimum_base_clearance_m": 1.788997705589991,
+      "distance_m": {
+        "tb1": 0.003552,
+        "tb2": 2.733707,
+        "tb3": 0.574216
+      },
+      "observed_contact_counts": {},
+      "native_observed_contact_counts": null,
+      "deadlock_count": null,
+      "livelock_count": null,
+      "resource_evidence": {
+        "intersection": {
+          "bounds": [
+            -0.3,
+            -0.3,
+            0.3,
+            0.3
+          ],
+          "base_in_region": {
+            "tb1": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            },
+            "tb2": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 3.7278688925237375,
+              "interval_count": 1,
+              "intervals_g": [
+                [
+                  58.265520873156795,
+                  61.99338976568053
+                ]
+              ],
+              "isolated_samples_g": []
+            },
+            "tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            }
+          },
+          "nominal_participants": [
+            "tb1",
+            "tb2"
+          ],
+          "observed_occupants": [
+            "tb2"
+          ],
+          "simultaneous_base_in_region": {
+            "tb1/tb2": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            },
+            "tb1/tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            },
+            "tb2/tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            }
+          }
+        }
+      },
+      "candidate_path_intersections": {
+        "tb2/tb3": {
+          "compared_intervals": 12,
+          "compared_sim_s": 2.6000000000000014,
+          "intersecting_plan_intervals": [],
+          "physical_or_temporal_collision_conclusion": null
+        }
+      },
+      "seeds": {
+        "physics_seed": 1008832943,
+        "network_seed": 818420037,
+        "native_rng_run": 1
+      },
+      "original_closure_proof": "local-runs/e02/post-exit/s01sv2/proof.json",
+      "full_analysis": "local-runs/e02/analysis-s01sv2/summary.json"
+    },
+    "s02sv2": {
+      "case_id": "s02sv2",
+      "scenario_id": "S02-v2-simultaneous",
+      "status": "started_with_unmet_fixed_goals",
+      "execution_state": "QUALIFIED_WINDOW",
+      "evidence_class": "qualified_monitored_stream",
+      "qualification": {
+        "autonomy_started": true,
+        "original_post_exit_qualified": true,
+        "full_window_clock": true,
+        "observer_closed": true,
+        "paired_model_coverage": true,
+        "monitored_contact_coverage": true,
+        "all_link_contact_coverage": false,
+        "eligible_for_monitored_stream_comparison": true,
+        "native_contact_coverage": false,
+        "eligible_for_native_stream_comparison": false
+      },
+      "goal_outcomes": {
+        "allocator_rejected": 2,
+        "succeeded": 1
+      },
+      "scheduled_goals": [
+        {
+          "goal_id": "1",
+          "robot": "tb1",
+          "release_g": 25,
+          "request_g": null,
+          "accepted_g": null,
+          "terminal_g": null,
+          "uuid": null,
+          "outcome": "allocator_rejected",
+          "target": [
+            0.26,
+            0.08
+          ],
+          "requested_merge_map_target": null
+        },
+        {
+          "goal_id": "2",
+          "robot": "tb2",
+          "release_g": 25,
+          "request_g": null,
+          "accepted_g": null,
+          "terminal_g": null,
+          "uuid": null,
+          "outcome": "allocator_rejected",
+          "target": [
+            -0.69,
+            -0.08
+          ],
+          "requested_merge_map_target": null
+        },
+        {
+          "goal_id": "3",
+          "robot": "tb3",
+          "release_g": 25,
+          "request_g": 25.0,
+          "accepted_g": 25.0,
+          "terminal_g": 28.89,
+          "uuid": "c63fb1ecdaa949fc8fb15af928453f11",
+          "outcome": "succeeded",
+          "target": [
+            -1.4,
+            1.575
+          ],
+          "requested_merge_map_target": null
+        }
+      ],
+      "minimum_center_distance_m": 1.5319030494705412,
+      "minimum_base_clearance_m": 1.2605208930033214,
+      "distance_m": {
+        "tb1": 0.003552,
+        "tb2": 0.003553,
+        "tb3": 0.706233
+      },
+      "observed_contact_counts": {},
+      "native_observed_contact_counts": null,
+      "deadlock_count": null,
+      "livelock_count": null,
+      "resource_evidence": {
+        "counterflow": {
+          "bounds": [
+            -1.0,
+            -0.45,
+            1.74,
+            0.45
+          ],
+          "base_in_region": {
+            "tb1": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            },
+            "tb2": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 120.0,
+              "interval_count": 1,
+              "intervals_g": [
+                [
+                  20.0,
+                  140.0
+                ]
+              ],
+              "isolated_samples_g": []
+            },
+            "tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            }
+          },
+          "nominal_participants": [
+            "tb1",
+            "tb2"
+          ],
+          "observed_occupants": [
+            "tb2"
+          ],
+          "simultaneous_base_in_region": {
+            "tb1/tb2": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            },
+            "tb1/tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            },
+            "tb2/tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            }
+          }
+        }
+      },
+      "candidate_path_intersections": {},
+      "seeds": {
+        "physics_seed": 1008832944,
+        "network_seed": 1858874336,
+        "native_rng_run": 1
+      },
+      "original_closure_proof": "local-runs/e02/post-exit/s02sv2/proof.json",
+      "full_analysis": "local-runs/e02/analysis-s02sv2/summary.json"
+    },
+    "s03sv2": {
+      "case_id": "s03sv2",
+      "scenario_id": "S03-v2-simultaneous",
+      "status": "started_with_unmet_fixed_goals",
+      "execution_state": "QUALIFIED_WINDOW",
+      "evidence_class": "qualified_monitored_stream",
+      "qualification": {
+        "autonomy_started": true,
+        "original_post_exit_qualified": true,
+        "full_window_clock": true,
+        "observer_closed": true,
+        "paired_model_coverage": true,
+        "monitored_contact_coverage": true,
+        "all_link_contact_coverage": false,
+        "eligible_for_monitored_stream_comparison": true,
+        "native_contact_coverage": false,
+        "eligible_for_native_stream_comparison": false
+      },
+      "goal_outcomes": {
+        "succeeded": 3,
+        "allocator_rejected": 3
+      },
+      "scheduled_goals": [
+        {
+          "goal_id": "1",
+          "robot": "tb1",
+          "release_g": 25,
+          "request_g": 25.0,
+          "accepted_g": 25.01,
+          "terminal_g": 27.99,
+          "uuid": "9e169451da15411fa0dd82957447d1b3",
+          "outcome": "succeeded",
+          "target": [
+            -0.99,
+            1.055
+          ],
+          "requested_merge_map_target": null
+        },
+        {
+          "goal_id": "2",
+          "robot": "tb2",
+          "release_g": 25,
+          "request_g": 25.0,
+          "accepted_g": 25.01,
+          "terminal_g": 28.3,
+          "uuid": "04ef84fd62f9400883384753f55d2b74",
+          "outcome": "succeeded",
+          "target": [
+            -1.6,
+            0.045
+          ],
+          "requested_merge_map_target": null
+        },
+        {
+          "goal_id": "3",
+          "robot": "tb3",
+          "release_g": 25,
+          "request_g": 25.0,
+          "accepted_g": 25.01,
+          "terminal_g": 28.0,
+          "uuid": "44e865a8c24e414287c255ac3f780b28",
+          "outcome": "succeeded",
+          "target": [
+            -0.99,
+            -1.055
+          ],
+          "requested_merge_map_target": null
+        },
+        {
+          "goal_id": "4",
+          "robot": "tb1",
+          "release_g": 55,
+          "request_g": null,
+          "accepted_g": null,
+          "terminal_g": null,
+          "uuid": null,
+          "outcome": "allocator_rejected",
+          "target": [
+            1.65,
+            -1.1
+          ],
+          "requested_merge_map_target": null
+        },
+        {
+          "goal_id": "5",
+          "robot": "tb2",
+          "release_g": 55,
+          "request_g": null,
+          "accepted_g": null,
+          "terminal_g": null,
+          "uuid": null,
+          "outcome": "allocator_rejected",
+          "target": [
+            2.1,
+            0.0
+          ],
+          "requested_merge_map_target": null
+        },
+        {
+          "goal_id": "6",
+          "robot": "tb3",
+          "release_g": 55,
+          "request_g": null,
+          "accepted_g": null,
+          "terminal_g": null,
+          "uuid": null,
+          "outcome": "allocator_rejected",
+          "target": [
+            1.65,
+            1.1
+          ],
+          "requested_merge_map_target": null
+        }
+      ],
+      "minimum_center_distance_m": 1.2252808755512876,
+      "minimum_base_clearance_m": 0.8776290278847012,
+      "distance_m": {
+        "tb1": 0.670534,
+        "tb2": 0.722428,
+        "tb3": 0.679815
+      },
+      "observed_contact_counts": {},
+      "native_observed_contact_counts": null,
+      "deadlock_count": null,
+      "livelock_count": null,
+      "resource_evidence": {
+        "door": {
+          "bounds": [
+            -0.55,
+            -0.6,
+            0.55,
+            0.6
+          ],
+          "base_in_region": {
+            "tb1": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            },
+            "tb2": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            },
+            "tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            }
+          },
+          "nominal_participants": [
+            "tb1",
+            "tb2",
+            "tb3"
+          ],
+          "observed_occupants": [],
+          "simultaneous_base_in_region": {
+            "tb1/tb2": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            },
+            "tb1/tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            },
+            "tb2/tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            }
+          }
+        }
+      },
+      "candidate_path_intersections": {
+        "tb1/tb2": {
+          "compared_intervals": 18,
+          "compared_sim_s": 2.979999999999997,
+          "intersecting_plan_intervals": [],
+          "physical_or_temporal_collision_conclusion": null
+        },
+        "tb1/tb3": {
+          "compared_intervals": 21,
+          "compared_sim_s": 2.979999999999997,
+          "intersecting_plan_intervals": [],
+          "physical_or_temporal_collision_conclusion": null
+        },
+        "tb2/tb3": {
+          "compared_intervals": 15,
+          "compared_sim_s": 2.9899999999999984,
+          "intersecting_plan_intervals": [],
+          "physical_or_temporal_collision_conclusion": null
+        }
+      },
+      "seeds": {
+        "physics_seed": 1008832945,
+        "network_seed": 433481562,
+        "native_rng_run": 1
+      },
+      "original_closure_proof": "local-runs/e02/post-exit/s03sv2/proof.json",
+      "full_analysis": "local-runs/e02/analysis-s03sv2/summary.json"
+    },
+    "s04r07": {
+      "case_id": "s04r07",
+      "scenario_id": "S04-r07-exploration",
+      "status": "started_exploration",
+      "execution_state": "QUALIFIED_WINDOW",
+      "evidence_class": "qualified_monitored_stream",
+      "qualification": {
+        "autonomy_started": true,
+        "original_post_exit_qualified": true,
+        "full_window_clock": true,
+        "observer_closed": true,
+        "paired_model_coverage": true,
+        "monitored_contact_coverage": true,
+        "all_link_contact_coverage": false,
+        "eligible_for_monitored_stream_comparison": true,
+        "native_contact_coverage": false,
+        "eligible_for_native_stream_comparison": false
+      },
+      "goal_outcomes": {
+        "succeeded": 10,
+        "canceled": 4,
+        "terminal_outside_window": 1
+      },
+      "scheduled_goals": [
+        {
+          "goal_id": null,
+          "robot": "tb1",
+          "release_g": null,
+          "request_g": 25.0,
+          "accepted_g": 25.42,
+          "terminal_g": 35.44,
+          "uuid": "b49c949c4d9645c0bdf6e0191ae811a6",
+          "outcome": "succeeded",
+          "target": [
+            -4.2749999999999995,
+            -3.5249999999999995
+          ],
+          "requested_merge_map_target": null
+        },
+        {
+          "goal_id": null,
+          "robot": "tb2",
+          "release_g": null,
+          "request_g": 25.0,
+          "accepted_g": 25.42,
+          "terminal_g": 32.99,
+          "uuid": "a68f565cd5204cd6b614498d103dc2cf",
+          "outcome": "succeeded",
+          "target": [
+            -3.6249999999999996,
+            -5.074999999999999
+          ],
+          "requested_merge_map_target": null
+        },
+        {
+          "goal_id": null,
+          "robot": "tb3",
+          "release_g": null,
+          "request_g": 25.0,
+          "accepted_g": 25.43,
+          "terminal_g": 25.99,
+          "uuid": "d5e243861ea2413ea08716b462ba98de",
+          "outcome": "succeeded",
+          "target": [
+            -2.7749999999999995,
+            -4.125
+          ],
+          "requested_merge_map_target": null
+        },
+        {
+          "goal_id": null,
+          "robot": "tb3",
+          "release_g": null,
+          "request_g": 30.000000000000004,
+          "accepted_g": 31.17,
+          "terminal_g": 39.76,
+          "uuid": "4d1c29e493b84d07bd30ac8162175770",
+          "outcome": "succeeded",
+          "target": [
+            -2.9749999999999996,
+            -3.1749999999999994
+          ],
+          "requested_merge_map_target": null
+        },
+        {
+          "goal_id": null,
+          "robot": "tb2",
+          "release_g": null,
+          "request_g": 35.0,
+          "accepted_g": 35.96,
+          "terminal_g": 61.17,
+          "uuid": "13de2811e5e146a9a9f00bf57e3a7287",
+          "outcome": "canceled",
+          "target": [
+            -3.775,
+            3.9250000000000007
+          ],
+          "requested_merge_map_target": null
+        },
+        {
+          "goal_id": null,
+          "robot": "tb1",
+          "release_g": null,
+          "request_g": 40.0,
+          "accepted_g": 40.97,
+          "terminal_g": 68.25,
+          "uuid": "f5e6ce1af74547ca947e5d7ada5829e9",
+          "outcome": "succeeded",
+          "target": [
+            -4.875,
+            0.47500000000000053
+          ],
+          "requested_merge_map_target": null
+        },
+        {
+          "goal_id": null,
+          "robot": "tb2",
+          "release_g": null,
+          "request_g": 65.0,
+          "accepted_g": 65.89,
+          "terminal_g": 90.29,
+          "uuid": "60d7018049d747989adcd2b37a319b63",
+          "outcome": "succeeded",
+          "target": [
+            1.4250000000000007,
+            -3.4249999999999994
+          ],
+          "requested_merge_map_target": null
+        },
+        {
+          "goal_id": null,
+          "robot": "tb3",
+          "release_g": null,
+          "request_g": 65.0,
+          "accepted_g": 65.9,
+          "terminal_g": 88.71,
+          "uuid": "7ccf9a91c29b4677b46778c915da6ce0",
+          "outcome": "canceled",
+          "target": [
+            0.27500000000000036,
+            0.6750000000000007
+          ],
+          "requested_merge_map_target": null
+        },
+        {
+          "goal_id": null,
+          "robot": "tb1",
+          "release_g": null,
+          "request_g": 70.0,
+          "accepted_g": 71.01,
+          "terminal_g": 93.03,
+          "uuid": "75d31581213d4ff59c137eec644def42",
+          "outcome": "succeeded",
+          "target": [
+            0.47500000000000053,
+            -0.47499999999999964
+          ],
+          "requested_merge_map_target": null
+        },
+        {
+          "goal_id": null,
+          "robot": "tb3",
+          "release_g": null,
+          "request_g": 90.0,
+          "accepted_g": 91.33,
+          "terminal_g": 111.52,
+          "uuid": "6ff0d63302e24e859a6b17e22e6ae668",
+          "outcome": "canceled",
+          "target": [
+            4.025000000000001,
+            -0.024999999999999467
+          ],
+          "requested_merge_map_target": null
+        },
+        {
+          "goal_id": null,
+          "robot": "tb1",
+          "release_g": null,
+          "request_g": 95.0,
+          "accepted_g": 96.5,
+          "terminal_g": 116.12,
+          "uuid": "b4709685f69e4dfabcf6729024a30420",
+          "outcome": "succeeded",
+          "target": [
+            5.325,
+            -0.024999999999999467
+          ],
+          "requested_merge_map_target": null
+        },
+        {
+          "goal_id": null,
+          "robot": "tb2",
+          "release_g": null,
+          "request_g": 95.0,
+          "accepted_g": 96.5,
+          "terminal_g": 114.59,
+          "uuid": "e4f3e8f2f02b46c3a00f8efe36d895de",
+          "outcome": "succeeded",
+          "target": [
+            5.375000000000001,
+            -4.375
+          ],
+          "requested_merge_map_target": null
+        },
+        {
+          "goal_id": null,
+          "robot": "tb2",
+          "release_g": null,
+          "request_g": 115.00000000000001,
+          "accepted_g": 116.35,
+          "terminal_g": 140.01,
+          "uuid": "fe905cce1cf24a4da093ab82f64098a8",
+          "outcome": "terminal_outside_window",
+          "target": [
+            5.9750000000000005,
+            2.875
+          ],
+          "requested_merge_map_target": null
+        },
+        {
+          "goal_id": null,
+          "robot": "tb3",
+          "release_g": null,
+          "request_g": 115.00000000000001,
+          "accepted_g": 116.35,
+          "terminal_g": 140.0,
+          "uuid": "af8bdfa620c4445c8ff98245c03d2f82",
+          "outcome": "canceled",
+          "target": [
+            0.47500000000000053,
+            3.625
+          ],
+          "requested_merge_map_target": null
+        },
+        {
+          "goal_id": null,
+          "robot": "tb1",
+          "release_g": null,
+          "request_g": 120.00000000000001,
+          "accepted_g": 121.41,
+          "terminal_g": 139.45,
+          "uuid": "f7c37f7c998c46ecb75984b74423c6ec",
+          "outcome": "succeeded",
+          "target": [
+            5.625000000000001,
+            3.625
+          ],
+          "requested_merge_map_target": null
+        }
+      ],
+      "minimum_center_distance_m": 0.5839026193848814,
+      "minimum_base_clearance_m": 0.22138794890905938,
+      "distance_m": {
+        "tb1": 18.914917,
+        "tb2": 16.702608,
+        "tb3": 4.052103
+      },
+      "observed_contact_counts": {},
+      "native_observed_contact_counts": null,
+      "deadlock_count": null,
+      "livelock_count": null,
+      "resource_evidence": {},
+      "candidate_path_intersections": {
+        "tb1/tb2": {
+          "compared_intervals": 546,
+          "compared_sim_s": 81.86,
+          "intersecting_plan_intervals": [
+            {
+              "start_g": 123.09,
+              "end_g": 134.73,
+              "uuids": [
+                "f7c37f7c998c46ecb75984b74423c6ec",
+                "fe905cce1cf24a4da093ab82f64098a8"
+              ],
+              "example_common_xy": [
+                5.068364889458989,
+                1.8422489990502926
+              ]
+            }
+          ],
+          "physical_or_temporal_collision_conclusion": null
+        },
+        "tb1/tb3": {
+          "compared_intervals": 441,
+          "compared_sim_s": 59.25999999999999,
+          "intersecting_plan_intervals": [
+            {
+              "start_g": 71.02,
+              "end_g": 84.44,
+              "uuids": [
+                "75d31581213d4ff59c137eec644def42",
+                "7ccf9a91c29b4677b46778c915da6ce0"
+              ],
+              "example_common_xy": [
+                -1.2446661910436405,
+                -0.0007072504826326406
+              ]
+            },
+            {
+              "start_g": 96.5,
+              "end_g": 103.46,
+              "uuids": [
+                "b4709685f69e4dfabcf6729024a30420",
+                "6ff0d63302e24e859a6b17e22e6ae668"
+              ],
+              "example_common_xy": [
+                2.701106865211289,
+                -0.09871370953538716
+              ]
+            },
+            {
+              "start_g": 106.32,
+              "end_g": 109.37,
+              "uuids": [
+                "b4709685f69e4dfabcf6729024a30420",
+                "6ff0d63302e24e859a6b17e22e6ae668"
+              ],
+              "example_common_xy": [
+                4.036440367301736,
+                -0.0487101884414315
+              ]
+            }
+          ],
+          "physical_or_temporal_collision_conclusion": null
+        },
+        "tb2/tb3": {
+          "compared_intervals": 466,
+          "compared_sim_s": 63.999999999999986,
+          "intersecting_plan_intervals": [],
+          "physical_or_temporal_collision_conclusion": null
+        }
+      },
+      "seeds": {
+        "physics_seed": 156453264,
+        "network_seed": 1794020231,
+        "native_rng_run": 1
+      },
+      "original_closure_proof": "local-runs/e02/post-exit/s04r07/proof.json",
+      "full_analysis": "local-runs/e02/analysis-s04r07/summary.json",
+      "central_t90_sim_s": 102.84,
+      "central_t95_sim_s": 110.34,
+      "central_coverage_auc": null,
+      "t95_evidence": "results/exploration-exp02/s04r07-t95.json"
+    },
+    "s03sv3": {
+      "case_id": "s03sv3",
+      "scenario_id": "S03-v3-simultaneous",
+      "status": "started_with_unmet_fixed_goals",
+      "execution_state": "QUALIFIED_WINDOW",
+      "evidence_class": "qualified_monitored_stream",
+      "qualification": {
+        "autonomy_started": true,
+        "original_post_exit_qualified": true,
+        "full_window_clock": true,
+        "observer_closed": true,
+        "paired_model_coverage": true,
+        "monitored_contact_coverage": true,
+        "all_link_contact_coverage": false,
+        "eligible_for_monitored_stream_comparison": true,
+        "native_contact_coverage": true,
+        "eligible_for_native_stream_comparison": true
+      },
+      "goal_outcomes": {
+        "succeeded": 3,
+        "allocator_rejected": 3
+      },
+      "scheduled_goals": [
+        {
+          "goal_id": "1",
+          "robot": "tb1",
+          "release_g": 25,
+          "request_g": 25.0,
+          "accepted_g": 25.0,
+          "terminal_g": 27.96,
+          "uuid": "397cf51aa5214037a295b9976756dc66",
+          "outcome": "succeeded",
+          "target": [
+            -0.99,
+            1.055
+          ],
+          "requested_merge_map_target": [
+            -0.99,
+            1.055
+          ]
+        },
+        {
+          "goal_id": "2",
+          "robot": "tb2",
+          "release_g": 25,
+          "request_g": 25.0,
+          "accepted_g": 25.0,
+          "terminal_g": 28.26,
+          "uuid": "3d61089fae6f467f9e69aec5ad011cc8",
+          "outcome": "succeeded",
+          "target": [
+            -1.6,
+            0.045
+          ],
+          "requested_merge_map_target": [
+            -1.6,
+            0.045
+          ]
+        },
+        {
+          "goal_id": "3",
+          "robot": "tb3",
+          "release_g": 25,
+          "request_g": 25.0,
+          "accepted_g": 25.0,
+          "terminal_g": 28.0,
+          "uuid": "451ed49c9d644955a4abfb26b02e7d34",
+          "outcome": "succeeded",
+          "target": [
+            -0.99,
+            -1.055
+          ],
+          "requested_merge_map_target": [
+            -0.99,
+            -1.055
+          ]
+        },
+        {
+          "goal_id": "4",
+          "robot": "tb1",
+          "release_g": 55,
+          "request_g": null,
+          "accepted_g": null,
+          "terminal_g": null,
+          "uuid": null,
+          "outcome": "allocator_rejected",
+          "target": [
+            1.200878621097727,
+            -1.1470680919488516
+          ],
+          "requested_merge_map_target": null
+        },
+        {
+          "goal_id": "5",
+          "robot": "tb2",
+          "release_g": 55,
+          "request_g": null,
+          "accepted_g": null,
+          "terminal_g": null,
+          "uuid": null,
+          "outcome": "allocator_rejected",
+          "target": [
+            2.1009600984478696,
+            0.10180520394833259
+          ],
+          "requested_merge_map_target": null
+        },
+        {
+          "goal_id": "6",
+          "robot": "tb3",
+          "release_g": 55,
+          "request_g": null,
+          "accepted_g": null,
+          "terminal_g": null,
+          "uuid": null,
+          "outcome": "allocator_rejected",
+          "target": [
+            1.6482469754833988,
+            1.2521122834674947
+          ],
+          "requested_merge_map_target": null
+        }
+      ],
+      "minimum_center_distance_m": 1.2294425362288428,
+      "minimum_base_clearance_m": 0.8800192023882871,
+      "distance_m": {
+        "tb1": 0.675685,
+        "tb2": 0.721962,
+        "tb3": 0.680496
+      },
+      "observed_contact_counts": {},
+      "native_observed_contact_counts": {},
+      "deadlock_count": null,
+      "livelock_count": null,
+      "resource_evidence": {
+        "door": {
+          "bounds": [
+            -0.55,
+            -0.6,
+            0.55,
+            0.6
+          ],
+          "base_in_region": {
+            "tb1": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            },
+            "tb2": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            },
+            "tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            }
+          },
+          "nominal_participants": [
+            "tb1",
+            "tb2",
+            "tb3"
+          ],
+          "observed_occupants": [],
+          "simultaneous_base_in_region": {
+            "tb1/tb2": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            },
+            "tb1/tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            },
+            "tb2/tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            }
+          }
+        }
+      },
+      "candidate_path_intersections": {
+        "tb1/tb2": {
+          "compared_intervals": 13,
+          "compared_sim_s": 2.960000000000001,
+          "intersecting_plan_intervals": [],
+          "physical_or_temporal_collision_conclusion": null
+        },
+        "tb1/tb3": {
+          "compared_intervals": 18,
+          "compared_sim_s": 2.9499999999999993,
+          "intersecting_plan_intervals": [],
+          "physical_or_temporal_collision_conclusion": null
+        },
+        "tb2/tb3": {
+          "compared_intervals": 17,
+          "compared_sim_s": 2.9899999999999984,
+          "intersecting_plan_intervals": [],
+          "physical_or_temporal_collision_conclusion": null
+        }
+      },
+      "seeds": {
+        "physics_seed": 1008832945,
+        "network_seed": 433481562,
+        "native_rng_run": 1
+      },
+      "original_closure_proof": "local-runs/e02v3/post-exit/s03sv3/proof.json",
+      "full_analysis": "local-runs/e02v3/analysis-s03sv3/summary.json"
+    },
+    "s03sv4": {
+      "case_id": "s03sv4",
+      "scenario_id": "S03-v4-simultaneous",
+      "status": "started_with_unmet_fixed_goals",
+      "execution_state": "QUALIFIED_WINDOW",
+      "evidence_class": "qualified_monitored_stream",
+      "qualification": {
+        "autonomy_started": true,
+        "original_post_exit_qualified": true,
+        "full_window_clock": true,
+        "observer_closed": true,
+        "paired_model_coverage": true,
+        "monitored_contact_coverage": true,
+        "all_link_contact_coverage": false,
+        "eligible_for_monitored_stream_comparison": true,
+        "native_contact_coverage": true,
+        "eligible_for_native_stream_comparison": true
+      },
+      "goal_outcomes": {
+        "succeeded": 3,
+        "allocator_rejected": 3
+      },
+      "scheduled_goals": [
+        {
+          "goal_id": "1",
+          "robot": "tb1",
+          "release_g": 25,
+          "request_g": 25.0,
+          "accepted_g": 25.0,
+          "terminal_g": 28.03,
+          "uuid": "730bc1404c964ee1a2935dc24a16e6eb",
+          "outcome": "succeeded",
+          "target": [
+            -0.99,
+            1.055
+          ],
+          "requested_merge_map_target": [
+            -0.99,
+            1.055
+          ]
+        },
+        {
+          "goal_id": "2",
+          "robot": "tb2",
+          "release_g": 25,
+          "request_g": 25.0,
+          "accepted_g": 25.0,
+          "terminal_g": 28.45,
+          "uuid": "4be390238fa84e38b009d2770f4a4eb3",
+          "outcome": "succeeded",
+          "target": [
+            -1.6,
+            0.045
+          ],
+          "requested_merge_map_target": [
+            -1.6,
+            0.045
+          ]
+        },
+        {
+          "goal_id": "3",
+          "robot": "tb3",
+          "release_g": 25,
+          "request_g": null,
+          "accepted_g": null,
+          "terminal_g": null,
+          "uuid": null,
+          "outcome": "allocator_rejected",
+          "target": [
+            1.25,
+            1.2
+          ],
+          "requested_merge_map_target": null
+        },
+        {
+          "goal_id": "4",
+          "robot": "tb1",
+          "release_g": 55,
+          "request_g": 55.0,
+          "accepted_g": 55.01,
+          "terminal_g": 73.79,
+          "uuid": "c80afa8f2ccb44379014b4cf46af1f94",
+          "outcome": "succeeded",
+          "target": [
+            1.65,
+            -1.35
+          ],
+          "requested_merge_map_target": [
+            1.8995752427711468,
+            -1.6464450261229957
+          ]
+        },
+        {
+          "goal_id": "5",
+          "robot": "tb2",
+          "release_g": 55,
+          "request_g": null,
+          "accepted_g": null,
+          "terminal_g": null,
+          "uuid": null,
+          "outcome": "allocator_rejected",
+          "target": [
+            2.45,
+            0.52
+          ],
+          "requested_merge_map_target": null
+        },
+        {
+          "goal_id": "6",
+          "robot": "tb3",
+          "release_g": 55,
+          "request_g": null,
+          "accepted_g": null,
+          "terminal_g": null,
+          "uuid": null,
+          "outcome": "allocator_rejected",
+          "target": [
+            -2.2,
+            1.28
+          ],
+          "requested_merge_map_target": null
+        }
+      ],
+      "minimum_center_distance_m": 1.227096972143189,
+      "minimum_base_clearance_m": 0.8797760418797851,
+      "distance_m": {
+        "tb1": 4.728067,
+        "tb2": 0.713584,
+        "tb3": 0.003552
+      },
+      "observed_contact_counts": {},
+      "native_observed_contact_counts": {},
+      "deadlock_count": null,
+      "livelock_count": null,
+      "resource_evidence": {
+        "door": {
+          "bounds": [
+            -0.55,
+            -0.6,
+            0.55,
+            0.6
+          ],
+          "base_in_region": {
+            "tb1": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 7.179658656538621,
+              "interval_count": 1,
+              "intervals_g": [
+                [
+                  58.29784755932904,
+                  65.47750621586766
+                ]
+              ],
+              "isolated_samples_g": []
+            },
+            "tb2": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            },
+            "tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            }
+          },
+          "nominal_participants": [
+            "tb1",
+            "tb2",
+            "tb3"
+          ],
+          "observed_occupants": [
+            "tb1"
+          ],
+          "simultaneous_base_in_region": {
+            "tb1/tb2": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            },
+            "tb1/tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            },
+            "tb2/tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            }
+          }
+        }
+      },
+      "candidate_path_intersections": {
+        "tb1/tb2": {
+          "compared_intervals": 13,
+          "compared_sim_s": 3.030000000000001,
+          "intersecting_plan_intervals": [],
+          "physical_or_temporal_collision_conclusion": null
+        }
+      },
+      "seeds": {
+        "physics_seed": 1008832945,
+        "network_seed": 433481562,
+        "native_rng_run": 1
+      },
+      "original_closure_proof": "local-runs/e02v4/post-exit/s03sv4/proof.json",
+      "full_analysis": "local-runs/e02v4/analysis-s03sv4/summary.json"
+    },
+    "s03wv4": {
+      "case_id": "s03wv4",
+      "scenario_id": "S03-v4-staggered",
+      "status": "started_with_unmet_fixed_goals",
+      "execution_state": "QUALIFIED_WINDOW",
+      "evidence_class": "qualified_monitored_stream",
+      "qualification": {
+        "autonomy_started": true,
+        "original_post_exit_qualified": true,
+        "full_window_clock": true,
+        "observer_closed": true,
+        "paired_model_coverage": true,
+        "monitored_contact_coverage": true,
+        "all_link_contact_coverage": false,
+        "eligible_for_monitored_stream_comparison": true,
+        "native_contact_coverage": true,
+        "eligible_for_native_stream_comparison": true
+      },
+      "goal_outcomes": {
+        "succeeded": 3,
+        "allocator_rejected": 3
+      },
+      "scheduled_goals": [
+        {
+          "goal_id": "1",
+          "robot": "tb1",
+          "release_g": 25,
+          "request_g": 25.0,
+          "accepted_g": 25.0,
+          "terminal_g": 27.96,
+          "uuid": "3a3e95b2c5914729aba7f7dbe9edac93",
+          "outcome": "succeeded",
+          "target": [
+            -0.99,
+            1.055
+          ],
+          "requested_merge_map_target": [
+            -0.99,
+            1.055
+          ]
+        },
+        {
+          "goal_id": "2",
+          "robot": "tb2",
+          "release_g": 25,
+          "request_g": 25.0,
+          "accepted_g": 25.01,
+          "terminal_g": 28.23,
+          "uuid": "8ad23dddc38048ba81fb6dce13285896",
+          "outcome": "succeeded",
+          "target": [
+            -1.6,
+            0.045
+          ],
+          "requested_merge_map_target": [
+            -1.6,
+            0.045
+          ]
+        },
+        {
+          "goal_id": "3",
+          "robot": "tb3",
+          "release_g": 25,
+          "request_g": null,
+          "accepted_g": null,
+          "terminal_g": null,
+          "uuid": null,
+          "outcome": "allocator_rejected",
+          "target": [
+            1.25,
+            1.2
+          ],
+          "requested_merge_map_target": null
+        },
+        {
+          "goal_id": "4",
+          "robot": "tb1",
+          "release_g": 55,
+          "request_g": 55.0,
+          "accepted_g": 55.0,
+          "terminal_g": 69.61,
+          "uuid": "44e78b112e87425a890118d32b555c79",
+          "outcome": "succeeded",
+          "target": [
+            1.65,
+            -1.35
+          ],
+          "requested_merge_map_target": [
+            1.350878623332901,
+            -0.9011089571233208
+          ]
+        },
+        {
+          "goal_id": "5",
+          "robot": "tb2",
+          "release_g": 80,
+          "request_g": null,
+          "accepted_g": null,
+          "terminal_g": null,
+          "uuid": null,
+          "outcome": "allocator_rejected",
+          "target": [
+            2.45,
+            0.52
+          ],
+          "requested_merge_map_target": null
+        },
+        {
+          "goal_id": "6",
+          "robot": "tb3",
+          "release_g": 105,
+          "request_g": null,
+          "accepted_g": null,
+          "terminal_g": null,
+          "uuid": null,
+          "outcome": "allocator_rejected",
+          "target": [
+            -2.2,
+            1.28
+          ],
+          "requested_merge_map_target": null
+        }
+      ],
+      "minimum_center_distance_m": 1.226745723949088,
+      "minimum_base_clearance_m": 0.8783400552362208,
+      "distance_m": {
+        "tb1": 3.793303,
+        "tb2": 0.726788,
+        "tb3": 0.003552
+      },
+      "observed_contact_counts": {},
+      "native_observed_contact_counts": {},
+      "deadlock_count": null,
+      "livelock_count": null,
+      "resource_evidence": {
+        "door": {
+          "bounds": [
+            -0.55,
+            -0.6,
+            0.55,
+            0.6
+          ],
+          "base_in_region": {
+            "tb1": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 7.219667092615204,
+              "interval_count": 1,
+              "intervals_g": [
+                [
+                  58.27236056541434,
+                  65.49202765802954
+                ]
+              ],
+              "isolated_samples_g": []
+            },
+            "tb2": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            },
+            "tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            }
+          },
+          "nominal_participants": [
+            "tb1",
+            "tb2",
+            "tb3"
+          ],
+          "observed_occupants": [
+            "tb1"
+          ],
+          "simultaneous_base_in_region": {
+            "tb1/tb2": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            },
+            "tb1/tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            },
+            "tb2/tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            }
+          }
+        }
+      },
+      "candidate_path_intersections": {
+        "tb1/tb2": {
+          "compared_intervals": 14,
+          "compared_sim_s": 2.9499999999999993,
+          "intersecting_plan_intervals": [],
+          "physical_or_temporal_collision_conclusion": null
+        }
+      },
+      "seeds": {
+        "physics_seed": 1008832945,
+        "network_seed": 433481562,
+        "native_rng_run": 1
+      },
+      "original_closure_proof": "local-runs/e02v4/post-exit/s03wv4/proof.json",
+      "full_analysis": "local-runs/e02v4/analysis-s03wv4/summary.json"
+    },
+    "s01sv4": {
+      "case_id": "s01sv4",
+      "scenario_id": "S01-v4-simultaneous",
+      "status": "start_failure",
+      "execution_state": "UNQUALIFIED_PRESERVED",
+      "evidence_class": "provisional",
+      "qualification": {
+        "autonomy_started": false,
+        "original_post_exit_qualified": false,
+        "full_window_clock": false,
+        "observer_closed": true,
+        "paired_model_coverage": false,
+        "monitored_contact_coverage": false,
+        "all_link_contact_coverage": false,
+        "eligible_for_monitored_stream_comparison": false,
+        "native_contact_coverage": false,
+        "eligible_for_native_stream_comparison": false
+      },
+      "goal_outcomes": {
+        "start_failure": 5
+      },
+      "scheduled_goals": [
+        {
+          "goal_id": "1",
+          "robot": "tb1",
+          "release_g": 25,
+          "request_g": null,
+          "accepted_g": null,
+          "terminal_g": null,
+          "uuid": null,
+          "outcome": "start_failure",
+          "target": [
+            -1.11,
+            0.11
+          ],
+          "requested_merge_map_target": null
+        },
+        {
+          "goal_id": "2",
+          "robot": "tb2",
+          "release_g": 25,
+          "request_g": null,
+          "accepted_g": null,
+          "terminal_g": null,
+          "uuid": null,
+          "outcome": "start_failure",
+          "target": [
+            -0.11,
+            -0.89
+          ],
+          "requested_merge_map_target": null
+        },
+        {
+          "goal_id": "3",
+          "robot": "tb3",
+          "release_g": 25,
+          "request_g": null,
+          "accepted_g": null,
+          "terminal_g": null,
+          "uuid": null,
+          "outcome": "start_failure",
+          "target": [
+            -1.6,
+            2.8
+          ],
+          "requested_merge_map_target": null
+        },
+        {
+          "goal_id": "4",
+          "robot": "tb1",
+          "release_g": 55,
+          "request_g": null,
+          "accepted_g": null,
+          "terminal_g": null,
+          "uuid": null,
+          "outcome": "start_failure",
+          "target": [
+            0.86,
+            0.11
+          ],
+          "requested_merge_map_target": null
+        },
+        {
+          "goal_id": "5",
+          "robot": "tb2",
+          "release_g": 55,
+          "request_g": null,
+          "accepted_g": null,
+          "terminal_g": null,
+          "uuid": null,
+          "outcome": "start_failure",
+          "target": [
+            -0.11,
+            0.86
+          ],
+          "requested_merge_map_target": null
+        }
+      ],
+      "minimum_center_distance_m": null,
+      "minimum_base_clearance_m": null,
+      "distance_m": {
+        "tb1": null,
+        "tb2": null,
+        "tb3": null
+      },
+      "observed_contact_counts": {},
+      "native_observed_contact_counts": null,
+      "deadlock_count": null,
+      "livelock_count": null,
+      "resource_evidence": {
+        "intersection": {
+          "bounds": [
+            -0.3,
+            -0.3,
+            0.3,
+            0.3
+          ],
+          "base_in_region": {},
+          "nominal_participants": [
+            "tb1",
+            "tb2"
+          ],
+          "observed_occupants": [],
+          "simultaneous_base_in_region": {}
+        }
+      },
+      "candidate_path_intersections": {},
+      "seeds": {
+        "physics_seed": 1008832943,
+        "network_seed": 818420037,
+        "native_rng_run": 1
+      },
+      "original_closure_proof": null,
+      "full_analysis": "local-runs/e02v4/analysis-s01sv4/summary.json"
+    },
+    "s02sv4": {
+      "case_id": "s02sv4",
+      "scenario_id": "S02-v4-simultaneous",
+      "status": "started_with_unmet_fixed_goals",
+      "execution_state": "QUALIFIED_WINDOW",
+      "evidence_class": "qualified_monitored_stream",
+      "qualification": {
+        "autonomy_started": true,
+        "original_post_exit_qualified": true,
+        "full_window_clock": true,
+        "observer_closed": true,
+        "paired_model_coverage": true,
+        "monitored_contact_coverage": true,
+        "all_link_contact_coverage": false,
+        "eligible_for_monitored_stream_comparison": true,
+        "native_contact_coverage": true,
+        "eligible_for_native_stream_comparison": true
+      },
+      "goal_outcomes": {
+        "succeeded": 4,
+        "aborted": 1
+      },
+      "scheduled_goals": [
+        {
+          "goal_id": "1",
+          "robot": "tb1",
+          "release_g": 25,
+          "request_g": 25.0,
+          "accepted_g": 25.0,
+          "terminal_g": 27.79,
+          "uuid": "582597a6855d427884e522577fb5f23e",
+          "outcome": "succeeded",
+          "target": [
+            -1.64,
+            0.022
+          ],
+          "requested_merge_map_target": [
+            -1.64,
+            0.022
+          ]
+        },
+        {
+          "goal_id": "2",
+          "robot": "tb2",
+          "release_g": 25,
+          "request_g": 25.0,
+          "accepted_g": 25.0,
+          "terminal_g": 36.39,
+          "uuid": "97f150e1d42e4f4091e3a55d5673c1e9",
+          "outcome": "succeeded",
+          "target": [
+            1.24,
+            -0.035
+          ],
+          "requested_merge_map_target": [
+            1.24,
+            -0.035
+          ]
+        },
+        {
+          "goal_id": "3",
+          "robot": "tb3",
+          "release_g": 25,
+          "request_g": 25.0,
+          "accepted_g": 25.01,
+          "terminal_g": 28.87,
+          "uuid": "d7c0e4a1e5c84d258474182e838cd7ba",
+          "outcome": "succeeded",
+          "target": [
+            -1.4,
+            1.575
+          ],
+          "requested_merge_map_target": [
+            -1.4,
+            1.575
+          ]
+        },
+        {
+          "goal_id": "4",
+          "robot": "tb1",
+          "release_g": 55,
+          "request_g": 55.0,
+          "accepted_g": 55.01,
+          "terminal_g": 62.81,
+          "uuid": "1725919862c04354a8172f7ef2b7ae0a",
+          "outcome": "succeeded",
+          "target": [
+            0.26,
+            0.08
+          ],
+          "requested_merge_map_target": [
+            0.26,
+            0.08
+          ]
+        },
+        {
+          "goal_id": "5",
+          "robot": "tb2",
+          "release_g": 55,
+          "request_g": 55.0,
+          "accepted_g": 55.01,
+          "terminal_g": 83.2,
+          "uuid": "f20facdc30f54e26be6b071b7b674bc7",
+          "outcome": "aborted",
+          "target": [
+            -0.69,
+            -0.08
+          ],
+          "requested_merge_map_target": [
+            -0.69,
+            -0.08
+          ]
+        }
+      ],
+      "minimum_center_distance_m": 0.64974523246213,
+      "minimum_base_clearance_m": 0.3070779665698171,
+      "distance_m": {
+        "tb1": 2.492606,
+        "tb2": 2.14316,
+        "tb3": 0.706666
+      },
+      "observed_contact_counts": {},
+      "native_observed_contact_counts": {},
+      "deadlock_count": null,
+      "livelock_count": null,
+      "resource_evidence": {
+        "counterflow": {
+          "bounds": [
+            -1.0,
+            -0.45,
+            1.74,
+            0.45
+          ],
+          "base_in_region": {
+            "tb1": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 81.5958040541614,
+              "interval_count": 1,
+              "intervals_g": [
+                [
+                  58.404195945838595,
+                  140.0
+                ]
+              ],
+              "isolated_samples_g": []
+            },
+            "tb2": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 110.15843535039164,
+              "interval_count": 1,
+              "intervals_g": [
+                [
+                  29.84156464960836,
+                  140.0
+                ]
+              ],
+              "isolated_samples_g": []
+            },
+            "tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            }
+          },
+          "nominal_participants": [
+            "tb1",
+            "tb2"
+          ],
+          "observed_occupants": [
+            "tb1",
+            "tb2"
+          ],
+          "simultaneous_base_in_region": {
+            "tb1/tb2": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 81.5958040541614,
+              "interval_count": 1,
+              "intervals_g": [
+                [
+                  58.404195945838595,
+                  140.0
+                ]
+              ],
+              "isolated_samples_g": []
+            },
+            "tb1/tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            },
+            "tb2/tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            }
+          }
+        }
+      },
+      "candidate_path_intersections": {
+        "tb1/tb2": {
+          "compared_intervals": 41,
+          "compared_sim_s": 9.66,
+          "intersecting_plan_intervals": [
+            {
+              "start_g": 56.04,
+              "end_g": 56.55,
+              "uuids": [
+                "1725919862c04354a8172f7ef2b7ae0a",
+                "f20facdc30f54e26be6b071b7b674bc7"
+              ],
+              "example_common_xy": [
+                -0.2705963872338514,
+                0.03897160644461479
+              ]
+            },
+            {
+              "start_g": 56.81,
+              "end_g": 59.38,
+              "uuids": [
+                "1725919862c04354a8172f7ef2b7ae0a",
+                "f20facdc30f54e26be6b071b7b674bc7"
+              ],
+              "example_common_xy": [
+                -0.48937122894251445,
+                0.002064030623334868
+              ]
+            }
+          ],
+          "physical_or_temporal_collision_conclusion": null
+        },
+        "tb1/tb3": {
+          "compared_intervals": 15,
+          "compared_sim_s": 2.7799999999999976,
+          "intersecting_plan_intervals": [],
+          "physical_or_temporal_collision_conclusion": null
+        },
+        "tb2/tb3": {
+          "compared_intervals": 20,
+          "compared_sim_s": 3.8599999999999994,
+          "intersecting_plan_intervals": [],
+          "physical_or_temporal_collision_conclusion": null
+        }
+      },
+      "seeds": {
+        "physics_seed": 1008832944,
+        "network_seed": 1858874336,
+        "native_rng_run": 1
+      },
+      "original_closure_proof": "local-runs/e02v4/post-exit/s02sv4/proof.json",
+      "full_analysis": "local-runs/e02v4/analysis-s02sv4/summary.json"
+    },
+    "s01sv4r01": {
+      "case_id": "s01sv4r01",
+      "scenario_id": "S01-v4-simultaneous",
+      "status": "started_with_unmet_fixed_goals",
+      "execution_state": "QUALIFIED_WINDOW",
+      "evidence_class": "qualified_monitored_stream",
+      "qualification": {
+        "autonomy_started": true,
+        "original_post_exit_qualified": true,
+        "full_window_clock": true,
+        "observer_closed": true,
+        "paired_model_coverage": true,
+        "monitored_contact_coverage": true,
+        "all_link_contact_coverage": false,
+        "eligible_for_monitored_stream_comparison": true,
+        "native_contact_coverage": false,
+        "eligible_for_native_stream_comparison": false
+      },
+      "goal_outcomes": {
+        "succeeded": 3,
+        "canceled": 2
+      },
+      "scheduled_goals": [
+        {
+          "goal_id": "1",
+          "robot": "tb1",
+          "release_g": 25,
+          "request_g": 25.0,
+          "accepted_g": 25.01,
+          "terminal_g": 28.38,
+          "uuid": "1cb08bd08497466ebb76270ac6e6d2a2",
+          "outcome": "succeeded",
+          "target": [
+            -1.11,
+            0.11
+          ],
+          "requested_merge_map_target": [
+            -1.0987773222603523,
+            0.07894183000941217
+          ]
+        },
+        {
+          "goal_id": "2",
+          "robot": "tb2",
+          "release_g": 25,
+          "request_g": 25.0,
+          "accepted_g": 25.01,
+          "terminal_g": 33.43,
+          "uuid": "04688de1e90d4cb48b6c5db0b63cd829",
+          "outcome": "succeeded",
+          "target": [
+            -0.11,
+            -0.89
+          ],
+          "requested_merge_map_target": [
+            -0.11,
+            -0.89
+          ]
+        },
+        {
+          "goal_id": "3",
+          "robot": "tb3",
+          "release_g": 25,
+          "request_g": 25.0,
+          "accepted_g": 25.01,
+          "terminal_g": 27.6,
+          "uuid": "22858f0271ba4098800e4bc4cc36e74d",
+          "outcome": "succeeded",
+          "target": [
+            -1.6,
+            2.8
+          ],
+          "requested_merge_map_target": [
+            -1.6,
+            2.8
+          ]
+        },
+        {
+          "goal_id": "4",
+          "robot": "tb1",
+          "release_g": 55,
+          "request_g": 55.0,
+          "accepted_g": 55.0,
+          "terminal_g": 79.16,
+          "uuid": "44a197b58d924cacb5f4851f3366b343",
+          "outcome": "canceled",
+          "target": [
+            0.86,
+            0.11
+          ],
+          "requested_merge_map_target": [
+            0.86,
+            0.11
+          ]
+        },
+        {
+          "goal_id": "5",
+          "robot": "tb2",
+          "release_g": 55,
+          "request_g": 55.0,
+          "accepted_g": 55.01,
+          "terminal_g": 77.76,
+          "uuid": "0da08d9076224b1f8164bd8eb5bd9ac2",
+          "outcome": "canceled",
+          "target": [
+            -0.11,
+            0.86
+          ],
+          "requested_merge_map_target": [
+            -0.11,
+            0.86
+          ]
+        }
+      ],
+      "minimum_center_distance_m": 0.5888219659772238,
+      "minimum_base_clearance_m": 0.29527753633719184,
+      "distance_m": {
+        "tb1": 1.783305,
+        "tb2": 1.866177,
+        "tb3": 0.57377
+      },
+      "observed_contact_counts": {},
+      "native_observed_contact_counts": null,
+      "deadlock_count": null,
+      "livelock_count": null,
+      "resource_evidence": {
+        "intersection": {
+          "bounds": [
+            -0.3,
+            -0.3,
+            0.3,
+            0.3
+          ],
+          "base_in_region": {
+            "tb1": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 81.18497433611091,
+              "interval_count": 1,
+              "intervals_g": [
+                [
+                  58.81502566388908,
+                  140.0
+                ]
+              ],
+              "isolated_samples_g": []
+            },
+            "tb2": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 81.39983792358858,
+              "interval_count": 1,
+              "intervals_g": [
+                [
+                  58.60016207641142,
+                  140.0
+                ]
+              ],
+              "isolated_samples_g": []
+            },
+            "tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            }
+          },
+          "nominal_participants": [
+            "tb1",
+            "tb2"
+          ],
+          "observed_occupants": [
+            "tb1",
+            "tb2"
+          ],
+          "simultaneous_base_in_region": {
+            "tb1/tb2": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 81.18497433611091,
+              "interval_count": 1,
+              "intervals_g": [
+                [
+                  58.81502566388908,
+                  140.0
+                ]
+              ],
+              "isolated_samples_g": []
+            },
+            "tb1/tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            },
+            "tb2/tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            }
+          }
+        }
+      },
+      "candidate_path_intersections": {
+        "tb1/tb2": {
+          "compared_intervals": 41,
+          "compared_sim_s": 14.880000000000003,
+          "intersecting_plan_intervals": [
+            {
+              "start_g": 55.01,
+              "end_g": 61.38,
+              "uuids": [
+                "44a197b58d924cacb5f4851f3366b343",
+                "0da08d9076224b1f8164bd8eb5bd9ac2"
+              ],
+              "example_common_xy": [
+                0.002027770729938602,
+                0.04638557180033826
+              ]
+            },
+            {
+              "start_g": 64.96,
+              "end_g": 66.63,
+              "uuids": [
+                "44a197b58d924cacb5f4851f3366b343",
+                "0da08d9076224b1f8164bd8eb5bd9ac2"
+              ],
+              "example_common_xy": [
+                0.24765119490117254,
+                0.4014792574599654
+              ]
+            },
+            {
+              "start_g": 70.04,
+              "end_g": 71.79,
+              "uuids": [
+                "44a197b58d924cacb5f4851f3366b343",
+                "0da08d9076224b1f8164bd8eb5bd9ac2"
+              ],
+              "example_common_xy": [
+                0.24765119490117254,
+                0.4014792574599654
+              ]
+            },
+            {
+              "start_g": 75.14,
+              "end_g": 76.86,
+              "uuids": [
+                "44a197b58d924cacb5f4851f3366b343",
+                "0da08d9076224b1f8164bd8eb5bd9ac2"
+              ],
+              "example_common_xy": [
+                0.24765119490117254,
+                0.4014792574599654
+              ]
+            }
+          ],
+          "physical_or_temporal_collision_conclusion": null
+        },
+        "tb1/tb3": {
+          "compared_intervals": 15,
+          "compared_sim_s": 2.59,
+          "intersecting_plan_intervals": [],
+          "physical_or_temporal_collision_conclusion": null
+        },
+        "tb2/tb3": {
+          "compared_intervals": 13,
+          "compared_sim_s": 2.59,
+          "intersecting_plan_intervals": [],
+          "physical_or_temporal_collision_conclusion": null
+        }
+      },
+      "seeds": {
+        "physics_seed": 1008832943,
+        "network_seed": 818420037,
+        "native_rng_run": 1
+      },
+      "original_closure_proof": "local-runs/e02v4/post-exit/s01sv4r01/proof.json",
+      "full_analysis": "local-runs/e02v4/analysis-s01sv4r01/summary.json",
+      "late_native_window": {
+        "window_g": [
+          55,
+          140
+        ],
+        "source_ticks": 85001,
+        "max_gap_sim_s": 0.001,
+        "observed_non_ground_packets": 0,
+        "analysis": "local-runs/e02v4/late-analysis-s01sv4r01/summary.json"
+      }
+    },
+    "s03sv5": {
+      "case_id": "s03sv5",
+      "scenario_id": "S03-v5-simultaneous",
+      "status": "started_with_unmet_fixed_goals",
+      "execution_state": "QUALIFIED_WINDOW",
+      "evidence_class": "provisional",
+      "qualification": {
+        "autonomy_started": true,
+        "original_post_exit_qualified": true,
+        "full_window_clock": true,
+        "observer_closed": true,
+        "paired_model_coverage": true,
+        "monitored_contact_coverage": false,
+        "all_link_contact_coverage": false,
+        "eligible_for_monitored_stream_comparison": false,
+        "native_contact_coverage": true,
+        "eligible_for_native_stream_comparison": true
+      },
+      "goal_outcomes": {
+        "succeeded": 3,
+        "canceled": 3
+      },
+      "scheduled_goals": [
+        {
+          "goal_id": "1",
+          "robot": "tb1",
+          "release_g": 25,
+          "request_g": 25.0,
+          "accepted_g": 25.0,
+          "terminal_g": 28.05,
+          "uuid": "901626eed0f7475bab6450f9a2342e63",
+          "outcome": "succeeded",
+          "target": [
+            -0.99,
+            1.055
+          ],
+          "requested_merge_map_target": [
+            -0.99,
+            1.055
+          ]
+        },
+        {
+          "goal_id": "2",
+          "robot": "tb2",
+          "release_g": 25,
+          "request_g": 25.0,
+          "accepted_g": 25.01,
+          "terminal_g": 28.26,
+          "uuid": "facb1e90b88b4392b28fbf20951d900a",
+          "outcome": "succeeded",
+          "target": [
+            -1.6,
+            0.045
+          ],
+          "requested_merge_map_target": [
+            -1.6,
+            0.045
+          ]
+        },
+        {
+          "goal_id": "3",
+          "robot": "tb3",
+          "release_g": 25,
+          "request_g": 25.0,
+          "accepted_g": 25.01,
+          "terminal_g": 35.94,
+          "uuid": "a892dafc070343e5ada6e04e728f4d62",
+          "outcome": "succeeded",
+          "target": [
+            1.25,
+            1.2
+          ],
+          "requested_merge_map_target": [
+            1.260055223919574,
+            1.1594244054771892
+          ]
+        },
+        {
+          "goal_id": "4",
+          "robot": "tb1",
+          "release_g": 55,
+          "request_g": 55.0,
+          "accepted_g": 55.01,
+          "terminal_g": 77.39,
+          "uuid": "c045407a86bf4b19b558362fe5a7d58d",
+          "outcome": "canceled",
+          "target": [
+            1.65,
+            -1.35
+          ],
+          "requested_merge_map_target": [
+            1.65,
+            -1.35
+          ]
+        },
+        {
+          "goal_id": "5",
+          "robot": "tb2",
+          "release_g": 55,
+          "request_g": 55.0,
+          "accepted_g": 55.01,
+          "terminal_g": 77.29,
+          "uuid": "0e2cf1b65ab645549df88fe1bd8be26e",
+          "outcome": "canceled",
+          "target": [
+            2.45,
+            0.52
+          ],
+          "requested_merge_map_target": [
+            2.45,
+            0.52
+          ]
+        },
+        {
+          "goal_id": "6",
+          "robot": "tb3",
+          "release_g": 55,
+          "request_g": 55.0,
+          "accepted_g": 55.01,
+          "terminal_g": 94.05,
+          "uuid": "0e64a4d7a0634c80b35742feb370cfb4",
+          "outcome": "canceled",
+          "target": [
+            -2.2,
+            1.28
+          ],
+          "requested_merge_map_target": [
+            -2.2,
+            1.28
+          ]
+        }
+      ],
+      "minimum_center_distance_m": 0.5632367497178984,
+      "minimum_base_clearance_m": 0.2730513487131249,
+      "distance_m": {
+        "tb1": 1.609737,
+        "tb2": 1.633603,
+        "tb3": 5.75527
+      },
+      "observed_contact_counts": {},
+      "native_observed_contact_counts": {},
+      "deadlock_count": null,
+      "livelock_count": null,
+      "resource_evidence": {
+        "door": {
+          "bounds": [
+            -0.55,
+            -0.6,
+            0.55,
+            0.6
+          ],
+          "base_in_region": {
+            "tb1": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 81.65886815259029,
+              "interval_count": 1,
+              "intervals_g": [
+                [
+                  58.341131847409706,
+                  140.0
+                ]
+              ],
+              "isolated_samples_g": []
+            },
+            "tb2": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            },
+            "tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 6.959591820132886,
+              "interval_count": 1,
+              "intervals_g": [
+                [
+                  61.611103807452224,
+                  68.57069562758511
+                ]
+              ],
+              "isolated_samples_g": []
+            }
+          },
+          "nominal_participants": [
+            "tb1",
+            "tb2",
+            "tb3"
+          ],
+          "observed_occupants": [
+            "tb1",
+            "tb3"
+          ],
+          "simultaneous_base_in_region": {
+            "tb1/tb2": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            },
+            "tb1/tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 6.959591820132886,
+              "interval_count": 1,
+              "intervals_g": [
+                [
+                  61.611103807452224,
+                  68.57069562758511
+                ]
+              ],
+              "isolated_samples_g": []
+            },
+            "tb2/tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            }
+          }
+        }
+      },
+      "candidate_path_intersections": {
+        "tb1/tb2": {
+          "compared_intervals": 37,
+          "compared_sim_s": 8.899999999999999,
+          "intersecting_plan_intervals": [
+            {
+              "start_g": 55.01,
+              "end_g": 60.87,
+              "uuids": [
+                "c045407a86bf4b19b558362fe5a7d58d",
+                "0e2cf1b65ab645549df88fe1bd8be26e"
+              ],
+              "example_common_xy": [
+                0.04786925142300763,
+                0.03442536566652872
+              ]
+            }
+          ],
+          "physical_or_temporal_collision_conclusion": null
+        },
+        "tb1/tb3": {
+          "compared_intervals": 53,
+          "compared_sim_s": 9.149999999999999,
+          "intersecting_plan_intervals": [
+            {
+              "start_g": 55.01,
+              "end_g": 61.12,
+              "uuids": [
+                "c045407a86bf4b19b558362fe5a7d58d",
+                "0e64a4d7a0634c80b35742feb370cfb4"
+              ],
+              "example_common_xy": [
+                -0.4004665413726975,
+                0.16186233372265493
+              ]
+            }
+          ],
+          "physical_or_temporal_collision_conclusion": null
+        },
+        "tb2/tb3": {
+          "compared_intervals": 67,
+          "compared_sim_s": 13.240000000000009,
+          "intersecting_plan_intervals": [
+            {
+              "start_g": 55.78,
+              "end_g": 60.87,
+              "uuids": [
+                "0e2cf1b65ab645549df88fe1bd8be26e",
+                "0e64a4d7a0634c80b35742feb370cfb4"
+              ],
+              "example_common_xy": [
+                -0.06337682553813448,
+                0.05180486530098994
+              ]
+            }
+          ],
+          "physical_or_temporal_collision_conclusion": null
+        }
+      },
+      "seeds": {
+        "physics_seed": 1008832945,
+        "network_seed": 433481562,
+        "native_rng_run": 1
+      },
+      "original_closure_proof": "local-runs/e02v4/post-exit/s03sv5/proof.json",
+      "full_analysis": "local-runs/e02v4/analysis-s03sv5/summary.json"
+    },
+    "s02yv4": {
+      "case_id": "s02yv4",
+      "scenario_id": "S02-v4-staged",
+      "status": "started_with_unmet_fixed_goals",
+      "execution_state": "QUALIFIED_WINDOW",
+      "evidence_class": "qualified_monitored_stream",
+      "qualification": {
+        "autonomy_started": true,
+        "original_post_exit_qualified": true,
+        "full_window_clock": true,
+        "observer_closed": true,
+        "paired_model_coverage": true,
+        "monitored_contact_coverage": true,
+        "all_link_contact_coverage": false,
+        "eligible_for_monitored_stream_comparison": true,
+        "native_contact_coverage": true,
+        "eligible_for_native_stream_comparison": true
+      },
+      "goal_outcomes": {
+        "succeeded": 8,
+        "canceled": 1
+      },
+      "scheduled_goals": [
+        {
+          "goal_id": "1",
+          "robot": "tb1",
+          "release_g": 25,
+          "request_g": 25.0,
+          "accepted_g": 25.0,
+          "terminal_g": 27.79,
+          "uuid": "042289f68492440888e2ea2ec035298e",
+          "outcome": "succeeded",
+          "target": [
+            -1.64,
+            0.022
+          ],
+          "requested_merge_map_target": [
+            -1.64,
+            0.022
+          ]
+        },
+        {
+          "goal_id": "2",
+          "robot": "tb2",
+          "release_g": 25,
+          "request_g": 25.0,
+          "accepted_g": 25.01,
+          "terminal_g": 42.41,
+          "uuid": "e4a1c4cb12a048f399ea1cee65598c69",
+          "outcome": "succeeded",
+          "target": [
+            1.24,
+            -0.035
+          ],
+          "requested_merge_map_target": [
+            1.24,
+            -0.035
+          ]
+        },
+        {
+          "goal_id": "3",
+          "robot": "tb3",
+          "release_g": 25,
+          "request_g": 25.0,
+          "accepted_g": 25.01,
+          "terminal_g": 28.78,
+          "uuid": "3a86d0e3ffcb4185aab772715f7c7af9",
+          "outcome": "succeeded",
+          "target": [
+            -1.4,
+            1.575
+          ],
+          "requested_merge_map_target": [
+            -1.4,
+            1.575
+          ]
+        },
+        {
+          "goal_id": "4",
+          "robot": "tb2",
+          "release_g": 40,
+          "request_g": 45.0,
+          "accepted_g": 45.0,
+          "terminal_g": 54.51,
+          "uuid": "7d9bc53db4e94ab69638e6ae3e449699",
+          "outcome": "succeeded",
+          "target": [
+            1.24,
+            1.34
+          ],
+          "requested_merge_map_target": [
+            1.24,
+            1.34
+          ]
+        },
+        {
+          "goal_id": "5",
+          "robot": "tb1",
+          "release_g": 55,
+          "request_g": 55.0,
+          "accepted_g": 55.01,
+          "terminal_g": 62.92,
+          "uuid": "a4965f0e8db949e7845266f286494eca",
+          "outcome": "succeeded",
+          "target": [
+            0.26,
+            0.08
+          ],
+          "requested_merge_map_target": [
+            0.26,
+            0.08
+          ]
+        },
+        {
+          "goal_id": "6",
+          "robot": "tb1",
+          "release_g": 75,
+          "request_g": 75.0,
+          "accepted_g": 75.0,
+          "terminal_g": 83.89,
+          "uuid": "0ccebec3cb8c482e8434f76d00e093cc",
+          "outcome": "succeeded",
+          "target": [
+            2.32,
+            0.08
+          ],
+          "requested_merge_map_target": [
+            2.32,
+            0.08
+          ]
+        },
+        {
+          "goal_id": "7",
+          "robot": "tb2",
+          "release_g": 95,
+          "request_g": 95.0,
+          "accepted_g": 95.0,
+          "terminal_g": 104.02,
+          "uuid": "f78f50d1c7874525862401c5c989d159",
+          "outcome": "succeeded",
+          "target": [
+            1.24,
+            -0.035
+          ],
+          "requested_merge_map_target": [
+            1.24,
+            -0.035
+          ]
+        },
+        {
+          "goal_id": "8",
+          "robot": "tb2",
+          "release_g": 110,
+          "request_g": 110.0,
+          "accepted_g": 110.0,
+          "terminal_g": 124.62,
+          "uuid": "4cf7878628924fe38c2d5b09cf1b824b",
+          "outcome": "succeeded",
+          "target": [
+            -0.69,
+            -0.08
+          ],
+          "requested_merge_map_target": [
+            -0.69,
+            -0.08
+          ]
+        },
+        {
+          "goal_id": "9",
+          "robot": "tb2",
+          "release_g": 125,
+          "request_g": 125.00000000000001,
+          "accepted_g": 125.0,
+          "terminal_g": 140.0,
+          "uuid": "b0b92cae74c1496b97ac9513e347ef64",
+          "outcome": "canceled",
+          "target": [
+            -1.9,
+            -0.08
+          ],
+          "requested_merge_map_target": [
+            -1.9,
+            -0.08
+          ]
+        }
+      ],
+      "minimum_center_distance_m": 0.7961421155923302,
+      "minimum_base_clearance_m": 0.41145516243927716,
+      "distance_m": {
+        "tb1": 4.640126,
+        "tb2": 5.735528,
+        "tb3": 0.711671
+      },
+      "observed_contact_counts": {},
+      "native_observed_contact_counts": {},
+      "deadlock_count": null,
+      "livelock_count": null,
+      "resource_evidence": {
+        "counterflow": {
+          "bounds": [
+            -1.0,
+            -0.45,
+            1.74,
+            0.45
+          ],
+          "base_in_region": {
+            "tb1": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 24.595954071550885,
+              "interval_count": 1,
+              "intervals_g": [
+                [
+                  58.39817755830234,
+                  82.99413162985323
+                ]
+              ],
+              "isolated_samples_g": []
+            },
+            "tb2": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 54.17880330624001,
+              "interval_count": 2,
+              "intervals_g": [
+                [
+                  35.92483867494522,
+                  48.83461468165601
+                ],
+                [
+                  98.73097270047077,
+                  140.0
+                ]
+              ],
+              "isolated_samples_g": []
+            },
+            "tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            }
+          },
+          "nominal_participants": [
+            "tb1",
+            "tb2"
+          ],
+          "observed_occupants": [
+            "tb1",
+            "tb2"
+          ],
+          "simultaneous_base_in_region": {
+            "tb1/tb2": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            },
+            "tb1/tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            },
+            "tb2/tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            }
+          }
+        }
+      },
+      "candidate_path_intersections": {
+        "tb1/tb2": {
+          "compared_intervals": 14,
+          "compared_sim_s": 2.7799999999999976,
+          "intersecting_plan_intervals": [],
+          "physical_or_temporal_collision_conclusion": null
+        },
+        "tb1/tb3": {
+          "compared_intervals": 20,
+          "compared_sim_s": 2.7799999999999976,
+          "intersecting_plan_intervals": [],
+          "physical_or_temporal_collision_conclusion": null
+        },
+        "tb2/tb3": {
+          "compared_intervals": 24,
+          "compared_sim_s": 3.7699999999999996,
+          "intersecting_plan_intervals": [],
+          "physical_or_temporal_collision_conclusion": null
+        }
+      },
+      "seeds": {
+        "physics_seed": 1008832944,
+        "network_seed": 1858874336,
+        "native_rng_run": 1
+      },
+      "original_closure_proof": "local-runs/e02v4/post-exit/s02yv4/proof.json",
+      "full_analysis": "local-runs/e02v4/analysis-s02yv4/summary.json"
+    },
+    "s01wv4": {
+      "case_id": "s01wv4",
+      "scenario_id": "S01-v4-staggered",
+      "status": "all_fixed_goals_succeeded",
+      "execution_state": "QUALIFIED_WINDOW",
+      "evidence_class": "qualified_monitored_stream",
+      "qualification": {
+        "autonomy_started": true,
+        "original_post_exit_qualified": true,
+        "full_window_clock": true,
+        "observer_closed": true,
+        "paired_model_coverage": true,
+        "monitored_contact_coverage": true,
+        "all_link_contact_coverage": false,
+        "eligible_for_monitored_stream_comparison": true,
+        "native_contact_coverage": true,
+        "eligible_for_native_stream_comparison": true
+      },
+      "goal_outcomes": {
+        "succeeded": 5
+      },
+      "scheduled_goals": [
+        {
+          "goal_id": "1",
+          "robot": "tb1",
+          "release_g": 25,
+          "request_g": 25.0,
+          "accepted_g": 25.0,
+          "terminal_g": 28.34,
+          "uuid": "d1559826e8ea4ac1823e312da9057e4a",
+          "outcome": "succeeded",
+          "target": [
+            -1.11,
+            0.11
+          ],
+          "requested_merge_map_target": [
+            -1.0987773222603523,
+            0.07894183000941217
+          ]
+        },
+        {
+          "goal_id": "2",
+          "robot": "tb2",
+          "release_g": 25,
+          "request_g": 25.0,
+          "accepted_g": 25.01,
+          "terminal_g": 33.33,
+          "uuid": "ca2a67410b934642931a26d9b29592c5",
+          "outcome": "succeeded",
+          "target": [
+            -0.11,
+            -0.89
+          ],
+          "requested_merge_map_target": [
+            -0.11,
+            -0.89
+          ]
+        },
+        {
+          "goal_id": "3",
+          "robot": "tb3",
+          "release_g": 25,
+          "request_g": 25.0,
+          "accepted_g": 25.01,
+          "terminal_g": 27.580000000000002,
+          "uuid": "3282e557b5ca4c018fc871c75aec62bf",
+          "outcome": "succeeded",
+          "target": [
+            -1.6,
+            2.8
+          ],
+          "requested_merge_map_target": [
+            -1.6,
+            2.8
+          ]
+        },
+        {
+          "goal_id": "4",
+          "robot": "tb1",
+          "release_g": 55,
+          "request_g": 55.0,
+          "accepted_g": 55.0,
+          "terminal_g": 63.04,
+          "uuid": "d030087fd8414923908e932d1f9e51ac",
+          "outcome": "succeeded",
+          "target": [
+            0.86,
+            0.11
+          ],
+          "requested_merge_map_target": [
+            0.86,
+            0.11
+          ]
+        },
+        {
+          "goal_id": "5",
+          "robot": "tb2",
+          "release_g": 80,
+          "request_g": 80.0,
+          "accepted_g": 80.0,
+          "terminal_g": 91.09,
+          "uuid": "44be6e06638f4ea3a182301840445078",
+          "outcome": "succeeded",
+          "target": [
+            -0.11,
+            0.86
+          ],
+          "requested_merge_map_target": [
+            -0.11,
+            0.86
+          ]
+        }
+      ],
+      "minimum_center_distance_m": 0.7702270526906002,
+      "minimum_base_clearance_m": 0.4030561775762165,
+      "distance_m": {
+        "tb1": 2.691809,
+        "tb2": 2.742343,
+        "tb3": 0.573783
+      },
+      "observed_contact_counts": {},
+      "native_observed_contact_counts": {},
+      "deadlock_count": null,
+      "livelock_count": null,
+      "resource_evidence": {
+        "intersection": {
+          "bounds": [
+            -0.3,
+            -0.3,
+            0.3,
+            0.3
+          ],
+          "base_in_region": {
+            "tb1": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 3.5897515432948666,
+              "interval_count": 1,
+              "intervals_g": [
+                [
+                  58.944572357333755,
+                  62.53432390062862
+                ]
+              ],
+              "isolated_samples_g": []
+            },
+            "tb2": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 3.9572433210570495,
+              "interval_count": 1,
+              "intervals_g": [
+                [
+                  83.60322091909094,
+                  87.560464240148
+                ]
+              ],
+              "isolated_samples_g": []
+            },
+            "tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            }
+          },
+          "nominal_participants": [
+            "tb1",
+            "tb2"
+          ],
+          "observed_occupants": [
+            "tb1",
+            "tb2"
+          ],
+          "simultaneous_base_in_region": {
+            "tb1/tb2": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            },
+            "tb1/tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            },
+            "tb2/tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            }
+          }
+        }
+      },
+      "candidate_path_intersections": {
+        "tb1/tb2": {
+          "compared_intervals": 16,
+          "compared_sim_s": 3.3299999999999983,
+          "intersecting_plan_intervals": [],
+          "physical_or_temporal_collision_conclusion": null
+        },
+        "tb1/tb3": {
+          "compared_intervals": 14,
+          "compared_sim_s": 2.5700000000000003,
+          "intersecting_plan_intervals": [],
+          "physical_or_temporal_collision_conclusion": null
+        },
+        "tb2/tb3": {
+          "compared_intervals": 13,
+          "compared_sim_s": 2.5700000000000003,
+          "intersecting_plan_intervals": [],
+          "physical_or_temporal_collision_conclusion": null
+        }
+      },
+      "seeds": {
+        "physics_seed": 1008832943,
+        "network_seed": 818420037,
+        "native_rng_run": 1
+      },
+      "original_closure_proof": "local-runs/e02v4/post-exit/s01wv4/proof.json",
+      "full_analysis": "local-runs/e02v4/analysis-s01wv4/summary.json"
+    },
+    "s03wv5": {
+      "case_id": "s03wv5",
+      "scenario_id": "S03-v5-staggered",
+      "status": "all_fixed_goals_succeeded",
+      "execution_state": "QUALIFIED_WINDOW",
+      "evidence_class": "qualified_monitored_stream",
+      "qualification": {
+        "autonomy_started": true,
+        "original_post_exit_qualified": true,
+        "full_window_clock": true,
+        "observer_closed": true,
+        "paired_model_coverage": true,
+        "monitored_contact_coverage": true,
+        "all_link_contact_coverage": false,
+        "eligible_for_monitored_stream_comparison": true,
+        "native_contact_coverage": true,
+        "eligible_for_native_stream_comparison": true
+      },
+      "goal_outcomes": {
+        "succeeded": 6
+      },
+      "scheduled_goals": [
+        {
+          "goal_id": "1",
+          "robot": "tb1",
+          "release_g": 25,
+          "request_g": 25.0,
+          "accepted_g": 25.0,
+          "terminal_g": 27.96,
+          "uuid": "b1401a821ca54fff99107a88136c440f",
+          "outcome": "succeeded",
+          "target": [
+            -0.99,
+            1.055
+          ],
+          "requested_merge_map_target": [
+            -0.99,
+            1.055
+          ]
+        },
+        {
+          "goal_id": "2",
+          "robot": "tb2",
+          "release_g": 25,
+          "request_g": 25.0,
+          "accepted_g": 25.01,
+          "terminal_g": 28.26,
+          "uuid": "f965c5e0318b4dd6b4d3cb637e26d966",
+          "outcome": "succeeded",
+          "target": [
+            -1.6,
+            0.045
+          ],
+          "requested_merge_map_target": [
+            -1.6,
+            0.045
+          ]
+        },
+        {
+          "goal_id": "3",
+          "robot": "tb3",
+          "release_g": 25,
+          "request_g": 25.0,
+          "accepted_g": 25.01,
+          "terminal_g": 35.95,
+          "uuid": "f96442cfd5744880a84e8e9225bb923b",
+          "outcome": "succeeded",
+          "target": [
+            1.25,
+            1.2
+          ],
+          "requested_merge_map_target": [
+            1.260055223919574,
+            1.1594244054771892
+          ]
+        },
+        {
+          "goal_id": "4",
+          "robot": "tb1",
+          "release_g": 55,
+          "request_g": 55.0,
+          "accepted_g": 55.0,
+          "terminal_g": 72.16,
+          "uuid": "36df71e40c724feaa99930866451d37f",
+          "outcome": "succeeded",
+          "target": [
+            1.65,
+            -1.35
+          ],
+          "requested_merge_map_target": [
+            1.65,
+            -1.35
+          ]
+        },
+        {
+          "goal_id": "5",
+          "robot": "tb2",
+          "release_g": 80,
+          "request_g": 80.0,
+          "accepted_g": 80.0,
+          "terminal_g": 98.04,
+          "uuid": "349af50fbad2460b879a82ae172807d9",
+          "outcome": "succeeded",
+          "target": [
+            2.45,
+            0.52
+          ],
+          "requested_merge_map_target": [
+            2.45,
+            0.52
+          ]
+        },
+        {
+          "goal_id": "6",
+          "robot": "tb3",
+          "release_g": 105,
+          "request_g": 105.0,
+          "accepted_g": 105.0,
+          "terminal_g": 130.77,
+          "uuid": "bc25b612b5e043e1a39398405d24c497",
+          "outcome": "succeeded",
+          "target": [
+            -2.2,
+            1.28
+          ],
+          "requested_merge_map_target": [
+            -2.2,
+            1.28
+          ]
+        }
+      ],
+      "minimum_center_distance_m": 0.8596407092643387,
+      "minimum_base_clearance_m": 0.4565080854817166,
+      "distance_m": {
+        "tb1": 4.329793,
+        "tb2": 4.847938,
+        "tb3": 5.507581
+      },
+      "observed_contact_counts": {},
+      "native_observed_contact_counts": {},
+      "deadlock_count": null,
+      "livelock_count": null,
+      "resource_evidence": {
+        "door": {
+          "bounds": [
+            -0.55,
+            -0.6,
+            0.55,
+            0.6
+          ],
+          "base_in_region": {
+            "tb1": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 7.259829687628304,
+              "interval_count": 1,
+              "intervals_g": [
+                [
+                  58.29827073448234,
+                  65.55810042211064
+                ]
+              ],
+              "isolated_samples_g": []
+            },
+            "tb2": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 5.4291761630842785,
+              "interval_count": 1,
+              "intervals_g": [
+                [
+                  85.1473644900541,
+                  90.57654065313838
+                ]
+              ],
+              "isolated_samples_g": []
+            },
+            "tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 6.275108695627324,
+              "interval_count": 1,
+              "intervals_g": [
+                [
+                  113.13914132679065,
+                  119.41425002241797
+                ]
+              ],
+              "isolated_samples_g": []
+            }
+          },
+          "nominal_participants": [
+            "tb1",
+            "tb2",
+            "tb3"
+          ],
+          "observed_occupants": [
+            "tb1",
+            "tb2",
+            "tb3"
+          ],
+          "simultaneous_base_in_region": {
+            "tb1/tb2": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            },
+            "tb1/tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            },
+            "tb2/tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            }
+          }
+        }
+      },
+      "candidate_path_intersections": {
+        "tb1/tb2": {
+          "compared_intervals": 15,
+          "compared_sim_s": 2.9499999999999993,
+          "intersecting_plan_intervals": [],
+          "physical_or_temporal_collision_conclusion": null
+        },
+        "tb1/tb3": {
+          "compared_intervals": 17,
+          "compared_sim_s": 2.9499999999999993,
+          "intersecting_plan_intervals": [],
+          "physical_or_temporal_collision_conclusion": null
+        },
+        "tb2/tb3": {
+          "compared_intervals": 18,
+          "compared_sim_s": 3.25,
+          "intersecting_plan_intervals": [],
+          "physical_or_temporal_collision_conclusion": null
+        }
+      },
+      "seeds": {
+        "physics_seed": 1008832945,
+        "network_seed": 433481562,
+        "native_rng_run": 1
+      },
+      "original_closure_proof": "local-runs/e02v4/post-exit/s03wv5/proof.json",
+      "full_analysis": "local-runs/e02v4/late-analysis-s03wv5/summary.json"
+    }
+  }
+}

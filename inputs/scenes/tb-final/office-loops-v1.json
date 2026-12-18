@@ -1,0 +1,58 @@
+{
+  "id": "tb-final-office-loops-v1",
+  "category": "office-loops-v1",
+  "split": "TB_FINAL_NEW_LAYOUT",
+  "world_relative_phase": "inputs/worlds/tb-final/office-loops-v1.sdf",
+  "world_sha256": "e000cc0e0e958f206db6c26f6468da1ca10c7eef42ac8e11977995c186a92764",
+  "source_provenance": {
+    "generator": "workspace/rl02/maps.py::write_sdf",
+    "layout_source": "tools/tb_final/maps.py",
+    "layout_id": "d"
+  },
+  "physics_seed": 2026121601,
+  "robots": [
+    {
+      "name": "tb1",
+      "x": -1.475,
+      "y": -4.475,
+      "yaw": 0.0
+    },
+    {
+      "name": "tb2",
+      "x": 0.725,
+      "y": -4.275,
+      "yaw": 0.0
+    },
+    {
+      "name": "tb3",
+      "x": 2.925,
+      "y": -4.475,
+      "yaw": 0.0
+    }
+  ],
+  "wheel_contact_slip": 1e-05,
+  "ode_solver_type": "quick",
+  "rotation_shim": false,
+  "peer_timing": false,
+  "maximum_autonomy_sim_s": 120,
+  "maximum_decisions": 23,
+  "reference_bounds": [
+    -5.800000000000001,
+    -5.6000000000000005,
+    7.25,
+    5.300000000000001
+  ],
+  "reference_boundary_connections": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "reference_area_m2": 95.30500000000002,
+  "spawn_clearance_m": [
+    0.9146446609406726,
+    1.1146446609406728,
+    0.9146446609406726
+  ],
+  "minimum_spawn_pair_m": 2.2090722034374517
+}

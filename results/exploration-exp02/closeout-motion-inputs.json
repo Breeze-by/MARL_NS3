@@ -1,0 +1,1900 @@
+{
+  "schema": "exp02-closeout-motion-inputs-v1",
+  "transport": "ROS direct A0",
+  "replay": "tools/exp02/motion_hold_prepare.py",
+  "cases": {
+    "d7c": {
+      "session_id": 2026122131,
+      "seeds": {
+        "physics_seed": 1008832943,
+        "network_seed": 818420037,
+        "native_rng_run": 1
+      },
+      "world_sha256": "98dcc038d4f22f4af773adf8fa8f5cfb7ee7bb3ab031b4ca41eabdf69395a345",
+      "world_source": "local-runs/e02/fixtures-s01-v2/S01-v2-staggered/world.sdf",
+      "start_poses": [
+        {
+          "name": "tb1",
+          "x": -2.08,
+          "y": 0.072,
+          "yaw": 0.0
+        },
+        {
+          "name": "tb2",
+          "x": -0.072,
+          "y": -1.86,
+          "yaw": 0.0
+        },
+        {
+          "name": "tb3",
+          "x": -2.4,
+          "y": 2.8,
+          "yaw": 0.0
+        }
+      ],
+      "workorder": {
+        "scenario_id": "S07-closeout-control",
+        "frame_id": "merge_map",
+        "start_g": 20,
+        "end_g": 140,
+        "task_source": "fixed",
+        "resources": [
+          {
+            "id": "intersection",
+            "bounds": [
+              -0.3,
+              -0.3,
+              0.3,
+              0.3
+            ]
+          }
+        ],
+        "goals": [
+          {
+            "robot": "tb1",
+            "x": -1.11,
+            "y": 0.11,
+            "release_g": 25,
+            "yaw": 0.0,
+            "endpoint_zone": [
+              -1.32,
+              -0.12,
+              -0.94,
+              0.23
+            ]
+          },
+          {
+            "robot": "tb2",
+            "x": -0.11,
+            "y": -0.89,
+            "release_g": 25,
+            "yaw": 0.0,
+            "endpoint_zone": [
+              -0.26,
+              -1.17,
+              0.22,
+              -0.78
+            ]
+          },
+          {
+            "robot": "tb3",
+            "x": -1.6,
+            "y": 2.8,
+            "release_g": 25,
+            "yaw": 0.0
+          },
+          {
+            "robot": "tb1",
+            "x": 0.86,
+            "y": 0.11,
+            "release_g": 55,
+            "yaw": 0.0,
+            "endpoint_zone": [
+              0.82,
+              -0.25,
+              1.44,
+              0.26
+            ]
+          },
+          {
+            "robot": "tb2",
+            "x": -0.11,
+            "y": 0.86,
+            "release_g": 65,
+            "yaw": 0.0,
+            "endpoint_zone": [
+              -0.24,
+              0.82,
+              0.24,
+              1.44
+            ]
+          }
+        ],
+        "injections": [],
+        "c0_feasibility": {
+          "expectation": "Same approaches and goals; tb2 crosses after tb1 has cleared.",
+          "static_serial_witness": true,
+          "physical_exchange_infeasible": false,
+          "static_and_hq_clearance_exchange_infeasible": false,
+          "eligible_for_a0": true,
+          "coverage_reference_applicable": true,
+          "required_static_center_clearance_m": 0.345355,
+          "hq_peer_clearance_m": 0.55,
+          "parked_peer_witness_clearance_m": 0.9,
+          "localization_xy_allowance_m": 0.05,
+          "runtime_validated": false,
+          "scope": "Static route and scan-line witnesses, not Nav2/SLAM admission or execution results."
+        },
+        "geometry_witness": [
+          {
+            "robot": "tb1",
+            "release_g": 25,
+            "static_waypoints": [
+              [
+                -2.08,
+                0.072
+              ],
+              [
+                -1.11,
+                0.11
+              ]
+            ],
+            "nominal_length_m": 0.971,
+            "earliest_arrival_g": 28.734,
+            "minimum_wall_m": 0.42,
+            "minimum_parked_peer_m": 2.227,
+            "goal_resource_clearance_m": {
+              "intersection": 0.81
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "scan_wall_return_beyond_goal_m": 2.021
+          },
+          {
+            "robot": "tb2",
+            "release_g": 25,
+            "static_waypoints": [
+              [
+                -0.072,
+                -1.86
+              ],
+              [
+                -0.11,
+                -0.89
+              ]
+            ],
+            "nominal_length_m": 0.971,
+            "earliest_arrival_g": 28.734,
+            "minimum_wall_m": 0.54,
+            "minimum_parked_peer_m": 1.414,
+            "goal_resource_clearance_m": {
+              "intersection": 0.59
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "scan_wall_return_beyond_goal_m": 1.909
+          },
+          {
+            "robot": "tb3",
+            "release_g": 25,
+            "static_waypoints": [
+              [
+                -2.4,
+                2.8
+              ],
+              [
+                -1.6,
+                2.8
+              ]
+            ],
+            "nominal_length_m": 0.8,
+            "earliest_arrival_g": 28.077,
+            "minimum_wall_m": 0.5,
+            "minimum_parked_peer_m": 2.734,
+            "goal_resource_clearance_m": {
+              "intersection": 2.818
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "scan_wall_return_beyond_goal_m": 0.45
+          },
+          {
+            "robot": "tb1",
+            "release_g": 55,
+            "static_waypoints": [
+              [
+                -1.11,
+                0.11
+              ],
+              [
+                0.86,
+                0.11
+              ]
+            ],
+            "nominal_length_m": 1.97,
+            "earliest_arrival_g": 62.577,
+            "minimum_wall_m": 0.54,
+            "minimum_parked_peer_m": 1.0,
+            "goal_resource_clearance_m": {
+              "intersection": 0.56
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "scan_wall_return_beyond_goal_m": 1.589
+          },
+          {
+            "robot": "tb2",
+            "release_g": 65,
+            "static_waypoints": [
+              [
+                -0.11,
+                -0.89
+              ],
+              [
+                -0.11,
+                0.86
+              ]
+            ],
+            "nominal_length_m": 1.75,
+            "earliest_arrival_g": 71.731,
+            "minimum_wall_m": 0.54,
+            "minimum_parked_peer_m": 0.97,
+            "goal_resource_clearance_m": {
+              "intersection": 0.56
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "scan_wall_return_beyond_goal_m": 1.589
+          }
+        ],
+        "static_exchange_certificate": null,
+        "source_geometry_workorder": "local-runs/e02/fixtures-s01-v2/S01-v2-staggered/fixed-goals.json",
+        "endpoint_contract": "Fixed observed destination rectangles. Select using original accepted map/free, peer and goal gates.",
+        "zone_validation": [
+          {
+            "robot": "tb1",
+            "release_g": 25,
+            "min_wall_clearance_m": 0.42
+          },
+          {
+            "robot": "tb2",
+            "release_g": 25,
+            "min_wall_clearance_m": 0.39
+          },
+          {
+            "robot": "tb1",
+            "release_g": 55,
+            "min_wall_clearance_m": 0.39
+          },
+          {
+            "robot": "tb2",
+            "release_g": 80,
+            "min_wall_clearance_m": 0.41
+          }
+        ],
+        "physical_case_id": "d7c",
+        "window_g": [
+          20,
+          140
+        ],
+        "parent_workorder": "local-runs/e02v4/workorders/s01wv4.json",
+        "fixture_scope": "Paired diagnostic relay, same releases and goals in both arms; retained frozen A0 supervision.",
+        "motion_holds": {
+          "version": "exp02-motion-hold-v1",
+          "robots": [
+            "tb1"
+          ],
+          "holds": []
+        }
+      },
+      "motion_relay_sources": {
+        "tools/exp02/motion_hold_prepare.py": "90c4bee50620fff98cfc0cb4416358deee2bcb4fa83c66850b48b1509c1d8553",
+        "tools/exp02/motion_hold_launch.py": "509ab15c76a2c15b895bedb8f54640f0a7f1aef065c505216f5edf6645646808",
+        "tools/exp02/motion_hold.py": "aa072509433b37452bb86dc883e2a8121da0171df70635e51ae3212db1e15fcd"
+      }
+    },
+    "d7cr": {
+      "session_id": 2026122141,
+      "seeds": {
+        "physics_seed": 1008832943,
+        "network_seed": 818420037,
+        "native_rng_run": 1
+      },
+      "world_sha256": "98dcc038d4f22f4af773adf8fa8f5cfb7ee7bb3ab031b4ca41eabdf69395a345",
+      "world_source": "local-runs/e02/fixtures-s01-v2/S01-v2-staggered/world.sdf",
+      "start_poses": [
+        {
+          "name": "tb1",
+          "x": -2.08,
+          "y": 0.072,
+          "yaw": 0.0
+        },
+        {
+          "name": "tb2",
+          "x": -0.072,
+          "y": -1.86,
+          "yaw": 0.0
+        },
+        {
+          "name": "tb3",
+          "x": -2.4,
+          "y": 2.8,
+          "yaw": 0.0
+        }
+      ],
+      "workorder": {
+        "scenario_id": "S07-closeout-control",
+        "frame_id": "merge_map",
+        "start_g": 20,
+        "end_g": 140,
+        "task_source": "fixed",
+        "resources": [
+          {
+            "id": "intersection",
+            "bounds": [
+              -0.3,
+              -0.3,
+              0.3,
+              0.3
+            ]
+          }
+        ],
+        "goals": [
+          {
+            "robot": "tb1",
+            "x": -1.11,
+            "y": 0.11,
+            "release_g": 25,
+            "yaw": 0.0,
+            "endpoint_zone": [
+              -1.32,
+              -0.12,
+              -0.94,
+              0.23
+            ]
+          },
+          {
+            "robot": "tb2",
+            "x": -0.11,
+            "y": -0.89,
+            "release_g": 25,
+            "yaw": 0.0,
+            "endpoint_zone": [
+              -0.26,
+              -1.17,
+              0.22,
+              -0.78
+            ]
+          },
+          {
+            "robot": "tb3",
+            "x": -1.6,
+            "y": 2.8,
+            "release_g": 25,
+            "yaw": 0.0
+          },
+          {
+            "robot": "tb1",
+            "x": 0.86,
+            "y": 0.11,
+            "release_g": 55,
+            "yaw": 0.0,
+            "endpoint_zone": [
+              0.82,
+              -0.25,
+              1.44,
+              0.26
+            ]
+          },
+          {
+            "robot": "tb2",
+            "x": -0.11,
+            "y": 0.86,
+            "release_g": 65,
+            "yaw": 0.0,
+            "endpoint_zone": [
+              -0.24,
+              0.82,
+              0.24,
+              1.44
+            ]
+          }
+        ],
+        "injections": [],
+        "c0_feasibility": {
+          "expectation": "Same approaches and goals; tb2 crosses after tb1 has cleared.",
+          "static_serial_witness": true,
+          "physical_exchange_infeasible": false,
+          "static_and_hq_clearance_exchange_infeasible": false,
+          "eligible_for_a0": true,
+          "coverage_reference_applicable": true,
+          "required_static_center_clearance_m": 0.345355,
+          "hq_peer_clearance_m": 0.55,
+          "parked_peer_witness_clearance_m": 0.9,
+          "localization_xy_allowance_m": 0.05,
+          "runtime_validated": false,
+          "scope": "Static route and scan-line witnesses, not Nav2/SLAM admission or execution results."
+        },
+        "geometry_witness": [
+          {
+            "robot": "tb1",
+            "release_g": 25,
+            "static_waypoints": [
+              [
+                -2.08,
+                0.072
+              ],
+              [
+                -1.11,
+                0.11
+              ]
+            ],
+            "nominal_length_m": 0.971,
+            "earliest_arrival_g": 28.734,
+            "minimum_wall_m": 0.42,
+            "minimum_parked_peer_m": 2.227,
+            "goal_resource_clearance_m": {
+              "intersection": 0.81
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "scan_wall_return_beyond_goal_m": 2.021
+          },
+          {
+            "robot": "tb2",
+            "release_g": 25,
+            "static_waypoints": [
+              [
+                -0.072,
+                -1.86
+              ],
+              [
+                -0.11,
+                -0.89
+              ]
+            ],
+            "nominal_length_m": 0.971,
+            "earliest_arrival_g": 28.734,
+            "minimum_wall_m": 0.54,
+            "minimum_parked_peer_m": 1.414,
+            "goal_resource_clearance_m": {
+              "intersection": 0.59
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "scan_wall_return_beyond_goal_m": 1.909
+          },
+          {
+            "robot": "tb3",
+            "release_g": 25,
+            "static_waypoints": [
+              [
+                -2.4,
+                2.8
+              ],
+              [
+                -1.6,
+                2.8
+              ]
+            ],
+            "nominal_length_m": 0.8,
+            "earliest_arrival_g": 28.077,
+            "minimum_wall_m": 0.5,
+            "minimum_parked_peer_m": 2.734,
+            "goal_resource_clearance_m": {
+              "intersection": 2.818
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "scan_wall_return_beyond_goal_m": 0.45
+          },
+          {
+            "robot": "tb1",
+            "release_g": 55,
+            "static_waypoints": [
+              [
+                -1.11,
+                0.11
+              ],
+              [
+                0.86,
+                0.11
+              ]
+            ],
+            "nominal_length_m": 1.97,
+            "earliest_arrival_g": 62.577,
+            "minimum_wall_m": 0.54,
+            "minimum_parked_peer_m": 1.0,
+            "goal_resource_clearance_m": {
+              "intersection": 0.56
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "scan_wall_return_beyond_goal_m": 1.589
+          },
+          {
+            "robot": "tb2",
+            "release_g": 65,
+            "static_waypoints": [
+              [
+                -0.11,
+                -0.89
+              ],
+              [
+                -0.11,
+                0.86
+              ]
+            ],
+            "nominal_length_m": 1.75,
+            "earliest_arrival_g": 71.731,
+            "minimum_wall_m": 0.54,
+            "minimum_parked_peer_m": 0.97,
+            "goal_resource_clearance_m": {
+              "intersection": 0.56
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "scan_wall_return_beyond_goal_m": 1.589
+          }
+        ],
+        "static_exchange_certificate": null,
+        "source_geometry_workorder": "local-runs/e02/fixtures-s01-v2/S01-v2-staggered/fixed-goals.json",
+        "endpoint_contract": "Fixed observed destination rectangles. Select using original accepted map/free, peer and goal gates.",
+        "zone_validation": [
+          {
+            "robot": "tb1",
+            "release_g": 25,
+            "min_wall_clearance_m": 0.42
+          },
+          {
+            "robot": "tb2",
+            "release_g": 25,
+            "min_wall_clearance_m": 0.39
+          },
+          {
+            "robot": "tb1",
+            "release_g": 55,
+            "min_wall_clearance_m": 0.39
+          },
+          {
+            "robot": "tb2",
+            "release_g": 80,
+            "min_wall_clearance_m": 0.41
+          }
+        ],
+        "physical_case_id": "d7cr",
+        "window_g": [
+          20,
+          140
+        ],
+        "parent_workorder": "local-runs/e02v4/workorders/s01wv4.json",
+        "fixture_scope": "Paired diagnostic relay, same releases and goals in both arms; retained frozen A0 supervision.",
+        "motion_holds": {
+          "version": "exp02-motion-hold-v1",
+          "robots": [
+            "tb1"
+          ],
+          "holds": []
+        }
+      },
+      "motion_relay_sources": {
+        "tools/exp02/motion_hold_prepare.py": "90c4bee50620fff98cfc0cb4416358deee2bcb4fa83c66850b48b1509c1d8553",
+        "tools/exp02/motion_hold_launch.py": "509ab15c76a2c15b895bedb8f54640f0a7f1aef065c505216f5edf6645646808",
+        "tools/exp02/motion_hold.py": "922cb01019360d3e3da0138b21114db849a615ab7668cb63b8e1e725201b2de3"
+      }
+    },
+    "d7dr": {
+      "session_id": 2026122142,
+      "seeds": {
+        "physics_seed": 1008832943,
+        "network_seed": 818420037,
+        "native_rng_run": 1
+      },
+      "world_sha256": "98dcc038d4f22f4af773adf8fa8f5cfb7ee7bb3ab031b4ca41eabdf69395a345",
+      "world_source": "local-runs/e02/fixtures-s01-v2/S01-v2-staggered/world.sdf",
+      "start_poses": [
+        {
+          "name": "tb1",
+          "x": -2.08,
+          "y": 0.072,
+          "yaw": 0.0
+        },
+        {
+          "name": "tb2",
+          "x": -0.072,
+          "y": -1.86,
+          "yaw": 0.0
+        },
+        {
+          "name": "tb3",
+          "x": -2.4,
+          "y": 2.8,
+          "yaw": 0.0
+        }
+      ],
+      "workorder": {
+        "scenario_id": "S07-closeout-delay",
+        "frame_id": "merge_map",
+        "start_g": 20,
+        "end_g": 140,
+        "task_source": "fixed",
+        "resources": [
+          {
+            "id": "intersection",
+            "bounds": [
+              -0.3,
+              -0.3,
+              0.3,
+              0.3
+            ]
+          }
+        ],
+        "goals": [
+          {
+            "robot": "tb1",
+            "x": -1.11,
+            "y": 0.11,
+            "release_g": 25,
+            "yaw": 0.0,
+            "endpoint_zone": [
+              -1.32,
+              -0.12,
+              -0.94,
+              0.23
+            ]
+          },
+          {
+            "robot": "tb2",
+            "x": -0.11,
+            "y": -0.89,
+            "release_g": 25,
+            "yaw": 0.0,
+            "endpoint_zone": [
+              -0.26,
+              -1.17,
+              0.22,
+              -0.78
+            ]
+          },
+          {
+            "robot": "tb3",
+            "x": -1.6,
+            "y": 2.8,
+            "release_g": 25,
+            "yaw": 0.0
+          },
+          {
+            "robot": "tb1",
+            "x": 0.86,
+            "y": 0.11,
+            "release_g": 55,
+            "yaw": 0.0,
+            "endpoint_zone": [
+              0.82,
+              -0.25,
+              1.44,
+              0.26
+            ]
+          },
+          {
+            "robot": "tb2",
+            "x": -0.11,
+            "y": 0.86,
+            "release_g": 65,
+            "yaw": 0.0,
+            "endpoint_zone": [
+              -0.24,
+              0.82,
+              0.24,
+              1.44
+            ]
+          }
+        ],
+        "injections": [],
+        "c0_feasibility": {
+          "expectation": "Same approaches and goals; tb2 crosses after tb1 has cleared.",
+          "static_serial_witness": true,
+          "physical_exchange_infeasible": false,
+          "static_and_hq_clearance_exchange_infeasible": false,
+          "eligible_for_a0": true,
+          "coverage_reference_applicable": true,
+          "required_static_center_clearance_m": 0.345355,
+          "hq_peer_clearance_m": 0.55,
+          "parked_peer_witness_clearance_m": 0.9,
+          "localization_xy_allowance_m": 0.05,
+          "runtime_validated": false,
+          "scope": "Static route and scan-line witnesses, not Nav2/SLAM admission or execution results."
+        },
+        "geometry_witness": [
+          {
+            "robot": "tb1",
+            "release_g": 25,
+            "static_waypoints": [
+              [
+                -2.08,
+                0.072
+              ],
+              [
+                -1.11,
+                0.11
+              ]
+            ],
+            "nominal_length_m": 0.971,
+            "earliest_arrival_g": 28.734,
+            "minimum_wall_m": 0.42,
+            "minimum_parked_peer_m": 2.227,
+            "goal_resource_clearance_m": {
+              "intersection": 0.81
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "scan_wall_return_beyond_goal_m": 2.021
+          },
+          {
+            "robot": "tb2",
+            "release_g": 25,
+            "static_waypoints": [
+              [
+                -0.072,
+                -1.86
+              ],
+              [
+                -0.11,
+                -0.89
+              ]
+            ],
+            "nominal_length_m": 0.971,
+            "earliest_arrival_g": 28.734,
+            "minimum_wall_m": 0.54,
+            "minimum_parked_peer_m": 1.414,
+            "goal_resource_clearance_m": {
+              "intersection": 0.59
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "scan_wall_return_beyond_goal_m": 1.909
+          },
+          {
+            "robot": "tb3",
+            "release_g": 25,
+            "static_waypoints": [
+              [
+                -2.4,
+                2.8
+              ],
+              [
+                -1.6,
+                2.8
+              ]
+            ],
+            "nominal_length_m": 0.8,
+            "earliest_arrival_g": 28.077,
+            "minimum_wall_m": 0.5,
+            "minimum_parked_peer_m": 2.734,
+            "goal_resource_clearance_m": {
+              "intersection": 2.818
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "scan_wall_return_beyond_goal_m": 0.45
+          },
+          {
+            "robot": "tb1",
+            "release_g": 55,
+            "static_waypoints": [
+              [
+                -1.11,
+                0.11
+              ],
+              [
+                0.86,
+                0.11
+              ]
+            ],
+            "nominal_length_m": 1.97,
+            "earliest_arrival_g": 62.577,
+            "minimum_wall_m": 0.54,
+            "minimum_parked_peer_m": 1.0,
+            "goal_resource_clearance_m": {
+              "intersection": 0.56
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "scan_wall_return_beyond_goal_m": 1.589
+          },
+          {
+            "robot": "tb2",
+            "release_g": 65,
+            "static_waypoints": [
+              [
+                -0.11,
+                -0.89
+              ],
+              [
+                -0.11,
+                0.86
+              ]
+            ],
+            "nominal_length_m": 1.75,
+            "earliest_arrival_g": 71.731,
+            "minimum_wall_m": 0.54,
+            "minimum_parked_peer_m": 0.97,
+            "goal_resource_clearance_m": {
+              "intersection": 0.56
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "scan_wall_return_beyond_goal_m": 1.589
+          }
+        ],
+        "static_exchange_certificate": null,
+        "source_geometry_workorder": "local-runs/e02/fixtures-s01-v2/S01-v2-staggered/fixed-goals.json",
+        "endpoint_contract": "Fixed observed destination rectangles. Select using original accepted map/free, peer and goal gates.",
+        "zone_validation": [
+          {
+            "robot": "tb1",
+            "release_g": 25,
+            "min_wall_clearance_m": 0.42
+          },
+          {
+            "robot": "tb2",
+            "release_g": 25,
+            "min_wall_clearance_m": 0.39
+          },
+          {
+            "robot": "tb1",
+            "release_g": 55,
+            "min_wall_clearance_m": 0.39
+          },
+          {
+            "robot": "tb2",
+            "release_g": 80,
+            "min_wall_clearance_m": 0.41
+          }
+        ],
+        "physical_case_id": "d7dr",
+        "window_g": [
+          20,
+          140
+        ],
+        "parent_workorder": "local-runs/e02v4/workorders/s01wv4.json",
+        "fixture_scope": "Paired diagnostic relay, same releases and goals in both arms; retained frozen A0 supervision.",
+        "motion_holds": {
+          "version": "exp02-motion-hold-v1",
+          "robots": [
+            "tb1"
+          ],
+          "holds": [
+            {
+              "id": "s07-tb1",
+              "robot": "tb1",
+              "goal_id": "4",
+              "resource": "intersection",
+              "start_g": 59.5,
+              "release_g": 69.0
+            }
+          ]
+        }
+      },
+      "motion_relay_sources": {
+        "tools/exp02/motion_hold_prepare.py": "90c4bee50620fff98cfc0cb4416358deee2bcb4fa83c66850b48b1509c1d8553",
+        "tools/exp02/motion_hold_launch.py": "509ab15c76a2c15b895bedb8f54640f0a7f1aef065c505216f5edf6645646808",
+        "tools/exp02/motion_hold.py": "922cb01019360d3e3da0138b21114db849a615ab7668cb63b8e1e725201b2de3"
+      }
+    },
+    "c6ar": {
+      "session_id": 2026122143,
+      "seeds": {
+        "physics_seed": 920750113,
+        "network_seed": 1209863983,
+        "native_rng_run": 1
+      },
+      "world_sha256": "35c628aab28e1578a663c978dc44cad85f2c95681a4124596b0db1ae1686b0bb",
+      "world_source": "local-runs/e02/fixtures-v2/S04-dispersed/world.sdf",
+      "start_poses": [
+        {
+          "name": "tb1",
+          "x": -1.45,
+          "y": 0.65,
+          "yaw": 0.0
+        },
+        {
+          "name": "tb2",
+          "x": 1.45,
+          "y": 0.65,
+          "yaw": 0.0
+        },
+        {
+          "name": "tb3",
+          "x": 0.0,
+          "y": -1.35,
+          "yaw": 0.0
+        }
+      ],
+      "workorder": {
+        "scenario_id": "S06-induced-cycle",
+        "mode": "fixed",
+        "frame_id": "merge_map",
+        "start_g": 20.0,
+        "end_g": 140.0,
+        "goals": [
+          {
+            "goal_id": "s06-tb1-request",
+            "robot": "tb1",
+            "x": 1.7,
+            "y": 1.8,
+            "yaw": 0.0,
+            "release_g": 35.0
+          },
+          {
+            "goal_id": "s06-tb2-request",
+            "robot": "tb2",
+            "x": 1.0,
+            "y": -1.67,
+            "yaw": 0.0,
+            "release_g": 35.0
+          },
+          {
+            "goal_id": "s06-tb3-request",
+            "robot": "tb3",
+            "x": -2.39,
+            "y": 0.1,
+            "yaw": 0.0,
+            "release_g": 35.0
+          }
+        ],
+        "resources": [
+          {
+            "id": "west",
+            "bounds": [
+              -2.6,
+              -0.22,
+              -0.75,
+              1.7
+            ]
+          },
+          {
+            "id": "east",
+            "bounds": [
+              0.75,
+              -0.22,
+              2.6,
+              2.15
+            ]
+          },
+          {
+            "id": "south",
+            "bounds": [
+              -0.72,
+              -2.2,
+              1.45,
+              -0.65
+            ]
+          }
+        ],
+        "geometry_witness": [
+          {
+            "robot": "tb1",
+            "release_g": 35.0,
+            "static_waypoints": [
+              [
+                -1.45,
+                0.65
+              ],
+              [
+                1.7,
+                1.8
+              ]
+            ],
+            "min_wall_distance_m": 0.5999999999999999,
+            "min_parked_peer_m": 0.9945259243175202,
+            "requested_endpoint_holder_separation_m": 1.1768602295939818
+          },
+          {
+            "robot": "tb2",
+            "release_g": 35.0,
+            "static_waypoints": [
+              [
+                1.45,
+                0.65
+              ],
+              [
+                1.0,
+                -1.67
+              ]
+            ],
+            "min_wall_distance_m": 0.73,
+            "min_parked_peer_m": 1.0426366883741662,
+            "requested_endpoint_holder_separation_m": 1.049952379872535
+          },
+          {
+            "robot": "tb3",
+            "release_g": 35.0,
+            "static_waypoints": [
+              [
+                0.0,
+                -1.35
+              ],
+              [
+                -2.39,
+                0.1
+              ]
+            ],
+            "min_wall_distance_m": 0.5099999999999998,
+            "min_parked_peer_m": 0.9578028015137926,
+            "requested_endpoint_holder_separation_m": 1.0890821823902916
+          }
+        ],
+        "motion_holds": {
+          "version": "exp02-motion-hold-v1",
+          "robots": [
+            "tb1",
+            "tb2",
+            "tb3"
+          ],
+          "holds": [
+            {
+              "id": "s06-tb1-hold",
+              "robot": "tb1",
+              "goal_id": "s06-tb1-request",
+              "resource": "east",
+              "start_g": 35.5,
+              "release_g": 44.0
+            },
+            {
+              "id": "s06-tb2-hold",
+              "robot": "tb2",
+              "goal_id": "s06-tb2-request",
+              "resource": "south",
+              "start_g": 35.5,
+              "release_g": 44.0
+            },
+            {
+              "id": "s06-tb3-hold",
+              "robot": "tb3",
+              "goal_id": "s06-tb3-request",
+              "resource": "west",
+              "start_g": 35.5,
+              "release_g": 41.5
+            }
+          ]
+        },
+        "s06_induced_wait": {
+          "version": "exp02-s06-induced-wait-v1",
+          "arm": "cycle",
+          "owners": {
+            "west": "tb1",
+            "east": "tb2",
+            "south": "tb3"
+          },
+          "blocking_hold_ids": [
+            "s06-tb1-hold",
+            "s06-tb2-hold",
+            "s06-tb3-hold"
+          ],
+          "control_scope": "Three staggered physical holds in both arms. Single is a graph-detector control only.",
+          "min_cycle_sim_s": 5.0,
+          "max_motion_m": 0.05,
+          "pose_gap_sim_s": 0.3,
+          "driver_gap_sim_s": 0.3,
+          "occupancy_margin_m": 0.02,
+          "min_body_gap_m": 0.05
+        },
+        "physical_case_id": "c6ar",
+        "window_g": [
+          20,
+          140
+        ]
+      },
+      "motion_relay_sources": {
+        "tools/exp02/motion_hold_prepare.py": "90c4bee50620fff98cfc0cb4416358deee2bcb4fa83c66850b48b1509c1d8553",
+        "tools/exp02/motion_hold_launch.py": "509ab15c76a2c15b895bedb8f54640f0a7f1aef065c505216f5edf6645646808",
+        "tools/exp02/motion_hold.py": "922cb01019360d3e3da0138b21114db849a615ab7668cb63b8e1e725201b2de3"
+      }
+    },
+    "c6b": {
+      "session_id": 2026122144,
+      "seeds": {
+        "physics_seed": 920750113,
+        "network_seed": 1209863983,
+        "native_rng_run": 1
+      },
+      "world_sha256": "35c628aab28e1578a663c978dc44cad85f2c95681a4124596b0db1ae1686b0bb",
+      "world_source": "local-runs/e02/fixtures-v2/S04-dispersed/world.sdf",
+      "start_poses": [
+        {
+          "name": "tb1",
+          "x": -1.45,
+          "y": 0.65,
+          "yaw": 0.0
+        },
+        {
+          "name": "tb2",
+          "x": 1.45,
+          "y": 0.65,
+          "yaw": 0.0
+        },
+        {
+          "name": "tb3",
+          "x": 0.0,
+          "y": -1.35,
+          "yaw": 0.0
+        }
+      ],
+      "workorder": {
+        "end_g": 140.0,
+        "frame_id": "merge_map",
+        "geometry_witness": [
+          {
+            "minimum_nominal_motion_m": 0.6262587324740471,
+            "minimum_zone_wall_m": 0.8199999999999998,
+            "owner_center_envelope_margin_m": 0.52,
+            "phase": "pre_map",
+            "release_g": 25.0,
+            "resource": "west",
+            "robot": "tb1",
+            "static_waypoints": [
+              [
+                -1.45,
+                0.65
+              ],
+              [
+                -2.048,
+                1.106
+              ]
+            ],
+            "zone_bounds": [
+              -2.08,
+              1.04,
+              -1.94,
+              1.18
+            ]
+          },
+          {
+            "minimum_nominal_motion_m": 0.6543699259593155,
+            "minimum_zone_wall_m": 0.8199999999999998,
+            "owner_center_envelope_margin_m": 0.52,
+            "phase": "pre_map",
+            "release_g": 25.0,
+            "resource": "east",
+            "robot": "tb2",
+            "static_waypoints": [
+              [
+                1.45,
+                0.65
+              ],
+              [
+                2.07,
+                1.18
+              ]
+            ],
+            "zone_bounds": [
+              1.96,
+              1.06,
+              2.08,
+              1.22
+            ]
+          },
+          {
+            "minimum_nominal_motion_m": 0.7595393340703297,
+            "minimum_zone_wall_m": 0.74,
+            "owner_center_envelope_margin_m": 0.5399999999999999,
+            "phase": "pre_map",
+            "release_g": 25.0,
+            "resource": "south",
+            "robot": "tb3",
+            "static_waypoints": [
+              [
+                0.0,
+                -1.35
+              ],
+              [
+                0.89,
+                -1.62
+              ]
+            ],
+            "zone_bounds": [
+              0.75,
+              -1.66,
+              0.91,
+              -1.47
+            ]
+          },
+          {
+            "holder": "tb2",
+            "minimum_endpoint_to_holder_zone_m": 1.0,
+            "minimum_zone_wall_m": 0.51,
+            "nominal_centerline_minimum_to_staged_peers_m": 1.0504284840006957,
+            "phase": "induced_wait",
+            "release_g": 55.0,
+            "resource": "east",
+            "robot": "tb1",
+            "static_waypoints": [
+              [
+                -2.048,
+                1.106
+              ],
+              [
+                0.91,
+                1.25
+              ]
+            ],
+            "zone_bounds": [
+              0.8,
+              0.07,
+              0.96,
+              1.89
+            ]
+          },
+          {
+            "holder": "tb3",
+            "minimum_endpoint_to_holder_zone_m": 1.0,
+            "minimum_zone_wall_m": 0.5299999999999998,
+            "nominal_centerline_minimum_to_staged_peers_m": 0.8790962603289344,
+            "phase": "induced_wait",
+            "release_g": 55.0,
+            "resource": "south",
+            "robot": "tb2",
+            "static_waypoints": [
+              [
+                2.07,
+                1.18
+              ],
+              [
+                -0.4,
+                -1.4
+              ]
+            ],
+            "zone_bounds": [
+              -0.6,
+              -1.87,
+              -0.25,
+              -0.97
+            ]
+          },
+          {
+            "holder": "tb1",
+            "minimum_endpoint_to_holder_zone_m": 1.0327632836231155,
+            "minimum_zone_wall_m": 1.67,
+            "nominal_centerline_minimum_to_staged_peers_m": 1.1531261856362467,
+            "phase": "induced_wait",
+            "release_g": 55.0,
+            "resource": "west",
+            "robot": "tb3",
+            "static_waypoints": [
+              [
+                0.89,
+                -1.62
+              ],
+              [
+                -1.1,
+                0.25
+              ]
+            ],
+            "zone_bounds": [
+              -1.23,
+              -0.16,
+              -0.8,
+              0.29
+            ]
+          }
+        ],
+        "goals": [
+          {
+            "endpoint_zone": [
+              -2.08,
+              1.04,
+              -1.94,
+              1.18
+            ],
+            "goal_id": "s06-tb1-premap",
+            "release_g": 25.0,
+            "robot": "tb1",
+            "x": -2.048,
+            "y": 1.106,
+            "yaw": 0.0
+          },
+          {
+            "endpoint_zone": [
+              1.96,
+              1.06,
+              2.08,
+              1.22
+            ],
+            "goal_id": "s06-tb2-premap",
+            "release_g": 25.0,
+            "robot": "tb2",
+            "x": 2.07,
+            "y": 1.18,
+            "yaw": 0.0
+          },
+          {
+            "endpoint_zone": [
+              0.75,
+              -1.66,
+              0.91,
+              -1.47
+            ],
+            "goal_id": "s06-tb3-premap",
+            "release_g": 25.0,
+            "robot": "tb3",
+            "x": 0.89,
+            "y": -1.62,
+            "yaw": 0.0
+          },
+          {
+            "endpoint_zone": [
+              0.8,
+              0.07,
+              0.96,
+              1.89
+            ],
+            "goal_id": "s06-tb1-request",
+            "release_g": 55.0,
+            "robot": "tb1",
+            "x": 0.91,
+            "y": 1.25,
+            "yaw": 0.0
+          },
+          {
+            "endpoint_zone": [
+              -0.6,
+              -1.87,
+              -0.25,
+              -0.97
+            ],
+            "goal_id": "s06-tb2-request",
+            "release_g": 55.0,
+            "robot": "tb2",
+            "x": -0.4,
+            "y": -1.4,
+            "yaw": 0.0
+          },
+          {
+            "endpoint_zone": [
+              -1.23,
+              -0.16,
+              -0.8,
+              0.29
+            ],
+            "goal_id": "s06-tb3-request",
+            "release_g": 55.0,
+            "robot": "tb3",
+            "x": -1.1,
+            "y": 0.25,
+            "yaw": 0.0
+          }
+        ],
+        "mode": "fixed",
+        "motion_holds": {
+          "holds": [
+            {
+              "goal_id": "s06-tb1-request",
+              "id": "s06-tb1-hold",
+              "release_g": 64.0,
+              "resource": "east",
+              "robot": "tb1",
+              "start_g": 55.5
+            },
+            {
+              "goal_id": "s06-tb2-request",
+              "id": "s06-tb2-hold",
+              "release_g": 64.0,
+              "resource": "south",
+              "robot": "tb2",
+              "start_g": 55.5
+            },
+            {
+              "goal_id": "s06-tb3-request",
+              "id": "s06-tb3-hold",
+              "release_g": 61.5,
+              "resource": "west",
+              "robot": "tb3",
+              "start_g": 55.5
+            }
+          ],
+          "robots": [
+            "tb1",
+            "tb2",
+            "tb3"
+          ],
+          "version": "exp02-motion-hold-v1"
+        },
+        "resources": [
+          {
+            "bounds": [
+              -2.6,
+              -0.22,
+              -0.75,
+              1.7
+            ],
+            "id": "west"
+          },
+          {
+            "bounds": [
+              0.75,
+              -0.22,
+              2.6,
+              2.15
+            ],
+            "id": "east"
+          },
+          {
+            "bounds": [
+              -0.72,
+              -2.2,
+              1.45,
+              -0.65
+            ],
+            "id": "south"
+          }
+        ],
+        "s06_induced_wait": {
+          "arm": "cycle",
+          "blocking_hold_ids": [
+            "s06-tb1-hold",
+            "s06-tb2-hold",
+            "s06-tb3-hold"
+          ],
+          "control_scope": "Three staggered physical holds in both arms. Single is a graph-detector control only.",
+          "driver_gap_sim_s": 0.3,
+          "max_motion_m": 0.05,
+          "min_body_gap_m": 0.05,
+          "min_cycle_sim_s": 5.0,
+          "occupancy_margin_m": 0.02,
+          "owners": {
+            "east": "tb2",
+            "south": "tb3",
+            "west": "tb1"
+          },
+          "pose_gap_sim_s": 0.3,
+          "version": "exp02-s06-induced-wait-v1"
+        },
+        "scenario_id": "S06-induced-cycle-v2",
+        "start_g": 20.0,
+        "target_calibration": {
+          "failed_baseline": "e02lab/c6ar",
+          "failed_baseline_evidence": "All three own cells unknown and peer endpoints allowed. The allocator recorded no reservations or requests.",
+          "failed_baseline_log": "local-runs/e02lab/c6ar/controller/allocation-events.jsonl",
+          "failed_slot_g": 35.0,
+          "premap_owner_center_margin_required_m": 0.507,
+          "revision": "v2",
+          "scope": "Three in-zone pre-map tasks seed the shared map. Endpoints are selected from received maps under the original admission rules.",
+          "sealed_bag_receipt_check": {
+            "bag": "local-runs/e02lab/c6ar/bag",
+            "g25_stage_own_free_center_counts": {
+              "tb1": 7,
+              "tb2": 5,
+              "tb3": 13
+            },
+            "g25_stage_own_map_receipt_g": {
+              "tb1": 23.95,
+              "tb2": 23.78,
+              "tb3": 24.0
+            },
+            "g55_main_central_free_center_counts": {
+              "tb1": 82,
+              "tb2": 123,
+              "tb3": 65
+            },
+            "g55_main_central_map_receipt_g": 54.01,
+            "scope": "Retrospective c6ar baseline, with the same starts and world. Main endpoints were free in the central map and unknown in each requester's own map. v2 must still activate shared navigation."
+          },
+          "simultaneous_request_to_staged_holder_zone_min_m": 0.9800000000000001
+        },
+        "physical_case_id": "c6b",
+        "window_g": [
+          20,
+          140
+        ]
+      },
+      "motion_relay_sources": {
+        "tools/exp02/motion_hold_prepare.py": "90c4bee50620fff98cfc0cb4416358deee2bcb4fa83c66850b48b1509c1d8553",
+        "tools/exp02/motion_hold_launch.py": "509ab15c76a2c15b895bedb8f54640f0a7f1aef065c505216f5edf6645646808",
+        "tools/exp02/motion_hold.py": "922cb01019360d3e3da0138b21114db849a615ab7668cb63b8e1e725201b2de3"
+      }
+    },
+    "c6br": {
+      "session_id": 2026122152,
+      "seeds": {
+        "physics_seed": 920750113,
+        "network_seed": 1209863983,
+        "native_rng_run": 1
+      },
+      "world_sha256": "35c628aab28e1578a663c978dc44cad85f2c95681a4124596b0db1ae1686b0bb",
+      "world_source": "local-runs/e02/fixtures-v2/S04-dispersed/world.sdf",
+      "start_poses": [
+        {
+          "name": "tb1",
+          "x": -1.45,
+          "y": 0.65,
+          "yaw": 0.0
+        },
+        {
+          "name": "tb2",
+          "x": 1.45,
+          "y": 0.65,
+          "yaw": 0.0
+        },
+        {
+          "name": "tb3",
+          "x": 0.0,
+          "y": -1.35,
+          "yaw": 0.0
+        }
+      ],
+      "workorder": {
+        "end_g": 140.0,
+        "frame_id": "merge_map",
+        "geometry_witness": [
+          {
+            "minimum_nominal_motion_m": 0.6262587324740471,
+            "minimum_zone_wall_m": 0.8199999999999998,
+            "owner_center_envelope_margin_m": 0.52,
+            "phase": "pre_map",
+            "release_g": 25.0,
+            "resource": "west",
+            "robot": "tb1",
+            "static_waypoints": [
+              [
+                -1.45,
+                0.65
+              ],
+              [
+                -2.048,
+                1.106
+              ]
+            ],
+            "zone_bounds": [
+              -2.08,
+              1.04,
+              -1.94,
+              1.18
+            ]
+          },
+          {
+            "minimum_nominal_motion_m": 0.6543699259593155,
+            "minimum_zone_wall_m": 0.8199999999999998,
+            "owner_center_envelope_margin_m": 0.52,
+            "phase": "pre_map",
+            "release_g": 25.0,
+            "resource": "east",
+            "robot": "tb2",
+            "static_waypoints": [
+              [
+                1.45,
+                0.65
+              ],
+              [
+                2.07,
+                1.18
+              ]
+            ],
+            "zone_bounds": [
+              1.96,
+              1.06,
+              2.08,
+              1.22
+            ]
+          },
+          {
+            "minimum_nominal_motion_m": 0.7595393340703297,
+            "minimum_zone_wall_m": 0.74,
+            "owner_center_envelope_margin_m": 0.5399999999999999,
+            "phase": "pre_map",
+            "release_g": 25.0,
+            "resource": "south",
+            "robot": "tb3",
+            "static_waypoints": [
+              [
+                0.0,
+                -1.35
+              ],
+              [
+                0.89,
+                -1.62
+              ]
+            ],
+            "zone_bounds": [
+              0.75,
+              -1.66,
+              0.91,
+              -1.47
+            ]
+          },
+          {
+            "holder": "tb2",
+            "minimum_endpoint_to_holder_zone_m": 1.0,
+            "minimum_zone_wall_m": 0.51,
+            "nominal_centerline_minimum_to_staged_peers_m": 1.0504284840006957,
+            "phase": "induced_wait",
+            "release_g": 55.0,
+            "resource": "east",
+            "robot": "tb1",
+            "static_waypoints": [
+              [
+                -2.048,
+                1.106
+              ],
+              [
+                0.91,
+                1.25
+              ]
+            ],
+            "zone_bounds": [
+              0.8,
+              0.07,
+              0.96,
+              1.89
+            ]
+          },
+          {
+            "holder": "tb3",
+            "minimum_endpoint_to_holder_zone_m": 1.0,
+            "minimum_zone_wall_m": 0.5299999999999998,
+            "nominal_centerline_minimum_to_staged_peers_m": 0.8790962603289344,
+            "phase": "induced_wait",
+            "release_g": 55.0,
+            "resource": "south",
+            "robot": "tb2",
+            "static_waypoints": [
+              [
+                2.07,
+                1.18
+              ],
+              [
+                -0.4,
+                -1.4
+              ]
+            ],
+            "zone_bounds": [
+              -0.6,
+              -1.87,
+              -0.25,
+              -0.97
+            ]
+          },
+          {
+            "holder": "tb1",
+            "minimum_endpoint_to_holder_zone_m": 1.0327632836231155,
+            "minimum_zone_wall_m": 1.67,
+            "nominal_centerline_minimum_to_staged_peers_m": 1.1531261856362467,
+            "phase": "induced_wait",
+            "release_g": 55.0,
+            "resource": "west",
+            "robot": "tb3",
+            "static_waypoints": [
+              [
+                0.89,
+                -1.62
+              ],
+              [
+                -1.1,
+                0.25
+              ]
+            ],
+            "zone_bounds": [
+              -1.23,
+              -0.16,
+              -0.8,
+              0.29
+            ]
+          }
+        ],
+        "goals": [
+          {
+            "endpoint_zone": [
+              -2.08,
+              1.04,
+              -1.94,
+              1.18
+            ],
+            "goal_id": "s06-tb1-premap",
+            "release_g": 25.0,
+            "robot": "tb1",
+            "x": -2.048,
+            "y": 1.106,
+            "yaw": 0.0
+          },
+          {
+            "endpoint_zone": [
+              1.96,
+              1.06,
+              2.08,
+              1.22
+            ],
+            "goal_id": "s06-tb2-premap",
+            "release_g": 25.0,
+            "robot": "tb2",
+            "x": 2.07,
+            "y": 1.18,
+            "yaw": 0.0
+          },
+          {
+            "endpoint_zone": [
+              0.75,
+              -1.66,
+              0.91,
+              -1.47
+            ],
+            "goal_id": "s06-tb3-premap",
+            "release_g": 25.0,
+            "robot": "tb3",
+            "x": 0.89,
+            "y": -1.62,
+            "yaw": 0.0
+          },
+          {
+            "endpoint_zone": [
+              0.8,
+              0.07,
+              0.96,
+              1.89
+            ],
+            "goal_id": "s06-tb1-request",
+            "release_g": 55.0,
+            "robot": "tb1",
+            "x": 0.91,
+            "y": 1.25,
+            "yaw": 0.0
+          },
+          {
+            "endpoint_zone": [
+              -0.6,
+              -1.87,
+              -0.25,
+              -0.97
+            ],
+            "goal_id": "s06-tb2-request",
+            "release_g": 55.0,
+            "robot": "tb2",
+            "x": -0.4,
+            "y": -1.4,
+            "yaw": 0.0
+          },
+          {
+            "endpoint_zone": [
+              -1.23,
+              -0.16,
+              -0.8,
+              0.29
+            ],
+            "goal_id": "s06-tb3-request",
+            "release_g": 55.0,
+            "robot": "tb3",
+            "x": -1.1,
+            "y": 0.25,
+            "yaw": 0.0
+          }
+        ],
+        "mode": "fixed",
+        "motion_holds": {
+          "holds": [
+            {
+              "goal_id": "s06-tb1-request",
+              "id": "s06-tb1-hold",
+              "release_g": 64.0,
+              "resource": "east",
+              "robot": "tb1",
+              "start_g": 55.5
+            },
+            {
+              "goal_id": "s06-tb2-request",
+              "id": "s06-tb2-hold",
+              "release_g": 64.0,
+              "resource": "south",
+              "robot": "tb2",
+              "start_g": 55.5
+            },
+            {
+              "goal_id": "s06-tb3-request",
+              "id": "s06-tb3-hold",
+              "release_g": 61.5,
+              "resource": "west",
+              "robot": "tb3",
+              "start_g": 55.5
+            }
+          ],
+          "robots": [
+            "tb1",
+            "tb2",
+            "tb3"
+          ],
+          "version": "exp02-motion-hold-v1"
+        },
+        "resources": [
+          {
+            "bounds": [
+              -2.6,
+              -0.22,
+              -0.75,
+              1.7
+            ],
+            "id": "west"
+          },
+          {
+            "bounds": [
+              0.75,
+              -0.22,
+              2.6,
+              2.15
+            ],
+            "id": "east"
+          },
+          {
+            "bounds": [
+              -0.72,
+              -2.2,
+              1.45,
+              -0.65
+            ],
+            "id": "south"
+          }
+        ],
+        "s06_induced_wait": {
+          "arm": "cycle",
+          "blocking_hold_ids": [
+            "s06-tb1-hold",
+            "s06-tb2-hold",
+            "s06-tb3-hold"
+          ],
+          "control_scope": "Three staggered physical holds in both arms. Single is a graph-detector control only.",
+          "driver_gap_sim_s": 0.3,
+          "max_motion_m": 0.05,
+          "min_body_gap_m": 0.05,
+          "min_cycle_sim_s": 5.0,
+          "occupancy_margin_m": 0.02,
+          "owners": {
+            "east": "tb2",
+            "south": "tb3",
+            "west": "tb1"
+          },
+          "pose_gap_sim_s": 0.3,
+          "version": "exp02-s06-induced-wait-v1"
+        },
+        "scenario_id": "S06-induced-cycle-v2",
+        "start_g": 20.0,
+        "target_calibration": {
+          "failed_baseline": "e02lab/c6ar",
+          "failed_baseline_evidence": "All three own cells unknown and peer endpoints allowed. The allocator recorded no reservations or requests.",
+          "failed_baseline_log": "local-runs/e02lab/c6ar/controller/allocation-events.jsonl",
+          "failed_slot_g": 35.0,
+          "premap_owner_center_margin_required_m": 0.507,
+          "revision": "v2",
+          "scope": "Three in-zone pre-map tasks seed the shared map. Endpoints are selected from received maps under the original admission rules.",
+          "sealed_bag_receipt_check": {
+            "bag": "local-runs/e02lab/c6ar/bag",
+            "g25_stage_own_free_center_counts": {
+              "tb1": 7,
+              "tb2": 5,
+              "tb3": 13
+            },
+            "g25_stage_own_map_receipt_g": {
+              "tb1": 23.95,
+              "tb2": 23.78,
+              "tb3": 24.0
+            },
+            "g55_main_central_free_center_counts": {
+              "tb1": 82,
+              "tb2": 123,
+              "tb3": 65
+            },
+            "g55_main_central_map_receipt_g": 54.01,
+            "scope": "Retrospective c6ar baseline, with the same starts and world. Main endpoints were free in the central map and unknown in each requester's own map. v2 must still activate shared navigation."
+          },
+          "simultaneous_request_to_staged_holder_zone_min_m": 0.9800000000000001
+        },
+        "physical_case_id": "c6br",
+        "window_g": [
+          20,
+          140
+        ]
+      },
+      "motion_relay_sources": {
+        "tools/exp02/motion_hold_prepare.py": "90c4bee50620fff98cfc0cb4416358deee2bcb4fa83c66850b48b1509c1d8553",
+        "tools/exp02/motion_hold_launch.py": "509ab15c76a2c15b895bedb8f54640f0a7f1aef065c505216f5edf6645646808",
+        "tools/exp02/motion_hold.py": "922cb01019360d3e3da0138b21114db849a615ab7668cb63b8e1e725201b2de3"
+      }
+    }
+  }
+}

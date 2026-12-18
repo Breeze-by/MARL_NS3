@@ -1,0 +1,2723 @@
+{
+  "schema": "exp02-v4-v5-replay-inputs-v1",
+  "baseline_git_commit": "8ff11ea370ea13cb646ef435697d38584fdeef5b",
+  "physical_transport": "ROS direct A0",
+  "scene_generator": "tools/exp02/scenarios.py",
+  "scene_generation_seed": 1430640880,
+  "execution_journal": "local-runs/e02v4/execution.jsonl",
+  "cases": {
+    "s01sv4": {
+      "generator_scenario": "S01-v2-simultaneous",
+      "physical_ids": [
+        "s01sv4",
+        "s01sv4r01"
+      ],
+      "recorded_seeds": {
+        "physics_seed": 1008832943,
+        "network_seed": 818420037,
+        "native_rng_run": 1
+      },
+      "world_sha256": "98dcc038d4f22f4af773adf8fa8f5cfb7ee7bb3ab031b4ca41eabdf69395a345",
+      "original_session": 2026122023,
+      "start_xy_yaw": [
+        [
+          -2.08,
+          0.072,
+          0.0
+        ],
+        [
+          -0.072,
+          -1.86,
+          0.0
+        ],
+        [
+          -2.4,
+          2.8,
+          0.0
+        ]
+      ],
+      "workorder": {
+        "scenario_id": "S01-v4-simultaneous",
+        "frame_id": "merge_map",
+        "start_g": 20,
+        "end_g": 140,
+        "task_source": "fixed",
+        "resources": [
+          {
+            "id": "intersection",
+            "bounds": [
+              -0.3,
+              -0.3,
+              0.3,
+              0.3
+            ]
+          }
+        ],
+        "goals": [
+          {
+            "robot": "tb1",
+            "x": -1.11,
+            "y": 0.11,
+            "release_g": 25,
+            "yaw": 0.0,
+            "endpoint_zone": [
+              -1.32,
+              -0.12,
+              -0.94,
+              0.23
+            ]
+          },
+          {
+            "robot": "tb2",
+            "x": -0.11,
+            "y": -0.89,
+            "release_g": 25,
+            "yaw": 0.0,
+            "endpoint_zone": [
+              -0.26,
+              -1.17,
+              0.22,
+              -0.78
+            ]
+          },
+          {
+            "robot": "tb3",
+            "x": -1.6,
+            "y": 2.8,
+            "release_g": 25,
+            "yaw": 0.0
+          },
+          {
+            "robot": "tb1",
+            "x": 0.86,
+            "y": 0.11,
+            "release_g": 55,
+            "yaw": 0.0,
+            "endpoint_zone": [
+              0.82,
+              -0.25,
+              1.44,
+              0.26
+            ]
+          },
+          {
+            "robot": "tb2",
+            "x": -0.11,
+            "y": 0.86,
+            "release_g": 55,
+            "yaw": 0.0,
+            "endpoint_zone": [
+              -0.24,
+              0.82,
+              0.24,
+              1.44
+            ]
+          }
+        ],
+        "injections": [],
+        "c0_feasibility": {
+          "expectation": "Short approaches first; equal release at G55 for crossing.",
+          "static_serial_witness": false,
+          "physical_exchange_infeasible": false,
+          "static_and_hq_clearance_exchange_infeasible": false,
+          "eligible_for_a0": true,
+          "coverage_reference_applicable": true,
+          "required_static_center_clearance_m": 0.345355,
+          "hq_peer_clearance_m": 0.55,
+          "parked_peer_witness_clearance_m": 0.9,
+          "localization_xy_allowance_m": 0.05,
+          "runtime_validated": false,
+          "scope": "Static route and scan-line witnesses, not Nav2/SLAM admission or execution results."
+        },
+        "geometry_witness": [
+          {
+            "robot": "tb1",
+            "release_g": 25,
+            "static_waypoints": [
+              [
+                -2.08,
+                0.072
+              ],
+              [
+                -1.11,
+                0.11
+              ]
+            ],
+            "nominal_length_m": 0.971,
+            "earliest_arrival_g": 28.734,
+            "minimum_wall_m": 0.42,
+            "minimum_parked_peer_m": 2.227,
+            "goal_resource_clearance_m": {
+              "intersection": 0.81
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "scan_wall_return_beyond_goal_m": 2.021
+          },
+          {
+            "robot": "tb2",
+            "release_g": 25,
+            "static_waypoints": [
+              [
+                -0.072,
+                -1.86
+              ],
+              [
+                -0.11,
+                -0.89
+              ]
+            ],
+            "nominal_length_m": 0.971,
+            "earliest_arrival_g": 28.734,
+            "minimum_wall_m": 0.54,
+            "minimum_parked_peer_m": 2.192,
+            "goal_resource_clearance_m": {
+              "intersection": 0.59
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "scan_wall_return_beyond_goal_m": 1.909
+          },
+          {
+            "robot": "tb3",
+            "release_g": 25,
+            "static_waypoints": [
+              [
+                -2.4,
+                2.8
+              ],
+              [
+                -1.6,
+                2.8
+              ]
+            ],
+            "nominal_length_m": 0.8,
+            "earliest_arrival_g": 28.077,
+            "minimum_wall_m": 0.5,
+            "minimum_parked_peer_m": 2.728,
+            "goal_resource_clearance_m": {
+              "intersection": 2.818
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "scan_wall_return_beyond_goal_m": 0.45
+          },
+          {
+            "robot": "tb1",
+            "release_g": 55,
+            "static_waypoints": [
+              [
+                -1.11,
+                0.11
+              ],
+              [
+                0.86,
+                0.11
+              ]
+            ],
+            "nominal_length_m": 1.97,
+            "earliest_arrival_g": 62.577,
+            "minimum_wall_m": 0.54,
+            "minimum_parked_peer_m": 1.0,
+            "goal_resource_clearance_m": {
+              "intersection": 0.56
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "scan_wall_return_beyond_goal_m": 1.589
+          },
+          {
+            "robot": "tb2",
+            "release_g": 55,
+            "static_waypoints": [
+              [
+                -0.11,
+                -0.89
+              ],
+              [
+                -0.11,
+                0.86
+              ]
+            ],
+            "nominal_length_m": 1.75,
+            "earliest_arrival_g": 61.731,
+            "minimum_wall_m": 0.54,
+            "minimum_parked_peer_m": 1.0,
+            "goal_resource_clearance_m": {
+              "intersection": 0.56
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "scan_wall_return_beyond_goal_m": 1.589
+          }
+        ],
+        "static_exchange_certificate": null,
+        "source_geometry_workorder": "local-runs/e02/fixtures-s01-v2/S01-v2-simultaneous/fixed-goals.json",
+        "endpoint_contract": "Fixed observed destination rectangles. Select using original accepted map/free, peer and goal gates.",
+        "zone_validation": [
+          {
+            "robot": "tb1",
+            "release_g": 25,
+            "min_wall_clearance_m": 0.42
+          },
+          {
+            "robot": "tb2",
+            "release_g": 25,
+            "min_wall_clearance_m": 0.39
+          },
+          {
+            "robot": "tb1",
+            "release_g": 55,
+            "min_wall_clearance_m": 0.39
+          },
+          {
+            "robot": "tb2",
+            "release_g": 55,
+            "min_wall_clearance_m": 0.41
+          }
+        ],
+        "physical_case_id": "s01sv4",
+        "window_g": [
+          20,
+          140
+        ]
+      }
+    },
+    "s01wv4": {
+      "generator_scenario": "S01-v2-staggered",
+      "physical_ids": [
+        "s01wv4"
+      ],
+      "recorded_seeds": {
+        "physics_seed": 1008832943,
+        "network_seed": 818420037,
+        "native_rng_run": 1
+      },
+      "world_sha256": "98dcc038d4f22f4af773adf8fa8f5cfb7ee7bb3ab031b4ca41eabdf69395a345",
+      "original_session": 2026122025,
+      "start_xy_yaw": [
+        [
+          -2.08,
+          0.072,
+          0.0
+        ],
+        [
+          -0.072,
+          -1.86,
+          0.0
+        ],
+        [
+          -2.4,
+          2.8,
+          0.0
+        ]
+      ],
+      "workorder": {
+        "scenario_id": "S01-v4-staggered",
+        "frame_id": "merge_map",
+        "start_g": 20,
+        "end_g": 140,
+        "task_source": "fixed",
+        "resources": [
+          {
+            "id": "intersection",
+            "bounds": [
+              -0.3,
+              -0.3,
+              0.3,
+              0.3
+            ]
+          }
+        ],
+        "goals": [
+          {
+            "robot": "tb1",
+            "x": -1.11,
+            "y": 0.11,
+            "release_g": 25,
+            "yaw": 0.0,
+            "endpoint_zone": [
+              -1.32,
+              -0.12,
+              -0.94,
+              0.23
+            ]
+          },
+          {
+            "robot": "tb2",
+            "x": -0.11,
+            "y": -0.89,
+            "release_g": 25,
+            "yaw": 0.0,
+            "endpoint_zone": [
+              -0.26,
+              -1.17,
+              0.22,
+              -0.78
+            ]
+          },
+          {
+            "robot": "tb3",
+            "x": -1.6,
+            "y": 2.8,
+            "release_g": 25,
+            "yaw": 0.0
+          },
+          {
+            "robot": "tb1",
+            "x": 0.86,
+            "y": 0.11,
+            "release_g": 55,
+            "yaw": 0.0,
+            "endpoint_zone": [
+              0.82,
+              -0.25,
+              1.44,
+              0.26
+            ]
+          },
+          {
+            "robot": "tb2",
+            "x": -0.11,
+            "y": 0.86,
+            "release_g": 80,
+            "yaw": 0.0,
+            "endpoint_zone": [
+              -0.24,
+              0.82,
+              0.24,
+              1.44
+            ]
+          }
+        ],
+        "injections": [],
+        "c0_feasibility": {
+          "expectation": "Same approaches and goals; tb2 crosses after tb1 has cleared.",
+          "static_serial_witness": true,
+          "physical_exchange_infeasible": false,
+          "static_and_hq_clearance_exchange_infeasible": false,
+          "eligible_for_a0": true,
+          "coverage_reference_applicable": true,
+          "required_static_center_clearance_m": 0.345355,
+          "hq_peer_clearance_m": 0.55,
+          "parked_peer_witness_clearance_m": 0.9,
+          "localization_xy_allowance_m": 0.05,
+          "runtime_validated": false,
+          "scope": "Static route and scan-line witnesses, not Nav2/SLAM admission or execution results."
+        },
+        "geometry_witness": [
+          {
+            "robot": "tb1",
+            "release_g": 25,
+            "static_waypoints": [
+              [
+                -2.08,
+                0.072
+              ],
+              [
+                -1.11,
+                0.11
+              ]
+            ],
+            "nominal_length_m": 0.971,
+            "earliest_arrival_g": 28.734,
+            "minimum_wall_m": 0.42,
+            "minimum_parked_peer_m": 2.227,
+            "goal_resource_clearance_m": {
+              "intersection": 0.81
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "scan_wall_return_beyond_goal_m": 2.021
+          },
+          {
+            "robot": "tb2",
+            "release_g": 25,
+            "static_waypoints": [
+              [
+                -0.072,
+                -1.86
+              ],
+              [
+                -0.11,
+                -0.89
+              ]
+            ],
+            "nominal_length_m": 0.971,
+            "earliest_arrival_g": 28.734,
+            "minimum_wall_m": 0.54,
+            "minimum_parked_peer_m": 1.414,
+            "goal_resource_clearance_m": {
+              "intersection": 0.59
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "scan_wall_return_beyond_goal_m": 1.909
+          },
+          {
+            "robot": "tb3",
+            "release_g": 25,
+            "static_waypoints": [
+              [
+                -2.4,
+                2.8
+              ],
+              [
+                -1.6,
+                2.8
+              ]
+            ],
+            "nominal_length_m": 0.8,
+            "earliest_arrival_g": 28.077,
+            "minimum_wall_m": 0.5,
+            "minimum_parked_peer_m": 2.734,
+            "goal_resource_clearance_m": {
+              "intersection": 2.818
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "scan_wall_return_beyond_goal_m": 0.45
+          },
+          {
+            "robot": "tb1",
+            "release_g": 55,
+            "static_waypoints": [
+              [
+                -1.11,
+                0.11
+              ],
+              [
+                0.86,
+                0.11
+              ]
+            ],
+            "nominal_length_m": 1.97,
+            "earliest_arrival_g": 62.577,
+            "minimum_wall_m": 0.54,
+            "minimum_parked_peer_m": 1.0,
+            "goal_resource_clearance_m": {
+              "intersection": 0.56
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "scan_wall_return_beyond_goal_m": 1.589
+          },
+          {
+            "robot": "tb2",
+            "release_g": 80,
+            "static_waypoints": [
+              [
+                -0.11,
+                -0.89
+              ],
+              [
+                -0.11,
+                0.86
+              ]
+            ],
+            "nominal_length_m": 1.75,
+            "earliest_arrival_g": 86.731,
+            "minimum_wall_m": 0.54,
+            "minimum_parked_peer_m": 0.97,
+            "goal_resource_clearance_m": {
+              "intersection": 0.56
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "scan_wall_return_beyond_goal_m": 1.589
+          }
+        ],
+        "static_exchange_certificate": null,
+        "source_geometry_workorder": "local-runs/e02/fixtures-s01-v2/S01-v2-staggered/fixed-goals.json",
+        "endpoint_contract": "Fixed observed destination rectangles. Select using original accepted map/free, peer and goal gates.",
+        "zone_validation": [
+          {
+            "robot": "tb1",
+            "release_g": 25,
+            "min_wall_clearance_m": 0.42
+          },
+          {
+            "robot": "tb2",
+            "release_g": 25,
+            "min_wall_clearance_m": 0.39
+          },
+          {
+            "robot": "tb1",
+            "release_g": 55,
+            "min_wall_clearance_m": 0.39
+          },
+          {
+            "robot": "tb2",
+            "release_g": 80,
+            "min_wall_clearance_m": 0.41
+          }
+        ],
+        "physical_case_id": "s01wv4",
+        "window_g": [
+          20,
+          140
+        ]
+      }
+    },
+    "s02sv4": {
+      "generator_scenario": "S02-v3-simultaneous",
+      "physical_ids": [
+        "s02sv4"
+      ],
+      "recorded_seeds": {
+        "physics_seed": 1008832944,
+        "network_seed": 1858874336,
+        "native_rng_run": 1
+      },
+      "world_sha256": "5a421bbcacfcf7ff9c47780664cde5787ddef2e811352e7e8525d1561453e325",
+      "original_session": 2026122024,
+      "start_xy_yaw": [
+        [
+          -2.51,
+          0.022,
+          0.0
+        ],
+        [
+          2.23,
+          -0.035,
+          0.0
+        ],
+        [
+          -2.35,
+          1.575,
+          0.0
+        ]
+      ],
+      "workorder": {
+        "scenario_id": "S02-v4-simultaneous",
+        "frame_id": "merge_map",
+        "start_g": 20,
+        "end_g": 140,
+        "task_source": "fixed",
+        "resources": [
+          {
+            "id": "counterflow",
+            "bounds": [
+              -1.0,
+              -0.45,
+              1.74,
+              0.45
+            ]
+          }
+        ],
+        "goals": [
+          {
+            "robot": "tb1",
+            "x": -1.64,
+            "y": 0.022,
+            "release_g": 25,
+            "yaw": 0.0,
+            "endpoint_zone": [
+              -1.8,
+              -0.104,
+              -1.36,
+              0.104
+            ]
+          },
+          {
+            "robot": "tb2",
+            "x": 1.24,
+            "y": -0.035,
+            "release_g": 25,
+            "yaw": 0.0,
+            "endpoint_zone": [
+              1.03,
+              -0.104,
+              1.41,
+              0.104
+            ]
+          },
+          {
+            "robot": "tb3",
+            "x": -1.4,
+            "y": 1.575,
+            "release_g": 25,
+            "yaw": 0.0
+          },
+          {
+            "robot": "tb1",
+            "x": 0.26,
+            "y": 0.08,
+            "release_g": 55,
+            "yaw": 0.0,
+            "endpoint_zone": [
+              0.19,
+              -0.104,
+              0.43,
+              0.104
+            ]
+          },
+          {
+            "robot": "tb2",
+            "x": -0.69,
+            "y": -0.08,
+            "release_g": 55,
+            "yaw": 0.0,
+            "endpoint_zone": [
+              -0.87,
+              -0.104,
+              -0.66,
+              0.104
+            ]
+          }
+        ],
+        "injections": [],
+        "c0_feasibility": {
+          "expectation": "Pre-map from both ends, then issue the original opposing intents at G55.",
+          "static_serial_witness": false,
+          "physical_exchange_infeasible": false,
+          "static_and_hq_clearance_exchange_infeasible": false,
+          "eligible_for_a0": true,
+          "coverage_reference_applicable": true,
+          "required_static_center_clearance_m": 0.345355,
+          "hq_peer_clearance_m": 0.55,
+          "parked_peer_witness_clearance_m": 0.9,
+          "localization_xy_allowance_m": 0.05,
+          "runtime_validated": false,
+          "scope": "Static route and scan-line witnesses, not Nav2/SLAM admission or execution results."
+        },
+        "geometry_witness": [
+          {
+            "robot": "tb1",
+            "release_g": 25,
+            "static_waypoints": [
+              [
+                -2.51,
+                0.022
+              ],
+              [
+                -1.64,
+                0.022
+              ]
+            ],
+            "nominal_length_m": 0.87,
+            "earliest_arrival_g": 28.346,
+            "minimum_wall_m": 0.39,
+            "minimum_parked_peer_m": 1.553,
+            "goal_resource_clearance_m": {
+              "counterflow": 0.64
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "scan_wall_return_beyond_goal_m": 1.503
+          },
+          {
+            "robot": "tb2",
+            "release_g": 25,
+            "static_waypoints": [
+              [
+                2.23,
+                -0.035
+              ],
+              [
+                1.24,
+                -0.035
+              ]
+            ],
+            "nominal_length_m": 0.99,
+            "earliest_arrival_g": 28.808,
+            "minimum_wall_m": 0.415,
+            "minimum_parked_peer_m": 3.75,
+            "goal_resource_clearance_m": {
+              "counterflow": 0.0
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "scan_wall_return_beyond_goal_m": 1.655
+          },
+          {
+            "robot": "tb3",
+            "release_g": 25,
+            "static_waypoints": [
+              [
+                -2.35,
+                1.575
+              ],
+              [
+                -1.4,
+                1.575
+              ]
+            ],
+            "nominal_length_m": 0.95,
+            "earliest_arrival_g": 28.654,
+            "minimum_wall_m": 0.5,
+            "minimum_parked_peer_m": 1.561,
+            "goal_resource_clearance_m": {
+              "counterflow": 1.194
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "scan_wall_return_beyond_goal_m": 0.449
+          },
+          {
+            "robot": "tb1",
+            "release_g": 55,
+            "static_waypoints": [
+              [
+                -1.64,
+                0.022
+              ],
+              [
+                0.26,
+                0.08
+              ]
+            ],
+            "nominal_length_m": 1.901,
+            "earliest_arrival_g": 62.311,
+            "minimum_wall_m": 0.374,
+            "minimum_parked_peer_m": 0.987,
+            "goal_resource_clearance_m": {
+              "counterflow": 0.0
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "scan_wall_return_beyond_goal_m": 2.01
+          },
+          {
+            "robot": "tb2",
+            "release_g": 55,
+            "static_waypoints": [
+              [
+                1.24,
+                -0.035
+              ],
+              [
+                -0.69,
+                -0.08
+              ]
+            ],
+            "nominal_length_m": 1.931,
+            "earliest_arrival_g": 62.425,
+            "minimum_wall_m": 0.37,
+            "minimum_parked_peer_m": 0.955,
+            "goal_resource_clearance_m": {
+              "counterflow": 0.0
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "scan_wall_return_beyond_goal_m": 2.145
+          }
+        ],
+        "static_exchange_certificate": null,
+        "goal_regions": [
+          {
+            "robot": "tb1",
+            "release_g": 55,
+            "max_offset_m": 0.1,
+            "bounds": [
+              0.21,
+              -0.1,
+              0.33,
+              0.1
+            ],
+            "nominal_goal": [
+              0.26,
+              0.08
+            ],
+            "minimum_parked_peer_m": 0.91
+          },
+          {
+            "robot": "tb2",
+            "release_g": 55,
+            "max_offset_m": 0.1,
+            "bounds": [
+              -0.73,
+              -0.1,
+              -0.64,
+              0.1
+            ],
+            "nominal_goal": [
+              -0.69,
+              -0.08
+            ],
+            "minimum_parked_peer_m": 0.91
+          }
+        ],
+        "goal_region_mode": "offline_or_explicitly_amended_workorder_only",
+        "source_geometry_workorder": "local-runs/e02/fixtures-s02-v3/S02-v3-simultaneous/fixed-goals.json",
+        "endpoint_contract": "Fixed observed destination rectangles. Select using original accepted map/free, peer and goal gates.",
+        "zone_validation": [
+          {
+            "robot": "tb1",
+            "release_g": 25,
+            "min_wall_clearance_m": 0.346
+          },
+          {
+            "robot": "tb2",
+            "release_g": 25,
+            "min_wall_clearance_m": 0.346
+          },
+          {
+            "robot": "tb1",
+            "release_g": 55,
+            "min_wall_clearance_m": 0.346
+          },
+          {
+            "robot": "tb2",
+            "release_g": 55,
+            "min_wall_clearance_m": 0.346
+          }
+        ],
+        "physical_case_id": "s02sv4",
+        "window_g": [
+          20,
+          140
+        ]
+      }
+    },
+    "s02yv4": {
+      "generator_scenario": "S02-v3-staged",
+      "physical_ids": [
+        "s02yv4"
+      ],
+      "recorded_seeds": {
+        "physics_seed": 1008832944,
+        "network_seed": 1858874336,
+        "native_rng_run": 1
+      },
+      "world_sha256": "5a421bbcacfcf7ff9c47780664cde5787ddef2e811352e7e8525d1561453e325",
+      "original_session": 2026122026,
+      "start_xy_yaw": [
+        [
+          -2.51,
+          0.022,
+          0.0
+        ],
+        [
+          2.23,
+          -0.035,
+          0.0
+        ],
+        [
+          -2.35,
+          1.575,
+          0.0
+        ]
+      ],
+      "workorder": {
+        "scenario_id": "S02-v4-staged",
+        "frame_id": "merge_map",
+        "start_g": 20,
+        "end_g": 140,
+        "task_source": "fixed",
+        "resources": [
+          {
+            "id": "counterflow",
+            "bounds": [
+              -1.0,
+              -0.45,
+              1.74,
+              0.45
+            ]
+          }
+        ],
+        "goals": [
+          {
+            "robot": "tb1",
+            "x": -1.64,
+            "y": 0.022,
+            "release_g": 25,
+            "yaw": 0.0,
+            "endpoint_zone": [
+              -1.8,
+              -0.104,
+              -1.36,
+              0.104
+            ]
+          },
+          {
+            "robot": "tb2",
+            "x": 1.24,
+            "y": -0.035,
+            "release_g": 25,
+            "yaw": 0.0,
+            "endpoint_zone": [
+              1.03,
+              -0.104,
+              1.41,
+              0.104
+            ]
+          },
+          {
+            "robot": "tb3",
+            "x": -1.4,
+            "y": 1.575,
+            "release_g": 25,
+            "yaw": 0.0
+          },
+          {
+            "robot": "tb2",
+            "x": 1.24,
+            "y": 1.34,
+            "release_g": 40,
+            "yaw": 0.0,
+            "endpoint_zone": [
+              1.08,
+              1.17,
+              1.31,
+              1.55
+            ]
+          },
+          {
+            "robot": "tb1",
+            "x": 0.26,
+            "y": 0.08,
+            "release_g": 55,
+            "yaw": 0.0,
+            "endpoint_zone": [
+              0.19,
+              -0.104,
+              0.43,
+              0.104
+            ]
+          },
+          {
+            "robot": "tb1",
+            "x": 2.32,
+            "y": 0.08,
+            "release_g": 75,
+            "yaw": 0.0,
+            "endpoint_zone": [
+              2.0,
+              -0.104,
+              2.48,
+              0.104
+            ]
+          },
+          {
+            "robot": "tb2",
+            "x": 1.24,
+            "y": -0.035,
+            "release_g": 95,
+            "yaw": 0.0,
+            "endpoint_zone": [
+              1.03,
+              -0.104,
+              1.41,
+              0.104
+            ]
+          },
+          {
+            "robot": "tb2",
+            "x": -0.69,
+            "y": -0.08,
+            "release_g": 110,
+            "yaw": 0.0,
+            "endpoint_zone": [
+              -0.87,
+              -0.104,
+              -0.66,
+              0.104
+            ]
+          },
+          {
+            "robot": "tb2",
+            "x": -1.9,
+            "y": -0.08,
+            "release_g": 125,
+            "yaw": 0.0,
+            "endpoint_zone": [
+              -2.15,
+              -0.104,
+              -1.81,
+              0.104
+            ]
+          }
+        ],
+        "injections": [],
+        "c0_feasibility": {
+          "expectation": "Pre-map from both ends, then retreat, clear tb1 east, and complete tb2's west passage.",
+          "static_serial_witness": true,
+          "physical_exchange_infeasible": false,
+          "static_and_hq_clearance_exchange_infeasible": false,
+          "eligible_for_a0": true,
+          "coverage_reference_applicable": true,
+          "required_static_center_clearance_m": 0.345355,
+          "hq_peer_clearance_m": 0.55,
+          "parked_peer_witness_clearance_m": 0.9,
+          "localization_xy_allowance_m": 0.05,
+          "runtime_validated": false,
+          "scope": "Static route and scan-line witnesses, not Nav2/SLAM admission or execution results."
+        },
+        "geometry_witness": [
+          {
+            "robot": "tb1",
+            "release_g": 25,
+            "static_waypoints": [
+              [
+                -2.51,
+                0.022
+              ],
+              [
+                -1.64,
+                0.022
+              ]
+            ],
+            "nominal_length_m": 0.87,
+            "earliest_arrival_g": 28.346,
+            "minimum_wall_m": 0.39,
+            "minimum_parked_peer_m": 1.553,
+            "goal_resource_clearance_m": {
+              "counterflow": 0.64
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "scan_wall_return_beyond_goal_m": 1.503
+          },
+          {
+            "robot": "tb2",
+            "release_g": 25,
+            "static_waypoints": [
+              [
+                2.23,
+                -0.035
+              ],
+              [
+                1.24,
+                -0.035
+              ]
+            ],
+            "nominal_length_m": 0.99,
+            "earliest_arrival_g": 28.808,
+            "minimum_wall_m": 0.415,
+            "minimum_parked_peer_m": 3.75,
+            "goal_resource_clearance_m": {
+              "counterflow": 0.0
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "scan_wall_return_beyond_goal_m": 1.655
+          },
+          {
+            "robot": "tb3",
+            "release_g": 25,
+            "static_waypoints": [
+              [
+                -2.35,
+                1.575
+              ],
+              [
+                -1.4,
+                1.575
+              ]
+            ],
+            "nominal_length_m": 0.95,
+            "earliest_arrival_g": 28.654,
+            "minimum_wall_m": 0.5,
+            "minimum_parked_peer_m": 1.561,
+            "goal_resource_clearance_m": {
+              "counterflow": 1.194
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "scan_wall_return_beyond_goal_m": 0.449
+          },
+          {
+            "robot": "tb2",
+            "release_g": 40,
+            "static_waypoints": [
+              [
+                1.24,
+                -0.035
+              ],
+              [
+                1.24,
+                1.34
+              ]
+            ],
+            "nominal_length_m": 1.375,
+            "earliest_arrival_g": 45.288,
+            "minimum_wall_m": 0.415,
+            "minimum_parked_peer_m": 2.65,
+            "goal_resource_clearance_m": {
+              "counterflow": 0.89
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "scan_wall_return_beyond_goal_m": 0.759
+          },
+          {
+            "robot": "tb1",
+            "release_g": 55,
+            "static_waypoints": [
+              [
+                -1.64,
+                0.022
+              ],
+              [
+                0.26,
+                0.08
+              ]
+            ],
+            "nominal_length_m": 1.901,
+            "earliest_arrival_g": 62.311,
+            "minimum_wall_m": 0.374,
+            "minimum_parked_peer_m": 1.545,
+            "goal_resource_clearance_m": {
+              "counterflow": 0.0
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "scan_wall_return_beyond_goal_m": 2.01
+          },
+          {
+            "robot": "tb1",
+            "release_g": 75,
+            "static_waypoints": [
+              [
+                0.26,
+                0.08
+              ],
+              [
+                2.32,
+                0.08
+              ]
+            ],
+            "nominal_length_m": 2.06,
+            "earliest_arrival_g": 82.923,
+            "minimum_wall_m": 0.37,
+            "minimum_parked_peer_m": 1.26,
+            "goal_resource_clearance_m": {
+              "counterflow": 0.58
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "scan_wall_return_beyond_goal_m": 0.528
+          },
+          {
+            "robot": "tb2",
+            "release_g": 95,
+            "static_waypoints": [
+              [
+                1.24,
+                1.34
+              ],
+              [
+                1.24,
+                -0.035
+              ]
+            ],
+            "nominal_length_m": 1.375,
+            "earliest_arrival_g": 100.288,
+            "minimum_wall_m": 0.415,
+            "minimum_parked_peer_m": 1.08,
+            "goal_resource_clearance_m": {
+              "counterflow": 0.0
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "scan_wall_return_beyond_goal_m": 0.364
+          },
+          {
+            "robot": "tb2",
+            "release_g": 110,
+            "static_waypoints": [
+              [
+                1.24,
+                -0.035
+              ],
+              [
+                -0.69,
+                -0.08
+              ]
+            ],
+            "nominal_length_m": 1.931,
+            "earliest_arrival_g": 117.425,
+            "minimum_wall_m": 0.37,
+            "minimum_parked_peer_m": 1.086,
+            "goal_resource_clearance_m": {
+              "counterflow": 0.0
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "scan_wall_return_beyond_goal_m": 2.145
+          },
+          {
+            "robot": "tb2",
+            "release_g": 125,
+            "static_waypoints": [
+              [
+                -0.69,
+                -0.08
+              ],
+              [
+                -1.9,
+                -0.08
+              ]
+            ],
+            "nominal_length_m": 1.21,
+            "earliest_arrival_g": 129.654,
+            "minimum_wall_m": 0.37,
+            "minimum_parked_peer_m": 1.655,
+            "goal_resource_clearance_m": {
+              "counterflow": 0.9
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "scan_wall_return_beyond_goal_m": 0.949
+          }
+        ],
+        "static_exchange_certificate": null,
+        "goal_regions": [
+          {
+            "robot": "tb1",
+            "release_g": 55,
+            "max_offset_m": 0.1,
+            "bounds": [
+              0.21,
+              -0.1,
+              0.33,
+              0.1
+            ],
+            "nominal_goal": [
+              0.26,
+              0.08
+            ],
+            "minimum_parked_peer_m": 1.538
+          },
+          {
+            "robot": "tb2",
+            "release_g": 110,
+            "max_offset_m": 0.1,
+            "bounds": [
+              -0.73,
+              -0.1,
+              -0.64,
+              0.1
+            ],
+            "nominal_goal": [
+              -0.69,
+              -0.08
+            ],
+            "minimum_parked_peer_m": 1.62
+          }
+        ],
+        "goal_region_mode": "offline_or_explicitly_amended_workorder_only",
+        "source_geometry_workorder": "local-runs/e02/fixtures-s02-v3/S02-v3-staged/fixed-goals.json",
+        "endpoint_contract": "Fixed observed destination rectangles. Select using original accepted map/free, peer and goal gates.",
+        "zone_validation": [
+          {
+            "robot": "tb1",
+            "release_g": 25,
+            "min_wall_clearance_m": 0.346
+          },
+          {
+            "robot": "tb2",
+            "release_g": 25,
+            "min_wall_clearance_m": 0.346
+          },
+          {
+            "robot": "tb2",
+            "release_g": 40,
+            "min_wall_clearance_m": 0.6
+          },
+          {
+            "robot": "tb1",
+            "release_g": 55,
+            "min_wall_clearance_m": 0.346
+          },
+          {
+            "robot": "tb1",
+            "release_g": 75,
+            "min_wall_clearance_m": 0.346
+          },
+          {
+            "robot": "tb2",
+            "release_g": 95,
+            "min_wall_clearance_m": 0.346
+          },
+          {
+            "robot": "tb2",
+            "release_g": 110,
+            "min_wall_clearance_m": 0.346
+          },
+          {
+            "robot": "tb2",
+            "release_g": 125,
+            "min_wall_clearance_m": 0.346
+          }
+        ],
+        "physical_case_id": "s02yv4",
+        "window_g": [
+          20,
+          140
+        ]
+      }
+    },
+    "s03sv4": {
+      "generator_scenario": "S03-v4-simultaneous",
+      "physical_ids": [
+        "s03sv4"
+      ],
+      "recorded_seeds": {
+        "physics_seed": 1008832945,
+        "network_seed": 433481562,
+        "native_rng_run": 1
+      },
+      "world_sha256": "8522cc45a503237225d361c567dd12f6b2e2c2c76b72bac60787d5dfdfe17c8c",
+      "original_session": 2026122021,
+      "start_xy_yaw": [
+        [
+          -1.9,
+          1.1,
+          0.0
+        ],
+        [
+          -2.55,
+          0.0,
+          0.0
+        ],
+        [
+          2.3,
+          1.25,
+          0.0
+        ]
+      ],
+      "workorder": {
+        "scenario_id": "S03-v4-simultaneous",
+        "frame_id": "merge_map",
+        "start_g": 20,
+        "end_g": 140,
+        "task_source": "fixed",
+        "resources": [
+          {
+            "id": "door",
+            "bounds": [
+              -0.55,
+              -0.6,
+              0.55,
+              0.6
+            ]
+          }
+        ],
+        "goals": [
+          {
+            "robot": "tb1",
+            "x": -0.99,
+            "y": 1.055,
+            "release_g": 25,
+            "yaw": 0.0
+          },
+          {
+            "robot": "tb2",
+            "x": -1.6,
+            "y": 0.045,
+            "release_g": 25,
+            "yaw": 0.0
+          },
+          {
+            "robot": "tb3",
+            "x": 1.25,
+            "y": 1.2,
+            "release_g": 25,
+            "yaw": 0.0
+          },
+          {
+            "robot": "tb1",
+            "x": 1.65,
+            "y": -1.35,
+            "release_g": 55,
+            "yaw": 0.0,
+            "endpoint_zone": [
+              1.1,
+              -1.8,
+              2.65,
+              -0.7
+            ]
+          },
+          {
+            "robot": "tb2",
+            "x": 2.45,
+            "y": 0.52,
+            "release_g": 55,
+            "yaw": 0.0,
+            "endpoint_zone": [
+              1.65,
+              0.35,
+              2.7,
+              1.75
+            ]
+          },
+          {
+            "robot": "tb3",
+            "x": -2.2,
+            "y": 1.28,
+            "release_g": 55,
+            "yaw": 0.0,
+            "endpoint_zone": [
+              -2.7,
+              0.9,
+              -1.75,
+              1.75
+            ]
+          }
+        ],
+        "injections": [],
+        "c0_feasibility": {
+          "expectation": "Both rooms first mapped by moving robots; all three zone requests share one door.",
+          "static_serial_witness": false,
+          "physical_exchange_infeasible": false,
+          "static_and_hq_clearance_exchange_infeasible": false,
+          "eligible_for_a0": true,
+          "coverage_reference_applicable": true,
+          "required_static_center_clearance_m": 0.345355,
+          "hq_peer_clearance_m": 0.55,
+          "parked_peer_witness_clearance_m": 0.9,
+          "localization_xy_allowance_m": 0.05,
+          "runtime_validated": false,
+          "scope": "Static route and scan-line witnesses, not Nav2/SLAM admission or execution results."
+        },
+        "geometry_witness": [
+          {
+            "robot": "tb1",
+            "release_g": 25,
+            "static_waypoints": [
+              [
+                -1.9,
+                1.1
+              ],
+              [
+                -0.99,
+                1.055
+              ]
+            ],
+            "nominal_length_m": 0.911,
+            "earliest_arrival_g": 28.504,
+            "minimum_wall_m": 0.89,
+            "minimum_parked_peer_m": 1.278,
+            "goal_resource_clearance_m": {
+              "door": 0.633
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "scan_wall_return_beyond_goal_m": 0.84
+          },
+          {
+            "robot": "tb2",
+            "release_g": 25,
+            "static_waypoints": [
+              [
+                -2.55,
+                0.0
+              ],
+              [
+                -1.6,
+                0.045
+              ]
+            ],
+            "nominal_length_m": 0.951,
+            "earliest_arrival_g": 28.658,
+            "minimum_wall_m": 0.7,
+            "minimum_parked_peer_m": 1.068,
+            "goal_resource_clearance_m": {
+              "door": 1.05
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "scan_wall_return_beyond_goal_m": 1.794
+          },
+          {
+            "robot": "tb3",
+            "release_g": 25,
+            "static_waypoints": [
+              [
+                2.3,
+                1.25
+              ],
+              [
+                1.25,
+                1.2
+              ]
+            ],
+            "nominal_length_m": 1.051,
+            "earliest_arrival_g": 29.043,
+            "minimum_wall_m": 0.95,
+            "minimum_parked_peer_m": 3.152,
+            "goal_resource_clearance_m": {
+              "door": 0.922
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "scan_wall_return_beyond_goal_m": 1.1
+          },
+          {
+            "robot": "tb1",
+            "release_g": 55,
+            "static_waypoints": [
+              [
+                -0.99,
+                1.055
+              ],
+              [
+                -0.55,
+                0.0
+              ],
+              [
+                0.6,
+                0.0
+              ],
+              [
+                1.65,
+                -1.35
+              ]
+            ],
+            "nominal_length_m": 4.003,
+            "earliest_arrival_g": 70.397,
+            "minimum_wall_m": 0.6,
+            "minimum_parked_peer_m": 0.952,
+            "goal_resource_clearance_m": {
+              "door": 1.331
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "receiver_room_scan_source": "tb3",
+            "scan_wall_return_beyond_goal_m": 0.898,
+            "endpoint_zone": {
+              "region_bounds": [
+                1.1,
+                -1.8,
+                2.65,
+                -0.7
+              ],
+              "minimum_wall_clearance_m": 0.5,
+              "minimum_resource_exit_clearance_m": 0.559,
+              "longest_nominal_via_door_m": 5.021
+            }
+          },
+          {
+            "robot": "tb2",
+            "release_g": 55,
+            "static_waypoints": [
+              [
+                -1.6,
+                0.045
+              ],
+              [
+                0.6,
+                0.0
+              ],
+              [
+                1.65,
+                0.16
+              ],
+              [
+                2.45,
+                0.52
+              ]
+            ],
+            "nominal_length_m": 4.14,
+            "earliest_arrival_g": 70.922,
+            "minimum_wall_m": 0.586,
+            "minimum_parked_peer_m": 1.022,
+            "goal_resource_clearance_m": {
+              "door": 1.9
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "receiver_room_scan_source": "tb3",
+            "scan_wall_return_beyond_goal_m": 0.787,
+            "endpoint_zone": {
+              "region_bounds": [
+                1.65,
+                0.35,
+                2.7,
+                1.75
+              ],
+              "minimum_wall_clearance_m": 0.55,
+              "minimum_resource_exit_clearance_m": 1.1,
+              "longest_nominal_via_door_m": 5.168
+            }
+          },
+          {
+            "robot": "tb3",
+            "release_g": 55,
+            "static_waypoints": [
+              [
+                1.25,
+                1.2
+              ],
+              [
+                0.55,
+                0.0
+              ],
+              [
+                -0.6,
+                0.0
+              ],
+              [
+                -2.2,
+                1.28
+              ]
+            ],
+            "nominal_length_m": 4.588,
+            "earliest_arrival_g": 72.647,
+            "minimum_wall_m": 0.6,
+            "minimum_parked_peer_m": 0.58,
+            "goal_resource_clearance_m": {
+              "door": 1.785
+            },
+            "goal_static_scan_line": false,
+            "scan_line_clear_of_nominal_parked_peers": false,
+            "receiver_room_scan_source": "tb1",
+            "scan_wall_return_beyond_goal_m": 1.0,
+            "endpoint_zone": {
+              "region_bounds": [
+                -2.7,
+                0.9,
+                -1.75,
+                1.75
+              ],
+              "minimum_wall_clearance_m": 0.55,
+              "minimum_resource_exit_clearance_m": 1.237,
+              "longest_nominal_via_door_m": 5.273
+            }
+          }
+        ],
+        "static_exchange_certificate": null,
+        "physical_case_id": "s03sv4",
+        "window_g": [
+          20,
+          140
+        ]
+      }
+    },
+    "s03wv4": {
+      "generator_scenario": "S03-v4-staggered",
+      "physical_ids": [
+        "s03wv4"
+      ],
+      "recorded_seeds": {
+        "physics_seed": 1008832945,
+        "network_seed": 433481562,
+        "native_rng_run": 1
+      },
+      "world_sha256": "8522cc45a503237225d361c567dd12f6b2e2c2c76b72bac60787d5dfdfe17c8c",
+      "original_session": 2026122022,
+      "start_xy_yaw": [
+        [
+          -1.9,
+          1.1,
+          0.0
+        ],
+        [
+          -2.55,
+          0.0,
+          0.0
+        ],
+        [
+          2.3,
+          1.25,
+          0.0
+        ]
+      ],
+      "workorder": {
+        "scenario_id": "S03-v4-staggered",
+        "frame_id": "merge_map",
+        "start_g": 20,
+        "end_g": 140,
+        "task_source": "fixed",
+        "resources": [
+          {
+            "id": "door",
+            "bounds": [
+              -0.55,
+              -0.6,
+              0.55,
+              0.6
+            ]
+          }
+        ],
+        "goals": [
+          {
+            "robot": "tb1",
+            "x": -0.99,
+            "y": 1.055,
+            "release_g": 25,
+            "yaw": 0.0
+          },
+          {
+            "robot": "tb2",
+            "x": -1.6,
+            "y": 0.045,
+            "release_g": 25,
+            "yaw": 0.0
+          },
+          {
+            "robot": "tb3",
+            "x": 1.25,
+            "y": 1.2,
+            "release_g": 25,
+            "yaw": 0.0
+          },
+          {
+            "robot": "tb1",
+            "x": 1.65,
+            "y": -1.35,
+            "release_g": 55,
+            "yaw": 0.0,
+            "endpoint_zone": [
+              1.1,
+              -1.8,
+              2.65,
+              -0.7
+            ]
+          },
+          {
+            "robot": "tb2",
+            "x": 2.45,
+            "y": 0.52,
+            "release_g": 80,
+            "yaw": 0.0,
+            "endpoint_zone": [
+              1.65,
+              0.35,
+              2.7,
+              1.75
+            ]
+          },
+          {
+            "robot": "tb3",
+            "x": -2.2,
+            "y": 1.28,
+            "release_g": 105,
+            "yaw": 0.0,
+            "endpoint_zone": [
+              -2.7,
+              0.9,
+              -1.75,
+              1.75
+            ]
+          }
+        ],
+        "injections": [],
+        "c0_feasibility": {
+          "expectation": "Same two-sided prewarm, destination zones and door; one request per slot.",
+          "static_serial_witness": true,
+          "physical_exchange_infeasible": false,
+          "static_and_hq_clearance_exchange_infeasible": false,
+          "eligible_for_a0": true,
+          "coverage_reference_applicable": true,
+          "required_static_center_clearance_m": 0.345355,
+          "hq_peer_clearance_m": 0.55,
+          "parked_peer_witness_clearance_m": 0.9,
+          "localization_xy_allowance_m": 0.05,
+          "runtime_validated": false,
+          "scope": "Static route and scan-line witnesses, not Nav2/SLAM admission or execution results."
+        },
+        "geometry_witness": [
+          {
+            "robot": "tb1",
+            "release_g": 25,
+            "static_waypoints": [
+              [
+                -1.9,
+                1.1
+              ],
+              [
+                -0.99,
+                1.055
+              ]
+            ],
+            "nominal_length_m": 0.911,
+            "earliest_arrival_g": 28.504,
+            "minimum_wall_m": 0.89,
+            "minimum_parked_peer_m": 1.278,
+            "goal_resource_clearance_m": {
+              "door": 0.633
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "scan_wall_return_beyond_goal_m": 0.84
+          },
+          {
+            "robot": "tb2",
+            "release_g": 25,
+            "static_waypoints": [
+              [
+                -2.55,
+                0.0
+              ],
+              [
+                -1.6,
+                0.045
+              ]
+            ],
+            "nominal_length_m": 0.951,
+            "earliest_arrival_g": 28.658,
+            "minimum_wall_m": 0.7,
+            "minimum_parked_peer_m": 1.068,
+            "goal_resource_clearance_m": {
+              "door": 1.05
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "scan_wall_return_beyond_goal_m": 1.794
+          },
+          {
+            "robot": "tb3",
+            "release_g": 25,
+            "static_waypoints": [
+              [
+                2.3,
+                1.25
+              ],
+              [
+                1.25,
+                1.2
+              ]
+            ],
+            "nominal_length_m": 1.051,
+            "earliest_arrival_g": 29.043,
+            "minimum_wall_m": 0.95,
+            "minimum_parked_peer_m": 3.152,
+            "goal_resource_clearance_m": {
+              "door": 0.922
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "scan_wall_return_beyond_goal_m": 1.1
+          },
+          {
+            "robot": "tb1",
+            "release_g": 55,
+            "static_waypoints": [
+              [
+                -0.99,
+                1.055
+              ],
+              [
+                -0.55,
+                0.0
+              ],
+              [
+                0.6,
+                0.0
+              ],
+              [
+                1.65,
+                -1.35
+              ]
+            ],
+            "nominal_length_m": 4.003,
+            "earliest_arrival_g": 70.397,
+            "minimum_wall_m": 0.6,
+            "minimum_parked_peer_m": 0.952,
+            "goal_resource_clearance_m": {
+              "door": 1.331
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "receiver_room_scan_source": "tb3",
+            "scan_wall_return_beyond_goal_m": 0.898,
+            "endpoint_zone": {
+              "region_bounds": [
+                1.1,
+                -1.8,
+                2.65,
+                -0.7
+              ],
+              "minimum_wall_clearance_m": 0.5,
+              "minimum_resource_exit_clearance_m": 0.559,
+              "longest_nominal_via_door_m": 5.021
+            }
+          },
+          {
+            "robot": "tb2",
+            "release_g": 80,
+            "static_waypoints": [
+              [
+                -1.6,
+                0.045
+              ],
+              [
+                0.6,
+                0.0
+              ],
+              [
+                1.65,
+                0.16
+              ],
+              [
+                2.45,
+                0.52
+              ]
+            ],
+            "nominal_length_m": 4.14,
+            "earliest_arrival_g": 95.922,
+            "minimum_wall_m": 0.586,
+            "minimum_parked_peer_m": 1.088,
+            "goal_resource_clearance_m": {
+              "door": 1.9
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "receiver_room_scan_source": "tb3",
+            "scan_wall_return_beyond_goal_m": 0.787,
+            "endpoint_zone": {
+              "region_bounds": [
+                1.65,
+                0.35,
+                2.7,
+                1.75
+              ],
+              "minimum_wall_clearance_m": 0.55,
+              "minimum_resource_exit_clearance_m": 1.1,
+              "longest_nominal_via_door_m": 5.168
+            }
+          },
+          {
+            "robot": "tb3",
+            "release_g": 105,
+            "static_waypoints": [
+              [
+                1.25,
+                1.2
+              ],
+              [
+                0.55,
+                0.0
+              ],
+              [
+                -0.6,
+                0.0
+              ],
+              [
+                -2.2,
+                1.28
+              ]
+            ],
+            "nominal_length_m": 4.588,
+            "earliest_arrival_g": 122.647,
+            "minimum_wall_m": 0.6,
+            "minimum_parked_peer_m": 1.379,
+            "goal_resource_clearance_m": {
+              "door": 1.785
+            },
+            "goal_static_scan_line": false,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "receiver_room_scan_source": "tb1",
+            "scan_wall_return_beyond_goal_m": 1.0,
+            "endpoint_zone": {
+              "region_bounds": [
+                -2.7,
+                0.9,
+                -1.75,
+                1.75
+              ],
+              "minimum_wall_clearance_m": 0.55,
+              "minimum_resource_exit_clearance_m": 1.237,
+              "longest_nominal_via_door_m": 5.273
+            }
+          }
+        ],
+        "static_exchange_certificate": null,
+        "physical_case_id": "s03wv4",
+        "window_g": [
+          20,
+          140
+        ]
+      }
+    },
+    "s03sv5": {
+      "generator_scenario": "S03-v4-simultaneous",
+      "physical_ids": [
+        "s03sv5"
+      ],
+      "recorded_seeds": {
+        "physics_seed": 1008832945,
+        "network_seed": 433481562,
+        "native_rng_run": 1
+      },
+      "world_sha256": "8522cc45a503237225d361c567dd12f6b2e2c2c76b72bac60787d5dfdfe17c8c",
+      "original_session": 2026122032,
+      "start_xy_yaw": [
+        [
+          -1.9,
+          1.1,
+          0.0
+        ],
+        [
+          -2.55,
+          0.0,
+          0.0
+        ],
+        [
+          2.3,
+          1.25,
+          0.0
+        ]
+      ],
+      "workorder": {
+        "scenario_id": "S03-v5-simultaneous",
+        "frame_id": "merge_map",
+        "start_g": 20,
+        "end_g": 140,
+        "task_source": "fixed",
+        "resources": [
+          {
+            "id": "door",
+            "bounds": [
+              -0.55,
+              -0.6,
+              0.55,
+              0.6
+            ]
+          }
+        ],
+        "goals": [
+          {
+            "robot": "tb1",
+            "x": -0.99,
+            "y": 1.055,
+            "release_g": 25,
+            "yaw": 0.0
+          },
+          {
+            "robot": "tb2",
+            "x": -1.6,
+            "y": 0.045,
+            "release_g": 25,
+            "yaw": 0.0
+          },
+          {
+            "robot": "tb3",
+            "x": 1.25,
+            "y": 1.2,
+            "release_g": 25,
+            "yaw": 0.0,
+            "endpoint_tolerance": {
+              "max_displacement_m": 0.12,
+              "region_bounds": [
+                1.13,
+                1.08,
+                1.37,
+                1.32
+              ]
+            }
+          },
+          {
+            "robot": "tb1",
+            "x": 1.65,
+            "y": -1.35,
+            "release_g": 55,
+            "yaw": 0.0,
+            "endpoint_zone": [
+              1.1,
+              -1.8,
+              2.65,
+              -0.7
+            ]
+          },
+          {
+            "robot": "tb2",
+            "x": 2.45,
+            "y": 0.52,
+            "release_g": 55,
+            "yaw": 0.0,
+            "endpoint_zone": [
+              1.65,
+              0.35,
+              2.7,
+              1.75
+            ]
+          },
+          {
+            "robot": "tb3",
+            "x": -2.2,
+            "y": 1.28,
+            "release_g": 55,
+            "yaw": 0.0,
+            "endpoint_zone": [
+              -2.7,
+              0.9,
+              -1.75,
+              1.75
+            ]
+          }
+        ],
+        "injections": [],
+        "c0_feasibility": {
+          "expectation": "Both rooms first mapped by moving robots; all three zone requests share one door.",
+          "static_serial_witness": false,
+          "physical_exchange_infeasible": false,
+          "static_and_hq_clearance_exchange_infeasible": false,
+          "eligible_for_a0": true,
+          "coverage_reference_applicable": true,
+          "required_static_center_clearance_m": 0.345355,
+          "hq_peer_clearance_m": 0.55,
+          "parked_peer_witness_clearance_m": 0.9,
+          "localization_xy_allowance_m": 0.05,
+          "runtime_validated": false,
+          "scope": "Static route and scan-line witnesses, not Nav2/SLAM admission or execution results."
+        },
+        "geometry_witness": [
+          {
+            "robot": "tb1",
+            "release_g": 25,
+            "static_waypoints": [
+              [
+                -1.9,
+                1.1
+              ],
+              [
+                -0.99,
+                1.055
+              ]
+            ],
+            "nominal_length_m": 0.911,
+            "earliest_arrival_g": 28.504,
+            "minimum_wall_m": 0.89,
+            "minimum_parked_peer_m": 1.278,
+            "goal_resource_clearance_m": {
+              "door": 0.633
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "scan_wall_return_beyond_goal_m": 0.84
+          },
+          {
+            "robot": "tb2",
+            "release_g": 25,
+            "static_waypoints": [
+              [
+                -2.55,
+                0.0
+              ],
+              [
+                -1.6,
+                0.045
+              ]
+            ],
+            "nominal_length_m": 0.951,
+            "earliest_arrival_g": 28.658,
+            "minimum_wall_m": 0.7,
+            "minimum_parked_peer_m": 1.068,
+            "goal_resource_clearance_m": {
+              "door": 1.05
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "scan_wall_return_beyond_goal_m": 1.794
+          },
+          {
+            "robot": "tb3",
+            "release_g": 25,
+            "static_waypoints": [
+              [
+                2.3,
+                1.25
+              ],
+              [
+                1.25,
+                1.2
+              ]
+            ],
+            "nominal_length_m": 1.051,
+            "earliest_arrival_g": 29.043,
+            "minimum_wall_m": 0.95,
+            "minimum_parked_peer_m": 3.152,
+            "goal_resource_clearance_m": {
+              "door": 0.922
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "scan_wall_return_beyond_goal_m": 1.1
+          },
+          {
+            "robot": "tb1",
+            "release_g": 55,
+            "static_waypoints": [
+              [
+                -0.99,
+                1.055
+              ],
+              [
+                -0.55,
+                0.0
+              ],
+              [
+                0.6,
+                0.0
+              ],
+              [
+                1.65,
+                -1.35
+              ]
+            ],
+            "nominal_length_m": 4.003,
+            "earliest_arrival_g": 70.397,
+            "minimum_wall_m": 0.6,
+            "minimum_parked_peer_m": 0.952,
+            "goal_resource_clearance_m": {
+              "door": 1.331
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "receiver_room_scan_source": "tb3",
+            "scan_wall_return_beyond_goal_m": 0.898,
+            "endpoint_zone": {
+              "region_bounds": [
+                1.1,
+                -1.8,
+                2.65,
+                -0.7
+              ],
+              "minimum_wall_clearance_m": 0.5,
+              "minimum_resource_exit_clearance_m": 0.559,
+              "longest_nominal_via_door_m": 5.021
+            }
+          },
+          {
+            "robot": "tb2",
+            "release_g": 55,
+            "static_waypoints": [
+              [
+                -1.6,
+                0.045
+              ],
+              [
+                0.6,
+                0.0
+              ],
+              [
+                1.65,
+                0.16
+              ],
+              [
+                2.45,
+                0.52
+              ]
+            ],
+            "nominal_length_m": 4.14,
+            "earliest_arrival_g": 70.922,
+            "minimum_wall_m": 0.586,
+            "minimum_parked_peer_m": 1.022,
+            "goal_resource_clearance_m": {
+              "door": 1.9
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "receiver_room_scan_source": "tb3",
+            "scan_wall_return_beyond_goal_m": 0.787,
+            "endpoint_zone": {
+              "region_bounds": [
+                1.65,
+                0.35,
+                2.7,
+                1.75
+              ],
+              "minimum_wall_clearance_m": 0.55,
+              "minimum_resource_exit_clearance_m": 1.1,
+              "longest_nominal_via_door_m": 5.168
+            }
+          },
+          {
+            "robot": "tb3",
+            "release_g": 55,
+            "static_waypoints": [
+              [
+                1.25,
+                1.2
+              ],
+              [
+                0.55,
+                0.0
+              ],
+              [
+                -0.6,
+                0.0
+              ],
+              [
+                -2.2,
+                1.28
+              ]
+            ],
+            "nominal_length_m": 4.588,
+            "earliest_arrival_g": 72.647,
+            "minimum_wall_m": 0.6,
+            "minimum_parked_peer_m": 0.58,
+            "goal_resource_clearance_m": {
+              "door": 1.785
+            },
+            "goal_static_scan_line": false,
+            "scan_line_clear_of_nominal_parked_peers": false,
+            "receiver_room_scan_source": "tb1",
+            "scan_wall_return_beyond_goal_m": 1.0,
+            "endpoint_zone": {
+              "region_bounds": [
+                -2.7,
+                0.9,
+                -1.75,
+                1.75
+              ],
+              "minimum_wall_clearance_m": 0.55,
+              "minimum_resource_exit_clearance_m": 1.237,
+              "longest_nominal_via_door_m": 5.273
+            }
+          }
+        ],
+        "static_exchange_certificate": null,
+        "physical_case_id": "s03sv5",
+        "window_g": [
+          20,
+          140
+        ],
+        "parent_workorder": "local-runs/e02v4/workorders/s03sv4.json",
+        "adjustment_basis": "Both v4 attempts rejected tb3 G25 nominal own-map cell (-1). Within 0.12 m, both source grids contain several known-free candidate centers. Enable a bounded tolerance for this one approach only, paired between the two release schedules."
+      }
+    },
+    "s03wv5": {
+      "generator_scenario": "S03-v4-staggered",
+      "physical_ids": [
+        "s03wv5"
+      ],
+      "recorded_seeds": {
+        "physics_seed": 1008832945,
+        "network_seed": 433481562,
+        "native_rng_run": 1
+      },
+      "world_sha256": "8522cc45a503237225d361c567dd12f6b2e2c2c76b72bac60787d5dfdfe17c8c",
+      "original_session": 2026122033,
+      "start_xy_yaw": [
+        [
+          -1.9,
+          1.1,
+          0.0
+        ],
+        [
+          -2.55,
+          0.0,
+          0.0
+        ],
+        [
+          2.3,
+          1.25,
+          0.0
+        ]
+      ],
+      "workorder": {
+        "scenario_id": "S03-v5-staggered",
+        "frame_id": "merge_map",
+        "start_g": 20,
+        "end_g": 140,
+        "task_source": "fixed",
+        "resources": [
+          {
+            "id": "door",
+            "bounds": [
+              -0.55,
+              -0.6,
+              0.55,
+              0.6
+            ]
+          }
+        ],
+        "goals": [
+          {
+            "robot": "tb1",
+            "x": -0.99,
+            "y": 1.055,
+            "release_g": 25,
+            "yaw": 0.0
+          },
+          {
+            "robot": "tb2",
+            "x": -1.6,
+            "y": 0.045,
+            "release_g": 25,
+            "yaw": 0.0
+          },
+          {
+            "robot": "tb3",
+            "x": 1.25,
+            "y": 1.2,
+            "release_g": 25,
+            "yaw": 0.0,
+            "endpoint_tolerance": {
+              "max_displacement_m": 0.12,
+              "region_bounds": [
+                1.13,
+                1.08,
+                1.37,
+                1.32
+              ]
+            }
+          },
+          {
+            "robot": "tb1",
+            "x": 1.65,
+            "y": -1.35,
+            "release_g": 55,
+            "yaw": 0.0,
+            "endpoint_zone": [
+              1.1,
+              -1.8,
+              2.65,
+              -0.7
+            ]
+          },
+          {
+            "robot": "tb2",
+            "x": 2.45,
+            "y": 0.52,
+            "release_g": 80,
+            "yaw": 0.0,
+            "endpoint_zone": [
+              1.65,
+              0.35,
+              2.7,
+              1.75
+            ]
+          },
+          {
+            "robot": "tb3",
+            "x": -2.2,
+            "y": 1.28,
+            "release_g": 105,
+            "yaw": 0.0,
+            "endpoint_zone": [
+              -2.7,
+              0.9,
+              -1.75,
+              1.75
+            ]
+          }
+        ],
+        "injections": [],
+        "c0_feasibility": {
+          "expectation": "Same two-sided prewarm, destination zones and door; one request per slot.",
+          "static_serial_witness": true,
+          "physical_exchange_infeasible": false,
+          "static_and_hq_clearance_exchange_infeasible": false,
+          "eligible_for_a0": true,
+          "coverage_reference_applicable": true,
+          "required_static_center_clearance_m": 0.345355,
+          "hq_peer_clearance_m": 0.55,
+          "parked_peer_witness_clearance_m": 0.9,
+          "localization_xy_allowance_m": 0.05,
+          "runtime_validated": false,
+          "scope": "Static route and scan-line witnesses, not Nav2/SLAM admission or execution results."
+        },
+        "geometry_witness": [
+          {
+            "robot": "tb1",
+            "release_g": 25,
+            "static_waypoints": [
+              [
+                -1.9,
+                1.1
+              ],
+              [
+                -0.99,
+                1.055
+              ]
+            ],
+            "nominal_length_m": 0.911,
+            "earliest_arrival_g": 28.504,
+            "minimum_wall_m": 0.89,
+            "minimum_parked_peer_m": 1.278,
+            "goal_resource_clearance_m": {
+              "door": 0.633
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "scan_wall_return_beyond_goal_m": 0.84
+          },
+          {
+            "robot": "tb2",
+            "release_g": 25,
+            "static_waypoints": [
+              [
+                -2.55,
+                0.0
+              ],
+              [
+                -1.6,
+                0.045
+              ]
+            ],
+            "nominal_length_m": 0.951,
+            "earliest_arrival_g": 28.658,
+            "minimum_wall_m": 0.7,
+            "minimum_parked_peer_m": 1.068,
+            "goal_resource_clearance_m": {
+              "door": 1.05
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "scan_wall_return_beyond_goal_m": 1.794
+          },
+          {
+            "robot": "tb3",
+            "release_g": 25,
+            "static_waypoints": [
+              [
+                2.3,
+                1.25
+              ],
+              [
+                1.25,
+                1.2
+              ]
+            ],
+            "nominal_length_m": 1.051,
+            "earliest_arrival_g": 29.043,
+            "minimum_wall_m": 0.95,
+            "minimum_parked_peer_m": 3.152,
+            "goal_resource_clearance_m": {
+              "door": 0.922
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "scan_wall_return_beyond_goal_m": 1.1
+          },
+          {
+            "robot": "tb1",
+            "release_g": 55,
+            "static_waypoints": [
+              [
+                -0.99,
+                1.055
+              ],
+              [
+                -0.55,
+                0.0
+              ],
+              [
+                0.6,
+                0.0
+              ],
+              [
+                1.65,
+                -1.35
+              ]
+            ],
+            "nominal_length_m": 4.003,
+            "earliest_arrival_g": 70.397,
+            "minimum_wall_m": 0.6,
+            "minimum_parked_peer_m": 0.952,
+            "goal_resource_clearance_m": {
+              "door": 1.331
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "receiver_room_scan_source": "tb3",
+            "scan_wall_return_beyond_goal_m": 0.898,
+            "endpoint_zone": {
+              "region_bounds": [
+                1.1,
+                -1.8,
+                2.65,
+                -0.7
+              ],
+              "minimum_wall_clearance_m": 0.5,
+              "minimum_resource_exit_clearance_m": 0.559,
+              "longest_nominal_via_door_m": 5.021
+            }
+          },
+          {
+            "robot": "tb2",
+            "release_g": 80,
+            "static_waypoints": [
+              [
+                -1.6,
+                0.045
+              ],
+              [
+                0.6,
+                0.0
+              ],
+              [
+                1.65,
+                0.16
+              ],
+              [
+                2.45,
+                0.52
+              ]
+            ],
+            "nominal_length_m": 4.14,
+            "earliest_arrival_g": 95.922,
+            "minimum_wall_m": 0.586,
+            "minimum_parked_peer_m": 1.088,
+            "goal_resource_clearance_m": {
+              "door": 1.9
+            },
+            "goal_static_scan_line": true,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "receiver_room_scan_source": "tb3",
+            "scan_wall_return_beyond_goal_m": 0.787,
+            "endpoint_zone": {
+              "region_bounds": [
+                1.65,
+                0.35,
+                2.7,
+                1.75
+              ],
+              "minimum_wall_clearance_m": 0.55,
+              "minimum_resource_exit_clearance_m": 1.1,
+              "longest_nominal_via_door_m": 5.168
+            }
+          },
+          {
+            "robot": "tb3",
+            "release_g": 105,
+            "static_waypoints": [
+              [
+                1.25,
+                1.2
+              ],
+              [
+                0.55,
+                0.0
+              ],
+              [
+                -0.6,
+                0.0
+              ],
+              [
+                -2.2,
+                1.28
+              ]
+            ],
+            "nominal_length_m": 4.588,
+            "earliest_arrival_g": 122.647,
+            "minimum_wall_m": 0.6,
+            "minimum_parked_peer_m": 1.379,
+            "goal_resource_clearance_m": {
+              "door": 1.785
+            },
+            "goal_static_scan_line": false,
+            "scan_line_clear_of_nominal_parked_peers": true,
+            "receiver_room_scan_source": "tb1",
+            "scan_wall_return_beyond_goal_m": 1.0,
+            "endpoint_zone": {
+              "region_bounds": [
+                -2.7,
+                0.9,
+                -1.75,
+                1.75
+              ],
+              "minimum_wall_clearance_m": 0.55,
+              "minimum_resource_exit_clearance_m": 1.237,
+              "longest_nominal_via_door_m": 5.273
+            }
+          }
+        ],
+        "static_exchange_certificate": null,
+        "physical_case_id": "s03wv5",
+        "window_g": [
+          20,
+          140
+        ],
+        "parent_workorder": "local-runs/e02v4/workorders/s03wv4.json",
+        "adjustment_basis": "Both v4 attempts rejected tb3 G25 nominal own-map cell (-1). Within 0.12 m, both source grids contain several known-free candidate centers. Enable a bounded tolerance for this one approach only, paired between the two release schedules."
+      }
+    }
+  }
+}

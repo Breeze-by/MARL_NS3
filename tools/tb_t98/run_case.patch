@@ -1,0 +1,84 @@
+--- a/workspace/gz01/run_case.py
++++ b/workspace/gz01/run_case.py
+@@ -662,7 +662,7 @@
+     rclpy.init(signal_handler_options=SignalHandlerOptions.NO)
+     observer = Observer(args.directory,peer_guard=ready['peer_guard'],
+         diagnostic_timing=ready.get('observer_timing',False))
+-    launch = control = bag = None
++    launch = control = bag = monitor = None
+     result = dict(preflight=False, smoke_started=False, observed_stop=False, error=None,
+                   end_reason='not_started', sim_elapsed=0.0, wall_elapsed=0.0,
+                   natural_complete=False, threshold_reached=None, arm=args.arm, scene=str(args.scene),
+@@ -675,6 +675,9 @@
+             Path(__file__).parent/'phase_probe/build/libgz01_phase_probe.so')
+     if ready['peer_guard']:os.environ['GZ01_PEER_GUARD']='1'
+     try:
++        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
++        from tools.tb_t98.runtime import Monitor
++        monitor = Monitor(ready)
+         command = ['ros2', 'launch', str(Path(__file__).with_name('scene_launch.py')),
+                    'robot_count:=3', 'scene:='+str(args.scene), 'drive_plugin:='+args.drive_plugin, 'enable_exploration:=false', 'enable_rviz:=false', 'enable_gui:=false', 'enable_drive:=false',
+                    'nav2_autostart:=false', 'nav2_log_level:=info']
+@@ -682,7 +685,8 @@
+         launch_log = (args.directory / 'launch.log').open('w')
+         result['launch_request_utc'] = datetime.now(timezone.utc).isoformat()
+         # Exclusive case/boot markers exist before this first actual launch attempt.
+-        launch = subprocess.Popen(command, stdout=launch_log, stderr=subprocess.STDOUT, start_new_session=True)
++        with monitor.route_gateway():
++            launch = subprocess.Popen(command, stdout=launch_log, stderr=subprocess.STDOUT, start_new_session=True)
+         record_process(args.directory, 'launch', launch.pid)
+         observer.event('launch_process_started', pid=launch.pid, utc_start=result['launch_request_utc'])
+         bag_topics = ['/clock', '/gazebo/model_states', '/gazebo/link_states', '/merge_map']
+@@ -767,6 +771,8 @@
+             observer.phase = 'autonomous_exploration'
+             start_sim, start_wall = observer.sim, time.monotonic()
+             result['smoke_started'] = True
++            monitor.start(start_sim)
++            t98_reached = False
+             result['end_reason'] = 'running'
+             next_health = start_wall
+             controller_terminal = None
+@@ -826,16 +832,20 @@
+                     observer.event('active_cancel_trigger', goals=result['cancel_trigger'],
+                                    positions=observer.positions.copy())
+                     break
++                if monitor.poll(observer.sim, start_wall + args.wall_seconds):
++                    t98_reached = True
++                    break
+             result['sim_elapsed'] = observer.sim - start_sim
+             result['wall_elapsed'] = time.monotonic() - start_wall
+             result['end_reason'] = ('active_cancel_trigger' if 'cancel_trigger' in result else
+                 'decision_budget' if controller_terminal == 'decision_budget' else
++                't98_reached' if t98_reached else
+                 'simulation_budget' if result['sim_elapsed'] >= args.sim_seconds else 'wall_timeout')
+             observer.event('smoke_bound', sim_elapsed=result['sim_elapsed'],
+                            wall_elapsed=result['wall_elapsed'], reason=result['end_reason'])
+             if args.active_cancel_check and result['end_reason'] != 'active_cancel_trigger':
+                 raise RuntimeError('No three-robot active moving goal interval within bounded cancel check')
+-            if not args.active_cancel_check and result['end_reason'] not in ('simulation_budget','decision_budget'):
++            if not args.active_cancel_check and result['end_reason'] not in ('simulation_budget','decision_budget','t98_reached'):
+                 raise RuntimeError('Wall-clock budget exhausted before requested simulation duration')
+     except KeyboardInterrupt:
+         result['end_reason'] = 'interrupted'
+@@ -871,6 +881,12 @@
+             observer.save_map(robot, 'last')
+         end_process(bag, observer, 'bag')
+         end_process(launch, observer, 'launch')
++        if monitor is not None:
++            try:
++                monitor.finish(result)
++            except Exception as exc:
++                observer.event('t98_error', detail=str(exc))
++                result['error'] = result['error'] or str(exc)
+         if observer.peer_guard:
+             saved_path=args.directory/'peer-recording-saved.json'
+             result['peer_recording']=(json.loads(saved_path.read_text()) if saved_path.exists()
+@@ -922,7 +938,7 @@
+                              for row in controller_records)) for r in ROBOTS}
+         for robot, row in result['participation'].items():
+             row['effective_motion'] = row['path_m'] >= 1. and row['actual_goals'] >= 1
+-        # Coverage/quality/thresholds are populated only by the offline evaluator.
++        # The independent central threshold witness is separate from result integrity.
+         # Low coverage, no motion or no successes remain valid performance outcomes.
+         result['run_integrity'] = bool(result['preflight'] and result['error'] is None
+             and result['observed_stop'] and observer.hazard is None

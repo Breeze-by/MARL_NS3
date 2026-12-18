@@ -1,0 +1,5675 @@
+{
+  "schema": "exp02-closeout-summary-v1",
+  "plan": "/home/zhuyulab/ns3-workspace/net-01d/workspace/local-runs/e02close/paired-plan.json",
+  "prior_dir": "/home/zhuyulab/ns3-workspace/net-01d/workspace/local-runs/e02v4",
+  "evidence_map": "/home/zhuyulab/ns3-workspace/net-01d/workspace/local-runs/e02close/evidence-selection.json",
+  "closeout_sequence": [
+    "x2s",
+    "n2r",
+    "x2w",
+    "n2s",
+    "x3w",
+    "n3s",
+    "x3s",
+    "n3r"
+  ],
+  "counts": {
+    "prior/intersection": {
+      "planned_pairs": 1,
+      "planned_cases": 2,
+      "monitored": {
+        "eligible_cases": 2,
+        "all_goals_succeeded": 1,
+        "nominal_participants_exposed": 2,
+        "eligible_pairs": 1
+      },
+      "native": {
+        "eligible_cases": 1,
+        "all_goals_succeeded": 1,
+        "nominal_participants_exposed": 1,
+        "eligible_pairs": 0
+      }
+    },
+    "prior/corridor": {
+      "planned_pairs": 1,
+      "planned_cases": 2,
+      "monitored": {
+        "eligible_cases": 2,
+        "all_goals_succeeded": 0,
+        "nominal_participants_exposed": 2,
+        "eligible_pairs": 1
+      },
+      "native": {
+        "eligible_cases": 2,
+        "all_goals_succeeded": 0,
+        "nominal_participants_exposed": 2,
+        "eligible_pairs": 1
+      }
+    },
+    "closeout/intersection": {
+      "planned_pairs": 2,
+      "planned_cases": 4,
+      "monitored": {
+        "eligible_cases": 1,
+        "all_goals_succeeded": 0,
+        "nominal_participants_exposed": 1,
+        "eligible_pairs": 0
+      },
+      "native": {
+        "eligible_cases": 1,
+        "all_goals_succeeded": 0,
+        "nominal_participants_exposed": 1,
+        "eligible_pairs": 0
+      }
+    },
+    "closeout/corridor": {
+      "planned_pairs": 2,
+      "planned_cases": 4,
+      "monitored": {
+        "eligible_cases": 1,
+        "all_goals_succeeded": 0,
+        "nominal_participants_exposed": 1,
+        "eligible_pairs": 0
+      },
+      "native": {
+        "eligible_cases": 1,
+        "all_goals_succeeded": 0,
+        "nominal_participants_exposed": 1,
+        "eligible_pairs": 0
+      }
+    }
+  },
+  "pairs": [
+    {
+      "id": "prior-intersection-1008832943-818420037-1",
+      "cohort": "prior",
+      "family": "intersection",
+      "seeds": {
+        "physics_seed": 1008832943,
+        "network_seed": 818420037,
+        "native_rng_run": 1
+      },
+      "design_checks": {
+        "world_sha256": true,
+        "starts": true,
+        "transport": true,
+        "window_g": true,
+        "resources": true
+      },
+      "matched": true,
+      "eligible": {
+        "monitored": true,
+        "native": false
+      },
+      "members": [
+        {
+          "planned_case": "s01sv4r01",
+          "selected_case": "s01sv4r01",
+          "arm": "simultaneous",
+          "design_checks": {
+            "scenario": true,
+            "seeds": true,
+            "transport": true,
+            "world_sha256": true,
+            "starts": true,
+            "window_g": true,
+            "resources": true,
+            "session": true,
+            "workorder": true,
+            "metadata_present": true
+          }
+        },
+        {
+          "planned_case": "s01wv4",
+          "selected_case": "s01wv4",
+          "arm": "staggered",
+          "design_checks": {
+            "scenario": true,
+            "seeds": true,
+            "transport": true,
+            "world_sha256": true,
+            "starts": true,
+            "window_g": true,
+            "resources": true,
+            "session": true,
+            "workorder": true,
+            "metadata_present": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "prior-corridor-1008832944-1858874336-1",
+      "cohort": "prior",
+      "family": "corridor",
+      "seeds": {
+        "physics_seed": 1008832944,
+        "network_seed": 1858874336,
+        "native_rng_run": 1
+      },
+      "design_checks": {
+        "world_sha256": true,
+        "starts": true,
+        "transport": true,
+        "window_g": true,
+        "resources": true
+      },
+      "matched": true,
+      "eligible": {
+        "monitored": true,
+        "native": true
+      },
+      "members": [
+        {
+          "planned_case": "s02sv4",
+          "selected_case": "s02sv4",
+          "arm": "simultaneous",
+          "design_checks": {
+            "scenario": true,
+            "seeds": true,
+            "transport": true,
+            "world_sha256": true,
+            "starts": true,
+            "window_g": true,
+            "resources": true,
+            "session": true,
+            "workorder": true,
+            "metadata_present": true
+          }
+        },
+        {
+          "planned_case": "s02yv4",
+          "selected_case": "s02yv4",
+          "arm": "staged",
+          "design_checks": {
+            "scenario": true,
+            "seeds": true,
+            "transport": true,
+            "world_sha256": true,
+            "starts": true,
+            "window_g": true,
+            "resources": true,
+            "session": true,
+            "workorder": true,
+            "metadata_present": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "closeout-intersection-1752129123-714437029-1",
+      "cohort": "closeout",
+      "family": "intersection",
+      "seeds": {
+        "physics_seed": 1752129123,
+        "network_seed": 714437029,
+        "native_rng_run": 1
+      },
+      "design_checks": {
+        "world_sha256": true,
+        "starts": true,
+        "transport": true,
+        "window_g": true,
+        "resources": true
+      },
+      "matched": true,
+      "eligible": {
+        "monitored": false,
+        "native": false
+      },
+      "members": [
+        {
+          "planned_case": "x2s",
+          "selected_case": "x2s",
+          "arm": "simultaneous",
+          "design_checks": {
+            "scenario": true,
+            "seeds": true,
+            "transport": true,
+            "world_sha256": true,
+            "starts": true,
+            "window_g": true,
+            "resources": true,
+            "session": true,
+            "workorder": true,
+            "metadata_present": true
+          }
+        },
+        {
+          "planned_case": "x2w",
+          "selected_case": "x2wr",
+          "arm": "staggered",
+          "design_checks": {
+            "scenario": true,
+            "seeds": true,
+            "transport": true,
+            "world_sha256": true,
+            "starts": true,
+            "window_g": true,
+            "resources": true,
+            "session": true,
+            "workorder": true,
+            "metadata_present": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "closeout-corridor-825642301-1871205707-1",
+      "cohort": "closeout",
+      "family": "corridor",
+      "seeds": {
+        "physics_seed": 825642301,
+        "network_seed": 1871205707,
+        "native_rng_run": 1
+      },
+      "design_checks": {
+        "world_sha256": true,
+        "starts": true,
+        "transport": true,
+        "window_g": true,
+        "resources": true
+      },
+      "matched": true,
+      "eligible": {
+        "monitored": false,
+        "native": false
+      },
+      "members": [
+        {
+          "planned_case": "n2r",
+          "selected_case": "n2r",
+          "arm": "staged",
+          "design_checks": {
+            "scenario": true,
+            "seeds": true,
+            "transport": true,
+            "world_sha256": true,
+            "starts": true,
+            "window_g": true,
+            "resources": true,
+            "session": true,
+            "workorder": true,
+            "metadata_present": true
+          }
+        },
+        {
+          "planned_case": "n2s",
+          "selected_case": "n2s",
+          "arm": "simultaneous",
+          "design_checks": {
+            "scenario": true,
+            "seeds": true,
+            "transport": true,
+            "world_sha256": true,
+            "starts": true,
+            "window_g": true,
+            "resources": true,
+            "session": true,
+            "workorder": true,
+            "metadata_present": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "closeout-intersection-1623856041-400740481-1",
+      "cohort": "closeout",
+      "family": "intersection",
+      "seeds": {
+        "physics_seed": 1623856041,
+        "network_seed": 400740481,
+        "native_rng_run": 1
+      },
+      "design_checks": {
+        "world_sha256": true,
+        "starts": true,
+        "transport": true,
+        "window_g": true,
+        "resources": true
+      },
+      "matched": true,
+      "eligible": {
+        "monitored": false,
+        "native": false
+      },
+      "members": [
+        {
+          "planned_case": "x3w",
+          "selected_case": "x3w",
+          "arm": "staggered",
+          "design_checks": {
+            "scenario": true,
+            "seeds": true,
+            "transport": true,
+            "world_sha256": true,
+            "starts": true,
+            "window_g": true,
+            "resources": true,
+            "session": true,
+            "workorder": true,
+            "metadata_present": true
+          }
+        },
+        {
+          "planned_case": "x3s",
+          "selected_case": "x3s",
+          "arm": "simultaneous",
+          "design_checks": {
+            "scenario": true,
+            "seeds": true,
+            "transport": true,
+            "world_sha256": true,
+            "starts": true,
+            "window_g": true,
+            "resources": true,
+            "session": true,
+            "workorder": true,
+            "metadata_present": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "closeout-corridor-1392729017-1961763301-1",
+      "cohort": "closeout",
+      "family": "corridor",
+      "seeds": {
+        "physics_seed": 1392729017,
+        "network_seed": 1961763301,
+        "native_rng_run": 1
+      },
+      "design_checks": {
+        "world_sha256": true,
+        "starts": true,
+        "transport": true,
+        "window_g": true,
+        "resources": true
+      },
+      "matched": true,
+      "eligible": {
+        "monitored": false,
+        "native": false
+      },
+      "members": [
+        {
+          "planned_case": "n3s",
+          "selected_case": "n3sr",
+          "arm": "simultaneous",
+          "design_checks": {
+            "scenario": true,
+            "seeds": true,
+            "transport": true,
+            "world_sha256": true,
+            "starts": true,
+            "window_g": true,
+            "resources": true,
+            "session": true,
+            "workorder": true,
+            "metadata_present": true
+          }
+        },
+        {
+          "planned_case": "n3r",
+          "selected_case": "n3r",
+          "arm": "staged",
+          "design_checks": {
+            "scenario": true,
+            "seeds": true,
+            "transport": true,
+            "world_sha256": true,
+            "starts": true,
+            "window_g": true,
+            "resources": true,
+            "session": true,
+            "workorder": true,
+            "metadata_present": true
+          }
+        }
+      ]
+    }
+  ],
+  "attempts": {
+    "x2s": {
+      "case": "x2s",
+      "batch": "/home/zhuyulab/ns3-workspace/net-01d/workspace/local-runs/e02close",
+      "summary_path": "/home/zhuyulab/ns3-workspace/net-01d/workspace/local-runs/e02close/analysis-x2s/summary.json",
+      "chosen_for": [
+        "x2s"
+      ],
+      "metadata": {
+        "scenario": "S01-v4-simultaneous",
+        "seeds": [
+          1752129123,
+          714437029,
+          1
+        ],
+        "session": 2026122101,
+        "transport": "A0",
+        "world_sha256": "98dcc038d4f22f4af773adf8fa8f5cfb7ee7bb3ab031b4ca41eabdf69395a345",
+        "starts": [
+          [
+            -2.08,
+            0.072,
+            0.0
+          ],
+          [
+            -0.072,
+            -1.86,
+            0.0
+          ],
+          [
+            -2.4,
+            2.8,
+            0.0
+          ]
+        ],
+        "window_g": [
+          20,
+          140
+        ],
+        "resources": {
+          "intersection": [
+            -0.3,
+            -0.3,
+            0.3,
+            0.3
+          ]
+        }
+      },
+      "runner_closure": {
+        "slot": "x2s",
+        "state": "QUALIFIED_WINDOW",
+        "utc": "2026-12-10T17:12:19.967351+00:00",
+        "proof": "local-runs/e02close/post-exit/x2s/proof.json",
+        "host_returncode": 0
+      },
+      "runner_terminal": true,
+      "original_post_exit_qualified": true,
+      "autonomy_started": true,
+      "status": "started_with_unmet_fixed_goals",
+      "eligible": {
+        "monitored": true,
+        "native": true
+      },
+      "model_window_covered": true,
+      "contact": {
+        "monitored_coverage": true,
+        "monitored_episode_counts": {},
+        "native_whole_window": true,
+        "native_calibrated": true,
+        "native_stamp_trace_complete": true,
+        "native_episode_counts": {}
+      },
+      "goals": {
+        "scheduled": 5,
+        "accepted": 5,
+        "succeeded": 3,
+        "all_succeeded": false,
+        "outcomes": {
+          "succeeded": 3,
+          "canceled": 2
+        },
+        "rows": [
+          {
+            "goal_id": "1",
+            "robot": "tb1",
+            "release_g": 25,
+            "accepted_g": 25.0,
+            "terminal_g": 28.34,
+            "outcome": "succeeded",
+            "target": [
+              -1.11,
+              0.11
+            ],
+            "requested_merge_map_target": [
+              -1.11,
+              0.11
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                -1.11,
+                0.11
+              ],
+              "reserved_target": [
+                -1.11,
+                0.11
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 25.0
+            },
+            "uuid": "97c724a85a434c9a9062d023960d7a8a"
+          },
+          {
+            "goal_id": "2",
+            "robot": "tb2",
+            "release_g": 25,
+            "accepted_g": 25.0,
+            "terminal_g": 33.41,
+            "outcome": "succeeded",
+            "target": [
+              -0.11,
+              -0.89
+            ],
+            "requested_merge_map_target": [
+              -0.11,
+              -0.89
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                -0.11,
+                -0.89
+              ],
+              "reserved_target": [
+                -0.11,
+                -0.89
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 25.0
+            },
+            "uuid": "f8ab794c6311409eb905e39f1a475f9c"
+          },
+          {
+            "goal_id": "3",
+            "robot": "tb3",
+            "release_g": 25,
+            "accepted_g": 25.0,
+            "terminal_g": 27.62,
+            "outcome": "succeeded",
+            "target": [
+              -1.6,
+              2.8
+            ],
+            "requested_merge_map_target": [
+              -1.6,
+              2.8
+            ],
+            "region_endpoint_resolution": null,
+            "uuid": "5d61cc1c86344ec084a148872112027f"
+          },
+          {
+            "goal_id": "4",
+            "robot": "tb1",
+            "release_g": 55,
+            "accepted_g": 55.0,
+            "terminal_g": 79.15,
+            "outcome": "canceled",
+            "target": [
+              0.86,
+              0.11
+            ],
+            "requested_merge_map_target": [
+              0.86,
+              0.11
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                0.86,
+                0.11
+              ],
+              "reserved_target": [
+                0.86,
+                0.11
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 55.0
+            },
+            "uuid": "87cb5081a14342179b557d6d54ce7ca4"
+          },
+          {
+            "goal_id": "5",
+            "robot": "tb2",
+            "release_g": 55,
+            "accepted_g": 55.0,
+            "terminal_g": 77.76,
+            "outcome": "canceled",
+            "target": [
+              -0.11,
+              0.86
+            ],
+            "requested_merge_map_target": [
+              -0.11,
+              0.86
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                -0.11,
+                0.86
+              ],
+              "reserved_target": [
+                -0.11,
+                0.86
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 55.0
+            },
+            "uuid": "1d9bae9a4a43454a8f53d7a3e6258941"
+          }
+        ]
+      },
+      "resources": {
+        "intersection": {
+          "bounds": [
+            -0.3,
+            -0.3,
+            0.3,
+            0.3
+          ],
+          "nominal_participants": [
+            "tb1",
+            "tb2"
+          ],
+          "observed_occupants": [
+            "tb1",
+            "tb2"
+          ],
+          "nominal_participant_exposure": true,
+          "focus_pair": "tb1/tb2",
+          "focus_overlap_sim_s": 81.14203609296547,
+          "occupancy": {
+            "tb1": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 81.14203609296547,
+              "interval_count": 1,
+              "intervals_g": [
+                [
+                  58.85796390703454,
+                  140.0
+                ]
+              ],
+              "isolated_samples_g": [],
+              "state": "exit_unresolved_after_last_occupancy",
+              "last_exit_g": null,
+              "last_occupied_g": 140.0
+            },
+            "tb2": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 81.3888827092469,
+              "interval_count": 1,
+              "intervals_g": [
+                [
+                  58.61111729075311,
+                  140.0
+                ]
+              ],
+              "isolated_samples_g": [],
+              "state": "exit_unresolved_after_last_occupancy",
+              "last_exit_g": null,
+              "last_occupied_g": 140.0
+            },
+            "tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": [],
+              "state": "no_entry_observed",
+              "last_exit_g": null,
+              "last_occupied_g": null
+            }
+          },
+          "pair_overlap": {
+            "tb1/tb2": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 81.14203609296547,
+              "interval_count": 1,
+              "intervals_g": [
+                [
+                  58.85796390703454,
+                  140.0
+                ]
+              ],
+              "isolated_samples_g": []
+            },
+            "tb1/tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            },
+            "tb2/tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            }
+          }
+        }
+      },
+      "pair_proximity": {
+        "tb1/tb2": {
+          "minimum_center_distance_m": 0.5747475020941268,
+          "minimum_center_distance_g": 140.0,
+          "minimum_base_clearance_m": 0.27887618807262304,
+          "minimum_base_clearance_g": 140.0
+        },
+        "tb1/tb3": {
+          "minimum_center_distance_m": 2.7467036545093895,
+          "minimum_center_distance_g": 25.1,
+          "minimum_base_clearance_m": 2.4525495839130604,
+          "minimum_base_clearance_g": 26.5
+        },
+        "tb2/tb3": {
+          "minimum_center_distance_m": 3.5763876329030753,
+          "minimum_center_distance_g": 140.0,
+          "minimum_base_clearance_m": 3.2862208178536094,
+          "minimum_base_clearance_g": 140.0
+        }
+      },
+      "motion": {
+        "tb1": {
+          "measured_path_length_m": 1.7964987738597138,
+          "first_last_displacement_m": 1.79134888616777,
+          "max_displacement_from_first_m": 1.79134888616777
+        },
+        "tb2": {
+          "measured_path_length_m": 1.8863769646540656,
+          "first_last_displacement_m": 1.7080289308070122,
+          "max_displacement_from_first_m": 1.7080289308070122
+        },
+        "tb3": {
+          "measured_path_length_m": 0.5805083333650648,
+          "first_last_displacement_m": 0.5804070512900225,
+          "max_displacement_from_first_m": 0.5804070512900225
+        }
+      }
+    },
+    "n2r": {
+      "case": "n2r",
+      "batch": "/home/zhuyulab/ns3-workspace/net-01d/workspace/local-runs/e02close",
+      "summary_path": "/home/zhuyulab/ns3-workspace/net-01d/workspace/local-runs/e02close/analysis-n2r/summary.json",
+      "chosen_for": [
+        "n2r"
+      ],
+      "metadata": {
+        "scenario": "S02-v4-staged",
+        "seeds": [
+          825642301,
+          1871205707,
+          1
+        ],
+        "session": 2026122102,
+        "transport": "A0",
+        "world_sha256": "5a421bbcacfcf7ff9c47780664cde5787ddef2e811352e7e8525d1561453e325",
+        "starts": [
+          [
+            -2.51,
+            0.022,
+            0.0
+          ],
+          [
+            2.23,
+            -0.035,
+            0.0
+          ],
+          [
+            -2.35,
+            1.575,
+            0.0
+          ]
+        ],
+        "window_g": [
+          20,
+          140
+        ],
+        "resources": {
+          "counterflow": [
+            -1.0,
+            -0.45,
+            1.74,
+            0.45
+          ]
+        }
+      },
+      "runner_closure": {
+        "slot": "n2r",
+        "state": "QUALIFIED_WINDOW",
+        "utc": "2026-12-10T17:24:52.218317+00:00",
+        "proof": "local-runs/e02close/post-exit/n2r/proof.json",
+        "host_returncode": 0
+      },
+      "runner_terminal": true,
+      "original_post_exit_qualified": true,
+      "autonomy_started": true,
+      "status": "started_with_unmet_fixed_goals",
+      "eligible": {
+        "monitored": true,
+        "native": true
+      },
+      "model_window_covered": true,
+      "contact": {
+        "monitored_coverage": true,
+        "monitored_episode_counts": {},
+        "native_whole_window": true,
+        "native_calibrated": true,
+        "native_stamp_trace_complete": true,
+        "native_episode_counts": {}
+      },
+      "goals": {
+        "scheduled": 9,
+        "accepted": 9,
+        "succeeded": 8,
+        "all_succeeded": false,
+        "outcomes": {
+          "succeeded": 8,
+          "canceled": 1
+        },
+        "rows": [
+          {
+            "goal_id": "1",
+            "robot": "tb1",
+            "release_g": 25,
+            "accepted_g": 25.0,
+            "terminal_g": 27.83,
+            "outcome": "succeeded",
+            "target": [
+              -1.64,
+              0.022
+            ],
+            "requested_merge_map_target": [
+              -1.64,
+              0.022
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                -1.64,
+                0.022
+              ],
+              "reserved_target": [
+                -1.64,
+                0.022
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 25.0
+            },
+            "uuid": "c7435c91f111437c8af0347d98bb3b55"
+          },
+          {
+            "goal_id": "2",
+            "robot": "tb2",
+            "release_g": 25,
+            "accepted_g": 25.01,
+            "terminal_g": 36.36,
+            "outcome": "succeeded",
+            "target": [
+              1.24,
+              -0.035
+            ],
+            "requested_merge_map_target": [
+              1.24,
+              -0.035
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                1.24,
+                -0.035
+              ],
+              "reserved_target": [
+                1.24,
+                -0.035
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 25.0
+            },
+            "uuid": "16932cf56cac4627b7fc37211ad7239c"
+          },
+          {
+            "goal_id": "3",
+            "robot": "tb3",
+            "release_g": 25,
+            "accepted_g": 25.01,
+            "terminal_g": 28.78,
+            "outcome": "succeeded",
+            "target": [
+              -1.4,
+              1.575
+            ],
+            "requested_merge_map_target": [
+              -1.4,
+              1.575
+            ],
+            "region_endpoint_resolution": null,
+            "uuid": "c0abc5b323124aaa8345d5751ff22d97"
+          },
+          {
+            "goal_id": "4",
+            "robot": "tb2",
+            "release_g": 40,
+            "accepted_g": 40.0,
+            "terminal_g": 49.59,
+            "outcome": "succeeded",
+            "target": [
+              1.24,
+              1.34
+            ],
+            "requested_merge_map_target": [
+              1.24,
+              1.34
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                1.24,
+                1.34
+              ],
+              "reserved_target": [
+                1.24,
+                1.34
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 40.0
+            },
+            "uuid": "8f90c7ddf1ca4513bce2c2fcade63ca6"
+          },
+          {
+            "goal_id": "5",
+            "robot": "tb1",
+            "release_g": 55,
+            "accepted_g": 55.0,
+            "terminal_g": 63.0,
+            "outcome": "succeeded",
+            "target": [
+              0.26,
+              0.08
+            ],
+            "requested_merge_map_target": [
+              0.26,
+              0.08
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                0.26,
+                0.08
+              ],
+              "reserved_target": [
+                0.26,
+                0.08
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 55.0
+            },
+            "uuid": "5e296fe12ca746a7bc504f452a1eab49"
+          },
+          {
+            "goal_id": "6",
+            "robot": "tb1",
+            "release_g": 75,
+            "accepted_g": 75.0,
+            "terminal_g": 82.19,
+            "outcome": "succeeded",
+            "target": [
+              2.32,
+              0.08
+            ],
+            "requested_merge_map_target": [
+              2.32,
+              0.08
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                2.32,
+                0.08
+              ],
+              "reserved_target": [
+                2.32,
+                0.08
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 75.0
+            },
+            "uuid": "6d5692cb9df14a069a063419fcaa1667"
+          },
+          {
+            "goal_id": "7",
+            "robot": "tb2",
+            "release_g": 95,
+            "accepted_g": 95.0,
+            "terminal_g": 104.12,
+            "outcome": "succeeded",
+            "target": [
+              1.24,
+              -0.035
+            ],
+            "requested_merge_map_target": [
+              1.0898872275997395,
+              -0.019114561711228134
+            ],
+            "region_endpoint_resolution": {
+              "reason": "region_cell_selected",
+              "selected_target": [
+                1.0898872275997395,
+                -0.019114561711228134
+              ],
+              "reserved_target": [
+                1.0898872275997395,
+                -0.019114561711228134
+              ],
+              "selection_displacement_m": 0.15095095755681304,
+              "max_displacement_m": null,
+              "g": 95.0
+            },
+            "uuid": "2ad1b8f87c3c492f95c2f13486ebc282"
+          },
+          {
+            "goal_id": "8",
+            "robot": "tb2",
+            "release_g": 110,
+            "accepted_g": 110.0,
+            "terminal_g": 123.53,
+            "outcome": "succeeded",
+            "target": [
+              -0.69,
+              -0.08
+            ],
+            "requested_merge_map_target": [
+              -0.69,
+              -0.08
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                -0.69,
+                -0.08
+              ],
+              "reserved_target": [
+                -0.69,
+                -0.08
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 110.0
+            },
+            "uuid": "0c12ce1b90c34eafb7ae89b4368bcdb3"
+          },
+          {
+            "goal_id": "9",
+            "robot": "tb2",
+            "release_g": 125,
+            "accepted_g": 125.0,
+            "terminal_g": 140.0,
+            "outcome": "canceled",
+            "target": [
+              -1.9,
+              -0.08
+            ],
+            "requested_merge_map_target": [
+              -1.9,
+              -0.08
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                -1.9,
+                -0.08
+              ],
+              "reserved_target": [
+                -1.9,
+                -0.08
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 125.00000000000001
+            },
+            "uuid": "76e38138802744f3af841727b6a5ac2f"
+          }
+        ]
+      },
+      "resources": {
+        "counterflow": {
+          "bounds": [
+            -1.0,
+            -0.45,
+            1.74,
+            0.45
+          ],
+          "nominal_participants": [
+            "tb1",
+            "tb2"
+          ],
+          "observed_occupants": [
+            "tb1",
+            "tb2"
+          ],
+          "nominal_participant_exposure": true,
+          "focus_pair": "tb1/tb2",
+          "focus_overlap_sim_s": 40.96032989186389,
+          "occupancy": {
+            "tb1": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 81.63370119160095,
+              "interval_count": 1,
+              "intervals_g": [
+                [
+                  58.36629880839905,
+                  140.0
+                ]
+              ],
+              "isolated_samples_g": [],
+              "state": "exit_unresolved_after_last_occupancy",
+              "last_exit_g": null,
+              "last_occupied_g": 140.0
+            },
+            "tb2": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 54.89587646303558,
+              "interval_count": 2,
+              "intervals_g": [
+                [
+                  29.93732038785939,
+                  43.87286695903108
+                ],
+                [
+                  99.03967010813611,
+                  140.0
+                ]
+              ],
+              "isolated_samples_g": [],
+              "state": "exit_unresolved_after_last_occupancy",
+              "last_exit_g": 43.87286695903108,
+              "last_occupied_g": 140.0
+            },
+            "tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": [],
+              "state": "no_entry_observed",
+              "last_exit_g": null,
+              "last_occupied_g": null
+            }
+          },
+          "pair_overlap": {
+            "tb1/tb2": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 40.96032989186389,
+              "interval_count": 1,
+              "intervals_g": [
+                [
+                  99.03967010813611,
+                  140.0
+                ]
+              ],
+              "isolated_samples_g": []
+            },
+            "tb1/tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            },
+            "tb2/tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            }
+          }
+        }
+      },
+      "pair_proximity": {
+        "tb1/tb2": {
+          "minimum_center_distance_m": 0.6215255868075708,
+          "minimum_center_distance_g": 111.9,
+          "minimum_base_clearance_m": 0.24069587586561572,
+          "minimum_base_clearance_g": 112.4
+        },
+        "tb1/tb3": {
+          "minimum_center_distance_m": 1.5584627243601334,
+          "minimum_center_distance_g": 55.8,
+          "minimum_base_clearance_m": 1.2877822183719987,
+          "minimum_base_clearance_g": 25.0
+        },
+        "tb2/tb3": {
+          "minimum_center_distance_m": 1.892489802446077,
+          "minimum_center_distance_g": 130.2,
+          "minimum_base_clearance_m": 1.5801085050532826,
+          "minimum_base_clearance_g": 123.0
+        }
+      },
+      "motion": {
+        "tb1": {
+          "measured_path_length_m": 4.244766998253792,
+          "first_last_displacement_m": 4.218972932137121,
+          "max_displacement_from_first_m": 4.218972932137121
+        },
+        "tb2": {
+          "measured_path_length_m": 5.534612729555856,
+          "first_last_displacement_m": 2.8928453875914975,
+          "max_displacement_from_first_m": 3.049043692277703
+        },
+        "tb3": {
+          "measured_path_length_m": 0.6987449322695465,
+          "first_last_displacement_m": 0.6986157238739261,
+          "max_displacement_from_first_m": 0.6986157238739261
+        }
+      }
+    },
+    "x2w": {
+      "case": "x2w",
+      "batch": "/home/zhuyulab/ns3-workspace/net-01d/workspace/local-runs/e02close",
+      "summary_path": "/home/zhuyulab/ns3-workspace/net-01d/workspace/local-runs/e02close/analysis-x2w/summary.json",
+      "chosen_for": [],
+      "metadata": {
+        "scenario": "S01-v4-staggered",
+        "seeds": [
+          1752129123,
+          714437029,
+          1
+        ],
+        "session": 2026122103,
+        "transport": "A0",
+        "world_sha256": "98dcc038d4f22f4af773adf8fa8f5cfb7ee7bb3ab031b4ca41eabdf69395a345",
+        "starts": [
+          [
+            -2.08,
+            0.072,
+            0.0
+          ],
+          [
+            -0.072,
+            -1.86,
+            0.0
+          ],
+          [
+            -2.4,
+            2.8,
+            0.0
+          ]
+        ],
+        "window_g": [
+          20,
+          140
+        ],
+        "resources": {
+          "intersection": [
+            -0.3,
+            -0.3,
+            0.3,
+            0.3
+          ]
+        }
+      },
+      "runner_closure": {
+        "slot": "x2w",
+        "state": "UNQUALIFIED_PRESERVED",
+        "utc": "2026-12-10T18:00:09.394760+00:00",
+        "error": "outer command session ended 143 before original host closure",
+        "preserved": true,
+        "original_end_reason": "fatal_error",
+        "original_error": "{\"robot\": 3, \"session_id\": 2026122103, \"reason\": \"time_control_state_wall_timeout\"}",
+        "original_hazard": "Controlled stop permission failed: RuntimeError('Service timed out: /net01/time_control/stop_observe')",
+        "owned_motion_process_absent": true,
+        "original_post_exit_proof": false,
+        "temporary_ram_retained": true
+      },
+      "runner_terminal": true,
+      "original_post_exit_qualified": false,
+      "autonomy_started": false,
+      "status": "start_failure",
+      "eligible": {
+        "monitored": false,
+        "native": false
+      },
+      "model_window_covered": false,
+      "contact": {
+        "monitored_coverage": false,
+        "monitored_episode_counts": {},
+        "native_whole_window": false,
+        "native_calibrated": true,
+        "native_stamp_trace_complete": false,
+        "native_episode_counts": {}
+      },
+      "goals": {
+        "scheduled": 5,
+        "accepted": 0,
+        "succeeded": 0,
+        "all_succeeded": false,
+        "outcomes": {
+          "start_failure": 5
+        },
+        "rows": [
+          {
+            "goal_id": "1",
+            "robot": "tb1",
+            "release_g": 25,
+            "accepted_g": null,
+            "terminal_g": null,
+            "outcome": "start_failure",
+            "target": [
+              -1.11,
+              0.11
+            ],
+            "requested_merge_map_target": null,
+            "region_endpoint_resolution": null,
+            "uuid": null
+          },
+          {
+            "goal_id": "2",
+            "robot": "tb2",
+            "release_g": 25,
+            "accepted_g": null,
+            "terminal_g": null,
+            "outcome": "start_failure",
+            "target": [
+              -0.11,
+              -0.89
+            ],
+            "requested_merge_map_target": null,
+            "region_endpoint_resolution": null,
+            "uuid": null
+          },
+          {
+            "goal_id": "3",
+            "robot": "tb3",
+            "release_g": 25,
+            "accepted_g": null,
+            "terminal_g": null,
+            "outcome": "start_failure",
+            "target": [
+              -1.6,
+              2.8
+            ],
+            "requested_merge_map_target": null,
+            "region_endpoint_resolution": null,
+            "uuid": null
+          },
+          {
+            "goal_id": "4",
+            "robot": "tb1",
+            "release_g": 55,
+            "accepted_g": null,
+            "terminal_g": null,
+            "outcome": "start_failure",
+            "target": [
+              0.86,
+              0.11
+            ],
+            "requested_merge_map_target": null,
+            "region_endpoint_resolution": null,
+            "uuid": null
+          },
+          {
+            "goal_id": "5",
+            "robot": "tb2",
+            "release_g": 80,
+            "accepted_g": null,
+            "terminal_g": null,
+            "outcome": "start_failure",
+            "target": [
+              -0.11,
+              0.86
+            ],
+            "requested_merge_map_target": null,
+            "region_endpoint_resolution": null,
+            "uuid": null
+          }
+        ]
+      },
+      "resources": {
+        "intersection": {
+          "bounds": [
+            -0.3,
+            -0.3,
+            0.3,
+            0.3
+          ],
+          "nominal_participants": [
+            "tb1",
+            "tb2"
+          ],
+          "observed_occupants": [],
+          "nominal_participant_exposure": null,
+          "focus_pair": "tb1/tb2",
+          "focus_overlap_sim_s": null,
+          "occupancy": {},
+          "pair_overlap": {}
+        }
+      },
+      "pair_proximity": {
+        "tb1/tb2": {
+          "minimum_center_distance_m": null,
+          "minimum_center_distance_g": null,
+          "minimum_base_clearance_m": null,
+          "minimum_base_clearance_g": null
+        },
+        "tb1/tb3": {
+          "minimum_center_distance_m": null,
+          "minimum_center_distance_g": null,
+          "minimum_base_clearance_m": null,
+          "minimum_base_clearance_g": null
+        },
+        "tb2/tb3": {
+          "minimum_center_distance_m": null,
+          "minimum_center_distance_g": null,
+          "minimum_base_clearance_m": null,
+          "minimum_base_clearance_g": null
+        }
+      },
+      "motion": {
+        "tb1": {
+          "measured_path_length_m": null,
+          "first_last_displacement_m": null,
+          "max_displacement_from_first_m": null
+        },
+        "tb2": {
+          "measured_path_length_m": null,
+          "first_last_displacement_m": null,
+          "max_displacement_from_first_m": null
+        },
+        "tb3": {
+          "measured_path_length_m": null,
+          "first_last_displacement_m": null,
+          "max_displacement_from_first_m": null
+        }
+      }
+    },
+    "x2wr": {
+      "case": "x2wr",
+      "batch": "/home/zhuyulab/ns3-workspace/net-01d/workspace/local-runs/e02close",
+      "summary_path": "/home/zhuyulab/ns3-workspace/net-01d/workspace/local-runs/e02close/analysis-x2wr/summary.json",
+      "chosen_for": [
+        "x2w"
+      ],
+      "metadata": {
+        "scenario": "S01-v4-staggered",
+        "seeds": [
+          1752129123,
+          714437029,
+          1
+        ],
+        "session": 2026122151,
+        "transport": "A0",
+        "world_sha256": "98dcc038d4f22f4af773adf8fa8f5cfb7ee7bb3ab031b4ca41eabdf69395a345",
+        "starts": [
+          [
+            -2.08,
+            0.072,
+            0.0
+          ],
+          [
+            -0.072,
+            -1.86,
+            0.0
+          ],
+          [
+            -2.4,
+            2.8,
+            0.0
+          ]
+        ],
+        "window_g": [
+          20,
+          140
+        ],
+        "resources": {
+          "intersection": [
+            -0.3,
+            -0.3,
+            0.3,
+            0.3
+          ]
+        }
+      },
+      "runner_closure": {
+        "slot": "x2wr",
+        "state": "UNQUALIFIED_PRESERVED",
+        "utc": "2026-12-10T18:21:22.536617+00:00",
+        "error": "RuntimeError('Actual owner/safe-stop/closure/copy evidence failed; do not analyze or release RAM')"
+      },
+      "runner_terminal": true,
+      "original_post_exit_qualified": false,
+      "autonomy_started": true,
+      "status": "all_fixed_goals_succeeded",
+      "eligible": {
+        "monitored": false,
+        "native": false
+      },
+      "model_window_covered": true,
+      "contact": {
+        "monitored_coverage": true,
+        "monitored_episode_counts": {},
+        "native_whole_window": true,
+        "native_calibrated": true,
+        "native_stamp_trace_complete": true,
+        "native_episode_counts": {}
+      },
+      "goals": {
+        "scheduled": 5,
+        "accepted": 5,
+        "succeeded": 5,
+        "all_succeeded": true,
+        "outcomes": {
+          "succeeded": 5
+        },
+        "rows": [
+          {
+            "goal_id": "1",
+            "robot": "tb1",
+            "release_g": 25,
+            "accepted_g": 25.0,
+            "terminal_g": 28.29,
+            "outcome": "succeeded",
+            "target": [
+              -1.11,
+              0.11
+            ],
+            "requested_merge_map_target": [
+              -1.11,
+              0.11
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                -1.11,
+                0.11
+              ],
+              "reserved_target": [
+                -1.11,
+                0.11
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 25.0
+            },
+            "uuid": "66130382fc1f49a98016a263f335fe09"
+          },
+          {
+            "goal_id": "2",
+            "robot": "tb2",
+            "release_g": 25,
+            "accepted_g": 25.0,
+            "terminal_g": 33.47,
+            "outcome": "succeeded",
+            "target": [
+              -0.11,
+              -0.89
+            ],
+            "requested_merge_map_target": [
+              -0.11,
+              -0.89
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                -0.11,
+                -0.89
+              ],
+              "reserved_target": [
+                -0.11,
+                -0.89
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 25.0
+            },
+            "uuid": "2847ba0cd6be4998ad8668589cc70028"
+          },
+          {
+            "goal_id": "3",
+            "robot": "tb3",
+            "release_g": 25,
+            "accepted_g": 25.0,
+            "terminal_g": 27.6,
+            "outcome": "succeeded",
+            "target": [
+              -1.6,
+              2.8
+            ],
+            "requested_merge_map_target": [
+              -1.6,
+              2.8
+            ],
+            "region_endpoint_resolution": null,
+            "uuid": "eafbcc8ee45b4e52a4022c34c5100b9b"
+          },
+          {
+            "goal_id": "4",
+            "robot": "tb1",
+            "release_g": 55,
+            "accepted_g": 55.0,
+            "terminal_g": 63.12,
+            "outcome": "succeeded",
+            "target": [
+              0.86,
+              0.11
+            ],
+            "requested_merge_map_target": [
+              0.86,
+              0.11
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                0.86,
+                0.11
+              ],
+              "reserved_target": [
+                0.86,
+                0.11
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 55.0
+            },
+            "uuid": "5a796dc2d5a1445d980804346da147e4"
+          },
+          {
+            "goal_id": "5",
+            "robot": "tb2",
+            "release_g": 80,
+            "accepted_g": 80.0,
+            "terminal_g": 91.07,
+            "outcome": "succeeded",
+            "target": [
+              -0.11,
+              0.86
+            ],
+            "requested_merge_map_target": [
+              -0.11,
+              0.86
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                -0.11,
+                0.86
+              ],
+              "reserved_target": [
+                -0.11,
+                0.86
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 80.0
+            },
+            "uuid": "d95c139046994f9b963dabcd5d7d3b93"
+          }
+        ]
+      },
+      "resources": {
+        "intersection": {
+          "bounds": [
+            -0.3,
+            -0.3,
+            0.3,
+            0.3
+          ],
+          "nominal_participants": [
+            "tb1",
+            "tb2"
+          ],
+          "observed_occupants": [
+            "tb1",
+            "tb2"
+          ],
+          "nominal_participant_exposure": true,
+          "focus_pair": "tb1/tb2",
+          "focus_overlap_sim_s": 0,
+          "occupancy": {
+            "tb1": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 3.5789995823536103,
+              "interval_count": 1,
+              "intervals_g": [
+                [
+                  58.93863632758651,
+                  62.51763590994012
+                ]
+              ],
+              "isolated_samples_g": [],
+              "state": "exit_observed",
+              "last_exit_g": 62.51763590994012,
+              "last_occupied_g": 62.51763590994012
+            },
+            "tb2": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 4.035533249611817,
+              "interval_count": 1,
+              "intervals_g": [
+                [
+                  83.522364193935,
+                  87.55789744354682
+                ]
+              ],
+              "isolated_samples_g": [],
+              "state": "exit_observed",
+              "last_exit_g": 87.55789744354682,
+              "last_occupied_g": 87.55789744354682
+            },
+            "tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": [],
+              "state": "no_entry_observed",
+              "last_exit_g": null,
+              "last_occupied_g": null
+            }
+          },
+          "pair_overlap": {
+            "tb1/tb2": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            },
+            "tb1/tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            },
+            "tb2/tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            }
+          }
+        }
+      },
+      "pair_proximity": {
+        "tb1/tb2": {
+          "minimum_center_distance_m": 0.779606242876051,
+          "minimum_center_distance_g": 83.8,
+          "minimum_base_clearance_m": 0.41078707108123363,
+          "minimum_base_clearance_g": 83.4
+        },
+        "tb1/tb3": {
+          "minimum_center_distance_m": 2.74670071811405,
+          "minimum_center_distance_g": 25.2,
+          "minimum_base_clearance_m": 2.4526600074111964,
+          "minimum_base_clearance_g": 26.5
+        },
+        "tb2/tb3": {
+          "minimum_center_distance_m": 2.7194325792617198,
+          "minimum_center_distance_g": 140.0,
+          "minimum_base_clearance_m": 2.3736402900970166,
+          "minimum_base_clearance_g": 91.6
+        }
+      },
+      "motion": {
+        "tb1": {
+          "measured_path_length_m": 2.700891762204796,
+          "first_last_displacement_m": 2.6987873113764294,
+          "max_displacement_from_first_m": 2.6987873113764294
+        },
+        "tb2": {
+          "measured_path_length_m": 2.7901321130403995,
+          "first_last_displacement_m": 2.485778006164813,
+          "max_displacement_from_first_m": 2.485778006164813
+        },
+        "tb3": {
+          "measured_path_length_m": 0.5809370194817781,
+          "first_last_displacement_m": 0.5808364539381666,
+          "max_displacement_from_first_m": 0.5808364539381666
+        }
+      }
+    },
+    "n2s": {
+      "case": "n2s",
+      "batch": "/home/zhuyulab/ns3-workspace/net-01d/workspace/local-runs/e02close",
+      "summary_path": "/home/zhuyulab/ns3-workspace/net-01d/workspace/local-runs/e02close/analysis-n2s/summary.json",
+      "chosen_for": [
+        "n2s"
+      ],
+      "metadata": {
+        "scenario": "S02-v4-simultaneous",
+        "seeds": [
+          825642301,
+          1871205707,
+          1
+        ],
+        "session": 2026122104,
+        "transport": "A0",
+        "world_sha256": "5a421bbcacfcf7ff9c47780664cde5787ddef2e811352e7e8525d1561453e325",
+        "starts": [
+          [
+            -2.51,
+            0.022,
+            0.0
+          ],
+          [
+            2.23,
+            -0.035,
+            0.0
+          ],
+          [
+            -2.35,
+            1.575,
+            0.0
+          ]
+        ],
+        "window_g": [
+          20,
+          140
+        ],
+        "resources": {
+          "counterflow": [
+            -1.0,
+            -0.45,
+            1.74,
+            0.45
+          ]
+        }
+      },
+      "runner_closure": {
+        "slot": "n2s",
+        "state": "UNQUALIFIED_PRESERVED",
+        "utc": "2026-12-10T18:42:36.084759+00:00",
+        "error": "RuntimeError('Actual owner/safe-stop/closure/copy evidence failed; do not analyze or release RAM')"
+      },
+      "runner_terminal": true,
+      "original_post_exit_qualified": false,
+      "autonomy_started": true,
+      "status": "started_with_unmet_fixed_goals",
+      "eligible": {
+        "monitored": false,
+        "native": false
+      },
+      "model_window_covered": true,
+      "contact": {
+        "monitored_coverage": true,
+        "monitored_episode_counts": {},
+        "native_whole_window": true,
+        "native_calibrated": true,
+        "native_stamp_trace_complete": true,
+        "native_episode_counts": {}
+      },
+      "goals": {
+        "scheduled": 5,
+        "accepted": 5,
+        "succeeded": 4,
+        "all_succeeded": false,
+        "outcomes": {
+          "succeeded": 4,
+          "aborted": 1
+        },
+        "rows": [
+          {
+            "goal_id": "1",
+            "robot": "tb1",
+            "release_g": 25,
+            "accepted_g": 25.01,
+            "terminal_g": 27.83,
+            "outcome": "succeeded",
+            "target": [
+              -1.64,
+              0.022
+            ],
+            "requested_merge_map_target": [
+              -1.64,
+              0.022
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                -1.64,
+                0.022
+              ],
+              "reserved_target": [
+                -1.64,
+                0.022
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 25.0
+            },
+            "uuid": "829f3d663f034a86b31ad1c034335395"
+          },
+          {
+            "goal_id": "2",
+            "robot": "tb2",
+            "release_g": 25,
+            "accepted_g": 25.01,
+            "terminal_g": 36.73,
+            "outcome": "succeeded",
+            "target": [
+              1.24,
+              -0.035
+            ],
+            "requested_merge_map_target": [
+              1.24,
+              -0.035
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                1.24,
+                -0.035
+              ],
+              "reserved_target": [
+                1.24,
+                -0.035
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 25.0
+            },
+            "uuid": "10cfd35e1cb44559bf4a45440507ba76"
+          },
+          {
+            "goal_id": "3",
+            "robot": "tb3",
+            "release_g": 25,
+            "accepted_g": 25.01,
+            "terminal_g": 28.85,
+            "outcome": "succeeded",
+            "target": [
+              -1.4,
+              1.575
+            ],
+            "requested_merge_map_target": [
+              -1.4,
+              1.575
+            ],
+            "region_endpoint_resolution": null,
+            "uuid": "e9af8638a7bd414090fd25fd9c83a285"
+          },
+          {
+            "goal_id": "4",
+            "robot": "tb1",
+            "release_g": 55,
+            "accepted_g": 55.0,
+            "terminal_g": 62.68,
+            "outcome": "succeeded",
+            "target": [
+              0.26,
+              0.08
+            ],
+            "requested_merge_map_target": [
+              0.26,
+              0.08
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                0.26,
+                0.08
+              ],
+              "reserved_target": [
+                0.26,
+                0.08
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 55.0
+            },
+            "uuid": "f84ebf0ed7eb462fb95cdb4c29a34cb3"
+          },
+          {
+            "goal_id": "5",
+            "robot": "tb2",
+            "release_g": 55,
+            "accepted_g": 55.01,
+            "terminal_g": 82.6,
+            "outcome": "aborted",
+            "target": [
+              -0.69,
+              -0.08
+            ],
+            "requested_merge_map_target": [
+              -0.69,
+              -0.08
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                -0.69,
+                -0.08
+              ],
+              "reserved_target": [
+                -0.69,
+                -0.08
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 55.0
+            },
+            "uuid": "e9811f4df2bc41daa7f6e324b7ff1fae"
+          }
+        ]
+      },
+      "resources": {
+        "counterflow": {
+          "bounds": [
+            -1.0,
+            -0.45,
+            1.74,
+            0.45
+          ],
+          "nominal_participants": [
+            "tb1",
+            "tb2"
+          ],
+          "observed_occupants": [
+            "tb1",
+            "tb2"
+          ],
+          "nominal_participant_exposure": true,
+          "focus_pair": "tb1/tb2",
+          "focus_overlap_sim_s": 81.61628922281591,
+          "occupancy": {
+            "tb1": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 81.61628922281591,
+              "interval_count": 1,
+              "intervals_g": [
+                [
+                  58.383710777184085,
+                  140.0
+                ]
+              ],
+              "isolated_samples_g": [],
+              "state": "exit_unresolved_after_last_occupancy",
+              "last_exit_g": null,
+              "last_occupied_g": 140.0
+            },
+            "tb2": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 109.91850439204309,
+              "interval_count": 1,
+              "intervals_g": [
+                [
+                  30.081495607956906,
+                  140.0
+                ]
+              ],
+              "isolated_samples_g": [],
+              "state": "exit_unresolved_after_last_occupancy",
+              "last_exit_g": null,
+              "last_occupied_g": 140.0
+            },
+            "tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": [],
+              "state": "no_entry_observed",
+              "last_exit_g": null,
+              "last_occupied_g": null
+            }
+          },
+          "pair_overlap": {
+            "tb1/tb2": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 81.61628922281591,
+              "interval_count": 1,
+              "intervals_g": [
+                [
+                  58.383710777184085,
+                  140.0
+                ]
+              ],
+              "isolated_samples_g": []
+            },
+            "tb1/tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            },
+            "tb2/tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            }
+          }
+        }
+      },
+      "pair_proximity": {
+        "tb1/tb2": {
+          "minimum_center_distance_m": 0.7405166879161391,
+          "minimum_center_distance_g": 77.8,
+          "minimum_base_clearance_m": 0.394891533123827,
+          "minimum_base_clearance_g": 77.9
+        },
+        "tb1/tb3": {
+          "minimum_center_distance_m": 1.5612202177311614,
+          "minimum_center_distance_g": 24.9,
+          "minimum_base_clearance_m": 1.2712572387482892,
+          "minimum_base_clearance_g": 55.7
+        },
+        "tb2/tb3": {
+          "minimum_center_distance_m": 2.4397732300484622,
+          "minimum_center_distance_g": 140.0,
+          "minimum_base_clearance_m": 2.0786312303987526,
+          "minimum_base_clearance_g": 76.6
+        }
+      },
+      "motion": {
+        "tb1": {
+          "measured_path_length_m": 2.4666122225713014,
+          "first_last_displacement_m": 2.4613534717552836,
+          "max_displacement_from_first_m": 2.4613534717552836
+        },
+        "tb2": {
+          "measured_path_length_m": 2.0560549248049167,
+          "first_last_displacement_m": 1.7565918231139432,
+          "max_displacement_from_first_m": 1.757461183677733
+        },
+        "tb3": {
+          "measured_path_length_m": 0.7128359497112403,
+          "first_last_displacement_m": 0.7125946359779549,
+          "max_displacement_from_first_m": 0.7125946359779549
+        }
+      }
+    },
+    "x3w": {
+      "case": "x3w",
+      "batch": "/home/zhuyulab/ns3-workspace/net-01d/workspace/local-runs/e02close",
+      "summary_path": "/home/zhuyulab/ns3-workspace/net-01d/workspace/local-runs/e02close/analysis-x3w/summary.json",
+      "chosen_for": [
+        "x3w"
+      ],
+      "metadata": {
+        "scenario": "S01-v4-staggered",
+        "seeds": [
+          1623856041,
+          400740481,
+          1
+        ],
+        "session": 2026122105,
+        "transport": "A0",
+        "world_sha256": "98dcc038d4f22f4af773adf8fa8f5cfb7ee7bb3ab031b4ca41eabdf69395a345",
+        "starts": [
+          [
+            -2.08,
+            0.072,
+            0.0
+          ],
+          [
+            -0.072,
+            -1.86,
+            0.0
+          ],
+          [
+            -2.4,
+            2.8,
+            0.0
+          ]
+        ],
+        "window_g": [
+          20,
+          140
+        ],
+        "resources": {
+          "intersection": [
+            -0.3,
+            -0.3,
+            0.3,
+            0.3
+          ]
+        }
+      },
+      "runner_closure": {
+        "slot": "x3w",
+        "state": "UNQUALIFIED_PRESERVED",
+        "utc": "2026-12-10T18:53:09.527880+00:00",
+        "error": "RuntimeError('Actual owner/safe-stop/closure/copy evidence failed; do not analyze or release RAM')"
+      },
+      "runner_terminal": true,
+      "original_post_exit_qualified": false,
+      "autonomy_started": true,
+      "status": "all_fixed_goals_succeeded",
+      "eligible": {
+        "monitored": false,
+        "native": false
+      },
+      "model_window_covered": true,
+      "contact": {
+        "monitored_coverage": true,
+        "monitored_episode_counts": {},
+        "native_whole_window": true,
+        "native_calibrated": true,
+        "native_stamp_trace_complete": true,
+        "native_episode_counts": {}
+      },
+      "goals": {
+        "scheduled": 5,
+        "accepted": 5,
+        "succeeded": 5,
+        "all_succeeded": true,
+        "outcomes": {
+          "succeeded": 5
+        },
+        "rows": [
+          {
+            "goal_id": "1",
+            "robot": "tb1",
+            "release_g": 25,
+            "accepted_g": 25.0,
+            "terminal_g": 28.3,
+            "outcome": "succeeded",
+            "target": [
+              -1.11,
+              0.11
+            ],
+            "requested_merge_map_target": [
+              -1.11,
+              0.11
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                -1.11,
+                0.11
+              ],
+              "reserved_target": [
+                -1.11,
+                0.11
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 25.0
+            },
+            "uuid": "66b55dd9285c4764b8e435ae3af26fde"
+          },
+          {
+            "goal_id": "2",
+            "robot": "tb2",
+            "release_g": 25,
+            "accepted_g": 25.01,
+            "terminal_g": 33.44,
+            "outcome": "succeeded",
+            "target": [
+              -0.11,
+              -0.89
+            ],
+            "requested_merge_map_target": [
+              -0.11,
+              -0.89
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                -0.11,
+                -0.89
+              ],
+              "reserved_target": [
+                -0.11,
+                -0.89
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 25.0
+            },
+            "uuid": "781fad259d304f728385c4fdec554c56"
+          },
+          {
+            "goal_id": "3",
+            "robot": "tb3",
+            "release_g": 25,
+            "accepted_g": 25.01,
+            "terminal_g": 28.23,
+            "outcome": "succeeded",
+            "target": [
+              -1.6,
+              2.8
+            ],
+            "requested_merge_map_target": [
+              -1.6,
+              2.8
+            ],
+            "region_endpoint_resolution": null,
+            "uuid": "4cb8aec4782b43b0a18e2d0708330999"
+          },
+          {
+            "goal_id": "4",
+            "robot": "tb1",
+            "release_g": 55,
+            "accepted_g": 55.0,
+            "terminal_g": 63.15,
+            "outcome": "succeeded",
+            "target": [
+              0.86,
+              0.11
+            ],
+            "requested_merge_map_target": [
+              0.86,
+              0.11
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                0.86,
+                0.11
+              ],
+              "reserved_target": [
+                0.86,
+                0.11
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 55.0
+            },
+            "uuid": "87d0f704c3e24c7c973b085c0b755882"
+          },
+          {
+            "goal_id": "5",
+            "robot": "tb2",
+            "release_g": 80,
+            "accepted_g": 80.0,
+            "terminal_g": 91.17,
+            "outcome": "succeeded",
+            "target": [
+              -0.11,
+              0.86
+            ],
+            "requested_merge_map_target": [
+              -0.11,
+              0.86
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                -0.11,
+                0.86
+              ],
+              "reserved_target": [
+                -0.11,
+                0.86
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 80.0
+            },
+            "uuid": "cc51d8c5f6554e5989f599f798e0a3a5"
+          }
+        ]
+      },
+      "resources": {
+        "intersection": {
+          "bounds": [
+            -0.3,
+            -0.3,
+            0.3,
+            0.3
+          ],
+          "nominal_participants": [
+            "tb1",
+            "tb2"
+          ],
+          "observed_occupants": [
+            "tb1",
+            "tb2"
+          ],
+          "nominal_participant_exposure": true,
+          "focus_pair": "tb1/tb2",
+          "focus_overlap_sim_s": 0,
+          "occupancy": {
+            "tb1": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 3.604427789564234,
+              "interval_count": 1,
+              "intervals_g": [
+                [
+                  58.957760374469885,
+                  62.56218816403412
+                ]
+              ],
+              "isolated_samples_g": [],
+              "state": "exit_observed",
+              "last_exit_g": 62.56218816403412,
+              "last_occupied_g": 62.56218816403412
+            },
+            "tb2": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 4.024751771451406,
+              "interval_count": 1,
+              "intervals_g": [
+                [
+                  83.48617200062496,
+                  87.51092377207637
+                ]
+              ],
+              "isolated_samples_g": [],
+              "state": "exit_observed",
+              "last_exit_g": 87.51092377207637,
+              "last_occupied_g": 87.51092377207637
+            },
+            "tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": [],
+              "state": "no_entry_observed",
+              "last_exit_g": null,
+              "last_occupied_g": null
+            }
+          },
+          "pair_overlap": {
+            "tb1/tb2": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            },
+            "tb1/tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            },
+            "tb2/tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            }
+          }
+        }
+      },
+      "pair_proximity": {
+        "tb1/tb2": {
+          "minimum_center_distance_m": 0.7645026401571025,
+          "minimum_center_distance_g": 83.8,
+          "minimum_base_clearance_m": 0.3964629760378233,
+          "minimum_base_clearance_g": 83.5
+        },
+        "tb1/tb3": {
+          "minimum_center_distance_m": 2.7467036545093895,
+          "minimum_center_distance_g": 25.1,
+          "minimum_base_clearance_m": 2.4621213679445546,
+          "minimum_base_clearance_g": 26.0
+        },
+        "tb2/tb3": {
+          "minimum_center_distance_m": 2.742008058434061,
+          "minimum_center_distance_g": 140.0,
+          "minimum_base_clearance_m": 2.393953154047263,
+          "minimum_base_clearance_g": 91.7
+        }
+      },
+      "motion": {
+        "tb1": {
+          "measured_path_length_m": 2.7006347557319796,
+          "first_last_displacement_m": 2.698535482348802,
+          "max_displacement_from_first_m": 2.698535482348802
+        },
+        "tb2": {
+          "measured_path_length_m": 2.7919082988751898,
+          "first_last_displacement_m": 2.5026674650838237,
+          "max_displacement_from_first_m": 2.5026674650838237
+        },
+        "tb3": {
+          "measured_path_length_m": 0.551784545163416,
+          "first_last_displacement_m": 0.5517774783535809,
+          "max_displacement_from_first_m": 0.5517774783535809
+        }
+      }
+    },
+    "n3s": {
+      "case": "n3s",
+      "batch": "/home/zhuyulab/ns3-workspace/net-01d/workspace/local-runs/e02close",
+      "summary_path": "/home/zhuyulab/ns3-workspace/net-01d/workspace/local-runs/e02close/analysis-n3s/summary.json",
+      "chosen_for": [],
+      "metadata": {
+        "scenario": "S02-v4-simultaneous",
+        "seeds": [
+          1392729017,
+          1961763301,
+          1
+        ],
+        "session": 2026122106,
+        "transport": "A0",
+        "world_sha256": "5a421bbcacfcf7ff9c47780664cde5787ddef2e811352e7e8525d1561453e325",
+        "starts": [
+          [
+            -2.51,
+            0.022,
+            0.0
+          ],
+          [
+            2.23,
+            -0.035,
+            0.0
+          ],
+          [
+            -2.35,
+            1.575,
+            0.0
+          ]
+        ],
+        "window_g": [
+          20,
+          140
+        ],
+        "resources": {
+          "counterflow": [
+            -1.0,
+            -0.45,
+            1.74,
+            0.45
+          ]
+        }
+      },
+      "runner_closure": {
+        "slot": "n3s",
+        "state": "UNQUALIFIED_PRESERVED",
+        "utc": "2026-12-10T18:56:55.933749+00:00",
+        "error": "RuntimeError('Actual owner/safe-stop/closure/copy evidence failed; do not analyze or release RAM')"
+      },
+      "runner_terminal": true,
+      "original_post_exit_qualified": false,
+      "autonomy_started": false,
+      "status": "start_failure",
+      "eligible": {
+        "monitored": false,
+        "native": false
+      },
+      "model_window_covered": false,
+      "contact": {
+        "monitored_coverage": false,
+        "monitored_episode_counts": {},
+        "native_whole_window": false,
+        "native_calibrated": true,
+        "native_stamp_trace_complete": true,
+        "native_episode_counts": {}
+      },
+      "goals": {
+        "scheduled": 5,
+        "accepted": 0,
+        "succeeded": 0,
+        "all_succeeded": false,
+        "outcomes": {
+          "start_failure": 5
+        },
+        "rows": [
+          {
+            "goal_id": "1",
+            "robot": "tb1",
+            "release_g": 25,
+            "accepted_g": null,
+            "terminal_g": null,
+            "outcome": "start_failure",
+            "target": [
+              -1.64,
+              0.022
+            ],
+            "requested_merge_map_target": null,
+            "region_endpoint_resolution": null,
+            "uuid": null
+          },
+          {
+            "goal_id": "2",
+            "robot": "tb2",
+            "release_g": 25,
+            "accepted_g": null,
+            "terminal_g": null,
+            "outcome": "start_failure",
+            "target": [
+              1.24,
+              -0.035
+            ],
+            "requested_merge_map_target": null,
+            "region_endpoint_resolution": null,
+            "uuid": null
+          },
+          {
+            "goal_id": "3",
+            "robot": "tb3",
+            "release_g": 25,
+            "accepted_g": null,
+            "terminal_g": null,
+            "outcome": "start_failure",
+            "target": [
+              -1.4,
+              1.575
+            ],
+            "requested_merge_map_target": null,
+            "region_endpoint_resolution": null,
+            "uuid": null
+          },
+          {
+            "goal_id": "4",
+            "robot": "tb1",
+            "release_g": 55,
+            "accepted_g": null,
+            "terminal_g": null,
+            "outcome": "start_failure",
+            "target": [
+              0.26,
+              0.08
+            ],
+            "requested_merge_map_target": null,
+            "region_endpoint_resolution": null,
+            "uuid": null
+          },
+          {
+            "goal_id": "5",
+            "robot": "tb2",
+            "release_g": 55,
+            "accepted_g": null,
+            "terminal_g": null,
+            "outcome": "start_failure",
+            "target": [
+              -0.69,
+              -0.08
+            ],
+            "requested_merge_map_target": null,
+            "region_endpoint_resolution": null,
+            "uuid": null
+          }
+        ]
+      },
+      "resources": {
+        "counterflow": {
+          "bounds": [
+            -1.0,
+            -0.45,
+            1.74,
+            0.45
+          ],
+          "nominal_participants": [
+            "tb1",
+            "tb2"
+          ],
+          "observed_occupants": [],
+          "nominal_participant_exposure": null,
+          "focus_pair": "tb1/tb2",
+          "focus_overlap_sim_s": null,
+          "occupancy": {},
+          "pair_overlap": {}
+        }
+      },
+      "pair_proximity": {
+        "tb1/tb2": {
+          "minimum_center_distance_m": null,
+          "minimum_center_distance_g": null,
+          "minimum_base_clearance_m": null,
+          "minimum_base_clearance_g": null
+        },
+        "tb1/tb3": {
+          "minimum_center_distance_m": null,
+          "minimum_center_distance_g": null,
+          "minimum_base_clearance_m": null,
+          "minimum_base_clearance_g": null
+        },
+        "tb2/tb3": {
+          "minimum_center_distance_m": null,
+          "minimum_center_distance_g": null,
+          "minimum_base_clearance_m": null,
+          "minimum_base_clearance_g": null
+        }
+      },
+      "motion": {
+        "tb1": {
+          "measured_path_length_m": null,
+          "first_last_displacement_m": null,
+          "max_displacement_from_first_m": null
+        },
+        "tb2": {
+          "measured_path_length_m": null,
+          "first_last_displacement_m": null,
+          "max_displacement_from_first_m": null
+        },
+        "tb3": {
+          "measured_path_length_m": null,
+          "first_last_displacement_m": null,
+          "max_displacement_from_first_m": null
+        }
+      }
+    },
+    "x3s": {
+      "case": "x3s",
+      "batch": "/home/zhuyulab/ns3-workspace/net-01d/workspace/local-runs/e02close",
+      "summary_path": "/home/zhuyulab/ns3-workspace/net-01d/workspace/local-runs/e02close/analysis-x3s/summary.json",
+      "chosen_for": [
+        "x3s"
+      ],
+      "metadata": {
+        "scenario": "S01-v4-simultaneous",
+        "seeds": [
+          1623856041,
+          400740481,
+          1
+        ],
+        "session": 2026122107,
+        "transport": "A0",
+        "world_sha256": "98dcc038d4f22f4af773adf8fa8f5cfb7ee7bb3ab031b4ca41eabdf69395a345",
+        "starts": [
+          [
+            -2.08,
+            0.072,
+            0.0
+          ],
+          [
+            -0.072,
+            -1.86,
+            0.0
+          ],
+          [
+            -2.4,
+            2.8,
+            0.0
+          ]
+        ],
+        "window_g": [
+          20,
+          140
+        ],
+        "resources": {
+          "intersection": [
+            -0.3,
+            -0.3,
+            0.3,
+            0.3
+          ]
+        }
+      },
+      "runner_closure": {
+        "slot": "x3s",
+        "state": "UNQUALIFIED_PRESERVED",
+        "utc": "2026-12-10T19:07:21.686712+00:00",
+        "error": "RuntimeError('Actual owner/safe-stop/closure/copy evidence failed; do not analyze or release RAM')"
+      },
+      "runner_terminal": true,
+      "original_post_exit_qualified": false,
+      "autonomy_started": true,
+      "status": "started_with_unmet_fixed_goals",
+      "eligible": {
+        "monitored": false,
+        "native": false
+      },
+      "model_window_covered": true,
+      "contact": {
+        "monitored_coverage": true,
+        "monitored_episode_counts": {},
+        "native_whole_window": true,
+        "native_calibrated": true,
+        "native_stamp_trace_complete": true,
+        "native_episode_counts": {}
+      },
+      "goals": {
+        "scheduled": 5,
+        "accepted": 5,
+        "succeeded": 3,
+        "all_succeeded": false,
+        "outcomes": {
+          "succeeded": 3,
+          "aborted": 2
+        },
+        "rows": [
+          {
+            "goal_id": "1",
+            "robot": "tb1",
+            "release_g": 25,
+            "accepted_g": 25.0,
+            "terminal_g": 28.34,
+            "outcome": "succeeded",
+            "target": [
+              -1.11,
+              0.11
+            ],
+            "requested_merge_map_target": [
+              -1.11,
+              0.11
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                -1.11,
+                0.11
+              ],
+              "reserved_target": [
+                -1.11,
+                0.11
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 25.0
+            },
+            "uuid": "97fa6dbdba4042479f0d8c89c849aa15"
+          },
+          {
+            "goal_id": "2",
+            "robot": "tb2",
+            "release_g": 25,
+            "accepted_g": 25.01,
+            "terminal_g": 33.3,
+            "outcome": "succeeded",
+            "target": [
+              -0.11,
+              -0.89
+            ],
+            "requested_merge_map_target": [
+              -0.11,
+              -0.89
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                -0.11,
+                -0.89
+              ],
+              "reserved_target": [
+                -0.11,
+                -0.89
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 25.0
+            },
+            "uuid": "e8aa03b308bb4fa6a8dad8cc3553300a"
+          },
+          {
+            "goal_id": "3",
+            "robot": "tb3",
+            "release_g": 25,
+            "accepted_g": 25.01,
+            "terminal_g": 28.23,
+            "outcome": "succeeded",
+            "target": [
+              -1.6,
+              2.8
+            ],
+            "requested_merge_map_target": [
+              -1.6,
+              2.8
+            ],
+            "region_endpoint_resolution": null,
+            "uuid": "815e7dad8a464d28b9375d3425bb6b4f"
+          },
+          {
+            "goal_id": "4",
+            "robot": "tb1",
+            "release_g": 55,
+            "accepted_g": 55.01,
+            "terminal_g": 77.08,
+            "outcome": "aborted",
+            "target": [
+              0.86,
+              0.11
+            ],
+            "requested_merge_map_target": [
+              0.86,
+              0.11
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                0.86,
+                0.11
+              ],
+              "reserved_target": [
+                0.86,
+                0.11
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 55.0
+            },
+            "uuid": "21753a7d15d344f286c8b47c4ba3ec22"
+          },
+          {
+            "goal_id": "5",
+            "robot": "tb2",
+            "release_g": 55,
+            "accepted_g": 55.01,
+            "terminal_g": 75.18,
+            "outcome": "aborted",
+            "target": [
+              -0.11,
+              0.86
+            ],
+            "requested_merge_map_target": [
+              -0.11,
+              0.86
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                -0.11,
+                0.86
+              ],
+              "reserved_target": [
+                -0.11,
+                0.86
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 55.0
+            },
+            "uuid": "58afc7ef800347f09ee3a4a1bba43952"
+          }
+        ]
+      },
+      "resources": {
+        "intersection": {
+          "bounds": [
+            -0.3,
+            -0.3,
+            0.3,
+            0.3
+          ],
+          "nominal_participants": [
+            "tb1",
+            "tb2"
+          ],
+          "observed_occupants": [
+            "tb1",
+            "tb2"
+          ],
+          "nominal_participant_exposure": true,
+          "focus_pair": "tb1/tb2",
+          "focus_overlap_sim_s": 81.14208418698453,
+          "occupancy": {
+            "tb1": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 81.14208418698453,
+              "interval_count": 1,
+              "intervals_g": [
+                [
+                  58.85791581301546,
+                  140.0
+                ]
+              ],
+              "isolated_samples_g": [],
+              "state": "exit_unresolved_after_last_occupancy",
+              "last_exit_g": null,
+              "last_occupied_g": 140.0
+            },
+            "tb2": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 81.35458967902105,
+              "interval_count": 1,
+              "intervals_g": [
+                [
+                  58.64541032097896,
+                  140.0
+                ]
+              ],
+              "isolated_samples_g": [],
+              "state": "exit_unresolved_after_last_occupancy",
+              "last_exit_g": null,
+              "last_occupied_g": 140.0
+            },
+            "tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": [],
+              "state": "no_entry_observed",
+              "last_exit_g": null,
+              "last_occupied_g": null
+            }
+          },
+          "pair_overlap": {
+            "tb1/tb2": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 81.14208418698453,
+              "interval_count": 1,
+              "intervals_g": [
+                [
+                  58.85791581301546,
+                  140.0
+                ]
+              ],
+              "isolated_samples_g": []
+            },
+            "tb1/tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            },
+            "tb2/tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            }
+          }
+        }
+      },
+      "pair_proximity": {
+        "tb1/tb2": {
+          "minimum_center_distance_m": 0.5885249504138388,
+          "minimum_center_distance_g": 140.0,
+          "minimum_base_clearance_m": 0.29073379194585874,
+          "minimum_base_clearance_g": 140.0
+        },
+        "tb1/tb3": {
+          "minimum_center_distance_m": 2.7467036545093895,
+          "minimum_center_distance_g": 25.1,
+          "minimum_base_clearance_m": 2.462098578935096,
+          "minimum_base_clearance_g": 26.0
+        },
+        "tb2/tb3": {
+          "minimum_center_distance_m": 3.6289739258961684,
+          "minimum_center_distance_g": 140.0,
+          "minimum_base_clearance_m": 3.3386495665717097,
+          "minimum_base_clearance_g": 140.0
+        }
+      },
+      "motion": {
+        "tb1": {
+          "measured_path_length_m": 1.8066303339511263,
+          "first_last_displacement_m": 1.8000638087050862,
+          "max_displacement_from_first_m": 1.8000638087050862
+        },
+        "tb2": {
+          "measured_path_length_m": 1.8699885857407963,
+          "first_last_displacement_m": 1.6982556075222486,
+          "max_displacement_from_first_m": 1.6982556075222486
+        },
+        "tb3": {
+          "measured_path_length_m": 0.5513246785731719,
+          "first_last_displacement_m": 0.5513179090111919,
+          "max_displacement_from_first_m": 0.5513179090111919
+        }
+      }
+    },
+    "n3r": {
+      "case": "n3r",
+      "batch": "/home/zhuyulab/ns3-workspace/net-01d/workspace/local-runs/e02close",
+      "summary_path": "/home/zhuyulab/ns3-workspace/net-01d/workspace/local-runs/e02close/analysis-n3r/summary.json",
+      "chosen_for": [
+        "n3r"
+      ],
+      "metadata": {
+        "scenario": "S02-v4-staged",
+        "seeds": [
+          1392729017,
+          1961763301,
+          1
+        ],
+        "session": 2026122108,
+        "transport": "A0",
+        "world_sha256": "5a421bbcacfcf7ff9c47780664cde5787ddef2e811352e7e8525d1561453e325",
+        "starts": [
+          [
+            -2.51,
+            0.022,
+            0.0
+          ],
+          [
+            2.23,
+            -0.035,
+            0.0
+          ],
+          [
+            -2.35,
+            1.575,
+            0.0
+          ]
+        ],
+        "window_g": [
+          20,
+          140
+        ],
+        "resources": {
+          "counterflow": [
+            -1.0,
+            -0.45,
+            1.74,
+            0.45
+          ]
+        }
+      },
+      "runner_closure": {
+        "slot": "n3r",
+        "state": "UNQUALIFIED_PRESERVED",
+        "utc": "2026-12-10T19:17:55.091830+00:00",
+        "error": "RuntimeError('Actual owner/safe-stop/closure/copy evidence failed; do not analyze or release RAM')"
+      },
+      "runner_terminal": true,
+      "original_post_exit_qualified": false,
+      "autonomy_started": true,
+      "status": "started_with_unmet_fixed_goals",
+      "eligible": {
+        "monitored": false,
+        "native": false
+      },
+      "model_window_covered": true,
+      "contact": {
+        "monitored_coverage": true,
+        "monitored_episode_counts": {},
+        "native_whole_window": true,
+        "native_calibrated": true,
+        "native_stamp_trace_complete": true,
+        "native_episode_counts": {}
+      },
+      "goals": {
+        "scheduled": 9,
+        "accepted": 9,
+        "succeeded": 8,
+        "all_succeeded": false,
+        "outcomes": {
+          "succeeded": 8,
+          "canceled": 1
+        },
+        "rows": [
+          {
+            "goal_id": "1",
+            "robot": "tb1",
+            "release_g": 25,
+            "accepted_g": 25.0,
+            "terminal_g": 27.89,
+            "outcome": "succeeded",
+            "target": [
+              -1.64,
+              0.022
+            ],
+            "requested_merge_map_target": [
+              -1.64,
+              0.022
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                -1.64,
+                0.022
+              ],
+              "reserved_target": [
+                -1.64,
+                0.022
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 25.0
+            },
+            "uuid": "19831ed7bffd4cab91e4ed8911af127d"
+          },
+          {
+            "goal_id": "2",
+            "robot": "tb2",
+            "release_g": 25,
+            "accepted_g": 25.0,
+            "terminal_g": 36.46,
+            "outcome": "succeeded",
+            "target": [
+              1.24,
+              -0.035
+            ],
+            "requested_merge_map_target": [
+              1.24,
+              -0.035
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                1.24,
+                -0.035
+              ],
+              "reserved_target": [
+                1.24,
+                -0.035
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 25.0
+            },
+            "uuid": "43b23e8d91d843e2a154ecdc34e71451"
+          },
+          {
+            "goal_id": "3",
+            "robot": "tb3",
+            "release_g": 25,
+            "accepted_g": 25.0,
+            "terminal_g": 28.17,
+            "outcome": "succeeded",
+            "target": [
+              -1.4,
+              1.575
+            ],
+            "requested_merge_map_target": [
+              -1.4,
+              1.575
+            ],
+            "region_endpoint_resolution": null,
+            "uuid": "3d21c09d24bc454183ec52a9f4fc978a"
+          },
+          {
+            "goal_id": "4",
+            "robot": "tb2",
+            "release_g": 40,
+            "accepted_g": 40.0,
+            "terminal_g": 49.52,
+            "outcome": "succeeded",
+            "target": [
+              1.24,
+              1.34
+            ],
+            "requested_merge_map_target": [
+              1.24,
+              1.34
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                1.24,
+                1.34
+              ],
+              "reserved_target": [
+                1.24,
+                1.34
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 40.0
+            },
+            "uuid": "b128029453c1460bbf353beac2b0031c"
+          },
+          {
+            "goal_id": "5",
+            "robot": "tb1",
+            "release_g": 55,
+            "accepted_g": 55.0,
+            "terminal_g": 62.85,
+            "outcome": "succeeded",
+            "target": [
+              0.26,
+              0.08
+            ],
+            "requested_merge_map_target": [
+              0.26,
+              0.08
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                0.26,
+                0.08
+              ],
+              "reserved_target": [
+                0.26,
+                0.08
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 55.0
+            },
+            "uuid": "47bc94a71a234ff7b4950482ce345d4b"
+          },
+          {
+            "goal_id": "6",
+            "robot": "tb1",
+            "release_g": 75,
+            "accepted_g": 75.0,
+            "terminal_g": 85.29,
+            "outcome": "succeeded",
+            "target": [
+              2.32,
+              0.08
+            ],
+            "requested_merge_map_target": [
+              2.32,
+              0.08
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                2.32,
+                0.08
+              ],
+              "reserved_target": [
+                2.32,
+                0.08
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 75.0
+            },
+            "uuid": "b9b00926164c44d59c828f6484601f21"
+          },
+          {
+            "goal_id": "7",
+            "robot": "tb2",
+            "release_g": 95,
+            "accepted_g": 95.0,
+            "terminal_g": 104.19,
+            "outcome": "succeeded",
+            "target": [
+              1.24,
+              -0.035
+            ],
+            "requested_merge_map_target": [
+              1.24,
+              -0.035
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                1.24,
+                -0.035
+              ],
+              "reserved_target": [
+                1.24,
+                -0.035
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 95.0
+            },
+            "uuid": "ca66db8a1b674e619a35c32d0f681de7"
+          },
+          {
+            "goal_id": "8",
+            "robot": "tb2",
+            "release_g": 110,
+            "accepted_g": 110.0,
+            "terminal_g": 124.63,
+            "outcome": "succeeded",
+            "target": [
+              -0.69,
+              -0.08
+            ],
+            "requested_merge_map_target": [
+              -0.69,
+              -0.08
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                -0.69,
+                -0.08
+              ],
+              "reserved_target": [
+                -0.69,
+                -0.08
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 110.0
+            },
+            "uuid": "4ef04335f28b425c882266e010433b40"
+          },
+          {
+            "goal_id": "9",
+            "robot": "tb2",
+            "release_g": 125,
+            "accepted_g": 125.0,
+            "terminal_g": 140.0,
+            "outcome": "canceled",
+            "target": [
+              -1.9,
+              -0.08
+            ],
+            "requested_merge_map_target": [
+              -1.9,
+              -0.08
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                -1.9,
+                -0.08
+              ],
+              "reserved_target": [
+                -1.9,
+                -0.08
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 125.00000000000001
+            },
+            "uuid": "7539ab648e504b3eb6bf0bca3dba0321"
+          }
+        ]
+      },
+      "resources": {
+        "counterflow": {
+          "bounds": [
+            -1.0,
+            -0.45,
+            1.74,
+            0.45
+          ],
+          "nominal_participants": [
+            "tb1",
+            "tb2"
+          ],
+          "observed_occupants": [
+            "tb1",
+            "tb2"
+          ],
+          "nominal_participant_exposure": true,
+          "focus_pair": "tb1/tb2",
+          "focus_overlap_sim_s": 0,
+          "occupancy": {
+            "tb1": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 24.677849050594503,
+              "interval_count": 1,
+              "intervals_g": [
+                [
+                  58.33572548882887,
+                  83.01357453942337
+                ]
+              ],
+              "isolated_samples_g": [],
+              "state": "exit_observed",
+              "last_exit_g": 83.01357453942337,
+              "last_occupied_g": 83.01357453942337
+            },
+            "tb2": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 51.70761623752181,
+              "interval_count": 2,
+              "intervals_g": [
+                [
+                  29.951709604804428,
+                  43.830521589636916
+                ],
+                [
+                  98.70953804916756,
+                  136.5383423018569
+                ]
+              ],
+              "isolated_samples_g": [],
+              "state": "exit_observed",
+              "last_exit_g": 136.5383423018569,
+              "last_occupied_g": 136.5383423018569
+            },
+            "tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": [],
+              "state": "no_entry_observed",
+              "last_exit_g": null,
+              "last_occupied_g": null
+            }
+          },
+          "pair_overlap": {
+            "tb1/tb2": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            },
+            "tb1/tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            },
+            "tb2/tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            }
+          }
+        }
+      },
+      "pair_proximity": {
+        "tb1/tb2": {
+          "minimum_center_distance_m": 0.8296065005548958,
+          "minimum_center_distance_g": 99.6,
+          "minimum_base_clearance_m": 0.4197892704757637,
+          "minimum_base_clearance_g": 112.4
+        },
+        "tb1/tb3": {
+          "minimum_center_distance_m": 1.5599274935167813,
+          "minimum_center_distance_g": 55.8,
+          "minimum_base_clearance_m": 1.2877822183719987,
+          "minimum_base_clearance_g": 25.0
+        },
+        "tb2/tb3": {
+          "minimum_center_distance_m": 1.6086688570715717,
+          "minimum_center_distance_g": 140.0,
+          "minimum_base_clearance_m": 1.2305238901540607,
+          "minimum_base_clearance_g": 140.0
+        }
+      },
+      "motion": {
+        "tb1": {
+          "measured_path_length_m": 4.703299286456873,
+          "first_last_displacement_m": 4.649035692648216,
+          "max_displacement_from_first_m": 4.649035692648216
+        },
+        "tb2": {
+          "measured_path_length_m": 6.310971900346572,
+          "first_last_displacement_m": 3.6358893291332937,
+          "max_displacement_from_first_m": 3.6364453345882524
+        },
+        "tb3": {
+          "measured_path_length_m": 0.720134792098291,
+          "first_last_displacement_m": 0.7200336363792582,
+          "max_displacement_from_first_m": 0.7200336363792582
+        }
+      }
+    },
+    "n3sr": {
+      "case": "n3sr",
+      "batch": "/home/zhuyulab/ns3-workspace/net-01d/workspace/local-runs/e02close",
+      "summary_path": "/home/zhuyulab/ns3-workspace/net-01d/workspace/local-runs/e02close/analysis-n3sr/summary.json",
+      "chosen_for": [
+        "n3s"
+      ],
+      "metadata": {
+        "scenario": "S02-v4-simultaneous",
+        "seeds": [
+          1392729017,
+          1961763301,
+          1
+        ],
+        "session": 2026122153,
+        "transport": "A0",
+        "world_sha256": "5a421bbcacfcf7ff9c47780664cde5787ddef2e811352e7e8525d1561453e325",
+        "starts": [
+          [
+            -2.51,
+            0.022,
+            0.0
+          ],
+          [
+            2.23,
+            -0.035,
+            0.0
+          ],
+          [
+            -2.35,
+            1.575,
+            0.0
+          ]
+        ],
+        "window_g": [
+          20,
+          140
+        ],
+        "resources": {
+          "counterflow": [
+            -1.0,
+            -0.45,
+            1.74,
+            0.45
+          ]
+        }
+      },
+      "runner_closure": {
+        "slot": "n3sr",
+        "state": "UNQUALIFIED_PRESERVED",
+        "utc": "2026-12-10T19:28:28.797496+00:00",
+        "error": "RuntimeError('Actual owner/safe-stop/closure/copy evidence failed; do not analyze or release RAM')"
+      },
+      "runner_terminal": true,
+      "original_post_exit_qualified": false,
+      "autonomy_started": true,
+      "status": "started_with_unmet_fixed_goals",
+      "eligible": {
+        "monitored": false,
+        "native": false
+      },
+      "model_window_covered": true,
+      "contact": {
+        "monitored_coverage": true,
+        "monitored_episode_counts": {},
+        "native_whole_window": true,
+        "native_calibrated": true,
+        "native_stamp_trace_complete": true,
+        "native_episode_counts": {}
+      },
+      "goals": {
+        "scheduled": 5,
+        "accepted": 5,
+        "succeeded": 4,
+        "all_succeeded": false,
+        "outcomes": {
+          "succeeded": 4,
+          "aborted": 1
+        },
+        "rows": [
+          {
+            "goal_id": "1",
+            "robot": "tb1",
+            "release_g": 25,
+            "accepted_g": 25.0,
+            "terminal_g": 27.85,
+            "outcome": "succeeded",
+            "target": [
+              -1.64,
+              0.022
+            ],
+            "requested_merge_map_target": [
+              -1.64,
+              0.022
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                -1.64,
+                0.022
+              ],
+              "reserved_target": [
+                -1.64,
+                0.022
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 25.0
+            },
+            "uuid": "cc886eb0f9f34e509af69f75cc8984dd"
+          },
+          {
+            "goal_id": "2",
+            "robot": "tb2",
+            "release_g": 25,
+            "accepted_g": 25.0,
+            "terminal_g": 36.43,
+            "outcome": "succeeded",
+            "target": [
+              1.24,
+              -0.035
+            ],
+            "requested_merge_map_target": [
+              1.24,
+              -0.035
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                1.24,
+                -0.035
+              ],
+              "reserved_target": [
+                1.24,
+                -0.035
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 25.0
+            },
+            "uuid": "914c6f10a3fe4aa8963423108e584bc2"
+          },
+          {
+            "goal_id": "3",
+            "robot": "tb3",
+            "release_g": 25,
+            "accepted_g": 25.01,
+            "terminal_g": 28.16,
+            "outcome": "succeeded",
+            "target": [
+              -1.4,
+              1.575
+            ],
+            "requested_merge_map_target": [
+              -1.4,
+              1.575
+            ],
+            "region_endpoint_resolution": null,
+            "uuid": "bb066961da4043f89256bc528e680706"
+          },
+          {
+            "goal_id": "4",
+            "robot": "tb1",
+            "release_g": 55,
+            "accepted_g": 55.0,
+            "terminal_g": 62.77,
+            "outcome": "succeeded",
+            "target": [
+              0.26,
+              0.08
+            ],
+            "requested_merge_map_target": [
+              0.26,
+              0.08
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                0.26,
+                0.08
+              ],
+              "reserved_target": [
+                0.26,
+                0.08
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 55.0
+            },
+            "uuid": "c424cc0263b0469484344fe288a1885d"
+          },
+          {
+            "goal_id": "5",
+            "robot": "tb2",
+            "release_g": 55,
+            "accepted_g": 55.01,
+            "terminal_g": 82.34,
+            "outcome": "aborted",
+            "target": [
+              -0.69,
+              -0.08
+            ],
+            "requested_merge_map_target": [
+              -0.69,
+              -0.08
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                -0.69,
+                -0.08
+              ],
+              "reserved_target": [
+                -0.69,
+                -0.08
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 55.0
+            },
+            "uuid": "aa42a0366025490d9ab5665061e5019b"
+          }
+        ]
+      },
+      "resources": {
+        "counterflow": {
+          "bounds": [
+            -1.0,
+            -0.45,
+            1.74,
+            0.45
+          ],
+          "nominal_participants": [
+            "tb1",
+            "tb2"
+          ],
+          "observed_occupants": [
+            "tb1",
+            "tb2"
+          ],
+          "nominal_participant_exposure": true,
+          "focus_pair": "tb1/tb2",
+          "focus_overlap_sim_s": 81.62651800728044,
+          "occupancy": {
+            "tb1": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 81.62651800728044,
+              "interval_count": 1,
+              "intervals_g": [
+                [
+                  58.37348199271956,
+                  140.0
+                ]
+              ],
+              "isolated_samples_g": [],
+              "state": "exit_unresolved_after_last_occupancy",
+              "last_exit_g": null,
+              "last_occupied_g": 140.0
+            },
+            "tb2": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 110.05711546290479,
+              "interval_count": 1,
+              "intervals_g": [
+                [
+                  29.94288453709521,
+                  140.0
+                ]
+              ],
+              "isolated_samples_g": [],
+              "state": "exit_unresolved_after_last_occupancy",
+              "last_exit_g": null,
+              "last_occupied_g": 140.0
+            },
+            "tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": [],
+              "state": "no_entry_observed",
+              "last_exit_g": null,
+              "last_occupied_g": null
+            }
+          },
+          "pair_overlap": {
+            "tb1/tb2": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 81.62651800728044,
+              "interval_count": 1,
+              "intervals_g": [
+                [
+                  58.37348199271956,
+                  140.0
+                ]
+              ],
+              "isolated_samples_g": []
+            },
+            "tb1/tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            },
+            "tb2/tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            }
+          }
+        }
+      },
+      "pair_proximity": {
+        "tb1/tb2": {
+          "minimum_center_distance_m": 0.7177881385235599,
+          "minimum_center_distance_g": 77.6,
+          "minimum_base_clearance_m": 0.3721955340317156,
+          "minimum_base_clearance_g": 77.6
+        },
+        "tb1/tb3": {
+          "minimum_center_distance_m": 1.5583257038565288,
+          "minimum_center_distance_g": 55.9,
+          "minimum_base_clearance_m": 1.2877822183719987,
+          "minimum_base_clearance_g": 25.0
+        },
+        "tb2/tb3": {
+          "minimum_center_distance_m": 2.422152338681355,
+          "minimum_center_distance_g": 140.0,
+          "minimum_base_clearance_m": 2.0732846864976247,
+          "minimum_base_clearance_g": 76.3
+        }
+      },
+      "motion": {
+        "tb1": {
+          "measured_path_length_m": 2.4796933395502987,
+          "first_last_displacement_m": 2.474254584683423,
+          "max_displacement_from_first_m": 2.474254584683423
+        },
+        "tb2": {
+          "measured_path_length_m": 2.0877299324512024,
+          "first_last_displacement_m": 1.7617611228712968,
+          "max_displacement_from_first_m": 1.7626266923213132
+        },
+        "tb3": {
+          "measured_path_length_m": 0.7262090148687641,
+          "first_last_displacement_m": 0.726090531192019,
+          "max_displacement_from_first_m": 0.726090531192019
+        }
+      }
+    },
+    "s01sv4r01": {
+      "case": "s01sv4r01",
+      "batch": "/home/zhuyulab/ns3-workspace/net-01d/workspace/local-runs/e02v4",
+      "summary_path": "/home/zhuyulab/ns3-workspace/net-01d/workspace/local-runs/e02v4/analysis-s01sv4r01/summary.json",
+      "chosen_for": [
+        "s01sv4r01"
+      ],
+      "metadata": {
+        "scenario": "S01-v4-simultaneous",
+        "seeds": [
+          1008832943,
+          818420037,
+          1
+        ],
+        "session": 2026122031,
+        "transport": "A0",
+        "world_sha256": "98dcc038d4f22f4af773adf8fa8f5cfb7ee7bb3ab031b4ca41eabdf69395a345",
+        "starts": [
+          [
+            -2.08,
+            0.072,
+            0.0
+          ],
+          [
+            -0.072,
+            -1.86,
+            0.0
+          ],
+          [
+            -2.4,
+            2.8,
+            0.0
+          ]
+        ],
+        "window_g": [
+          20,
+          140
+        ],
+        "resources": {
+          "intersection": [
+            -0.3,
+            -0.3,
+            0.3,
+            0.3
+          ]
+        }
+      },
+      "runner_closure": {
+        "slot": "s01sv4r01",
+        "state": "QUALIFIED_WINDOW",
+        "utc": "2026-12-10T16:06:32.548193+00:00",
+        "proof": "local-runs/e02v4/post-exit/s01sv4r01/proof.json",
+        "host_returncode": 0
+      },
+      "runner_terminal": true,
+      "original_post_exit_qualified": true,
+      "autonomy_started": true,
+      "status": "started_with_unmet_fixed_goals",
+      "eligible": {
+        "monitored": true,
+        "native": false
+      },
+      "model_window_covered": true,
+      "contact": {
+        "monitored_coverage": true,
+        "monitored_episode_counts": {},
+        "native_whole_window": false,
+        "native_calibrated": true,
+        "native_stamp_trace_complete": true,
+        "native_episode_counts": {}
+      },
+      "goals": {
+        "scheduled": 5,
+        "accepted": 5,
+        "succeeded": 3,
+        "all_succeeded": false,
+        "outcomes": {
+          "succeeded": 3,
+          "canceled": 2
+        },
+        "rows": [
+          {
+            "goal_id": "1",
+            "robot": "tb1",
+            "release_g": 25,
+            "accepted_g": 25.01,
+            "terminal_g": 28.38,
+            "outcome": "succeeded",
+            "target": [
+              -1.11,
+              0.11
+            ],
+            "requested_merge_map_target": [
+              -1.0987773222603523,
+              0.07894183000941217
+            ],
+            "region_endpoint_resolution": {
+              "reason": "region_cell_selected",
+              "selected_target": [
+                -1.0987773222603523,
+                0.07894183000941217
+              ],
+              "reserved_target": [
+                -1.0987773222603523,
+                0.07894183000941217
+              ],
+              "selection_displacement_m": 0.03302360396462259,
+              "max_displacement_m": null,
+              "g": 25.0
+            },
+            "uuid": "1cb08bd08497466ebb76270ac6e6d2a2"
+          },
+          {
+            "goal_id": "2",
+            "robot": "tb2",
+            "release_g": 25,
+            "accepted_g": 25.01,
+            "terminal_g": 33.43,
+            "outcome": "succeeded",
+            "target": [
+              -0.11,
+              -0.89
+            ],
+            "requested_merge_map_target": [
+              -0.11,
+              -0.89
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                -0.11,
+                -0.89
+              ],
+              "reserved_target": [
+                -0.11,
+                -0.89
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 25.0
+            },
+            "uuid": "04688de1e90d4cb48b6c5db0b63cd829"
+          },
+          {
+            "goal_id": "3",
+            "robot": "tb3",
+            "release_g": 25,
+            "accepted_g": 25.01,
+            "terminal_g": 27.6,
+            "outcome": "succeeded",
+            "target": [
+              -1.6,
+              2.8
+            ],
+            "requested_merge_map_target": [
+              -1.6,
+              2.8
+            ],
+            "region_endpoint_resolution": null,
+            "uuid": "22858f0271ba4098800e4bc4cc36e74d"
+          },
+          {
+            "goal_id": "4",
+            "robot": "tb1",
+            "release_g": 55,
+            "accepted_g": 55.0,
+            "terminal_g": 79.16,
+            "outcome": "canceled",
+            "target": [
+              0.86,
+              0.11
+            ],
+            "requested_merge_map_target": [
+              0.86,
+              0.11
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                0.86,
+                0.11
+              ],
+              "reserved_target": [
+                0.86,
+                0.11
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 55.0
+            },
+            "uuid": "44a197b58d924cacb5f4851f3366b343"
+          },
+          {
+            "goal_id": "5",
+            "robot": "tb2",
+            "release_g": 55,
+            "accepted_g": 55.01,
+            "terminal_g": 77.76,
+            "outcome": "canceled",
+            "target": [
+              -0.11,
+              0.86
+            ],
+            "requested_merge_map_target": [
+              -0.11,
+              0.86
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                -0.11,
+                0.86
+              ],
+              "reserved_target": [
+                -0.11,
+                0.86
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 55.0
+            },
+            "uuid": "0da08d9076224b1f8164bd8eb5bd9ac2"
+          }
+        ]
+      },
+      "resources": {
+        "intersection": {
+          "bounds": [
+            -0.3,
+            -0.3,
+            0.3,
+            0.3
+          ],
+          "nominal_participants": [
+            "tb1",
+            "tb2"
+          ],
+          "observed_occupants": [
+            "tb1",
+            "tb2"
+          ],
+          "nominal_participant_exposure": true,
+          "focus_pair": "tb1/tb2",
+          "focus_overlap_sim_s": 81.18497433611091,
+          "occupancy": {
+            "tb1": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 81.18497433611091,
+              "interval_count": 1,
+              "intervals_g": [
+                [
+                  58.81502566388908,
+                  140.0
+                ]
+              ],
+              "isolated_samples_g": [],
+              "state": "exit_unresolved_after_last_occupancy",
+              "last_exit_g": null,
+              "last_occupied_g": 140.0
+            },
+            "tb2": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 81.39983792358858,
+              "interval_count": 1,
+              "intervals_g": [
+                [
+                  58.60016207641142,
+                  140.0
+                ]
+              ],
+              "isolated_samples_g": [],
+              "state": "exit_unresolved_after_last_occupancy",
+              "last_exit_g": null,
+              "last_occupied_g": 140.0
+            },
+            "tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": [],
+              "state": "no_entry_observed",
+              "last_exit_g": null,
+              "last_occupied_g": null
+            }
+          },
+          "pair_overlap": {
+            "tb1/tb2": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 81.18497433611091,
+              "interval_count": 1,
+              "intervals_g": [
+                [
+                  58.81502566388908,
+                  140.0
+                ]
+              ],
+              "isolated_samples_g": []
+            },
+            "tb1/tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            },
+            "tb2/tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            }
+          }
+        }
+      },
+      "pair_proximity": {
+        "tb1/tb2": {
+          "minimum_center_distance_m": 0.5888219659772238,
+          "minimum_center_distance_g": 59.4,
+          "minimum_base_clearance_m": 0.29527753633719184,
+          "minimum_base_clearance_g": 140.0
+        },
+        "tb1/tb3": {
+          "minimum_center_distance_m": 2.7467036545093895,
+          "minimum_center_distance_g": 25.1,
+          "minimum_base_clearance_m": 2.462418799907678,
+          "minimum_base_clearance_g": 26.0
+        },
+        "tb2/tb3": {
+          "minimum_center_distance_m": 3.614483173029129,
+          "minimum_center_distance_g": 140.0,
+          "minimum_base_clearance_m": 3.3230007601081217,
+          "minimum_base_clearance_g": 140.0
+        }
+      },
+      "motion": {
+        "tb1": {
+          "measured_path_length_m": 1.783304544926264,
+          "first_last_displacement_m": 1.767889464040607,
+          "max_displacement_from_first_m": 1.7704300292697188
+        },
+        "tb2": {
+          "measured_path_length_m": 1.866176567814537,
+          "first_last_displacement_m": 1.6853449694843021,
+          "max_displacement_from_first_m": 1.6853449694843021
+        },
+        "tb3": {
+          "measured_path_length_m": 0.573769646381519,
+          "first_last_displacement_m": 0.5737617315202459,
+          "max_displacement_from_first_m": 0.5737617315202459
+        }
+      }
+    },
+    "s01wv4": {
+      "case": "s01wv4",
+      "batch": "/home/zhuyulab/ns3-workspace/net-01d/workspace/local-runs/e02v4",
+      "summary_path": "/home/zhuyulab/ns3-workspace/net-01d/workspace/local-runs/e02v4/analysis-s01wv4/summary.json",
+      "chosen_for": [
+        "s01wv4"
+      ],
+      "metadata": {
+        "scenario": "S01-v4-staggered",
+        "seeds": [
+          1008832943,
+          818420037,
+          1
+        ],
+        "session": 2026122025,
+        "transport": "A0",
+        "world_sha256": "98dcc038d4f22f4af773adf8fa8f5cfb7ee7bb3ab031b4ca41eabdf69395a345",
+        "starts": [
+          [
+            -2.08,
+            0.072,
+            0.0
+          ],
+          [
+            -0.072,
+            -1.86,
+            0.0
+          ],
+          [
+            -2.4,
+            2.8,
+            0.0
+          ]
+        ],
+        "window_g": [
+          20,
+          140
+        ],
+        "resources": {
+          "intersection": [
+            -0.3,
+            -0.3,
+            0.3,
+            0.3
+          ]
+        }
+      },
+      "runner_closure": {
+        "slot": "s01wv4",
+        "state": "QUALIFIED_WINDOW",
+        "utc": "2026-12-10T16:38:32.070491+00:00",
+        "proof": "local-runs/e02v4/post-exit/s01wv4/proof.json",
+        "host_returncode": 0
+      },
+      "runner_terminal": true,
+      "original_post_exit_qualified": true,
+      "autonomy_started": true,
+      "status": "all_fixed_goals_succeeded",
+      "eligible": {
+        "monitored": true,
+        "native": true
+      },
+      "model_window_covered": true,
+      "contact": {
+        "monitored_coverage": true,
+        "monitored_episode_counts": {},
+        "native_whole_window": true,
+        "native_calibrated": true,
+        "native_stamp_trace_complete": true,
+        "native_episode_counts": {}
+      },
+      "goals": {
+        "scheduled": 5,
+        "accepted": 5,
+        "succeeded": 5,
+        "all_succeeded": true,
+        "outcomes": {
+          "succeeded": 5
+        },
+        "rows": [
+          {
+            "goal_id": "1",
+            "robot": "tb1",
+            "release_g": 25,
+            "accepted_g": 25.0,
+            "terminal_g": 28.34,
+            "outcome": "succeeded",
+            "target": [
+              -1.11,
+              0.11
+            ],
+            "requested_merge_map_target": [
+              -1.0987773222603523,
+              0.07894183000941217
+            ],
+            "region_endpoint_resolution": {
+              "reason": "region_cell_selected",
+              "selected_target": [
+                -1.0987773222603523,
+                0.07894183000941217
+              ],
+              "reserved_target": [
+                -1.0987773222603523,
+                0.07894183000941217
+              ],
+              "selection_displacement_m": 0.03302360396462259,
+              "max_displacement_m": null,
+              "g": 25.0
+            },
+            "uuid": "d1559826e8ea4ac1823e312da9057e4a"
+          },
+          {
+            "goal_id": "2",
+            "robot": "tb2",
+            "release_g": 25,
+            "accepted_g": 25.01,
+            "terminal_g": 33.33,
+            "outcome": "succeeded",
+            "target": [
+              -0.11,
+              -0.89
+            ],
+            "requested_merge_map_target": [
+              -0.11,
+              -0.89
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                -0.11,
+                -0.89
+              ],
+              "reserved_target": [
+                -0.11,
+                -0.89
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 25.0
+            },
+            "uuid": "ca2a67410b934642931a26d9b29592c5"
+          },
+          {
+            "goal_id": "3",
+            "robot": "tb3",
+            "release_g": 25,
+            "accepted_g": 25.01,
+            "terminal_g": 27.580000000000002,
+            "outcome": "succeeded",
+            "target": [
+              -1.6,
+              2.8
+            ],
+            "requested_merge_map_target": [
+              -1.6,
+              2.8
+            ],
+            "region_endpoint_resolution": null,
+            "uuid": "3282e557b5ca4c018fc871c75aec62bf"
+          },
+          {
+            "goal_id": "4",
+            "robot": "tb1",
+            "release_g": 55,
+            "accepted_g": 55.0,
+            "terminal_g": 63.04,
+            "outcome": "succeeded",
+            "target": [
+              0.86,
+              0.11
+            ],
+            "requested_merge_map_target": [
+              0.86,
+              0.11
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                0.86,
+                0.11
+              ],
+              "reserved_target": [
+                0.86,
+                0.11
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 55.0
+            },
+            "uuid": "d030087fd8414923908e932d1f9e51ac"
+          },
+          {
+            "goal_id": "5",
+            "robot": "tb2",
+            "release_g": 80,
+            "accepted_g": 80.0,
+            "terminal_g": 91.09,
+            "outcome": "succeeded",
+            "target": [
+              -0.11,
+              0.86
+            ],
+            "requested_merge_map_target": [
+              -0.11,
+              0.86
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                -0.11,
+                0.86
+              ],
+              "reserved_target": [
+                -0.11,
+                0.86
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 80.0
+            },
+            "uuid": "44be6e06638f4ea3a182301840445078"
+          }
+        ]
+      },
+      "resources": {
+        "intersection": {
+          "bounds": [
+            -0.3,
+            -0.3,
+            0.3,
+            0.3
+          ],
+          "nominal_participants": [
+            "tb1",
+            "tb2"
+          ],
+          "observed_occupants": [
+            "tb1",
+            "tb2"
+          ],
+          "nominal_participant_exposure": true,
+          "focus_pair": "tb1/tb2",
+          "focus_overlap_sim_s": 0,
+          "occupancy": {
+            "tb1": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 3.5897515432948666,
+              "interval_count": 1,
+              "intervals_g": [
+                [
+                  58.944572357333755,
+                  62.53432390062862
+                ]
+              ],
+              "isolated_samples_g": [],
+              "state": "exit_observed",
+              "last_exit_g": 62.53432390062862,
+              "last_occupied_g": 62.53432390062862
+            },
+            "tb2": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 3.9572433210570495,
+              "interval_count": 1,
+              "intervals_g": [
+                [
+                  83.60322091909094,
+                  87.560464240148
+                ]
+              ],
+              "isolated_samples_g": [],
+              "state": "exit_observed",
+              "last_exit_g": 87.560464240148,
+              "last_occupied_g": 87.560464240148
+            },
+            "tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": [],
+              "state": "no_entry_observed",
+              "last_exit_g": null,
+              "last_occupied_g": null
+            }
+          },
+          "pair_overlap": {
+            "tb1/tb2": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            },
+            "tb1/tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            },
+            "tb2/tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            }
+          }
+        }
+      },
+      "pair_proximity": {
+        "tb1/tb2": {
+          "minimum_center_distance_m": 0.7702270526906002,
+          "minimum_center_distance_g": 84.1,
+          "minimum_base_clearance_m": 0.4030561775762165,
+          "minimum_base_clearance_g": 83.9
+        },
+        "tb1/tb3": {
+          "minimum_center_distance_m": 2.7467036545093895,
+          "minimum_center_distance_g": 25.1,
+          "minimum_base_clearance_m": 2.462314251649058,
+          "minimum_base_clearance_g": 25.9
+        },
+        "tb2/tb3": {
+          "minimum_center_distance_m": 2.749938972911098,
+          "minimum_center_distance_g": 140.0,
+          "minimum_base_clearance_m": 2.4028225183352983,
+          "minimum_base_clearance_g": 91.6
+        }
+      },
+      "motion": {
+        "tb1": {
+          "measured_path_length_m": 2.6918089398334226,
+          "first_last_displacement_m": 2.6898980715825296,
+          "max_displacement_from_first_m": 2.6898980715825296
+        },
+        "tb2": {
+          "measured_path_length_m": 2.7423431116007415,
+          "first_last_displacement_m": 2.482159538651479,
+          "max_displacement_from_first_m": 2.482159538651479
+        },
+        "tb3": {
+          "measured_path_length_m": 0.5737825374990566,
+          "first_last_displacement_m": 0.5737754384714565,
+          "max_displacement_from_first_m": 0.5737754384714565
+        }
+      }
+    },
+    "s02sv4": {
+      "case": "s02sv4",
+      "batch": "/home/zhuyulab/ns3-workspace/net-01d/workspace/local-runs/e02v4",
+      "summary_path": "/home/zhuyulab/ns3-workspace/net-01d/workspace/local-runs/e02v4/analysis-s02sv4/summary.json",
+      "chosen_for": [
+        "s02sv4"
+      ],
+      "metadata": {
+        "scenario": "S02-v4-simultaneous",
+        "seeds": [
+          1008832944,
+          1858874336,
+          1
+        ],
+        "session": 2026122024,
+        "transport": "A0",
+        "world_sha256": "5a421bbcacfcf7ff9c47780664cde5787ddef2e811352e7e8525d1561453e325",
+        "starts": [
+          [
+            -2.51,
+            0.022,
+            0.0
+          ],
+          [
+            2.23,
+            -0.035,
+            0.0
+          ],
+          [
+            -2.35,
+            1.575,
+            0.0
+          ]
+        ],
+        "window_g": [
+          20,
+          140
+        ],
+        "resources": {
+          "counterflow": [
+            -1.0,
+            -0.45,
+            1.74,
+            0.45
+          ]
+        }
+      },
+      "runner_closure": {
+        "slot": "s02sv4",
+        "state": "QUALIFIED_WINDOW",
+        "utc": "2026-12-10T15:55:51.081016+00:00",
+        "proof": "local-runs/e02v4/post-exit/s02sv4/proof.json",
+        "host_returncode": 0
+      },
+      "runner_terminal": true,
+      "original_post_exit_qualified": true,
+      "autonomy_started": true,
+      "status": "started_with_unmet_fixed_goals",
+      "eligible": {
+        "monitored": true,
+        "native": true
+      },
+      "model_window_covered": true,
+      "contact": {
+        "monitored_coverage": true,
+        "monitored_episode_counts": {},
+        "native_whole_window": true,
+        "native_calibrated": true,
+        "native_stamp_trace_complete": true,
+        "native_episode_counts": {}
+      },
+      "goals": {
+        "scheduled": 5,
+        "accepted": 5,
+        "succeeded": 4,
+        "all_succeeded": false,
+        "outcomes": {
+          "succeeded": 4,
+          "aborted": 1
+        },
+        "rows": [
+          {
+            "goal_id": "1",
+            "robot": "tb1",
+            "release_g": 25,
+            "accepted_g": 25.0,
+            "terminal_g": 27.79,
+            "outcome": "succeeded",
+            "target": [
+              -1.64,
+              0.022
+            ],
+            "requested_merge_map_target": [
+              -1.64,
+              0.022
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                -1.64,
+                0.022
+              ],
+              "reserved_target": [
+                -1.64,
+                0.022
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 25.0
+            },
+            "uuid": "582597a6855d427884e522577fb5f23e"
+          },
+          {
+            "goal_id": "2",
+            "robot": "tb2",
+            "release_g": 25,
+            "accepted_g": 25.0,
+            "terminal_g": 36.39,
+            "outcome": "succeeded",
+            "target": [
+              1.24,
+              -0.035
+            ],
+            "requested_merge_map_target": [
+              1.24,
+              -0.035
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                1.24,
+                -0.035
+              ],
+              "reserved_target": [
+                1.24,
+                -0.035
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 25.0
+            },
+            "uuid": "97f150e1d42e4f4091e3a55d5673c1e9"
+          },
+          {
+            "goal_id": "3",
+            "robot": "tb3",
+            "release_g": 25,
+            "accepted_g": 25.01,
+            "terminal_g": 28.87,
+            "outcome": "succeeded",
+            "target": [
+              -1.4,
+              1.575
+            ],
+            "requested_merge_map_target": [
+              -1.4,
+              1.575
+            ],
+            "region_endpoint_resolution": null,
+            "uuid": "d7c0e4a1e5c84d258474182e838cd7ba"
+          },
+          {
+            "goal_id": "4",
+            "robot": "tb1",
+            "release_g": 55,
+            "accepted_g": 55.01,
+            "terminal_g": 62.81,
+            "outcome": "succeeded",
+            "target": [
+              0.26,
+              0.08
+            ],
+            "requested_merge_map_target": [
+              0.26,
+              0.08
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                0.26,
+                0.08
+              ],
+              "reserved_target": [
+                0.26,
+                0.08
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 55.0
+            },
+            "uuid": "1725919862c04354a8172f7ef2b7ae0a"
+          },
+          {
+            "goal_id": "5",
+            "robot": "tb2",
+            "release_g": 55,
+            "accepted_g": 55.01,
+            "terminal_g": 83.2,
+            "outcome": "aborted",
+            "target": [
+              -0.69,
+              -0.08
+            ],
+            "requested_merge_map_target": [
+              -0.69,
+              -0.08
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                -0.69,
+                -0.08
+              ],
+              "reserved_target": [
+                -0.69,
+                -0.08
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 55.0
+            },
+            "uuid": "f20facdc30f54e26be6b071b7b674bc7"
+          }
+        ]
+      },
+      "resources": {
+        "counterflow": {
+          "bounds": [
+            -1.0,
+            -0.45,
+            1.74,
+            0.45
+          ],
+          "nominal_participants": [
+            "tb1",
+            "tb2"
+          ],
+          "observed_occupants": [
+            "tb1",
+            "tb2"
+          ],
+          "nominal_participant_exposure": true,
+          "focus_pair": "tb1/tb2",
+          "focus_overlap_sim_s": 81.5958040541614,
+          "occupancy": {
+            "tb1": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 81.5958040541614,
+              "interval_count": 1,
+              "intervals_g": [
+                [
+                  58.404195945838595,
+                  140.0
+                ]
+              ],
+              "isolated_samples_g": [],
+              "state": "exit_unresolved_after_last_occupancy",
+              "last_exit_g": null,
+              "last_occupied_g": 140.0
+            },
+            "tb2": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 110.15843535039164,
+              "interval_count": 1,
+              "intervals_g": [
+                [
+                  29.84156464960836,
+                  140.0
+                ]
+              ],
+              "isolated_samples_g": [],
+              "state": "exit_unresolved_after_last_occupancy",
+              "last_exit_g": null,
+              "last_occupied_g": 140.0
+            },
+            "tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": [],
+              "state": "no_entry_observed",
+              "last_exit_g": null,
+              "last_occupied_g": null
+            }
+          },
+          "pair_overlap": {
+            "tb1/tb2": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 81.5958040541614,
+              "interval_count": 1,
+              "intervals_g": [
+                [
+                  58.404195945838595,
+                  140.0
+                ]
+              ],
+              "isolated_samples_g": []
+            },
+            "tb1/tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            },
+            "tb2/tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            }
+          }
+        }
+      },
+      "pair_proximity": {
+        "tb1/tb2": {
+          "minimum_center_distance_m": 0.64974523246213,
+          "minimum_center_distance_g": 83.0,
+          "minimum_base_clearance_m": 0.3070779665698171,
+          "minimum_base_clearance_g": 83.0
+        },
+        "tb1/tb3": {
+          "minimum_center_distance_m": 1.557599380587353,
+          "minimum_center_distance_g": 55.8,
+          "minimum_base_clearance_m": 1.2877822183719987,
+          "minimum_base_clearance_g": 25.0
+        },
+        "tb2/tb3": {
+          "minimum_center_distance_m": 2.4198862860281354,
+          "minimum_center_distance_g": 140.0,
+          "minimum_base_clearance_m": 2.080349283616215,
+          "minimum_base_clearance_g": 75.9
+        }
+      },
+      "motion": {
+        "tb1": {
+          "measured_path_length_m": 2.4926056617931045,
+          "first_last_displacement_m": 2.487076591128556,
+          "max_displacement_from_first_m": 2.487076591128556
+        },
+        "tb2": {
+          "measured_path_length_m": 2.143159544536881,
+          "first_last_displacement_m": 1.791799681808949,
+          "max_displacement_from_first_m": 1.7926301904334874
+        },
+        "tb3": {
+          "measured_path_length_m": 0.7066661939908175,
+          "first_last_displacement_m": 0.7065374116289747,
+          "max_displacement_from_first_m": 0.7065374116289747
+        }
+      }
+    },
+    "s02yv4": {
+      "case": "s02yv4",
+      "batch": "/home/zhuyulab/ns3-workspace/net-01d/workspace/local-runs/e02v4",
+      "summary_path": "/home/zhuyulab/ns3-workspace/net-01d/workspace/local-runs/e02v4/analysis-s02yv4/summary.json",
+      "chosen_for": [
+        "s02yv4"
+      ],
+      "metadata": {
+        "scenario": "S02-v4-staged",
+        "seeds": [
+          1008832944,
+          1858874336,
+          1
+        ],
+        "session": 2026122026,
+        "transport": "A0",
+        "world_sha256": "5a421bbcacfcf7ff9c47780664cde5787ddef2e811352e7e8525d1561453e325",
+        "starts": [
+          [
+            -2.51,
+            0.022,
+            0.0
+          ],
+          [
+            2.23,
+            -0.035,
+            0.0
+          ],
+          [
+            -2.35,
+            1.575,
+            0.0
+          ]
+        ],
+        "window_g": [
+          20,
+          140
+        ],
+        "resources": {
+          "counterflow": [
+            -1.0,
+            -0.45,
+            1.74,
+            0.45
+          ]
+        }
+      },
+      "runner_closure": {
+        "slot": "s02yv4",
+        "state": "QUALIFIED_WINDOW",
+        "utc": "2026-12-10T16:27:51.680453+00:00",
+        "proof": "local-runs/e02v4/post-exit/s02yv4/proof.json",
+        "host_returncode": 0
+      },
+      "runner_terminal": true,
+      "original_post_exit_qualified": true,
+      "autonomy_started": true,
+      "status": "started_with_unmet_fixed_goals",
+      "eligible": {
+        "monitored": true,
+        "native": true
+      },
+      "model_window_covered": true,
+      "contact": {
+        "monitored_coverage": true,
+        "monitored_episode_counts": {},
+        "native_whole_window": true,
+        "native_calibrated": true,
+        "native_stamp_trace_complete": true,
+        "native_episode_counts": {}
+      },
+      "goals": {
+        "scheduled": 9,
+        "accepted": 9,
+        "succeeded": 8,
+        "all_succeeded": false,
+        "outcomes": {
+          "succeeded": 8,
+          "canceled": 1
+        },
+        "rows": [
+          {
+            "goal_id": "1",
+            "robot": "tb1",
+            "release_g": 25,
+            "accepted_g": 25.0,
+            "terminal_g": 27.79,
+            "outcome": "succeeded",
+            "target": [
+              -1.64,
+              0.022
+            ],
+            "requested_merge_map_target": [
+              -1.64,
+              0.022
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                -1.64,
+                0.022
+              ],
+              "reserved_target": [
+                -1.64,
+                0.022
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 25.0
+            },
+            "uuid": "042289f68492440888e2ea2ec035298e"
+          },
+          {
+            "goal_id": "2",
+            "robot": "tb2",
+            "release_g": 25,
+            "accepted_g": 25.01,
+            "terminal_g": 42.41,
+            "outcome": "succeeded",
+            "target": [
+              1.24,
+              -0.035
+            ],
+            "requested_merge_map_target": [
+              1.24,
+              -0.035
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                1.24,
+                -0.035
+              ],
+              "reserved_target": [
+                1.24,
+                -0.035
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 25.0
+            },
+            "uuid": "e4a1c4cb12a048f399ea1cee65598c69"
+          },
+          {
+            "goal_id": "3",
+            "robot": "tb3",
+            "release_g": 25,
+            "accepted_g": 25.01,
+            "terminal_g": 28.78,
+            "outcome": "succeeded",
+            "target": [
+              -1.4,
+              1.575
+            ],
+            "requested_merge_map_target": [
+              -1.4,
+              1.575
+            ],
+            "region_endpoint_resolution": null,
+            "uuid": "3a86d0e3ffcb4185aab772715f7c7af9"
+          },
+          {
+            "goal_id": "4",
+            "robot": "tb2",
+            "release_g": 40,
+            "accepted_g": 45.0,
+            "terminal_g": 54.51,
+            "outcome": "succeeded",
+            "target": [
+              1.24,
+              1.34
+            ],
+            "requested_merge_map_target": [
+              1.24,
+              1.34
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                1.24,
+                1.34
+              ],
+              "reserved_target": [
+                1.24,
+                1.34
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 45.0
+            },
+            "uuid": "7d9bc53db4e94ab69638e6ae3e449699"
+          },
+          {
+            "goal_id": "5",
+            "robot": "tb1",
+            "release_g": 55,
+            "accepted_g": 55.01,
+            "terminal_g": 62.92,
+            "outcome": "succeeded",
+            "target": [
+              0.26,
+              0.08
+            ],
+            "requested_merge_map_target": [
+              0.26,
+              0.08
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                0.26,
+                0.08
+              ],
+              "reserved_target": [
+                0.26,
+                0.08
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 55.0
+            },
+            "uuid": "a4965f0e8db949e7845266f286494eca"
+          },
+          {
+            "goal_id": "6",
+            "robot": "tb1",
+            "release_g": 75,
+            "accepted_g": 75.0,
+            "terminal_g": 83.89,
+            "outcome": "succeeded",
+            "target": [
+              2.32,
+              0.08
+            ],
+            "requested_merge_map_target": [
+              2.32,
+              0.08
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                2.32,
+                0.08
+              ],
+              "reserved_target": [
+                2.32,
+                0.08
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 75.0
+            },
+            "uuid": "0ccebec3cb8c482e8434f76d00e093cc"
+          },
+          {
+            "goal_id": "7",
+            "robot": "tb2",
+            "release_g": 95,
+            "accepted_g": 95.0,
+            "terminal_g": 104.02,
+            "outcome": "succeeded",
+            "target": [
+              1.24,
+              -0.035
+            ],
+            "requested_merge_map_target": [
+              1.24,
+              -0.035
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                1.24,
+                -0.035
+              ],
+              "reserved_target": [
+                1.24,
+                -0.035
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 95.0
+            },
+            "uuid": "f78f50d1c7874525862401c5c989d159"
+          },
+          {
+            "goal_id": "8",
+            "robot": "tb2",
+            "release_g": 110,
+            "accepted_g": 110.0,
+            "terminal_g": 124.62,
+            "outcome": "succeeded",
+            "target": [
+              -0.69,
+              -0.08
+            ],
+            "requested_merge_map_target": [
+              -0.69,
+              -0.08
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                -0.69,
+                -0.08
+              ],
+              "reserved_target": [
+                -0.69,
+                -0.08
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 110.0
+            },
+            "uuid": "4cf7878628924fe38c2d5b09cf1b824b"
+          },
+          {
+            "goal_id": "9",
+            "robot": "tb2",
+            "release_g": 125,
+            "accepted_g": 125.0,
+            "terminal_g": 140.0,
+            "outcome": "canceled",
+            "target": [
+              -1.9,
+              -0.08
+            ],
+            "requested_merge_map_target": [
+              -1.9,
+              -0.08
+            ],
+            "region_endpoint_resolution": {
+              "reason": "nominal_already_legal",
+              "selected_target": [
+                -1.9,
+                -0.08
+              ],
+              "reserved_target": [
+                -1.9,
+                -0.08
+              ],
+              "selection_displacement_m": 0.0,
+              "max_displacement_m": null,
+              "g": 125.00000000000001
+            },
+            "uuid": "b0b92cae74c1496b97ac9513e347ef64"
+          }
+        ]
+      },
+      "resources": {
+        "counterflow": {
+          "bounds": [
+            -1.0,
+            -0.45,
+            1.74,
+            0.45
+          ],
+          "nominal_participants": [
+            "tb1",
+            "tb2"
+          ],
+          "observed_occupants": [
+            "tb1",
+            "tb2"
+          ],
+          "nominal_participant_exposure": true,
+          "focus_pair": "tb1/tb2",
+          "focus_overlap_sim_s": 0,
+          "occupancy": {
+            "tb1": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 24.595954071550885,
+              "interval_count": 1,
+              "intervals_g": [
+                [
+                  58.39817755830234,
+                  82.99413162985323
+                ]
+              ],
+              "isolated_samples_g": [],
+              "state": "exit_observed",
+              "last_exit_g": 82.99413162985323,
+              "last_occupied_g": 82.99413162985323
+            },
+            "tb2": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 54.17880330624001,
+              "interval_count": 2,
+              "intervals_g": [
+                [
+                  35.92483867494522,
+                  48.83461468165601
+                ],
+                [
+                  98.73097270047077,
+                  140.0
+                ]
+              ],
+              "isolated_samples_g": [],
+              "state": "exit_unresolved_after_last_occupancy",
+              "last_exit_g": 48.83461468165601,
+              "last_occupied_g": 140.0
+            },
+            "tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": [],
+              "state": "no_entry_observed",
+              "last_exit_g": null,
+              "last_occupied_g": null
+            }
+          },
+          "pair_overlap": {
+            "tb1/tb2": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            },
+            "tb1/tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            },
+            "tb2/tb3": {
+              "threshold_m": 0.0,
+              "duration_sim_s": 0,
+              "interval_count": 0,
+              "intervals_g": [],
+              "isolated_samples_g": []
+            }
+          }
+        }
+      },
+      "pair_proximity": {
+        "tb1/tb2": {
+          "minimum_center_distance_m": 0.7961421155923302,
+          "minimum_center_distance_g": 99.5,
+          "minimum_base_clearance_m": 0.41145516243927716,
+          "minimum_base_clearance_g": 112.3
+        },
+        "tb1/tb3": {
+          "minimum_center_distance_m": 1.5612202177311614,
+          "minimum_center_distance_g": 24.9,
+          "minimum_base_clearance_m": 1.273200144619939,
+          "minimum_base_clearance_g": 55.7
+        },
+        "tb2/tb3": {
+          "minimum_center_distance_m": 1.8501540636935048,
+          "minimum_center_distance_g": 138.4,
+          "minimum_base_clearance_m": 1.4651560720026062,
+          "minimum_base_clearance_g": 138.4
+        }
+      },
+      "motion": {
+        "tb1": {
+          "measured_path_length_m": 4.640125968711616,
+          "first_last_displacement_m": 4.612521300027233,
+          "max_displacement_from_first_m": 4.612521300027233
+        },
+        "tb2": {
+          "measured_path_length_m": 5.735528301461474,
+          "first_last_displacement_m": 3.0825795519214254,
+          "max_displacement_from_first_m": 3.0825795519214254
+        },
+        "tb3": {
+          "measured_path_length_m": 0.7116712835523527,
+          "first_last_displacement_m": 0.7114682104020883,
+          "max_displacement_from_first_m": 0.7114682104020883
+        }
+      }
+    },
+    "s01sv4": {
+      "case": "s01sv4",
+      "batch": "/home/zhuyulab/ns3-workspace/net-01d/workspace/local-runs/e02v4",
+      "summary_path": "/home/zhuyulab/ns3-workspace/net-01d/workspace/local-runs/e02v4/analysis-s01sv4/summary.json",
+      "chosen_for": [],
+      "metadata": {
+        "scenario": "S01-v4-simultaneous",
+        "seeds": [
+          1008832943,
+          818420037,
+          1
+        ],
+        "session": 2026122023,
+        "transport": "A0",
+        "world_sha256": "98dcc038d4f22f4af773adf8fa8f5cfb7ee7bb3ab031b4ca41eabdf69395a345",
+        "starts": [
+          [
+            -2.08,
+            0.072,
+            0.0
+          ],
+          [
+            -0.072,
+            -1.86,
+            0.0
+          ],
+          [
+            -2.4,
+            2.8,
+            0.0
+          ]
+        ],
+        "window_g": [
+          20,
+          140
+        ],
+        "resources": {
+          "intersection": [
+            -0.3,
+            -0.3,
+            0.3,
+            0.3
+          ]
+        }
+      },
+      "runner_closure": {
+        "slot": "s01sv4",
+        "state": "UNQUALIFIED_PRESERVED",
+        "utc": "2026-12-10T15:40:56.277781+00:00",
+        "error": "RuntimeError('Actual owner/safe-stop/closure/copy evidence failed; do not analyze or release RAM')"
+      },
+      "runner_terminal": true,
+      "original_post_exit_qualified": false,
+      "autonomy_started": false,
+      "status": "start_failure",
+      "eligible": {
+        "monitored": false,
+        "native": false
+      },
+      "model_window_covered": false,
+      "contact": {
+        "monitored_coverage": false,
+        "monitored_episode_counts": {},
+        "native_whole_window": false,
+        "native_calibrated": true,
+        "native_stamp_trace_complete": true,
+        "native_episode_counts": {}
+      },
+      "goals": {
+        "scheduled": 5,
+        "accepted": 0,
+        "succeeded": 0,
+        "all_succeeded": false,
+        "outcomes": {
+          "start_failure": 5
+        },
+        "rows": [
+          {
+            "goal_id": "1",
+            "robot": "tb1",
+            "release_g": 25,
+            "accepted_g": null,
+            "terminal_g": null,
+            "outcome": "start_failure",
+            "target": [
+              -1.11,
+              0.11
+            ],
+            "requested_merge_map_target": null,
+            "region_endpoint_resolution": null,
+            "uuid": null
+          },
+          {
+            "goal_id": "2",
+            "robot": "tb2",
+            "release_g": 25,
+            "accepted_g": null,
+            "terminal_g": null,
+            "outcome": "start_failure",
+            "target": [
+              -0.11,
+              -0.89
+            ],
+            "requested_merge_map_target": null,
+            "region_endpoint_resolution": null,
+            "uuid": null
+          },
+          {
+            "goal_id": "3",
+            "robot": "tb3",
+            "release_g": 25,
+            "accepted_g": null,
+            "terminal_g": null,
+            "outcome": "start_failure",
+            "target": [
+              -1.6,
+              2.8
+            ],
+            "requested_merge_map_target": null,
+            "region_endpoint_resolution": null,
+            "uuid": null
+          },
+          {
+            "goal_id": "4",
+            "robot": "tb1",
+            "release_g": 55,
+            "accepted_g": null,
+            "terminal_g": null,
+            "outcome": "start_failure",
+            "target": [
+              0.86,
+              0.11
+            ],
+            "requested_merge_map_target": null,
+            "region_endpoint_resolution": null,
+            "uuid": null
+          },
+          {
+            "goal_id": "5",
+            "robot": "tb2",
+            "release_g": 55,
+            "accepted_g": null,
+            "terminal_g": null,
+            "outcome": "start_failure",
+            "target": [
+              -0.11,
+              0.86
+            ],
+            "requested_merge_map_target": null,
+            "region_endpoint_resolution": null,
+            "uuid": null
+          }
+        ]
+      },
+      "resources": {
+        "intersection": {
+          "bounds": [
+            -0.3,
+            -0.3,
+            0.3,
+            0.3
+          ],
+          "nominal_participants": [
+            "tb1",
+            "tb2"
+          ],
+          "observed_occupants": [],
+          "nominal_participant_exposure": null,
+          "focus_pair": "tb1/tb2",
+          "focus_overlap_sim_s": null,
+          "occupancy": {},
+          "pair_overlap": {}
+        }
+      },
+      "pair_proximity": {
+        "tb1/tb2": {
+          "minimum_center_distance_m": null,
+          "minimum_center_distance_g": null,
+          "minimum_base_clearance_m": null,
+          "minimum_base_clearance_g": null
+        },
+        "tb1/tb3": {
+          "minimum_center_distance_m": null,
+          "minimum_center_distance_g": null,
+          "minimum_base_clearance_m": null,
+          "minimum_base_clearance_g": null
+        },
+        "tb2/tb3": {
+          "minimum_center_distance_m": null,
+          "minimum_center_distance_g": null,
+          "minimum_base_clearance_m": null,
+          "minimum_base_clearance_g": null
+        }
+      },
+      "motion": {
+        "tb1": {
+          "measured_path_length_m": null,
+          "first_last_displacement_m": null,
+          "max_displacement_from_first_m": null
+        },
+        "tb2": {
+          "measured_path_length_m": null,
+          "first_last_displacement_m": null,
+          "max_displacement_from_first_m": null
+        },
+        "tb3": {
+          "measured_path_length_m": null,
+          "first_last_displacement_m": null,
+          "max_displacement_from_first_m": null
+        }
+      }
+    }
+  }
+}

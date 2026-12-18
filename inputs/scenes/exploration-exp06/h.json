@@ -1,0 +1,79 @@
+{
+  "id": "exp06-open-hall",
+  "split": "EXP06_HOLDOUT",
+  "category": "open-hall",
+  "world_relative_phase": "inputs/worlds/exploration-exp06/h.sdf",
+  "world_sha256": "0c0435dc4000e1894b59427469ca71893f373c69609c81cb3e5a16b724f96846",
+  "source_provenance": {
+    "generator": "workspace/rl02/maps.py::write_sdf",
+    "layout_source": "tools/exp06/fixtures.py",
+    "layout_id": "h",
+    "interior_collision_boxes_xyxy_m": [
+      [
+        -1.15,
+        1.65,
+        -0.45,
+        2.35
+      ],
+      [
+        1.1,
+        -2.75,
+        1.85,
+        -2.0
+      ],
+      [
+        3.75,
+        0.65,
+        4.4,
+        1.3
+      ]
+    ]
+  },
+  "physics_seed": 2026124101,
+  "robots": [
+    {
+      "name": "tb1",
+      "x": -4.125,
+      "y": -0.925,
+      "yaw": 0.0
+    },
+    {
+      "name": "tb2",
+      "x": -3.775,
+      "y": 0.025,
+      "yaw": 0.0
+    },
+    {
+      "name": "tb3",
+      "x": -4.125,
+      "y": 0.975,
+      "yaw": 0.0
+    }
+  ],
+  "wheel_contact_slip": 1e-05,
+  "ode_solver_type": "quick",
+  "rotation_shim": false,
+  "peer_timing": false,
+  "maximum_autonomy_sim_s": 120,
+  "maximum_decisions": 23,
+  "qualification": "Static geometry only. See EXP-06 qualification.json.",
+  "reference_bounds": [
+    -5.800000000000001,
+    -5.6000000000000005,
+    7.25,
+    5.300000000000001
+  ],
+  "reference_boundary_connections": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "reference_area_m2": 116.95500000000003,
+  "spawn_clearance_m": [
+    1.4646446609406727,
+    1.8146446609406728,
+    1.4646446609406727
+  ],
+  "minimum_spawn_pair_m": 1.0124228365658294
+}

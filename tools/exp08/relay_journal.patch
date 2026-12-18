@@ -1,0 +1,48 @@
+--- a/tools/exp03/exploration_relay.py
++++ b/tools/exp03/exploration_relay.py
+@@ -16,6 +16,7 @@
+ import re
+ import time
+ 
++from tools.exp08.relay_journal import REVISION, relay_journal
+ from .exploration_fence import PROTECTED, SOUTH_POCKET, Command, FollowPathPermission, PlatformBound, Pose, Velocity, allows_command
+ from .exploration_segments import DoorLease, Intent, Ownership, Segment, RESOURCE, TRACKING_TUBE_M
+ from .resource_leasing import FRAME, RADIUS_M, ROBOTS, footprint_gap
+@@ -644,7 +645,8 @@
+                     self.create_subscription(Twist, private_topic(robot, source),
+                                              self.for_robot(self.on_command, robot, source), 1)
+             self.create_timer(PERIOD_S, self.tick, clock=Clock(clock_type=ClockType.STEADY_TIME))
+-            self.record('relay_start', schema=CALIBRATION_SCHEMA if assay is not None else VERSION,
++            self.record('relay_start', journal_revision=REVISION,
++                        schema=CALIBRATION_SCHEMA if assay is not None else VERSION,
+                         binding=bound.binding, assay_bounds=assay, stops=list(stops), static_tf_depth=STATIC_TF_DEPTH,
+                         stimulus=stimulus, local_transit_window=transit_window)
+ 
+@@ -1128,6 +1130,9 @@
+                 self.fault('unexpected_permit_publisher', robot)
+ 
+         def tick(self):
++            if self.journal.error is not None:
++                self.fault('relay_journal_failed')
++                raise self.journal.error
+             for robot in ROBOTS:
+                 self.check_graph(robot)
+                 self.calibration_stop(robot)
+@@ -1143,7 +1148,7 @@
+ 
+     # Keep ROS valid while publishing the final zero on the normal SIGINT path.
+     from rclpy.signals import SignalHandlerOptions
+-    with (case / EVENTS).open('x', buffering=1) as journal:
++    with relay_journal(case / EVENTS, session) as journal:
+         rclpy.init(args=[], signal_handler_options=SignalHandlerOptions.NO)
+         relay = Relay(journal)
+         executor = metadata_executor()
+@@ -1155,7 +1160,7 @@
+         finally:
+             for robot in ROBOTS:
+                 relay.stop(robot, 'shutdown', force=True)
+-            relay.record('relay_end')
++            relay.record('relay_end', journal_revision=REVISION)
+             executor.shutdown()
+             relay.destroy_node()
+             rclpy.shutdown()
