@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Seal and execute individual EXP-02 cases through the original ROS-A0 host."""
+"""Seal and execute individual cases through the controlled ROS host."""
 
 import argparse
 from contextlib import ExitStack
@@ -14,6 +14,7 @@ import shutil
 import signal
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 import time
 from xml.etree import ElementTree
 
@@ -207,10 +208,20 @@ def execute(args, task):
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         if any(digest(REPO / name) != expected for name, expected in ready['exp02']['source_bindings'].items()):
             raise RuntimeError('A sealed EXP-02 input changed')
+        isolated = 'transport' in ready.get('tb_t98', {})
+        if isolated:
+            sys.path.insert(0, str(REPO))
+            from tools.tb_t98.transport import validate_transport
+            validate_transport(ready)
+            if (slot['physical_path'] != ready['network']['comparison_condition']
+                    or slot['expected_ros_delay'] != ready['network']['ros_delay']
+                    or slot['hold_applicable'] is not True):
+                raise ValueError('Prepared slot differs from the D0 gateway contract')
         post_case.preflight(plan, slot, ready, REPO)
+        transport = ready['network']['ros_delay']['condition']
         ready.update(status='ROOT_RELEASED_EXP02', execution_authorized=True,
                      authorized_gz01_execution=True, authorized_net01_execution=True,
-                     root_review=dict(scope='User authorized EXP-02; exact ROS-A0 diagnostic',
+                     root_review=dict(scope=f'User authorized single ROS-{transport} work order {identity}',
                                       issued_utc=utc()))
         save(ready_path, ready)
         snapshot = task / 'source-snapshots' / identity
@@ -235,9 +246,15 @@ def execute(args, task):
         run_batch.append(journal, identity, 'ADMITTED', ready=relative(ready_path), commands=commands)
         native = None
         with ExitStack() as stack:
+            if isolated:
+                keys = stack.enter_context(TemporaryDirectory(dir=task, prefix='.dds-'))
+                subprocess.run(['bash', 'net01/ros-python.sh', '/mnt/tools/tb_t98/secure_dds.py',
+                                '/mnt/' + relative(Path(keys))], cwd=REPO, check=True)
+                env['TB_SECURITY_ROOT'] = keys
             obs_log = stack.enter_context((task / 'driver-logs' / f'{identity}.observe.log').open('x'))
             host_log = stack.enter_context((task / 'driver-logs' / f'{identity}.host.log').open('x'))
-            monitor = subprocess.Popen(observer_cmd, cwd=REPO, stdout=obs_log, stderr=subprocess.STDOUT,
+            monitor = subprocess.Popen(observer_cmd, cwd=REPO, env=env if isolated else None,
+                                       stdout=obs_log, stderr=subprocess.STDOUT,
                                        stdin=subprocess.DEVNULL, start_new_session=True)
             stack.callback(stop_observer, monitor, observer)
             deadline = time.monotonic() + 15
@@ -254,7 +271,7 @@ def execute(args, task):
                                   stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL) as host:
                 run_batch.append(journal, identity, 'HOST_STARTED', pid=host.pid, observer_pid=monitor.pid,
                                  native_observer_pid=None if native is None else native.pid)
-                print(f'{identity}: original ROS-A0 host PID {host.pid}', flush=True)
+                print(f'{identity}: ROS-{transport} host PID {host.pid}', flush=True)
                 status = host.wait()
         run_batch.append(journal, identity, 'HOST_EXITED', returncode=status,
                          observer_returncode=monitor.returncode,

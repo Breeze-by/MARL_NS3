@@ -46,5 +46,7 @@ int main(int argc, char ** argv)
   async_node->loadPoseGraphByParams();
   rclcpp::spin(async_node->get_node_base_interface());
   rclcpp::shutdown();
+  async_node->finish();
+  async_node.reset();
   return 0;
 }

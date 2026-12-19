@@ -5,6 +5,7 @@
 | 我想了解 | 入口 |
 | --- | --- |
 | 项目是什么，机器人怎么协作 | [图文导读](PROJECT_GUIDE.md) |
+| 哪些信息能预设，哪些必须通过网关 | [隔离通信 v1.0.0](releases/stage-v3-communication-v1.0.0.md) · [D0 路由与历史 A0 实收清单](WAFFLE_V3_COMMUNICATION.html#gateway) |
 | 现在用的版本、最新实验结果和主要缺口 | [当前状态](CURRENT_STATUS.md) |
 | 核查已暂停的通行预约研究 | [EXP-08 探索先导及 S02 未通过原因](../results/exploration-exp08/README.md) · [预登记研究计划](EXP08_COORDINATION_STUDY.md) |
 | 下一轮如何比较通信条件 | [通信因果审查](COMMUNICATION_CAUSAL_REVIEW.md) |

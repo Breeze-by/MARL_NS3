@@ -4,6 +4,8 @@ from collections import defaultdict
 from hashlib import sha256
 import json
 from pathlib import Path
+import re
+import signal
 import subprocess
 import sys
 from unittest.mock import patch
@@ -18,6 +20,30 @@ NS = physical.NANO
 DEADLINE = START_NS + BUDGET_NS
 EARLY = 't98_reached'
 BUDGET = 'simulation_budget'
+
+
+def launch_child_failures(path):
+    """ROS launch can return zero even when one of its children crashes on shutdown."""
+    died = re.compile(r'\[([^\]]+)\]: process has died \[pid (\d+), exit code (-?\d+),')
+    shutdown = False
+    failures = []
+    with path.open(errors='replace') as stream:
+        for number, line in enumerate(stream, 1):
+            if 'user interrupted with ctrl-c (SIGINT)' in line or "sending signal 'SIGINT'" in line:
+                shutdown = True
+            match = died.search(line)
+            if not match:
+                continue
+            label, pid, value = match.groups()
+            code = int(value)
+            if shutdown and code == -signal.SIGINT:
+                continue  # e.g. the original bound_peer.py on normal Ctrl-C teardown
+            endpoint = re.search(r'/endpoint\.py (tb[123]|central) (\S+)', line)
+            failures.append(dict(line=number, label=label, pid=int(pid), exit_code=code,
+                signal=signal.Signals(-code).name if code < 0 else None, during_shutdown=shutdown,
+                endpoint=endpoint[1] if endpoint else None,
+                executable=Path(endpoint[2]).name if endpoint else label))
+    return failures
 
 
 def validate_exit(proof, journal, result, host, network):
@@ -252,6 +278,12 @@ def contact_evidence(report, observer, end_ns):
     return contact, raw, positive
 
 
+def qualifies(checked, positive, status):
+    return (not positive and not checked.get('launch_child_failures')
+            and ('gateway' not in checked or not checked['gateway']['continuity']['errors'])
+            and status in ('reached','not_reached_within_budget'))
+
+
 def evaluate(case, proof):
     from tools.tb_t98.batch import condition, sources
 
@@ -259,8 +291,18 @@ def evaluate(case, proof):
     ready = read(task/'ready'/f'{name}.json')
     if ready['tb_t98']['id'] != 'central-quality-t98-v1':
         raise ValueError('Expected an explicitly sealed T98 work order')
+    gateway = 'transport' in ready['tb_t98']
+    options = {}
+    if gateway:
+        from tools.tb_t98.baseline import validate_order
+        options['transport_check'] = validate_order
     with patch.multiple(prepare, condition=condition, sources=sources):
-        original.scene_inputs(read(Path(ready['scene_relative_phase'])),ready)
+        original.scene_inputs(read(Path(ready['scene_relative_phase'])),ready, **options)
+    if not gateway:
+        index = read(case/'central-map-capture/index.json')
+        if (ready['network']['comparison_condition'] != 'A0'
+                or (index['capture_side'], index['central_application_domain']) != ('R', 92)):
+            raise ValueError('Expected legacy A0 central capture in R92')
     runtime = original.check_runtime(case,ready,proof)
     slots = decision_prefix(proof)
     window = proof['actual_window']
@@ -273,8 +315,17 @@ def evaluate(case, proof):
     coverage = check_thresholds(online,measured,session,end_ns,reason)
     report = physical_audit(case,ready,window)
     checked = action_audit(case,ready,slots,report)
+    if gateway:
+        from tools.tb_t98.gateway_audit import check_gateway
+        checked['gateway'] = check_gateway(case, ready, checked['actions'], proof)
+        errors = checked['gateway']['continuity']['errors']
+        if errors:
+            print(name, 'gateway continuity errors', len(errors), errors[0])
+        checked['launch_child_failures'] = launch_child_failures(case/'launch.log')
+        if checked['launch_child_failures']:
+            print(name, 'abnormal launch child exits', json.dumps(checked['launch_child_failures']))
     contact, raw, positive = contact_evidence(report,Path(ready['exp02']['observer']),end_ns)
-    qualified = not positive and coverage['status'] in ('reached','not_reached_within_budget')
+    qualified = qualifies(checked,positive,coverage['status'])
     checked.update(frontier_variant=ready['exp05_maps']['frontier_variant'], coordination_variant='C0',
                    fixed_seeds=ready['fixed_seeds'], map=ready['map'], reference=ready['exp05_maps']['reference'],
                    coverage=coverage, contact=contact, raw_ros_contacts=raw, positive_contact=positive,

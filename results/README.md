@@ -8,6 +8,7 @@
 
 | 用途 | 结果入口 | 简况 |
 | --- | --- | --- |
+| Waffle v3 隔离通信 | [定版说明](../docs/releases/stage-v3-communication-v1.0.0.md) · [工程复测与逐流统计](navigation-stage-v3-communication/README.md) | D0 本机 TCP 网关，三车独立域。保留四轮工程记录，最终工单通过连续性与退出审计。 |
 | Waffle 通行预约与恢复（已暂停） | [固定与探索先导](exploration-exp08/README.md) · [压力先导](exploration-exp08/pressure.md) | 固定通行工程退出 8/8，研究验收 5/8。未知地图中，C2 核实一次严格交接，C1 未核实。正式 72 轮未启动。 |
 | Waffle 三套配置十图确认 | [确认报告](tb-final/README.md) · [逐窗数据](tb-final/attempts.csv) · [共同区组](tb-final/summary.csv) · [复现](../tools/tb_final/README.md) | `tbfinal16` 在三方可评价的 32 组中，F0A0、F1A1、F1A2 均固定 C0，依次达标 26、27、30 次，平均限制用时 68.44、64.14、59.77 仿真秒。该批结果用于 v3 选型。保留 16 次启动失败、4 个缺测位置及[宿主可信度限制](../local-runs/tbfinal16/host-load-note.md)。 |
 | Waffle 八种探索配置 | [四图三种子对照](tb-compare/README.md) · [折线挡墙复盘](tb-compare/zigzag.md) · [复现](../tools/tb_compare/README.md) | `tbcmp15` 的 96 个计划位置共启动 103 次，93 个可评价窗口中 85 个达到 T95，78 个双源监测合格。与当时默认的 F0 + A0 + C0 比，F0 + A2 + C0 在 11 对中 3 快 8 慢。F1 + A1 + C0 取得 12/12 达标，11 对中 6 快 5 慢，平均限制用时少 14.35 仿真秒，列为候选。 |

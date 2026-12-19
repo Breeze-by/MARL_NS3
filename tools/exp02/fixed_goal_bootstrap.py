@@ -1,4 +1,4 @@
-"""EXP-02 HQ entry for an explicitly admitted ROS-direct A0 diagnostic case.
+"""EXP-02 HQ entry for A0 diagnostics or sealed v3 D0 exploration.
 
 The runner executes ``/mnt/tools/exp02/fixed_goal_bootstrap.py`` in place of
 the HQ entry only and passes the original HQ argv, ``BASE26_SELECTION=plain``,
@@ -356,9 +356,15 @@ def main():
 
     env = os.environ
     validate_environment(env, headquarters=True)
-    if (env.get('NET01_DIRECT_REFERENCE') != '1' or env.get('BASE26_SELECTION') != 'plain'
-            or not env.get('BASE26_MAP')):
-        raise ValueError('EXP-02 needs A0 direct, the plain stack and the actual map ID')
+    if env.get('BASE26_SELECTION') != 'plain' or not env.get('BASE26_MAP'):
+        raise ValueError('EXP-02 needs the plain stack and the actual map ID')
+    gateway = env['NET01_DIRECT_REFERENCE'] == '0'
+    if gateway:
+        from tools.tb_t98.transport import TRANSPORT, check_hq_inputs
+        config = json.loads(Path(env['EXP02_READY']).read_text())
+        if (mode != 'exploration' or config['tb_t98']['transport'] != TRANSPORT
+                or env['NET01_MODE'] != 'A' or env['NET01_ROS_DELAY_WALL_MS'] != '0'):
+            raise ValueError('Only v3 D0 exploration can use the gateway HQ')
     planner = json.loads((REPO / 'net01/config/NAVIGATION_SMAC2D_FLOOR_V4.json').read_text())
     if env.get('NET01_NAVIGATION_PLANNER_REVISION') != planner['revision']:
         raise ValueError('EXP-02 needs the frozen stage-v2 Smac planner and goal guard')
@@ -383,10 +389,13 @@ def main():
             dispatch = FixedDispatch(node, startup, goals, record)
             node.allocate_common = dispatch.allocate_common
         install_plan_evidence(node, record, planner['tolerance'], dispatch)
+        if gateway:
+            check_hq_inputs(node)
         record('exp02_hq_workorder', workorder=str(workorder), mode=mode, map=env['BASE26_MAP'],
                frame='merge_map', goals=[goal.fields() for goal in goals],
                frontier_policy_and_c0_route_checks=mode == 'exploration',
-               safety_owner='original A0 external safety and stop authority')
+               safety_owner=('D0 R92 local guards and stop authority' if gateway else
+                             'original A0 external safety and stop authority'))
         return startup
 
     # Same frozen install sequence as navigation_stage/plain_bootstrap.py.

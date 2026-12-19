@@ -88,6 +88,7 @@ class MultiRobotSlamToolbox : public SlamToolbox
 public:
   explicit MultiRobotSlamToolbox(rclcpp::NodeOptions options);
   ~MultiRobotSlamToolbox() {};
+  void finish();
 
 protected:
   // Removed methods related to localized scans and external map merging
@@ -99,9 +100,6 @@ protected:
     const std::shared_ptr<rmw_request_id_t> request_header,
     const std::shared_ptr<slam_toolbox::srv::DeserializePoseGraph::Request> req,
     std::shared_ptr<slam_toolbox::srv::DeserializePoseGraph::Response> resp) override;
-
-    // Add member variable for laser scan subscription
-    rclcpp::Subscription<sensor_msgs::msg::LaserScan>::SharedPtr laser_scan_sub_;
 };
 
 }  // namespace slam_toolbox

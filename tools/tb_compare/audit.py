@@ -29,7 +29,7 @@ def check_exit(case):
     return proof
 
 
-def scene_inputs(scene, ready):
+def scene_inputs(scene, ready, *, transport_check=None):
     from tools.tb_compare.prepare import condition, slot_for, sources
 
     case = Path(ready['case_relative_phase'])
@@ -43,14 +43,17 @@ def scene_inputs(scene, ready):
     qualified = read(fixture/'qualification.json')
     order = read(Path(ready['exp02']['workorder']))
     net = ready['network']
+    if transport_check is not None:
+        transport_check(task.resolve(), slot, ready)
+    elif not net['direct_reference'] or net['ros_delay']['condition'] != 'A0':
+        raise ValueError(f'{case}: expected ROS-direct A0')
     if (any(slot[k] != v for k,v in arm.items()) or ready['exp02']['phase'] != 'tb_compare'
             or ready['physical_case_id'] != name or order['physical_case_id'] != name
             or ready['exp05_maps'] != config or order['exp05_maps'] != config or ready['map'] != scene['id']
             or order['mode'] != 'exploration' or order['goals'] or order['resources'] or 'exp03_rooms' in ready
             or order['window_g'] != [20, 140] or ready['evaluation']['task_window_g'] != order['window_g']
             or ready['fixed_seeds'] != seeds or slot['session'] != net['session_id']
-            or net['native_rng_seed'] != seeds['network_seed'] or net['native_rng_run'] != 1
-            or not net['direct_reference'] or net['ros_delay']['condition'] != 'A0'):
+            or net['native_rng_seed'] != seeds['network_seed'] or net['native_rng_run'] != 1):
         raise ValueError(f'{case}: assignment, scene, transport or work order mismatch')
 
     bindings = ready['exp02']['source_bindings']

@@ -1,0 +1,30 @@
+name: Publish Waffle v3 communication v1.0.0
+on:
+  push:
+    tags:
+      - MR3-STAGE-V3-COMMUNICATION-v1.0.0
+permissions: {}
+jobs:
+  release:
+    if: github.repository == 'Breeze-by/MARL_NS3'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Publish notes and compact evidence from the tagged commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          for path in docs/releases/stage-v3-communication-v1.0.0.md \
+                      docs/WAFFLE_V3_COMMUNICATION.html \
+                      results/navigation-stage-v3-communication/{runs,robots,flows}.csv; do
+            gh api -H "Accept: application/vnd.github.raw+json" \
+              "repos/$GITHUB_REPOSITORY/contents/$path?ref=$GITHUB_SHA" > "${path##*/}"
+            test -s "${path##*/}"
+          done
+          gh release create "$GITHUB_REF_NAME" --verify-tag --latest --repo "$GITHUB_REPOSITORY" \
+            --title "Waffle v3 隔离通信基线 v1.0.0 · D0 网关与 MR3/1" \
+            --notes-file stage-v3-communication-v1.0.0.md \
+            WAFFLE_V3_COMMUNICATION.html runs.csv robots.csv flows.csv

@@ -1,6 +1,37 @@
 --- a/workspace/gz01/run_case.py
 +++ b/workspace/gz01/run_case.py
-@@ -662,7 +662,7 @@
+@@ -440,12 +440,15 @@
+         self.next_stop_zero = 0.
+         self.stop_zeros()
+         errors = []
+-        controller_records, controller_errors = read_controller_records(self.controller_directory)
+-        # Keep the same ownership evidence without rescanning pose/feedback
+-        # history after every ROS callback in the freshness-sensitive stop loop.
+-        ownership_records = [row for row in controller_records if row['kind'] in (
+-            'rl_actual_nav2_goal_request', 'rl_actual_nav2_goal_response',
+-            'rl_actual_nav2_goal_result')]
++        if self.direct_reference:
++            controller_records, controller_errors = read_controller_records(self.controller_directory)
++            ownership_records = [row for row in controller_records if row['kind'] in (
++                'rl_actual_nav2_goal_request', 'rl_actual_nav2_goal_response',
++                'rl_actual_nav2_goal_result')]
++        else:
++            # Flow 95 continues to append during cancel, pause and spin_once.
++            from tools.tb_t98.runtime import flow95_errors
++            ownership_records = self.received_controller
+         owned = {r:{goal for goal, _ in self.statuses[r]} for r in ROBOTS}
+         for robot in ROBOTS:
+             try:
+@@ -493,6 +496,8 @@
+                 and time.monotonic()-self.latest.get(r+'/drive', 0) < 1 for r in ROBOTS)
+             for robot in ROBOTS:
+                 owned[robot].update(goal for goal, _ in self.statuses[robot])
++            if not self.direct_reference:
++                controller_errors = flow95_errors(ownership_records, owned, self.controller_directory is not None)
+             closure = request_closure(ownership_records, self.statuses, self.active_goals,
+                 self.authority_stopped, extra_owned=owned, log_errors=controller_errors)
+             ownership_closed = closure['closed']
+@@ -662,7 +667,7 @@
      rclpy.init(signal_handler_options=SignalHandlerOptions.NO)
      observer = Observer(args.directory,peer_guard=ready['peer_guard'],
          diagnostic_timing=ready.get('observer_timing',False))
@@ -9,17 +40,18 @@
      result = dict(preflight=False, smoke_started=False, observed_stop=False, error=None,
                    end_reason='not_started', sim_elapsed=0.0, wall_elapsed=0.0,
                    natural_complete=False, threshold_reached=None, arm=args.arm, scene=str(args.scene),
-@@ -675,6 +675,9 @@
+@@ -675,6 +680,10 @@
              Path(__file__).parent/'phase_probe/build/libgz01_phase_probe.so')
      if ready['peer_guard']:os.environ['GZ01_PEER_GUARD']='1'
      try:
 +        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 +        from tools.tb_t98.runtime import Monitor
 +        monitor = Monitor(ready)
++        monitor.watch_ports(observer)
          command = ['ros2', 'launch', str(Path(__file__).with_name('scene_launch.py')),
                     'robot_count:=3', 'scene:='+str(args.scene), 'drive_plugin:='+args.drive_plugin, 'enable_exploration:=false', 'enable_rviz:=false', 'enable_gui:=false', 'enable_drive:=false',
                     'nav2_autostart:=false', 'nav2_log_level:=info']
-@@ -682,7 +685,8 @@
+@@ -682,7 +691,8 @@
          launch_log = (args.directory / 'launch.log').open('w')
          result['launch_request_utc'] = datetime.now(timezone.utc).isoformat()
          # Exclusive case/boot markers exist before this first actual launch attempt.
@@ -29,7 +61,7 @@
          record_process(args.directory, 'launch', launch.pid)
          observer.event('launch_process_started', pid=launch.pid, utc_start=result['launch_request_utc'])
          bag_topics = ['/clock', '/gazebo/model_states', '/gazebo/link_states', '/merge_map']
-@@ -767,6 +771,8 @@
+@@ -767,6 +777,8 @@
              observer.phase = 'autonomous_exploration'
              start_sim, start_wall = observer.sim, time.monotonic()
              result['smoke_started'] = True
@@ -38,7 +70,16 @@
              result['end_reason'] = 'running'
              next_health = start_wall
              controller_terminal = None
-@@ -826,16 +832,20 @@
+@@ -801,7 +813,7 @@
+                     if missing:
+                         observer.capture_tf_state('runtime_failure')
+                         raise RuntimeError('Runtime observation missing/stale: ' + repr(missing))
+-                    nodes = {(ns.rstrip('/') + '/' + name) for name, ns in timed_observer_call(observer,'periodic_graph',observer.get_node_names_and_namespaces)}
++                    nodes = timed_observer_call(observer,'periodic_graph',monitor.critical_nodes,observer)
+                     expected = {f'/{r}/{node}' for r in ROBOTS for node in ('slam_toolbox', 'controller_server', 'planner_server', 'bt_navigator')}
+                     if expected - nodes:
+                         raise RuntimeError('Critical nodes missing: ' + repr(sorted(expected - nodes)))
+@@ -826,16 +838,20 @@
                      observer.event('active_cancel_trigger', goals=result['cancel_trigger'],
                                     positions=observer.positions.copy())
                      break
@@ -60,7 +101,7 @@
                  raise RuntimeError('Wall-clock budget exhausted before requested simulation duration')
      except KeyboardInterrupt:
          result['end_reason'] = 'interrupted'
-@@ -871,6 +881,12 @@
+@@ -871,6 +887,12 @@
              observer.save_map(robot, 'last')
          end_process(bag, observer, 'bag')
          end_process(launch, observer, 'launch')
@@ -73,7 +114,7 @@
          if observer.peer_guard:
              saved_path=args.directory/'peer-recording-saved.json'
              result['peer_recording']=(json.loads(saved_path.read_text()) if saved_path.exists()
-@@ -922,7 +938,7 @@
+@@ -922,7 +944,7 @@
                               for row in controller_records)) for r in ROBOTS}
          for robot, row in result['participation'].items():
              row['effective_motion'] = row['path_m'] >= 1. and row['actual_goals'] >= 1

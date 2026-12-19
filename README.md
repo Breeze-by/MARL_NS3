@@ -4,7 +4,9 @@
 
 新任务使用[定版入口 `tools.tb_t98.baseline`](tools/tb_t98/README.md)。从 G20 起，只记录中央首次收到的质量合格地图达到 95% 和 98% 正确覆盖所用的仿真秒数。T95 只记时，T98 触发正常停机，未达时最迟在 G140 结束自主探索。安全保护始终优先。
 
-本版为后续通信研究固定 ROS 直连的导航条件。此前完成的四路通信对照使用旧导航版本，v3 的通信效果尚待测量。
+**[隔离通信基线 v1.0.0](docs/releases/stage-v3-communication-v1.0.0.md)** 为三台机器人和一个中央控制端分别设置通信域。跨端业务按 MR3/1 封装，经 D0 本地 TCP 网关传输，暂不进入 ns-3 无线链路。原导航发布版 A0 直连数据与旧版四路对照各自保留。
+
+[下载通信清单 HTML](https://github.com/Breeze-by/MARL_NS3/releases/download/MR3-STAGE-V3-COMMUNICATION-v1.0.0/WAFFLE_V3_COMMUNICATION.html) · [四次工程记录与逐流统计](results/navigation-stage-v3-communication/README.md) · [查看 GitHub Release](https://github.com/Breeze-by/MARL_NS3/releases/tag/MR3-STAGE-V3-COMMUNICATION-v1.0.0)
 
 ## 从这里开始
 

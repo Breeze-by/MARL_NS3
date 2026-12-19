@@ -128,6 +128,59 @@ class MonitorTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, 'closed before'):
             self.monitor.poll(22., float('inf'))
 
+    def test_gateway_selector_requires_d0(self):
+        from .transport import ROBOT_DOMAINS, TRANSPORT
+        ready = json.loads((ARCHIVE / 'ready/b3f1a1.json').read_text())
+        ready.update(case_path=str(self.path), tb_t98=dict(id='central-quality-t98-v1', transport=TRANSPORT,
+                                                          robot_domains=ROBOT_DOMAINS))
+        with self.assertRaisesRegex(ValueError, 'D0'):
+            runtime.Monitor(ready)
+        ready['network'].update(direct_reference=False, comparison_condition='A1',
+                                ros_delay=dict(condition='D0', one_way_wall_ms=0))
+        monitor = runtime.Monitor(ready)
+        with patch.object(subprocess, 'Popen') as launch, monitor.route_gateway():
+            subprocess.Popen([sys.executable, '-B', runtime.PRODUCTION, '--capture-central-map',
+                              '--session-id', str(monitor.session), '--directory', str(self.path)])
+            self.assertEqual(launch.call_args.args[0][4:6], ['--transport', TRANSPORT])
+        monitor.reader.join(2)
+
+    def test_stop_waits_for_flow95(self):
+        rows = [dict(kind='fixed_startup_initialized')]
+        owned = {'tb2': {'goal'}}
+        self.assertTrue(runtime.flow95_errors(rows, owned, True))
+        rows.append(dict(kind='rl_actual_nav2_goal_request', robot='tb2', request_uuid='goal'))
+        self.assertFalse(runtime.flow95_errors(rows, owned, True))
+        self.assertTrue(runtime.flow95_errors(rows[1:], owned, True))
+
+    def test_ports_heartbeat(self):
+        from .transport import ROBOT_DOMAINS, TRANSPORT
+        listeners = {}
+        observer = SimpleNamespace(get_node_names_and_namespaces=lambda:[('legacy','/tb1')],
+            event=lambda *a,**k:None,
+            create_subscription=lambda typ,topic,callback,depth:listeners.update({topic:callback}))
+        monitor = self.monitor
+        self.assertEqual(monitor.critical_nodes(observer),{'/tb1/legacy'})
+        monitor.transport_args = ['--transport',TRANSPORT]
+        monitor.watch_ports(observer)
+        with self.assertRaisesRegex(RuntimeError,'heartbeat'):
+            monitor.critical_nodes(observer)
+        robots = {r:dict(domain=d,nodes=[f'/{r}/slam_toolbox'],graph_issue=None)
+                  for r,d in ROBOT_DOMAINS.items()}
+        robots['tb1']['nodes'].append('/tb2/planner_server')
+        state = dict(robots=robots,session_id=monitor.session,sim_domain=92,monotonic_ns=time.monotonic_ns())
+        receive = listeners['/net01/robot_ports_state']
+        receive(SimpleNamespace(data=json.dumps(state)))
+        self.assertEqual(monitor.critical_nodes(observer),{f'/{r}/slam_toolbox' for r in ROBOT_DOMAINS})
+        for change in (dict(session_id=monitor.session+1),dict(monotonic_ns=time.monotonic_ns()-2_000_000_001),
+                       dict(robots=dict(robots,tb3=robots['tb1']))):
+            receive(SimpleNamespace(data=json.dumps(dict(state,**change))))
+            with self.assertRaisesRegex(RuntimeError,'heartbeat'):
+                monitor.critical_nodes(observer)
+        robots['tb3']['graph_issue'] = 'cross-robot endpoint /tb2/map'
+        receive(SimpleNamespace(data=json.dumps(state)))
+        with self.assertRaisesRegex(RuntimeError,'tb3 domain 95: cross-robot'):
+            monitor.poll(22.,float('inf'))
+
 
 if __name__ == '__main__':
     unittest.main()

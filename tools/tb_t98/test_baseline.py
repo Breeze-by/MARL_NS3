@@ -4,6 +4,7 @@ from io import StringIO
 import os
 from pathlib import Path
 import runpy
+import sys
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
@@ -18,6 +19,8 @@ class BaselineTests(unittest.TestCase):
             with self.subTest(case=case), self.assertRaises(ValueError):
                 release.schedule('tbtest', [(case, 4, 5)])
         manifest = release.schedule('tbtest', [('r10f1a2', 4, 5)])
+        self.assertEqual(manifest['transport'], 'gateway-isolated-v2')
+        self.assertEqual(manifest['robot_domains'], {'tb1':93,'tb2':94,'tb3':95})
         slot, = manifest['slots']
         self.assertEqual((slot['frontier_variant'], slot['assignment_variant'],
                           slot['coordination_variant']), ('F1','A2','C0'))
@@ -36,40 +39,155 @@ class BaselineTests(unittest.TestCase):
                 self.assertIn('--build-only', cmd)
                 (task/'observe/.exp02-native-contacts').write_text('test fixture')
 
+            slam = (task/'slam/libmultirobot_slam_toolbox.so', task/'slam/multirobot_slam_toolbox_node')
+
+            def build_slam(directory):
+                (directory/'slam').mkdir()
+                for path in slam:
+                    path.write_text(path.name)
+
             with (patch.object(batch.layouts,'original_invoke', observer),
+                  patch.object(release, 'build_slam', build_slam),
                   patch.object(release.base,'invoke',side_effect=AssertionError('No launch')),
                   redirect_stdout(StringIO())):
                 release.plan(task, release.schedule(task.name, [('b1f1a2', 43, 67)]))
             slot, = read(task/'plan.json')['slots']
-            ready = read(task/'prepared/b1f1a2.json')['ready']
+            order = read(task/'prepared/b1f1a2.json')
+            ready = order['ready']
+            self.assertEqual(order['slot']['physical_path'], 'A1')
+            self.assertTrue(order['slot']['hold_applicable'])
+            self.assertEqual(order['slot']['expected_ros_delay'], dict(condition='D0', one_way_wall_ms=0))
+            business = release.REPO/ready['tb_t98']['business_config']
+            config = read(business)
+            self.assertEqual(set(config), {'robots','exp05_maps','network','exp02','tb_t98'})
+            self.assertEqual(config['exp05_maps'], ready['exp05_maps'])
+            self.assertEqual(config['network'], dict(session_id=67))
+            self.assertEqual(config['exp02'], dict(phase='tb_compare'))
+            self.assertEqual(config['tb_t98'], dict(transport='gateway-isolated-v2',
+                                                   robot_domains=release.ROBOT_DOMAINS))
+            self.assertEqual(config['robots'], read(task/'scenes/b1f1a2.json')['robots'])
+            for robot in config['robots']:
+                label = robot['name']
+                local = task/'prepared'/f'b1f1a2.{label}.json'
+                self.assertEqual(read(local), dict(robot=robot, network=dict(session_id=67),
+                    tb_t98=dict(transport=release.TRANSPORT, domain=release.ROBOT_DOMAINS[label])))
+                self.assertEqual(ready['exp02']['source_bindings'][run.relative(local)], run.digest(local))
             for key in ('execution_authorized','authorized_gz01_execution','authorized_net01_execution'):
                 self.assertIs(template[key], False)
                 self.assertIs(ready[key], False)
             release.validate_order(task, slot, ready)
+            with self.assertRaises(ValueError):
+                release.validate_order(task, slot, dict(ready, tb_t98=dict(
+                    ready['tb_t98'], robot_domains={'tb1':93,'tb2':93,'tb3':95})))
+            for change in [dict(direct_reference=True), dict(domain_C=92), dict(domain_R=91),
+                           dict(mode='B'), dict(no_fallback=False), dict(capture_central_map=False),
+                           dict(ros_delay=dict(condition='D500', one_way_wall_ms=500))]:
+                with self.subTest(change=change), self.assertRaises(ValueError):
+                    release.validate_order(task, slot, dict(ready, network=dict(ready['network'], **change)))
             config = dict(ready['exp05_maps'], coordination_variant='C1')
             with self.assertRaises(ValueError):
                 release.validate_order(task, slot, dict(ready,exp05_maps=config))
             binds = ready['exp02']['source_bindings']
-            for path in (task/'time_controller.py',task/'t98-runner.py',release.TEMPLATE):
+            passwd = task/'passwd'
+            users = passwd.read_text().splitlines()
+            self.assertEqual(sum(r.split(':')[2] == '1000' for r in users),1)
+            self.assertTrue(any(r.startswith('root:') for r in users))
+            for path in (task/'time_controller.py',task/'t98-runner.py',release.TEMPLATE,business,passwd,*slam):
                 self.assertEqual(binds[run.relative(path)], run.digest(path))
             self.assertIn('t98-stop-request.json',(task/'t98-runner.py').read_text())
+            self.assertFalse((task/'t98-runner.py.orig').exists())
 
             order = task/'test-ready.json'
             run.save(order, ready)
             shim = str(task/'shim/bwrap')
             directory = '/mnt/' + ready['case_relative_phase'] + '.time-control'
             sidecar = '/mnt/net01/time_controller.py'
-            cmd = [shim,'--chdir','/mnt','python3','-B',sidecar,
+            cmd = [shim,'--chdir','/mnt','/usr/bin/env','-i','ROS_DOMAIN_ID=92','python3','-B',sidecar,
                    '--ack-socket',directory+'/ack.sock','--output',directory+'/coordinator.json',
                    '--session-id','67','--execution-profile',ready['network']['execution_profile']]
-            with (patch.dict(os.environ, EXP02_HOST_READY=str(order)), patch('sys.argv',cmd),
+            with (patch.dict(os.environ, EXP02_HOST_READY=str(order), TB_SECURITY_ROOT=str(task/'.dds-test')),
+                  patch('sys.argv',cmd), patch('sys.path', sys.path.copy()),
                   patch.object(os,'execv') as invoke):
                 runpy.run_path(shim,run_name='__main__')
-                self.assertEqual(invoke.call_args.args[1][1:4],
-                                 ['--ro-bind',str(task/'time_controller.py'),sidecar])
+                args = invoke.call_args.args[1]
+                self.assertEqual(args[1:7], ['--ro-bind',str(task/'.dds-test'),'/tmp/tb-security',
+                                             '--ro-bind',str(task/'time_controller.py'),sidecar])
+                self.assertIn('ROS_SECURITY_STRATEGY=Enforce', args)
+                self.assertIn('ROS_SECURITY_KEYSTORE=/tmp/tb-security/92', args)
+                self.assertNotIn('/etc/passwd', args)
                 cmd[-3] = '68'
                 with self.assertRaises(RuntimeError):
                     runpy.run_path(shim,run_name='__main__')
+
+                cmd[:] = [shim, '--chdir', '/mnt', '/usr/bin/env', '-i', 'ROS_DOMAIN_ID=91', 'clock']
+                runpy.run_path(shim,run_name='__main__')
+                self.assertIn('ROS_SECURITY_KEYSTORE=/tmp/tb-security/91', invoke.call_args.args[1])
+                cmd[:] = [shim, '--unshare-user', '--uid', '0', '--gid', '0', '--ro-bind', '/proc', '/proc',
+                          '--chdir', '/mnt', '/usr/bin/env', '-i', 'ROS_DOMAIN_ID=92',
+                          'bash', '-c', 'set -e\nexec "$@"', 'bash',
+                          'python3', '-B', '/mnt/net01/boot_network.py', '--ready', '/mnt/'+run.relative(order)]
+                runpy.run_path(shim,run_name='__main__')
+                self.assertEqual(invoke.call_args.args[0], '/usr/bin/bwrap')
+                args = invoke.call_args.args[1]
+                self.assertEqual(args[2:8], ['--uid','1000','--gid','1000','--proc','/proc'])
+                mounts = {args[i+1]: args[i+2] for i, arg in enumerate(args) if arg == '--ro-bind'}
+                self.assertEqual(mounts[str(task/'.dds-test')], '/tmp/tb-security')
+                self.assertEqual(mounts[str(passwd)], '/etc/passwd')
+                for path in slam:
+                    self.assertEqual(mounts[str(path)], '/project/workspace/build/slam_toolbox/'+path.name)
+
+            # Exercise launch argument rewriting only. No process is executed.
+            released = task/'shim-test.json'
+            run.save(released, dict(ready, execution_authorized=True, authorized_gz01_execution=True,
+                                    authorized_net01_execution=True))
+            case = '/mnt/'+ready['case_relative_phase']
+            env = dict(EXP02_READY=str(released), BASE01_RUN_DIR=case, NET01_MODE='A',
+                       NET01_SESSION_ID='67', NET01_ROS_DELAY_WALL_MS='0', NET01_DIRECT_REFERENCE='0',
+                       NET01_EXECUTION_PROFILE=ready['network']['execution_profile'],
+                       NET01_NAVIGATION_SHARED_MAP_REVISION='a0-shared-navigation-active-route-v3',
+                       NET01_NAVIGATION_SEED_ROUTE_REVISION='a0-approved-shared-seed-route-v1')
+            launch = [str(task/'shim/ros2'), 'launch', '--noninteractive',
+                      '/mnt/net01/nav2_footprint_critic_launch.py']
+            with (patch.dict(os.environ, env, ROS_DOMAIN_ID='92'), patch('sys.argv', launch),
+                  patch.object(os,'execv') as invoke):
+                os.environ['EXP02_READY'] = str(order)
+                with self.assertRaises(RuntimeError):
+                    runpy.run_path(launch[0],run_name='__main__')
+                os.environ['EXP02_READY'] = str(released)
+                runpy.run_path(launch[0],run_name='__main__')
+                self.assertEqual(invoke.call_args.args[1][3], '/mnt/'+release.LAUNCHER)
+                self.assertEqual(os.environ['EXP02_READY'], '/mnt/'+run.relative(business))
+
+            # Map the launch child's /mnt paths to the host fixture.
+            env.update(EXP02_READY=str(business), BASE01_RUN_DIR=str(task/'b1f1a2'))
+            python = str(task/'shim/python3')
+            peer = [python, '-B', '/mnt/net01/bound_peer.py', '--scene', '/mnt/'+ready['scene_relative_phase'],
+                    '--directory', env['BASE01_RUN_DIR'], '--session-id', '67',
+                    '--execution-profile', env['NET01_EXECUTION_PROFILE']]
+            relay = [python, '-B', '/mnt/net01/shared_navigation_map.py', '--relay']
+            poses = [float(v) for robot in ready['common_start_xy_yaw'] for v in robot]
+            merge = [python, '-B', '/mnt/net01/shared_navigation_map.py', '-p', 'map_poses:='+str(poses)]
+            for command in (peer, merge):
+                with (patch.dict(os.environ, env, ROS_DOMAIN_ID='91'), patch('sys.argv', command),
+                      patch.object(os,'execv') as invoke):
+                    runpy.run_path(python,run_name='__main__')
+                    argv = invoke.call_args.args[1]
+                    self.assertEqual(argv[:5], ['/usr/bin/python3','-B','/mnt/tools/tb_t98/endpoint.py',
+                                                'central','/usr/bin/python3'])
+                    if command is peer:
+                        self.assertEqual(argv[argv.index('--scene')+1], str(business))
+                        self.assertEqual(argv[5:7], ['-B','/mnt/tools/tb_t98/transport_qos.py'])
+                    else:
+                        self.assertEqual(argv[5:], merge[1:])
+                with (patch.dict(os.environ, env, ROS_DOMAIN_ID='92'),
+                      patch('sys.argv', command), patch.object(os,'execv'), self.assertRaises(RuntimeError)):
+                    runpy.run_path(python,run_name='__main__')
+            with (patch.dict(os.environ, env, ROS_DOMAIN_ID='91'), patch('sys.argv', relay),
+                  patch.object(os,'execv'), self.assertRaises(RuntimeError)):
+                runpy.run_path(python,run_name='__main__')
+            with (patch.dict(os.environ, env, ROS_DOMAIN_ID='91', EXP02_READY=str(released)),
+                  patch('sys.argv', peer), patch.object(os,'execv'), self.assertRaises(RuntimeError)):
+                runpy.run_path(python,run_name='__main__')
 
     def test_stop_witness(self):
         slot = dict(identity='b1f1a2', session=73)

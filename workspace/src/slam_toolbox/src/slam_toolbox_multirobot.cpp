@@ -8,9 +8,7 @@ MultiRobotSlamToolbox::MultiRobotSlamToolbox(rclcpp::NodeOptions options)
 : SlamToolbox(options)
 /*****************************************************************************/
 {
-    // Subscribes to raw laser scan topic
-    laser_scan_sub_ = this->create_subscription<sensor_msgs::msg::LaserScan>(
-        "/scan", 10, std::bind(&MultiRobotSlamToolbox::laserCallback, this, std::placeholders::_1));
+    // SlamToolbox already subscribes to the configured scan_topic through its TF filter.
 }
 
 /*****************************************************************************/
@@ -72,6 +70,24 @@ bool MultiRobotSlamToolbox::deserializePoseGraphCallback(
     }
 
     return SlamToolbox::deserializePoseGraphCallback(request_header, req, resp);
+}
+
+void MultiRobotSlamToolbox::finish()
+{
+  // Helpers hold shared references to the node. Stop their users first,
+  // then follow the base destructor order while the DDS runtime is still alive.
+  for (auto & thread : threads_) {
+    thread->join();
+  }
+  threads_.clear();
+  smapper_.reset();
+  dataset_.reset();
+  closure_assistant_.reset();
+  map_saver_.reset();
+  pose_helper_.reset();
+  laser_assistant_.reset();
+  scan_holder_.reset();
+  solver_.reset();
 }
 
 }  // namespace slam_toolbox

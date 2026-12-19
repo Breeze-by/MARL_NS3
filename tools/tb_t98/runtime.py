@@ -18,15 +18,38 @@ PRODUCTION = str(REPO / 'net01e/followup01/production_gateway.py')
 WRAPPER = str(Path(__file__).with_name('gateway.py'))
 
 
+def flow95_errors(rows, owned, require_startup):
+    """A local terminal alone cannot certify delivery of its controller request."""
+    errors = []
+    if require_startup and not any(row['kind'] == 'fixed_startup_initialized' for row in rows):
+        errors.append('Missing flow 95 controller startup')
+    requested = {(row['robot'], row['request_uuid']) for row in rows
+                 if row['kind'] == 'rl_actual_nav2_goal_request'}
+    observed = {(robot, uuid) for robot, goals in owned.items() for uuid in goals}
+    observed.update((row['robot'], row['request_uuid']) for row in rows
+                    if row['kind'] in ('rl_actual_nav2_goal_response', 'rl_actual_nav2_goal_result'))
+    if observed - requested:
+        errors.append(f'Missing flow 95 requests: {sorted(observed - requested)}')
+    return errors
+
+
 class Monitor:
     def __init__(self, ready):
         network = ready['network']
         if (ready['tb_t98']['id'] != 'central-quality-t98-v1' or ready['exp02']['phase'] != 'tb_compare'
                 or ready['mode'] != 'autonomous' or ready['active_cancel_check'] or ready['stop_diagnostic']
-                or not network['direct_reference'] or not network['capture_central_map']
+                or not network['capture_central_map']
                 or ready['sim_budget'] * 10**9 != BUDGET_NS):
-            raise ValueError('T98 requires an approved direct Waffle exploration window')
+            raise ValueError('T98 requires an approved Waffle exploration window')
+        self.transport_args = []
+        if 'transport' in ready['tb_t98']:
+            from .transport import TRANSPORT, validate_transport
+            validate_transport(ready)
+            self.transport_args = ['--transport', TRANSPORT]
+        elif not network['direct_reference']:
+            raise ValueError('Only historical A0 may omit the transport selector')
         self.session = network['session_id']
+        self.port_state = None
         self.directory = Path(ready['case_path'])
         self.judge = CentralThresholds(load_ready_reference(ready, REPO))
         self.lock = Lock()
@@ -35,6 +58,37 @@ class Monitor:
         self.rx, self.tx = socket.socketpair(socket.AF_UNIX, socket.SOCK_SEQPACKET)
         self.reader = Thread(target=self._read, name='central-t98', daemon=True)
         self.reader.start()
+
+    def watch_ports(self, observer):
+        if self.transport_args:
+            from std_msgs.msg import String
+            from .ports import STATE
+
+            def receive(message):
+                self.port_state = json.loads(message.data)
+                for robot, state in self.port_state['robots'].items():
+                    issue = state['graph_issue']
+                    if issue is not None and self.failure is None:
+                        self.failure = f'{robot} domain {state["domain"]}: {issue}'
+                        observer.event('robot_port_graph_violation', detail=self.failure)
+
+            observer.create_subscription(String, STATE, receive, 1)
+
+    def critical_nodes(self, observer):
+        if not self.transport_args:
+            return {ns.rstrip('/')+'/'+name for name,ns in observer.get_node_names_and_namespaces()}
+        from .transport import ROBOT_DOMAINS
+        state = self.port_state
+        checked = time.monotonic_ns()
+        if (not state or state['session_id'] != self.session or state['sim_domain'] != 92
+                or not 0 <= checked-state['monotonic_ns'] <= 2_000_000_000
+                or {r:s['domain'] for r,s in state['robots'].items()} != ROBOT_DOMAINS):
+            raise RuntimeError('Missing, stale or mismatched robot ports heartbeat')
+        if self.failure:
+            raise RuntimeError(self.failure)
+        nodes = {n for r,s in state['robots'].items() for n in s['nodes'] if n.startswith(f'/{r}/')}
+        observer.event('robot_ports_checked', state=state, checked_monotonic_ns=checked)
+        return nodes
 
     @contextmanager
     def route_gateway(self):
@@ -49,7 +103,8 @@ class Monitor:
                     or cmd[cmd.index('--directory') + 1] != str(self.directory)):
                 raise ValueError('Central capture and work order disagree')
             fd = self.tx.fileno()
-            child = popen([*cmd[:2], WRAPPER, str(fd), *cmd[3:]], *args, pass_fds=(fd,), **kwargs)
+            child = popen([*cmd[:2], WRAPPER, str(fd), *self.transport_args, *cmd[3:]],
+                          *args, pass_fds=(fd,), **kwargs)
             self.tx.close()
             return child
 
