@@ -12,6 +12,7 @@ import tempfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from tools.tb_t98.secure_dds import ROOT, security_env
+from tools.tb_t98.motion import motion_period_ns
 from tools.tb_t98.transport import ROBOT_DOMAINS, TRANSPORT
 
 
@@ -107,6 +108,10 @@ def isolate(role, argv):
                      'bound-peer-tf-calls.jsonl','health-trace.json']
         else:
             links = ['shared-navigation-map-publication.jsonl']
+            if motion_period_ns(data['tb_t98']):
+                if argv[1:3] != ['-B','/mnt/net01/shared_navigation_map.py']:
+                    raise ValueError('Unexpected shared map publisher')
+                argv[2] = '/mnt/tools/tb_t98/map_identity.py'
     else:
         os.environ.pop('NET01_TIME_CONTROL_DIRECTORY', None)
         if '--robot' in argv:

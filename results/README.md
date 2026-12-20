@@ -1,6 +1,6 @@
 # 实验结果
 
-**[Waffle 导航底座 v3.0.0](../docs/releases/navigation-stage-v3.0.0.md) 固定 F1 + A2 + C0。** 授权后按[定版入口](../tools/tb_t98/README.md)建单。C1、C2 已暂停，旧配置与计划仅供历史复现。
+**[Waffle v3 安全修订 v2.3.0](../docs/releases/stage-v3-safe-v2.3.0.md)** 固定 F1 + A2 + C0 和 D0 本地网关，默认每 5 仿真秒分配一次，可选 2 仿真秒。 授权后按[定版入口](../tools/tb_t98/README.md)建单。C1、C2 已暂停，旧配置与计划仅供历史复现。
 
 截至十图确认的研究脉络见[三台 TurtleBot3 Waffle 的协同探索与导航底座研究总报告](../NAVIGATION_BASE_REPORT.md)。下表按原批次列出可复查的详细记录。
 
@@ -8,6 +8,7 @@
 
 | 用途 | 结果入口 | 简况 |
 | --- | --- | --- |
+| Waffle 2 秒与 5 秒节拍对照 | [四图三种子与修复验证](tb-cadence/README.md) · [逐轮记录](tb-cadence/attempts.csv) | D0 串行配对。原 12 对中 7 对可比较，T98 各达 6 对。后续问题种子的修复验证分版单列。 |
 | Waffle v3 隔离通信 | [定版说明](../docs/releases/stage-v3-communication-v1.0.0.md) · [工程复测与逐流统计](navigation-stage-v3-communication/README.md) | D0 本机 TCP 网关，三车独立域。保留四轮工程记录，最终工单通过连续性与退出审计。 |
 | Waffle 通行预约与恢复（已暂停） | [固定与探索先导](exploration-exp08/README.md) · [压力先导](exploration-exp08/pressure.md) | 固定通行工程退出 8/8，研究验收 5/8。未知地图中，C2 核实一次严格交接，C1 未核实。正式 72 轮未启动。 |
 | Waffle 三套配置十图确认 | [确认报告](tb-final/README.md) · [逐窗数据](tb-final/attempts.csv) · [共同区组](tb-final/summary.csv) · [复现](../tools/tb_final/README.md) | `tbfinal16` 在三方可评价的 32 组中，F0A0、F1A1、F1A2 均固定 C0，依次达标 26、27、30 次，平均限制用时 68.44、64.14、59.77 仿真秒。该批结果用于 v3 选型。保留 16 次启动失败、4 个缺测位置及[宿主可信度限制](../local-runs/tbfinal16/host-load-note.md)。 |

@@ -109,6 +109,38 @@ class AuditTests(unittest.TestCase):
         gateway_audit.occurrence_check('feedback',sources,['same','tail'],errors)
         self.assertTrue(errors)
 
+    def test_status_occurrence_order_and_stop_boundary(self):
+        from .transport_qos import STATUS
+        topic = '/tb1/navigate_to_pose/_action/status'
+        ports = {r:dict(to_sim={f'/{r}/navigate_to_pose/_action/status':0},
+                        status_depth=STATUS.depth,status_publications=[]) for r in gateway_audit.ROBOTS}
+        # Two same-tick updates after the stop request must still reach the
+        # gateway. Only publications after FIFO closure are outside its scope.
+        data = [(19,'old'),(25,'goal'),(30,'canceling'),(31,'canceled'),(41,'tail')]
+        ports['tb1']['to_sim'][topic] = len(data)
+        ports['tb1']['status_publications'] = [dict(sequence=i,before_ns=t,after_ns=t+1,cdr_sha256=d)
+                                              for i,(t,d) in enumerate(data,1)]
+        clock = dict(kind='actual_R_clock_relayed_C',gazebo_ns=20_000_000_000,
+                     R_callback_capture_monotonic_ns=20)
+        arrivals = [dict(kind='action_CDR_capture',sender=1,flow=227,rpc_id=i,gz_ns=t,
+                         monotonic_ns=t+1,cdr_sha256=d) for i,(t,d) in enumerate(data[:-1],1)]
+        def check(rows):
+            result = dict(errors=[])
+            gateway_audit.check_status(dict(records=[clock,*rows]),ports,result,30,40)
+            return result['action_status']['tb1'],result['errors']
+        status, errors = check(arrivals)
+        self.assertFalse(errors)
+        self.assertEqual(status['phases']['poststop'],dict(source=3,captured=2,outside_closed_epoch=1))
+        for i, phase in enumerate(('preflight','autonomy','poststop','poststop')):
+            status, errors = check(arrivals[:i]+arrivals[i+1:])
+            self.assertIn(f'missing {phase} status publication {i+1}',errors[0])
+            self.assertEqual(status['trace'][i]['outcome'],'missing')
+        self.assertTrue(check(arrivals+[arrivals[-1]])[1])
+        self.assertTrue(check(arrivals[:-1]+[arrivals[-2]])[1])
+        self.assertTrue(check([*arrivals[:2],arrivals[3],arrivals[2]])[1])
+        with self.assertRaises(ValueError):
+            check([dict(arrivals[0],monotonic_ns=17),*arrivals[1:]])
+
     def test_launch_crashes_are_distinct_from_normal_sigint(self):
         with TemporaryDirectory() as tmp:
             log = Path(tmp)/'launch.log'
@@ -201,13 +233,17 @@ class AuditTests(unittest.TestCase):
         logs = {'allocation-events.jsonl':hq, 'shared-navigation-map-publication.jsonl':source}
         counts = Counter({flow:1 for flow in gateway_audit.ROUTES if flow%20 != 13})
         stamps, inputs, actions = defaultdict(list), Counter(), {}
-        def check():
+        def check(with_identity=False):
             for r in robots:
                 logs[f'shared-navigation-relay-{r}.jsonl'] = [x for x in relay if x['robot']==r]
             with patch.object(gateway_audit, 'jsonl', side_effect=lambda p: logs[p.name]), \
                     patch.object(gateway_audit, 'read', return_value=[start]):
-                return gateway_audit.check_navigation(Path(),actions,stamps,counts,inputs,
-                                                      dict(end_sim_ns=27*audit.NS,errors=[]))
+                continuity = dict(end_sim_ns=27*audit.NS,errors=[])
+                result = gateway_audit.check_navigation(Path(),actions,stamps,counts,inputs,
+                                                        continuity,with_identity)
+                if continuity['errors']:
+                    raise ValueError(continuity['errors'])
+                return result
         self.assertEqual(check()['tb1']['shared_maps_relayed'],0)
         hq.extend(dict(kind=k,activation_sim_ns=26_000_000_000) for k in
                   ('shared_navigation_activation_requested','shared_navigation_map_activated'))
@@ -231,6 +267,35 @@ class AuditTests(unittest.TestCase):
         source[-2]['topic'] = '/tb1/shared_navigation/link_map'
         with self.assertRaises(ValueError):
             check()
+        source[-2]['topic'] = '/tb3/shared_navigation/link_map'
+        # A shared map stamp identifies only the oldest contributing SLAM grid.
+        from nav_msgs.msg import OccupancyGrid
+        from rclpy.serialization import serialize_message, deserialize_message
+        from tools.tb_t98.map_identity import grid_identity
+        grid = OccupancyGrid()
+        grid.info.width = grid.info.height = 1
+        grid.header.stamp.sec = 26
+        grid.data = [0]
+        first = grid_identity(grid)
+        grid.data = [100]
+        second = grid_identity(deserialize_message(serialize_message(grid),OccupancyGrid))
+        self.assertNotEqual(first,second)
+        for row in source[1:]:
+            row['grid_identity'] = first
+        for row in relay[3:]:
+            row['grid_identity'] = first
+            stamps[row['source']][:] = [(26_000_000_000, first)]
+        source.insert(-1,dict(source[-2],grid_identity=second))
+        relay.append(dict(relay[-1],grid_identity=second))
+        stamps[relay[-1]['source']].append((26_000_000_000,second))
+        counts[73] = 2
+        self.assertEqual(check(True)['tb3']['shared_maps_relayed'],2)
+        relay[-2:] = reversed(relay[-2:])
+        with self.assertRaises(ValueError):
+            check(True)
+        relay[-2]['grid_identity'] = first
+        with self.assertRaises(ValueError):
+            check(True)
 
     def test_port_domains_heartbeat_and_backend_responses(self):
         from .ports import TO_ROBOT, TO_SIM, SERVICES, ACTION
@@ -338,6 +403,19 @@ class AuditTests(unittest.TestCase):
         proof['actual_attempt_count'] -= 1
         with self.assertRaises(ValueError):
             audit.decision_prefix(proof)
+
+    def test_two_second_prefix_and_boundary(self):
+        proof = evidence(140.,audit.BUDGET)[0]
+        slots = proof['decision_boundary_barrier']['matched']
+        slots[:] = [dict(planned_sim_ns=t*audit.NS,actual_sim_ns=t*audit.NS) for t in range(22,140,2)]
+        proof['actual_attempt_count'] = len(slots)
+        self.assertEqual(len(audit.decision_prefix(proof, 2)),59)
+        with self.assertRaises(ValueError):
+            audit.decision_prefix(proof, 5)
+        proof['actual_window']['end'] = 26
+        del slots[2:]
+        proof['actual_attempt_count'] = 2
+        self.assertEqual(audit.decision_prefix(proof, 2),[22*audit.NS,24*audit.NS])
 
     def test_milestone_only_cannot_stop(self):
         with self.assertRaises(ValueError):

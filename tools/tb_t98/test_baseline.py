@@ -37,20 +37,24 @@ class BaselineTests(unittest.TestCase):
 
             def observer(cmd, log):
                 self.assertIn('--build-only', cmd)
-                (task/'observe/.exp02-native-contacts').write_text('test fixture')
+                self.assertIn('--world-plugin', cmd)
+                self.assertIn('--server-stop', cmd)
+                (task/'observe'/release.LIBRARY).write_text('test fixture')
+                (task/'observe'/release.STOP_LIBRARY).write_text('test fixture')
 
-            slam = (task/'slam/libmultirobot_slam_toolbox.so', task/'slam/multirobot_slam_toolbox_node')
+            artifacts = [task/key for key in release.motion_build.BINDINGS]
 
             def build_slam(directory):
                 (directory/'slam').mkdir()
-                for path in slam:
+                (directory/'motion').mkdir()
+                for path in artifacts:
                     path.write_text(path.name)
 
             with (patch.object(batch.layouts,'original_invoke', observer),
-                  patch.object(release, 'build_slam', build_slam),
+                  patch.object(release.motion_build, 'build', build_slam),
                   patch.object(release.base,'invoke',side_effect=AssertionError('No launch')),
                   redirect_stdout(StringIO())):
-                release.plan(task, release.schedule(task.name, [('b1f1a2', 43, 67)]))
+                release.plan(task, release.schedule(task.name, [('b1f1a2', 43, 67)], period_s=2))
             slot, = read(task/'plan.json')['slots']
             order = read(task/'prepared/b1f1a2.json')
             ready = order['ready']
@@ -63,14 +67,19 @@ class BaselineTests(unittest.TestCase):
             self.assertEqual(config['exp05_maps'], ready['exp05_maps'])
             self.assertEqual(config['network'], dict(session_id=67))
             self.assertEqual(config['exp02'], dict(phase='tb_compare'))
-            self.assertEqual(config['tb_t98'], dict(transport='gateway-isolated-v2',
+            safety = dict(motion_revision=release.MOTION, decision_period_s=2, static_tf=release.STATIC_TF)
+            self.assertEqual(ready['tb_t98']['startup_contract']['first_decision_ns'],22_000_000_000)
+            self.assertEqual(read(task/'scenes/b1f1a2.json')['maximum_decisions'],59)
+            self.assertEqual(ready['exp02']['native_contact_backend'], release.BACKEND)
+            self.assertEqual(config['tb_t98'], dict(transport='gateway-isolated-v2', **safety,
+                                                   hq_revision=release.HQ_REVISION,
                                                    robot_domains=release.ROBOT_DOMAINS))
             self.assertEqual(config['robots'], read(task/'scenes/b1f1a2.json')['robots'])
             for robot in config['robots']:
                 label = robot['name']
                 local = task/'prepared'/f'b1f1a2.{label}.json'
                 self.assertEqual(read(local), dict(robot=robot, network=dict(session_id=67),
-                    tb_t98=dict(transport=release.TRANSPORT, domain=release.ROBOT_DOMAINS[label])))
+                    tb_t98=dict(transport=release.TRANSPORT, domain=release.ROBOT_DOMAINS[label], **safety)))
                 self.assertEqual(ready['exp02']['source_bindings'][run.relative(local)], run.digest(local))
             for key in ('execution_authorized','authorized_gz01_execution','authorized_net01_execution'):
                 self.assertIs(template[key], False)
@@ -92,7 +101,7 @@ class BaselineTests(unittest.TestCase):
             users = passwd.read_text().splitlines()
             self.assertEqual(sum(r.split(':')[2] == '1000' for r in users),1)
             self.assertTrue(any(r.startswith('root:') for r in users))
-            for path in (task/'time_controller.py',task/'t98-runner.py',release.TEMPLATE,business,passwd,*slam):
+            for path in (task/'time_controller.py',task/'t98-runner.py',release.TEMPLATE,business,passwd,*artifacts):
                 self.assertEqual(binds[run.relative(path)], run.digest(path))
             self.assertIn('t98-stop-request.json',(task/'t98-runner.py').read_text())
             self.assertFalse((task/'t98-runner.py.orig').exists())
@@ -130,11 +139,13 @@ class BaselineTests(unittest.TestCase):
                 self.assertEqual(invoke.call_args.args[0], '/usr/bin/bwrap')
                 args = invoke.call_args.args[1]
                 self.assertEqual(args[2:8], ['--uid','1000','--gid','1000','--proc','/proc'])
+                self.assertEqual(args[args.index('/mnt/net01/boot_network.py')-1],
+                                 '/mnt/tools/tb_t98/display_boot.py')
                 mounts = {args[i+1]: args[i+2] for i, arg in enumerate(args) if arg == '--ro-bind'}
                 self.assertEqual(mounts[str(task/'.dds-test')], '/tmp/tb-security')
                 self.assertEqual(mounts[str(passwd)], '/etc/passwd')
-                for path in slam:
-                    self.assertEqual(mounts[str(path)], '/project/workspace/build/slam_toolbox/'+path.name)
+                for key,target in release.motion_build.BINDINGS.items():
+                    self.assertEqual(mounts[str(task/key)],target)
 
             # Exercise launch argument rewriting only. No process is executed.
             released = task/'shim-test.json'
@@ -190,7 +201,7 @@ class BaselineTests(unittest.TestCase):
                 runpy.run_path(python,run_name='__main__')
 
     def test_stop_witness(self):
-        slot = dict(identity='b1f1a2', session=73)
+        slot = dict(identity='b1f1a2', session=73,decision_period_s=5)
         window = dict(end=94.65)
         request = dict(session_id=73,pid=51,bound_ns=94_650_000_000,requested_ns=21)
         retired = dict(request,slot_ns=95_000_000_000)

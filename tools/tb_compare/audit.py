@@ -67,11 +67,15 @@ def scene_inputs(scene, ready, *, transport_check=None):
     for path, signature in bindings.items():
         if sha256(Path(path).read_bytes()).hexdigest() != signature:
             raise ValueError(f'{case}: sealed input changed: {path}')
+    decisions = 23
+    if 'decision_period_s' in slot:
+        from tools.tb_t98.cadence import schedule_ns
+        decisions = len(schedule_ns(slot['decision_period_s']))
     starts = [[r['x'],r['y'],r['yaw']] for r in scene['robots']]
     if not (qualified['qualified'] and qualified['scene_relative_phase'] == str(fixture/'scene.json')
             and qualified['physics_seed'] == original['physics_seed']
             and scene == dict(original, physics_seed=seeds['physics_seed'], maximum_autonomy_sim_s=120,
-                              maximum_decisions=23)
+                              maximum_decisions=decisions)
             and scene['world_relative_phase'] == qualified['world_relative_phase']
             and scene['world_sha256'] == ready['world_sha256'] == bindings[scene['world_relative_phase']]
             and starts == qualified['starts'] == ready['common_start_xy_yaw']
@@ -91,6 +95,8 @@ def check_runtime(case, ready, proof):
     seeds = ready['fixed_seeds']
     native = proof['original_native_effective']
     driver = Path('/project/workspace/build/base01_diff_drive/libbase01_diff_drive.so')
+    if ready.get('tb_t98', {}).get('motion_revision') == 'waffle-safe-v1':
+        driver = case.parent/'motion'/driver.name
     spawned = set()
     for event in map(json.loads, (case/'startup-spawn-events.jsonl').read_text().splitlines()):
         if event['kind'] == 'original_spawn_entity_exit' and event['returncode'] == 0:

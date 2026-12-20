@@ -2,24 +2,28 @@
 from pathlib import Path
 import shutil
 import subprocess
-from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from . import batch
+from . import batch, motion_build
+from .cadence import HQ_REVISION, MOTION, STATIC_TF, contract, schedule_ns
+from .native_contacts import BACKEND, CALIBRATION, LIBRARY, STOP_LIBRARY
 from .batch import REPO, base, read, run
 from .transport import DELAY, LAUNCHER, ROBOT_DOMAINS, TRANSPORT, validate_transport
 
-BASELINE = 'waffle-f1-a2-c0-v1'
+BASELINE = 'waffle-f1-a2-c0-safe-v2.3'
 STOP = 't98-spin-exit-v1'
 CLOCK = REPO/'net01/time_controller.py'
 TEMPLATE = REPO/'inputs/navigation-stage-v3/template.json'
 SLAM = REPO/'workspace/src/slam_toolbox'
-SLAM_BUILD = '/project/workspace/build/slam_toolbox'
-SLAM_BINARIES = ('libmultirobot_slam_toolbox.so', 'multirobot_slam_toolbox_node')
 # These three files implement only the dispatch-stop handshake. No reservation
 # coordinator, solver, relay or previous task is installed.
 FIX = REPO/'tools/exp08'
-SOURCES = [Path(__file__).resolve(), CLOCK, FIX/'t98_stop.patch',
+SOURCES = [*motion_build.SOURCES, batch.CODE/'cadence.py', batch.CODE/'safe_stop.patch',
+           batch.CODE/'native_contacts.py', batch.CODE/'factory_query.py', batch.CODE/'display_boot.py',
+           batch.CODE/'server_stop.cc',
+           *(CALIBRATION/name for name in ('contract.json','cleanup.json','summary.json')),
+           batch.CODE/'hq_safety.py', batch.CODE/'motion.py', batch.CODE/'map_identity.py',
+           Path(__file__).resolve(), CLOCK, FIX/'t98_stop.patch',
            FIX/'time_stop.patch', FIX/'stop_barrier.py',
            batch.CODE/'transport.py', batch.CODE/'gateway_audit.py', batch.CODE/'relay.py',
            batch.CODE/'ports.py', batch.CODE/'protocol.py', batch.CODE/'endpoint.py',
@@ -35,41 +39,31 @@ original_execute = batch.execute
 original_plan = batch.plan
 
 
-def schedule(name, cases):
+def schedule(name, cases, period_s=5):
     manifest = original_schedule(name, cases)
     if any(not s['identity'].endswith('f1a2') for s in manifest['slots']):
         raise ValueError('The Waffle baseline requires a map, number 1–99 and f1a2')
-    return dict(manifest, baseline=BASELINE, stop_revision=STOP, transport=TRANSPORT,
+    contract(read(TEMPLATE)['startup_contract'], period_s)
+    for slot in manifest['slots']:
+        slot.update(decision_period_s=period_s, motion_revision=MOTION, hq_revision=HQ_REVISION, static_tf=STATIC_TF,
+                    native_contact_backend=BACKEND)
+    return dict(manifest, baseline=BASELINE, decision_period_s=period_s, motion_revision=MOTION,
+                hq_revision=HQ_REVISION, static_tf=STATIC_TF, native_contact_backend=BACKEND,
+                stop_revision=STOP, transport=TRANSPORT,
                 robot_domains=ROBOT_DOMAINS)
 
 
-def build_slam(task):
-    """Rebuild both users of the multi-robot class layout without writing to BASE."""
-    base_dir = REPO.parents[1]/'base-01-econ'
-    with TemporaryDirectory(dir=task) as tmp:
-        build = Path(tmp)/'slam_toolbox'
-        shutil.copytree(base_dir/'workspace/build/slam_toolbox', build, symlinks=True)
-        subprocess.run([
-            '/usr/bin/bwrap', '--unshare-user', '--uid', '0', '--gid', '0', '--die-with-parent',
-            '--ro-bind', base_dir/'isolation/rootfs', '/', '--tmpfs', '/tmp', '--dev', '/dev',
-            '--ro-bind', '/proc', '/proc', '--ro-bind', base_dir, '/project',
-            '--ro-bind', SLAM, '/project/workspace/src/slam_toolbox',
-            '--bind', build, SLAM_BUILD, '--chdir', SLAM_BUILD,
-            '/usr/bin/env', '-i', 'PATH=/usr/bin:/bin', 'HOME=/tmp', 'LANG=C.UTF-8',
-            'make', '-B', '-j1', 'multirobot_slam_toolbox/fast', 'multirobot_slam_toolbox_node/fast',
-        ], check=True)
-        (task/'slam').mkdir()
-        for binary in SLAM_BINARIES:
-            (build/binary).rename(task/'slam'/binary)
-
-
 def task_sources(task):
-    return [task/'time_controller.py', task/'passwd', *(task/'slam'/binary for binary in SLAM_BINARIES)]
+    return [task/'time_controller.py', task/'passwd', task/'shim/gz', task/'observe'/STOP_LIBRARY,
+            *(task/key for key in motion_build.BINDINGS)]
 
 
-def overlay(task):
+def overlay(task, period_s):
     runner, shims = original_overlay(task)
-    build_slam(task)
+    query = task/'shim/gz'
+    shutil.copyfile(batch.CODE/'factory_query.py', query)
+    query.chmod(0o755)
+    motion_build.build(task)
     # Only the isolated boot namespace runs as UID 1000. Keep BASE unchanged.
     users = (REPO.parents[1]/'base-01-econ/isolation/rootfs/etc/passwd').read_text()
     if not any(row.split(':')[2] == '1000' for row in users.splitlines() if row):
@@ -81,6 +75,16 @@ def overlay(task):
         with (FIX/change).open('rb') as stream:
             subprocess.run(['patch','--batch','--fuzz=0','--no-backup-if-mismatch',*args],
                            stdin=stream, cwd=REPO, check=True)
+    with (batch.CODE/'safe_stop.patch').open('rb') as changes:
+        subprocess.run(['patch','--batch','--fuzz=0','--no-backup-if-mismatch',runner],
+                       stdin=changes, cwd=REPO, check=True)
+    anchor = "        self.execution_profile=load_profile(execution_profile)"
+    clock = controller.read_text()
+    if clock.count(anchor) != 1:
+        raise ValueError('Unknown physical clock profile loader')
+    controller.write_text(clock.replace(anchor, anchor + f'''
+        from tools.tb_t98.cadence import contract
+        self.execution_profile['startup_contract'] = contract(self.execution_profile['startup_contract'], {period_s})'''))
     runner.chmod(0o444)
     controller.chmod(0o444)
 
@@ -126,15 +130,16 @@ def overlay(task):
                 argv[proc:proc+3] = ['--proc', '/proc']
             pos = argv.index('--chdir')
             passwd = Path(__file__).resolve().parents[1]/'passwd'
+            argv.insert(argv.index(entry), '/mnt/tools/tb_t98/display_boot.py')
             argv[pos:pos] = ['--ro-bind', str(passwd), '/etc/passwd']
-            for artifact in {SLAM_BINARIES!r}:
-                source = Path(__file__).resolve().parents[1]/'slam'/artifact
-                argv[pos:pos] = ['--ro-bind', str(source), '{SLAM_BUILD}/'+artifact]"""
+            for artifact, target in {motion_build.BINDINGS!r}.items():
+                source = Path(__file__).resolve().parents[1]/artifact
+                argv[pos:pos] = ['--ro-bind', str(source), target]"""
     shim.write_text(text.replace(site, mount+site+slam))
     return runner, shims
 
 
-def seal_gateway(task, order, save):
+def seal_gateway(task, order, save, period_s):
     """Apply D0 after the T98 runner has sealed its own inputs."""
     ready, slot = order['ready'], order['slot']
     name = slot['id']
@@ -147,7 +152,13 @@ def seal_gateway(task, order, save):
         nominal_added_one_way_delay_wall_ms=0, proxy_ActionWire_reliable=False)
     ready['purpose'] = ready['formal_checkpoint']['scope'] = (
         'Waffle F1+A2+C0, C91, simulation 92, robots 93/94/95, central T98 stop')
-    ready['behavior_contract']['baseline'] = 'F1+A2+C0, D0 gateway, original motion and stop protections'
+    ready['behavior_contract']['baseline'] = 'F1+A2+C0, D0 gateway, local motion gate and latched stop'
+    # The inherited transport profile remains independently bound at boot.
+    # These are the effective HQ, clock barrier and supervisor settings.
+    effective = contract(ready['startup_contract'], period_s)
+    ready['tb_t98']['startup_contract'] = effective
+    ready['actual_parameters'].update(startup_contract=effective['id'], decision_period_s=period_s,
+                                      motion_revision=MOTION)
     for section in ('actual_parameters', 'behavior_contract'):
         ready[section]['navigation_progress']['scope'] = (
             'Cross-recovery translation progress from source-stamped odometry received at C91 via D0')
@@ -162,7 +173,8 @@ def seal_gateway(task, order, save):
     robots = [{k: robot[k] for k in ('name','x','y','yaw')}
               for robot in read(REPO/ready['scene_relative_phase'])['robots']]
     network = dict(session_id=slot['session_id'])
-    topology = dict(transport=TRANSPORT, robot_domains=ROBOT_DOMAINS)
+    safety = dict(motion_revision=MOTION, decision_period_s=period_s, static_tf=STATIC_TF)
+    topology = dict(transport=TRANSPORT, robot_domains=ROBOT_DOMAINS, hq_revision=HQ_REVISION, **safety)
     save(path, dict(
         robots=robots,
         exp05_maps={k: config[k] for k in ('reference','frontier_variant','assignment_variant',
@@ -174,7 +186,7 @@ def seal_gateway(task, order, save):
         label = robot['name']
         local = task/'prepared'/f'{name}.{label}.json'
         save(local, dict(robot=robot, network=network,
-                         tb_t98=dict(transport=TRANSPORT, domain=ROBOT_DOMAINS[label])))
+                         tb_t98=dict(transport=TRANSPORT, domain=ROBOT_DOMAINS[label], **safety)))
         configs.append(local)
     binding = run.file_bindings(configs)
     ready['exp02']['source_bindings'].update(binding)
@@ -186,19 +198,22 @@ def plan(task, manifest):
     # orders.prepare binds and snapshots these files alongside the original
     # sources, after runner_overlay has created the task-local controller.
     sources, save = batch.sources, run.save
+    period = manifest['decision_period_s']
 
     def bound(config):
         return sources(config) + SOURCES + task_sources(task)
 
     def seal(path, value):
-        if path.parent == task/'workorders':
-            value['scope'] = 'TurtleBot3 Waffle D0 gateway exploration, original C0 and navigation safety'
+        if path.parent == task/'scenes':
+            value['maximum_decisions'] = len(schedule_ns(period))
+        elif path.parent == task/'workorders':
+            value['scope'] = 'Waffle D0 exploration with local motion permission and staged route checks'
         elif path.parent == task/'prepared':
-            seal_gateway(task, value, save)
+            seal_gateway(task, value, save, period)
         save(path, value)
 
     with (patch.multiple(run, TEMPLATE=TEMPLATE, save=seal),
-          patch.multiple(batch, runner_overlay=overlay, sources=bound)):
+          patch.multiple(batch, runner_overlay=lambda directory:overlay(directory, period), sources=bound)):
         original_plan(task, manifest)
 
 
@@ -210,11 +225,19 @@ def validate_order(task, slot, ready):
     bindings = ready['exp02']['source_bindings']
     business = task/'prepared'/f'{name}.business.json'
     required = [TEMPLATE, *SOURCES, *task_sources(task), task/'t98-runner.py', business,
+                task/'observe'/LIBRARY,
                 *(task/'prepared'/f'{name}.{robot}.json' for robot in ROBOT_DOMAINS),
                 task/'shim/bwrap', task/'shim/python3', task/'shim/ros2']
     if ready['exp02']['baseline_template'] != run.relative(TEMPLATE):
         raise ValueError('Wrong baseline template')
-    if (not name.endswith('f1a2') or not config.items() <= ready['exp05_maps'].items()
+    period = slot['decision_period_s']
+    if (ready['tb_t98']['motion_revision'] != MOTION or slot['motion_revision'] != MOTION
+            or ready['tb_t98']['static_tf'] != STATIC_TF or slot['static_tf'] != STATIC_TF
+            or ready['tb_t98']['hq_revision'] != HQ_REVISION or slot['hq_revision'] != HQ_REVISION
+            or ready['exp02']['native_contact_backend'] != BACKEND or slot['native_contact_backend'] != BACKEND
+            or ready['tb_t98']['decision_period_s'] != period
+            or ready['tb_t98']['startup_contract'] != contract(ready['startup_contract'], period)
+            or not name.endswith('f1a2') or not config.items() <= ready['exp05_maps'].items()
             or ready['fixed_seeds']['physics_seed'] != slot['physics_seed']
             or ready['network']['session_id'] != slot['session']
             or ready['tb_t98']['business_config'] != run.relative(business)
@@ -241,7 +264,9 @@ def stop_evidence(task, slot, reason, window):
             raise ValueError('Inconsistent T98 stop request')
     elif retired is not None:
         raise ValueError('No barrier retirement on a budget stop')
-    return dict(baseline=BASELINE, stop_revision=STOP, transport=TRANSPORT, retired=retired)
+    return dict(baseline=BASELINE, stop_revision=STOP, transport=TRANSPORT, retired=retired,
+                motion_revision=MOTION, hq_revision=HQ_REVISION, static_tf=STATIC_TF, native_contact_backend=BACKEND,
+                decision_period_s=slot['decision_period_s'])
 
 
 def execute(task, slot):
@@ -259,7 +284,7 @@ def execute(task, slot):
 
 def main():
     with patch.multiple(batch, schedule=schedule, plan=plan, execute=execute):
-        batch.main()
+        batch.main(safe=True)
 
 
 if __name__ == '__main__':

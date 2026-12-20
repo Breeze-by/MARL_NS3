@@ -11,6 +11,8 @@ import time
 import unittest
 
 from . import test_gateway
+from .cadence import HQ_REVISION
+from .motion import REVISION
 
 
 class RobotPortsTest(unittest.TestCase):
@@ -39,7 +41,8 @@ class RobotPortsTest(unittest.TestCase):
         self.sim.create_subscription(ports.String,ports.STATE,lambda m:self.states.append(json.loads(m.data)),1)
         business = self.path/'config.json'
         business.write_text(json.dumps(dict(network=dict(session_id=101),
-            tb_t98=dict(robot_domains=ports.ROBOT_DOMAINS,transport=ports.TRANSPORT))))
+            tb_t98=dict(robot_domains=ports.ROBOT_DOMAINS,transport=ports.TRANSPORT,
+                        motion_revision=REVISION,decision_period_s=2,hq_revision=HQ_REVISION))))
         env = dict(os.environ, EXP02_READY=str(business), BASE01_RUN_DIR=str(self.path),
                    NET01_SESSION_ID='101', ROS_DOMAIN_ID='92')
         self.child = subprocess.Popen([sys.executable,'-B',ports.__file__],env=env)
@@ -132,6 +135,10 @@ class RobotPortsTest(unittest.TestCase):
         report = json.loads((self.path/'robot-ports.json').read_text())['robots']
         self.assertEqual({r:s['graph_issue'] for r,s in report.items()},issues)
         stats = report['tb1']
+        self.assertEqual(stats['status_depth'],ports.STATUS.depth)
+        self.assertGreater(stats['motion']['blocked'],0)
+        self.assertEqual(stats['motion']['forwarded'],1)
+        self.assertIsNone(stats['motion']['fault'])
         self.assertEqual((stats['to_robot']['/tb1/tf'],stats['to_sim']['/tb1/tf']),(1,1))
         self.assertEqual(stats['requests'],stats['responses'])
         self.assertEqual({call['uuid'] for call in stats['action_calls']},{bytes(range(16)).hex()})
@@ -174,6 +181,7 @@ class RobotPortsTest(unittest.TestCase):
     def exercise_services(self,car):
         from . import ports
         from rclpy.task import Future
+        from std_msgs.msg import Bool
         prefix = '/tb1/'+ports.ACTION
         clients = {k:self.sim.create_client(ports.SERVICES[ports.ACTION+k],prefix+k)
                    for k in ('send_goal','get_result','cancel_goal')}
@@ -199,11 +207,44 @@ class RobotPortsTest(unittest.TestCase):
         for k,cb in [('send_goal',goal),('get_result',result),('cancel_goal',cancel)]:
             car.create_service(ports.SERVICES[ports.ACTION+k],prefix+k,cb,callback_group=group)
         self.until(lambda: all(c.service_is_ready() for c in clients.values()))
+        clock = self.sim.create_publisher(ports.Clock,'/clock',ports.qos_profile_sensor_data)
+        mask = self.sim.create_publisher(ports.OccupancyGrid,'/tb1/peer_keepout_mask',ports.MASK)
+        velocity = car.create_publisher(ports.Twist,'/tb1/cmd_vel',10)
+        observed, masks, clocks, latched = [], [], [], []
+        car.create_subscription(ports.OccupancyGrid,mask.topic_name,masks.append,ports.LATCHED)
+        car.create_subscription(ports.Clock,'/clock',clocks.append,ports.qos_profile_sensor_data)
+        self.sim.create_subscription(ports.Twist,velocity.topic_name,observed.append,10)
+        self.sim.create_subscription(Bool,'/tb1/motion_stop',latched.append,1)
+        self.until(lambda: clock.get_subscription_count()==3 and mask.get_subscription_count()
+                   and velocity.get_subscription_count() and self.sim.count_publishers(velocity.topic_name)
+                   and car.count_publishers(mask.topic_name) and car.count_publishers('/clock'))
+        stamp = ports.Clock()
+        stamp.clock.sec = 25
+        grid = ports.OccupancyGrid()
+        grid.header.stamp = stamp.clock
+        grid.header.frame_id = 'odom'
+        mask.publish(grid)
+        self.until(lambda: masks)
+        clock.publish(stamp)
+        self.until(lambda: clocks)
+
+        def command(expected):
+            before = len(observed)
+            msg = ports.Twist()
+            msg.linear.x = .15
+            velocity.publish(msg)
+            self.until(lambda: len(observed) > before)
+            self.assertEqual(observed[-1].linear.x,expected)
+
+        command(0.)  # No delivered goal.
         request = ports.NavigateToPose.Impl.SendGoalService.Request()
         request.goal_id.uuid = list(range(16))
+        request.goal.pose.header.stamp.sec = 25
+        request.goal.pose.header.stamp.nanosec = 10_000_000
         accepted = clients['send_goal'].call_async(request)
         self.until(accepted.done)
         self.assertTrue(accepted.result().accepted)
+        command(.15)
         end = clients['get_result'].call_async(ports.NavigateToPose.Impl.GetResultService.Request(goal_id=request.goal_id))
         self.until(lambda: len(seen)==2)
         stop = ports.CancelGoal.Request()
@@ -212,3 +253,6 @@ class RobotPortsTest(unittest.TestCase):
         self.until(lambda: cancelled.done() and end.done())
         self.assertEqual(end.result().status,5)
         self.assertEqual(seen,[bytes(range(16))]*3)
+        self.until(lambda: not observed[-1].linear.x)
+        command(0.)  # Canceled goal, no next goal received.
+        self.assertFalse(latched)

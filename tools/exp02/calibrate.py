@@ -64,18 +64,19 @@ def stop_group(process):
     return process.wait(timeout=4)
 
 
-def host(repo, port):
+def host(repo, port, plugin_task=None):
     with socket.socket() as probe:
         probe.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         probe.bind(("127.0.0.1", port))
-    root = repo / "local-runs/e02cal"
+    root = repo / "local-runs" / (plugin_task or "e02cal")
     root.mkdir(parents=True, exist_ok=True)
-    run = root / time.strftime("run-%Y%m%d-%H%M%S", time.gmtime())
+    run = root / ("calibration" if plugin_task else time.strftime("run-%Y%m%d-%H%M%S", time.gmtime()))
     run.mkdir()
     inside = "/tmp/e02/" + run.name
     base = repo.parent.parent / "base-01-econ"
     args = [
-        "/usr/bin/bwrap", "--unshare-user", "--uid", "0", "--gid", "0",
+        "/usr/bin/bwrap", "--unshare-user", *(["--unshare-net"] if plugin_task else []),
+        "--uid", "0", "--gid", "0",
         "--die-with-parent", "--ro-bind", str(base / "isolation/rootfs"), "/",
         "--tmpfs", "/tmp", "--ro-bind", "/proc", "/proc", "--dev-bind", "/dev", "/dev",
         "--ro-bind", "/sys", "/sys", "--ro-bind", str(base), "/project",
@@ -93,6 +94,8 @@ def host(repo, port):
         'source /project/workspace/install/setup.bash\nexec "$@"',
         "bash", "python3", "-B", "/mnt/tools/exp02/calibrate.py", "--inside", inside,
     ]
+    if plugin_task:
+        args.extend(["--plugin-task", plugin_task])
     print(run, flush=True)
     save(run / "launch.json", {"argv": args, "domain": 96, "port": port})
     with (run / "console.log").open("w") as log:
@@ -186,7 +189,7 @@ def xyz(msg):
     return [msg.x, msg.y, msg.z]
 
 
-def exercise(run, server):
+def exercise(run, server, native=None):
     import rclpy
     from gazebo_msgs.msg import ContactsState, ModelStates
     from gazebo_msgs.srv import SetEntityState
@@ -273,7 +276,8 @@ def exercise(run, server):
                        and command.get_subscription_count() > 0
                        and node.count_publishers("/contacts") > 0
                        and state.service_is_ready()
-                       and (run / "gazebo_contacts.jsonl").stat().st_size > 0, 25)
+                       and (native or run / "gazebo_contacts.jsonl").is_file()
+                       and (native or run / "gazebo_contacts.jsonl").stat().st_size > 0, 25)
             drive("separated_initial", 2, 0)
             drive("chassis_approach_hold", 7, 0.04)
             drive("chassis_retreat", 4, -0.04)
@@ -304,7 +308,7 @@ def records(file):
             yield json.loads(line)
 
 
-def summarize(run):
+def summarize(run, native=None):
     rows = list(records(run / "ros.jsonl"))
     starts = {r["name"]: r["last_ros_clock_ns"] for r in rows
               if r["stream"] == "phase" and r["edge"] == "start"}
@@ -362,14 +366,25 @@ def summarize(run):
         p["ros_samples"] += 1
         if any(target((s["collision1"], s["collision2"])) for s in event["states"]):
             bump(p, "ros", stamp)
-    for event in records(run / "gazebo_contacts.jsonl"):
+    if native:
+        # The plugin keeps every tick in the trace and only non-ground
+        # contacts in the JSONL. Never infer missing samples from time gaps.
+        with Path(str(native) + ".stamps").open() as trace:
+            for line in trace:
+                name = phase(int(line))
+                if name is not None:
+                    phases[name]["gazebo_packets"] += 1
+    for event in records(native or run / "gazebo_contacts.jsonl"):
+        if native and event["kind"] != "native_contacts":
+            continue
         packet = event["gazebo"]
         stamp = int(packet["time"].get("sec", 0)) * 1_000_000_000 + packet["time"].get("nsec", 0)
         name = phase(stamp)
         if name is None:
             continue
         p = phases[name]
-        p["gazebo_packets"] += 1
+        if not native:
+            p["gazebo_packets"] += 1
         target_seen = False
         for contact in packet.get("contact", []):
             pair = tuple(sorted((contact["collision1"], contact["collision2"])))
@@ -461,15 +476,22 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=11996)
     parser.add_argument("--inside", type=Path, help=argparse.SUPPRESS)
+    parser.add_argument("--plugin-task", help="new Waffle contact calibration under local-runs/<name>")
     args = parser.parse_args()
+    if args.plugin_task and (not args.plugin_task.startswith("tb") or not args.plugin_task.isalnum()):
+        parser.error("Expected an alphanumeric task name beginning with tb")
 
     def interrupt(signum, frame):
         raise SystemExit(128 + signum)
 
     signal.signal(signal.SIGTERM, interrupt)
     if args.inside:
+        if args.plugin_task:
+            sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+            from tools.tb_t98.native_contacts import calibrate
+            return calibrate(args.inside)
         return isolated(args.inside)
-    return host(Path(__file__).resolve().parents[2], args.port)
+    return host(Path(__file__).resolve().parents[2], args.port, args.plugin_task)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,76 @@
+--- a/t98-runner.py
++++ b/t98-runner.py
+@@ -33,6 +33,7 @@
+ from action_msgs.srv import CancelGoal
+ from gazebo_msgs.msg import ModelStates, ContactsState
+ from geometry_msgs.msg import Twist
++from std_msgs.msg import Bool
+ from lifecycle_msgs.srv import GetState
+ from rcl_interfaces.srv import GetParameters
+ from nav2_msgs.action import NavigateToPose
+@@ -90,7 +91,7 @@
+         self.drive_rows = []
+         self.drive_header = ['wall_unix','observer_sim','robot','phase','driver_sim','consumed_seq','rx_sim',
+             'target_x','target_rot','measured_left_mps','measured_right_mps','desired_left_mps','desired_right_mps',
+-            'instruction_left_mps','instruction_right_mps','motor_left_mps','motor_right_mps','state_sync']
++            'instruction_left_mps','instruction_right_mps','motor_left_mps','motor_right_mps','state_sync','motion_stopped']
+         self.sim = None
+         self.latest = {}
+         self.counts = {}
+@@ -139,6 +140,8 @@
+                 self.create_subscription(Twist, f'/{r}/cmd_vel', lambda m, r=r: self.command(m, r), 10),
+             ]
+         self.subscriptions_kept.append(self.create_subscription(OccupancyGrid, '/merge_map', lambda m: self.map(m, 'merge_map'), latched))
++        self.latch_stop = False
++        self.motion_stops = {r: self.create_publisher(Bool, f'/{r}/motion_stop', 1) for r in ROBOTS}
+         self.zero_publishers = {r: self.create_publisher(Twist, f'/{r}/cmd_vel', 10) for r in ROBOTS}
+         self.next_stop_zero = 0.
+         self.authority_stopped = True
+@@ -374,6 +377,12 @@
+     def stop_zeros(self):
++        # Only after the latched drive, observed stop, drained RPCs and
++        # actual physics HOLD have all been certified by seal_time_control.
++        if self.latch_stop and self.gateway_evidence_eligible:
++            return
+         if self.phase == 'stop' and time.monotonic() >= self.next_stop_zero:
+             for robot, publisher in self.zero_publishers.items():
++                if self.latch_stop:
++                    self.motion_stops[robot].publish(Bool(data=True))
+                 publisher.publish(Twist())
+                 self.event('zero_command_sent', robot=robot)
+             self.next_stop_zero = time.monotonic()+.05
+@@ -492,6 +501,7 @@
+             stationary = complete and all(p[3] < 0.01 and abs(p[4]) < 0.03 for p in self.positions.values())
+             received_zero = all(
+                 r in self.drive and self.drive[r][1] > start_receipts[r]
++                and self.drive[r][14] == float(self.latch_stop)
+                 and self.drive[r][3] == 0.0 and self.drive[r][4] == 0.0
+                 and time.monotonic()-self.latest.get(r+'/drive', 0) < 1 for r in ROBOTS)
+             for robot in ROBOTS:
+@@ -683,6 +693,7 @@
+         sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+         from tools.tb_t98.runtime import Monitor
+         monitor = Monitor(ready)
++        observer.execution_profile['startup_contract'] = ready['tb_t98']['startup_contract']
+         monitor.watch_ports(observer)
+         command = ['ros2', 'launch', str(Path(__file__).with_name('scene_launch.py')),
+                    'robot_count:=3', 'scene:='+str(args.scene), 'drive_plugin:='+args.drive_plugin, 'enable_exploration:=false', 'enable_rviz:=false', 'enable_gui:=false', 'enable_drive:=false',
+@@ -738,6 +749,10 @@
+         (args.directory / 'tf_edges.json').write_text(json.dumps({r: sorted(edges) for r, edges in observer.tf_edges.items()}, indent=2))
+         observer.record_loaded_driver(args.directory/'launch.log', args.drive_plugin)
+         observer.verify_slam_loop_gate()
++        from tools.tb_t98.native_contacts import require_ready
++        require_ready(Path('/mnt')/ready['exp02']['native_contacts'], ready['exp02']['native_world'],
++                      ready['network']['session_id'],
++                      json.loads((args.directory/'loaded-driver.json').read_text())['pid'])
+         if not observer.stop_motion():
+             raise RuntimeError('Stationary preflight could not prove observed stop')
+         result['preflight'] = True
+@@ -871,6 +886,7 @@
+             result['sim_elapsed'] = observer.sim - start_sim
+             result['wall_elapsed'] = time.monotonic() - start_wall
+         observer.phase = 'stop'
++        observer.latch_stop = True
+         observer.next_stop_zero = 0.
+         observer.stop_zeros()
+         end_process(control, observer, 'exploration')

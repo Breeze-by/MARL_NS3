@@ -74,7 +74,7 @@ def prepare(task, slot):
                  exp05_maps=config, scope=scope)
     args = argparse.Namespace(task=task.name, identity=name, session=slot['session'], scene=scene_path,
                               physics_seed=slot['physics_seed'], native_seed=slot['network_seed'],
-                              native_contacts=True)
+                              native_contacts=True, native_contact_backend=slot.get('native_contact_backend'))
     paths = sources(config)
     inputs = [scene_path, qualification, task / 'plan.json']
     if name.endswith('r'):

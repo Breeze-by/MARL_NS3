@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Start the EXP-02 read-only Gazebo Classic contact listener before gzserver.
 
+With --build-only --world-plugin, build the in-process ContactManager
+recorder used by new Waffle orders. No external listener runs in that mode.
+
 native_waiting means the launcher started. native_topic_advertised means the
 exact topic has a Gazebo Contacts publisher. native_ready means the first actual
 packet arrived. Start gzserver before waiting for native_ready.
@@ -29,9 +32,9 @@ DEFAULT_MASTER = "http://127.0.0.1:11692"
 STAMP_TRACE_FORMAT = "sim_ns_lines_v1"
 
 
-def build(directory, *, prebuilt_only=False):
+def build(directory, *, prebuilt_only=False, world_plugin=False):
     source = Path(__file__).with_suffix(".cc")
-    executable = directory / ".exp02-native-contacts"
+    executable = directory / ("libtb_native_contacts.so" if world_plugin else ".exp02-native-contacts")
     if executable.exists() and executable.stat().st_mtime_ns >= source.stat().st_mtime_ns:
         return executable
     if prebuilt_only:
@@ -44,7 +47,8 @@ def build(directory, *, prebuilt_only=False):
     # is atomic even when two task launchers start in quick succession.
     with tempfile.TemporaryDirectory(dir=directory, prefix=".exp02-native-build-") as work:
         temporary = Path(work) / "native-contacts"
-        subprocess.run(["g++", str(source), "-o", str(temporary), *flags, "-std=c++17"], check=True)
+        options = ["-DTB_WORLD_PLUGIN", "-fPIC", "-shared"] if world_plugin else []
+        subprocess.run(["g++", *options, str(source), "-o", str(temporary), *flags, "-std=c++17"], check=True)
         temporary.replace(executable)
     return executable
 
@@ -67,6 +71,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path, help="new JSONL file")
     parser.add_argument("--world", help="exact name from the world SDF")
+    parser.add_argument("--world-plugin", action="store_true", help="build a WorldPlugin instead of a client")
+    parser.add_argument("--server-stop", action="store_true", help="also build the Waffle shutdown plugin")
     parser.add_argument("--master-uri", default=os.environ.get("GAZEBO_MASTER_URI", DEFAULT_MASTER))
     parser.add_argument("--startup-timeout", type=float, default=180.0, help="wall seconds through first packet")
     build_mode = parser.add_mutually_exclusive_group()
@@ -74,9 +80,19 @@ def main():
     build_mode.add_argument("--prebuilt-only", action="store_true", help="require a current native executable")
     args = parser.parse_args()
     output = args.output.resolve()
+    if args.server_stop and not (args.build_only and args.world_plugin):
+        parser.error('--server-stop requires a world plugin build')
     if args.build_only:
-        print(build(output.parent))
+        print(build(output.parent, world_plugin=args.world_plugin))
+        if args.server_stop:
+            source = Path(__file__).resolve().parents[1]/'tb_t98/server_stop.cc'
+            dest = output.parent/'libtb_server_stop.so'
+            flags = subprocess.check_output(['pkg-config','--cflags','--libs','gazebo','protobuf'], text=True).split()
+            subprocess.run(['g++','-fPIC','-shared',source,'-o',dest,*flags,'-std=c++17','-pthread'],check=True)
+            print(dest)
         return 0
+    if args.world_plugin:
+        parser.error("--world-plugin requires --build-only")
     if not args.world:
         parser.error("--world is required when recording")
     master = urlsplit(args.master_uri)

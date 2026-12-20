@@ -130,10 +130,14 @@ def time_tag(row, max_clock_age):
     return source or latest
 
 
-def timed_observer(path, max_clock_age, include_cmd_vel=False):
+def timed_observer(path, max_clock_age, include_cmd_vel=False, *, contact_clock_step_ns=None):
     """Return observed measurements, keeping same-frame model poses together."""
+    if contact_clock_step_ns is not None and contact_clock_step_ns != 10_000_000:
+        raise ValueError("Contact alignment requires the original 10 ms simulation clock")
     streams = defaultdict(list)
     clock = []
+    previous_clock = None
+    pending_contacts = []
     unaligned = Counter()
     finished = None
     kinds = {"model_states", "contacts", "plan", "local_plan", "status", "feedback", "tf_static"}
@@ -142,6 +146,20 @@ def timed_observer(path, max_clock_age, include_cmd_vel=False):
     for row in jsonl(path):
         kind = row["kind"]
         if kind == "clock":
+            # A decision barrier may hold /clock longer than the wall-age
+            # limit. Keep only real stamped frames bracketed by one clock tick.
+            if (pending_contacts and row["seq"] == previous_clock["seq"] + 1
+                    and row["sim_ns"] - previous_clock["sim_ns"] == contact_clock_step_ns):
+                for contact in pending_contacts:
+                    stamp = contact["source_sim_ns"]
+                    rx = contact["rx_mono_ns"]
+                    if (previous_clock["sim_ns"] <= stamp <= row["sim_ns"]
+                            and previous_clock["rx_mono_ns"] < rx < row["rx_mono_ns"]
+                            and seconds(row["rx_mono_ns"] - rx) <= min(.5, max_clock_age)):
+                        streams["contacts"].append(dict(contact, g=seconds(stamp), clock_bracketed=True))
+                        unaligned["contacts", contact["robot"]] -= 1
+            pending_contacts.clear()
+            previous_clock = row
             clock.append(seconds(row["sim_ns"]))
         elif kind == "observer_end":
             finished = row
@@ -152,6 +170,11 @@ def timed_observer(path, max_clock_age, include_cmd_vel=False):
             t = time_tag(row, max_clock_age)
             if t is None:
                 unaligned[(kind, row.get("robot"))] += 1
+                if (contact_clock_step_ns is not None and kind == "contacts"
+                        and row.get("source_sim_ns") and previous_clock is not None
+                        and row["clock_sim_ns"] == previous_clock["sim_ns"]
+                        and row["clock_rx_mono_ns"] == previous_clock["rx_mono_ns"]):
+                    pending_contacts.append(row)
             else:
                 streams[kind].append(dict(row, g=t))
     if any(b < a for a, b in zip(clock, clock[1:])):
@@ -159,7 +182,7 @@ def timed_observer(path, max_clock_age, include_cmd_vel=False):
     for kind in streams.keys() - {"tf_static"}:
         streams[kind].sort(key=lambda row: (row["g"], row["rx_mono_ns"]))
     return streams, clock, [{"kind": kind, "robot": robot, "count": n}
-                            for (kind, robot), n in unaligned.items()], finished
+                            for (kind, robot), n in unaligned.items() if n], finished
 
 
 def span(times, start, end, max_gap):
@@ -456,13 +479,18 @@ def native_contact_summary(path, start, end, robots, calibration, merge_gap, max
                                         first_packet_mono_ns=ready.get("arrival_monotonic_ns")))
         full = bool(ready and final.get("serialization_errors") == 0
                     and stamps["complete"] and stamps["coverage"]["window_covered"])
+    backend = waiting.get("backend", "gazebo-transport")
+    if backend == "gazebo-contact-manager-v1":
+        full = bool(full and final.get("reason") == "world_plugin_closed"
+                    and not final["nonincreasing_sim_packets"]
+                    and final["floor_pairs"] > 0)
     verified = (calibration["chassis_and_separation_validated"]
                 and calibration.get("wheel_only_miss_validated", False))
     events = contact_episodes(unique, robots, merge_gap)
     counts = dict(Counter(evt["kind"] for evt in events))
     models = model_contact_episodes(events, merge_gap)
     model_counts = dict(Counter(evt["kind"] for evt in models))
-    return dict(path=str(path), file_present=path.is_file(),
+    return dict(path=str(path), file_present=path.is_file(), backend=backend,
                 events=events, observed_event_counts=counts if path.is_file() else None,
                 model_events=models, model_event_counts=model_counts if path.is_file() else None,
                 observed_non_ground_episodes=sum(v for k, v in model_counts.items() if k != "ground")
@@ -470,7 +498,7 @@ def native_contact_summary(path, start, end, robots, calibration, merge_gap, max
                 witness=last or None, closed_witness=bool(final),
                 whole_stream_window_coverage=full, calibration_for_stream=verified,
                 eligible_for_native_stream_comparison=full and verified,
-                scope="Gazebo Classic physics contact transport. Native live recorder omits "
+                scope=f"Gazebo Classic {backend}. Native live recorder omits "
                       "known ground support pairs. Physics engine contacts, subscriber coverage "
                       "and 3D robot shapes are separate from ROS base-only bumper reports. "
                       "Positive recorded pairs remain evidence in a partial window.", **extra)
@@ -1126,7 +1154,9 @@ def load_case(run, args):
                or any(r["kind"] == "fixed_autonomy_epoch" and r.get("actual_autonomy_sim_ns")
                       for r in runtime))
     s06 = "s06_induced_wait" in workorder
-    streams, clock, unaligned, finished = timed_observer(observer, args.clock_max_age, include_cmd_vel=s06)
+    step = workorder.get("contact_clock_step_ns")
+    streams, clock, unaligned, finished = timed_observer(
+        observer, args.clock_max_age, include_cmd_vel=s06, contact_clock_step_ns=step)
     robots = ("tb1", "tb2", "tb3")
     map_tf = {}
     for row in streams["tf_static"]:
@@ -1139,10 +1169,16 @@ def load_case(run, args):
     calibration = calibration_evidence(args.calibration, contacts_rate)
     model, shared = model_samples(streams["model_states"], start, end, robots)
     pairs, motion, curves = geometry(model, shared, corners, start, end, args.model_gap, args.footprint_risk)
-    contact = contact_summary(streams["contacts"], start, end, robots, contacts_rate,
+    contact_end = workorder.get("contact_end_g", end)
+    contact = contact_summary(streams["contacts"], start, contact_end, robots, contacts_rate,
                               args.contact_gap, args.contact_merge_gap,
                               calibration["chassis_and_separation_validated"])
-    native_contact = native_contact_summary(native, start, end, robots, calibration,
+    if step is not None:
+        bracketed = [r for r in streams["contacts"] if r.get("clock_bracketed") and start <= r["g"] <= contact_end]
+        contact.update(clock_step_ns=step, clock_bracketed_samples=len(bracketed),
+                       clock_bracketed_sequences={r: [x["seq"] for x in bracketed if x["robot"] == r]
+                                                  for r in robots})
+    native_contact = native_contact_summary(native, start, contact_end, robots, calibration,
                                             args.native_merge_gap, args.native_gap)
     guards = defaultdict(list)
     guard_paths = [run / "controller/nav-progress-guard.json", run / "controller/nav2-goal-guard.json"]
@@ -1195,7 +1231,7 @@ def load_case(run, args):
                    runner_closure=journal[-1] if journal else None,
                    files={str(p): p.is_file() for p in (order, observer, native, wait_trace, proof_path, sdf,
                           run / "result.json", run / "trajectories.csv", *runtime_paths, *guard_paths)},
-                   window_g=[start, end], status=status, run_result={k: result.get(k) for k in (
+                   window_g=[start, end], contact_window_g=[start, contact_end], status=status, run_result={k: result.get(k) for k in (
                        "autonomy_start_sim", "sim_elapsed", "error", "preflight", "gazebo_started",
                        "smoke_started", "observed_stop", "end_reason")},
                    map_coverage={"status": "not_evaluated",

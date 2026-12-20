@@ -1,8 +1,8 @@
 # MARL_NS3 三机器人协同探索与无线通信研究
 
-**[Waffle 导航底座 v3.0.0](docs/releases/navigation-stage-v3.0.0.md) 固定 F1 + A2 + C0。** 三台 TurtleBot3 Waffle 在 Gazebo 中用雷达建图，各自通过 Nav2 规划和避障。中央用双波前检测寻找可达前沿，依次分配目标时折减重复探索的效用，继续检查邻机路线和在途任务。C1、C2 预约研究暂停。
+**[Waffle v3 安全修订 v2.3.0](docs/releases/stage-v3-safe-v2.3.0.md) 已定版。** 沿用[导航底座 v3.0.0](docs/releases/navigation-stage-v3.0.0.md) 的 F1 + A2 + C0。 三台 TurtleBot3 Waffle 在 Gazebo 中用雷达建图，各自通过 Nav2 规划和避障。中央用双波前检测寻找可达前沿，依次分配目标时折减重复探索的效用，继续检查邻机路线和在途任务。C1、C2 预约研究暂停。
 
-新任务使用[定版入口 `tools.tb_t98.baseline`](tools/tb_t98/README.md)。从 G20 起，只记录中央首次收到的质量合格地图达到 95% 和 98% 正确覆盖所用的仿真秒数。T95 只记时，T98 触发正常停机，未达时最迟在 G140 结束自主探索。安全保护始终优先。
+新任务使用[定版入口 `tools.tb_t98.baseline`](tools/tb_t98/README.md)。中央默认每 **5 仿真秒**分配一次，建单时可显式选择 `--period-s 2`。没有已接纳的有效目标时，车端保持停车。从 G20 起，只记录中央首次收到的质量合格地图达到 95% 和 98% 正确覆盖所用的仿真秒数。T95 只记时，T98 触发正常停机，未达时最迟在 G140 结束自主探索。安全保护始终优先。
 
 **[隔离通信基线 v1.0.0](docs/releases/stage-v3-communication-v1.0.0.md)** 为三台机器人和一个中央控制端分别设置通信域。跨端业务按 MR3/1 封装，经 D0 本地 TCP 网关传输，暂不进入 ns-3 无线链路。原导航发布版 A0 直连数据与旧版四路对照各自保留。
 
@@ -27,6 +27,8 @@
 | 找历史报告或恢复备份 | [历史归档与备份](archive/README.md) |
 
 ## 当前基线和结果
+
+[四图三种子节拍对照与修复验证](results/tb-cadence/README.md)中，原批次 7 对可直接比较，两个周期各 6 对达到 T98。最终修订的两轮验收均通过工程审计，其中错位房间在 120 仿真秒内未达到 T98。[45 轮记录](results/tb-cadence/attempts.csv)按版本区分原对照、异常与复测。
 
 [十图对照](results/tb-final/README.md)在相同地图、起点和物理种子下比较三套配置。三方均可评价的 32 组中，F1 + A2 + C0 有 30 组达到中央 T95。F1 + A1 + C0 为 27 组，F0 + A0 + C0 为 26 组。这批试验使用固定窗口，不能据此推算新入口的 T98 命中率。[逐组数据](results/tb-final/pairs.csv) · [启动失败与适用范围](docs/releases/navigation-stage-v3.0.0.md)
 

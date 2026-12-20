@@ -161,11 +161,15 @@ def execute(task, slot):
         raise RuntimeError(f'{name}: unqualified observed window, retained for review')
 
 
-def main():
+def main(*, safe=False):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--task',required=True)
     commands = parser.add_subparsers(dest='action', required=True)
-    commands.add_parser('plan').add_argument('--case',action='append',nargs=3, required=True,
+    planning = commands.add_parser('plan')
+    if safe:
+        planning.add_argument('--period-s', type=int, choices=(5,2), default=5,
+                              help='Allocation period in simulation seconds, fixed for this task')
+    planning.add_argument('--case',action='append',nargs=3, required=True,
                                              metavar=('ID','PHYSICS_SEED','SESSION'))
     commands.add_parser('run').add_argument('--limit',type=int,default=1)
     args = parser.parse_args()
@@ -173,14 +177,15 @@ def main():
         parser.error('Expected a short task name beginning with tb')
     task = REPO/'local-runs'/args.task
     if args.action=='plan':
-        return plan(task,schedule(task.name,args.case))
+        return plan(task,schedule(task.name,args.case, **({'period_s':args.period_s} if safe else {})))
     if args.limit < 1:
         parser.error('--limit must be positive')
     with (task/'batch.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         manifest = read(task/'plan.json')
         slots = manifest['slots']
-        if manifest != schedule(task.name,[(s['identity'],s['physics_seed'],s['session']) for s in slots]):
+        options = dict(period_s=manifest['decision_period_s']) if safe else {}
+        if manifest != schedule(task.name,[(s['identity'],s['physics_seed'],s['session']) for s in slots], **options):
             raise ValueError('Work order does not belong to this T98 task')
         progress = task/'progress.jsonl'
         done = base.lines(progress) if progress.exists() else []

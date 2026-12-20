@@ -21,7 +21,7 @@ class ShutdownTest(unittest.TestCase):
 
         root = Path('/tmp')
         worker = root/'endpoint.py'
-        worker.write_text("""import signal, sys, time
+        worker.write_text("""import os, signal, sys, time
 key = ' '.join(sys.argv[1:3])
 def finish(sig, frame):
     with open('/tmp/signals', 'a') as log:
@@ -29,6 +29,14 @@ def finish(sig, frame):
     time.sleep(.025)
     sys.exit(7 if key == 'tb2 bt_navigator' else 0)
 signal.signal(signal.SIGINT, finish)
+if key == 'sim gzserver':
+    os.mkfifo('/tmp/waffle-stop-42.fifo')
+    print('ready', flush=True)
+    with open('/tmp/waffle-stop-42.fifo', 'rb') as stream:
+        assert stream.read(1) == b'S'
+    with open('/tmp/signals', 'a') as log:
+        print('native stop',file=log)
+    finish(0,None)
 print('ready', flush=True)
 signal.pause()
 """)
@@ -39,7 +47,10 @@ signal.pause()
             return ExecuteProcess(cmd=[sys.executable, '-B', str(worker), robot, name])
 
         ports = child('sim','ports')
-        children = [child(r,n) for r in scene.ROBOT_DOMAINS for n in scene.EXIT_ORDER]
+        order = scene.RELAY_EXIT_ORDER
+        self.assertNotIn('static_transform_publisher',order)
+        children = [child(r,n) for r in scene.ROBOT_DOMAINS for n in order]
+        children.append(child('sim','gzserver'))
         ready, exits = set(), {}
         def on_output(event):
             ready.add(event.action)
@@ -54,16 +65,18 @@ signal.pause()
 
         service = LaunchService(noninteractive=True)
         service.include_launch_description(LaunchDescription([
-            *scene.orderly_shutdown(root,42,ports),
+            *scene.orderly_shutdown(root,42,ports,server_last=True,exit_order=order),
             RegisterEventHandler(OnProcessIO(on_stdout=on_output)),
             RegisterEventHandler(OnProcessExit(on_exit=on_exit)),
             ports, *children]))
         service.run()
         signals = (root/'signals').read_text().splitlines()
-        self.assertEqual(signals[-2:], ['sim ports', 'sim ports exited'])
+        self.assertEqual(signals[-5:], ['sim ports', 'sim ports exited', 'native stop',
+                                         'sim gzserver', 'sim gzserver exited'])
+        signals.remove('native stop')
         for r in scene.ROBOT_DOMAINS:
             self.assertEqual([k for k in signals if k.startswith(r+' ')],
-                             [f'{r} {name}{suffix}' for name in scene.EXIT_ORDER
+                             [f'{r} {name}{suffix}' for name in order
                               for suffix in ('', ' exited')])
         self.assertEqual(exits, {k:(7 if k=='tb2 bt_navigator' else 0)
                                  for k in signals if not k.endswith(' exited')})

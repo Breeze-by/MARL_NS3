@@ -142,11 +142,18 @@ def prepare(args, task):
         hq = CODE / 'region_goal_bootstrap.py'
         source_paths.append(hq)
     native_output = native_world = None
+    backend = getattr(args, 'native_contact_backend', None)
     if args.native_contacts:
         native_output = relative(task / 'observe' / f'{identity}.native.jsonl')
         native_world = ElementTree.parse(world).getroot().find('world').attrib['name']
+        recorder = '.exp02-native-contacts'
+        if backend:
+            from tools.tb_t98.native_contacts import BACKEND, LIBRARY
+            if backend != BACKEND:
+                raise ValueError('Unregistered contact observer')
+            recorder = LIBRARY
         source_paths += [CODE / 'native_contacts.py', CODE / 'native_contacts.cc',
-                         task / 'observe' / '.exp02-native-contacts']
+                         task / 'observe' / recorder]
     bindings = file_bindings(source_paths)
     save(scene_path, scene)
     save(order_path, workorder)
@@ -188,6 +195,8 @@ def prepare(args, task):
         native_contacts=native_output, native_world=native_world,
         baseline_template=relative(TEMPLATE),
         phase='fixed_goal_diagnostic' if workorder.get('mode') != 'exploration' else 'frozen_exploration')
+    if backend:
+        ready['exp02']['native_contact_backend'] = backend
     slot = dict(id=identity, session_id=args.session, case_relative_repo=case, physical_path='A0',
         scene_relative_repo=relative(scene_path), ready_relative_repo=relative(ready_path),
         socket_relative_repo=socket, network_relative_repo=case + '.network', native_evidence_ram=ram,
@@ -237,7 +246,9 @@ def execute(args, task):
         env = dict(os.environ, EXP02_HOST_READY=str(ready_path), PATH=f'{task / "shim"}:{os.environ["PATH"]}')
         native_path = ready['exp02'].get('native_contacts')
         commands = [observer_cmd]
-        if native_path:
+        # The world plugin is owned and closed by gzserver. No second writer.
+        external = native_path and not ready['exp02'].get('native_contact_backend')
+        if external:
             native_cmd = ['bash', 'net01/ros-python.sh', '/mnt/tools/exp02/native_contacts.py',
                           '--output', '/mnt/' + native_path, '--world', ready['exp02']['native_world'],
                           '--prebuilt-only']
@@ -262,7 +273,7 @@ def execute(args, task):
                 time.sleep(.1)
             if monitor.poll() is not None or not observer_ready(observer):
                 raise RuntimeError('Independent observer failed before host dispatch')
-            if native_path:
+            if external:
                 native_log = stack.enter_context((task / 'driver-logs' / f'{identity}.native-contacts.log').open('x'))
                 native = subprocess.Popen(native_cmd, cwd=REPO, stdout=native_log, stderr=subprocess.STDOUT,
                                           stdin=subprocess.DEVNULL, start_new_session=True)

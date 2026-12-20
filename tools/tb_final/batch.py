@@ -50,9 +50,11 @@ def plan(task, manifest):
     for key in MAPS:
         qualify(key, task/'fixtures')
     (task/'observe').mkdir()
-    original_invoke(['bash', 'net01/ros-python.sh', '/mnt/tools/exp02/native_contacts.py',
-                     '--output', '/mnt/' + run.relative(task/'observe/build-placeholder.jsonl'),
-                     '--build-only'], task/'build.log')
+    command = ['bash', 'net01/ros-python.sh', '/mnt/tools/exp02/native_contacts.py',
+               '--output', '/mnt/' + run.relative(task/'observe/build-placeholder.jsonl'), '--build-only']
+    if manifest.get('native_contact_backend') == 'gazebo-contact-manager-v1':
+        command.extend(['--world-plugin', '--server-stop'])
+    original_invoke(command, task/'build.log')
 
 
 def sources(config):

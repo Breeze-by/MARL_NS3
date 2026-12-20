@@ -10,6 +10,8 @@ import time
 from unittest.mock import patch
 
 from .gateway import HEADER
+from .cadence import HQ_REVISION
+from .motion import REVISION, motion_period_ns
 from .thresholds import BUDGET_NS, START_NS, CentralThresholds, load_ready_reference
 
 
@@ -46,6 +48,10 @@ class Monitor:
             from .transport import TRANSPORT, validate_transport
             validate_transport(ready)
             self.transport_args = ['--transport', TRANSPORT]
+            if motion_period_ns(ready['tb_t98']):
+                self.transport_args.extend(['--motion-revision', REVISION])
+            if ready['tb_t98'].get('hq_revision') == HQ_REVISION:
+                self.transport_args.extend(['--hq-revision', HQ_REVISION])
         elif not network['direct_reference']:
             raise ValueError('Only historical A0 may omit the transport selector')
         self.session = network['session_id']
@@ -68,6 +74,9 @@ class Monitor:
                 self.port_state = json.loads(message.data)
                 for robot, state in self.port_state['robots'].items():
                     issue = state['graph_issue']
+                    if state.get('motion_fault') and self.failure is None:
+                        self.failure = f'{robot} motion stopped: {state["motion_fault"]}'
+                        observer.event('robot_motion_fault', detail=self.failure)
                     if issue is not None and self.failure is None:
                         self.failure = f'{robot} domain {state["domain"]}: {issue}'
                         observer.event('robot_port_graph_violation', detail=self.failure)

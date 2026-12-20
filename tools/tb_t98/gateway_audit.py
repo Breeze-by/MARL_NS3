@@ -1,11 +1,15 @@
 """Post-exit evidence for the Waffle gateway and the three robot domains."""
 from collections import Counter, defaultdict
+import math
+from pathlib import Path
 
 from tools.analyze_consumer_trace import PublicationIndex, publication_candidates
 from tools.exp02.analyze import jsonl
 from tools.exp02.run import post_case
 from tools.exp05.maps_audit import read
 from .gateway import ROUTES, check_route
+from .motion import REVISION, motion_period_ns
+from .cadence import HQ_REVISION, STATIC_TF
 from .transport import ROBOT_DOMAINS, TRANSPORT
 
 
@@ -95,7 +99,16 @@ def check_fifo(gateway, queue, session):
     return counts, sizes, requests
 
 
-def check_topics(gateway, queue, case):
+def map_key(row, stamp, with_identity):
+    if not with_identity:
+        return stamp
+    identity = row.get('grid_identity')
+    if not identity:
+        raise ValueError('Shared navigation grid missing its content identity')
+    return stamp, identity
+
+
+def check_topics(gateway, queue, case, with_identity=False):
     topics = dict(SUPERVISION)
     for i, robot in enumerate(ROBOTS, 1):
         topics.update({20*i+k:f'/{robot}/{v}' for k,v in
@@ -118,7 +131,8 @@ def check_topics(gateway, queue, case):
                     or dst['gateway_publication_topic'] != target or dst['gateway_publication_side'] != dest):
                 raise ValueError(f'Missing or incorrect publication on flow {flow}')
             if flow % 20 in (13,14):
-                stamps[topics[flow]].append(src['source_stamp_ns'])
+                stamps[topics[flow]].append(map_key(src,src['source_stamp_ns'],
+                                                   with_identity and flow%20 == 13))
     manifest = read(case/'central-map-capture/index.json')
     if (manifest['capture_side'],manifest['central_application_domain']) != ('C',91) or not manifest['samples']:
         raise ValueError('Expected actual C91 central captures')
@@ -352,7 +366,94 @@ def check_feedback(gateway, ports, continuity):
         stats[robot] = occurrence_check(f'{robot} feedback',src,captured[i],errors)
 
 
-def check_consumers(case, gateway, attempts):
+def check_status(gateway, ports, continuity, stop_ns, close_ns):
+    """Join each R92 status publication to its raw gateway capture, including cancellation."""
+    from .transport_qos import STATUS
+
+    start_ns = next(r['R_callback_capture_monotonic_ns'] for r in records(gateway,'actual_R_clock_relayed_C')
+                    if r['gazebo_ns'] >= 20_000_000_000)
+    if not start_ns <= stop_ns <= close_ns:
+        raise ValueError('Inconsistent action status phase boundaries')
+    captures = defaultdict(list)
+    for row in records(gateway,'action_CDR_capture'):
+        if row['flow']%20 == 7:
+            captures[row['sender']].append(row)
+    summary = continuity['action_status'] = {}
+    for i, robot in enumerate(ROBOTS,1):
+        port = ports[robot]
+        source = port['status_publications']
+        topic = f'/{robot}/navigate_to_pose/_action/status'
+        if port['status_depth'] != STATUS.depth or len(source) != port['to_sim'][topic]:
+            raise ValueError(f'{topic}: incomplete status publication evidence')
+        rows = captures[i]
+        phases = defaultdict(Counter)
+        matched, previous = 0, 0
+        trace = []
+        for seq, pub in enumerate(source,1):
+            before = pub['before_ns']
+            if pub['sequence'] != seq or not previous <= before <= pub['after_ns']:
+                raise ValueError(f'{topic}: invalid publication order at {seq}')
+            previous = pub['after_ns']
+            when = 'preflight' if before < start_ns else 'autonomy' if before < stop_ns else 'poststop'
+            phases[when]['source'] += 1
+            event = dict(pub,phase=when)
+            trace.append(event)
+            # FIFO admission ceases at close, not at T98. CANCELING and
+            # CANCELED during the orderly stop must still arrive individually.
+            if before >= close_ns:
+                phases[when]['outside_closed_epoch'] += 1
+                event['outcome'] = 'after_close'
+            elif matched < len(rows) and rows[matched]['cdr_sha256'] == pub['cdr_sha256']:
+                capture = rows[matched]
+                if not before <= capture['monotonic_ns'] <= close_ns:
+                    raise ValueError(f'{topic}: capture outside publication or admission epoch')
+                matched += 1
+                phases[when]['captured'] += 1
+                event.update(outcome='captured',capture_sequence=matched,rpc_id=capture['rpc_id'],
+                             capture_monotonic_ns=capture['monotonic_ns'],capture_sim_ns=capture['gz_ns'])
+            else:
+                phases[when]['missing'] += 1
+                event['outcome'] = 'missing'
+                continuity['errors'].append(f'{topic}: missing {when} status publication {seq}')
+        if matched != len(rows):
+            continuity['errors'].append(f'{topic}: duplicated, reordered or unknown status capture')
+        summary[robot] = dict(phases=phases,matched_in_order=matched,received=len(rows),trace=trace)
+
+
+def calibration_sources(ready, gateway):
+    """Tie each observed R92 transform to the actual D0 input and sealed start."""
+    edge = dict(frame_id='merge_map',child_frame_id='map',stamp_ns=0)
+    sources = {}
+    for row in gateway['topics']['R']['captured']:
+        if row['flow'] not in (24,44,64) or not any(e['child_frame_id']=='map' for e in row['tf_edges']):
+            continue
+        robot = ROBOTS[row['flow']//20-1]
+        topic = f'/{robot}/tf_static'
+        stamp = row['source_take']['metadata']['source_timestamp']
+        if row['source_topic'] != topic or row['tf_edges'] != [edge] or topic in sources or not stamp:
+            raise ValueError(f'{topic}: invalid or duplicate static map transform')
+        sources[topic] = dict(robot=robot,flow=row['flow'],native_id=row['direct_native_id'],
+                              dds_source_ns=stamp)
+    if len(sources) != len(ROBOTS):
+        raise ValueError('Missing robot static map transform at D0 ingress')
+    for row in jsonl(Path(ready['exp02']['observer'])):
+        if row['kind'] != 'tf_static':
+            continue
+        source = sources[row['topic']]
+        if row['dds_source_ns'] != source['dds_source_ns']:
+            continue  # Other static edges belong to robot_state_publisher.
+        x,y,yaw = ready['common_start_xy_yaw'][ROBOTS.index(source['robot'])]
+        transform = dict(source_sim_ns=0,frame_id='merge_map',child_frame_id='map',
+                         translation=[x,y,0.],rotation=[0.,0.,math.sin(yaw/2.),math.cos(yaw/2.)])
+        if row['robot'] != source['robot'] or row['transforms'] != [transform]:
+            raise ValueError(f"{row['topic']}: observed static TF differs from sealed start")
+        source.update(transform=transform,observer_seq=row['seq'])
+        if all('transform' in s for s in sources.values()):
+            return sources
+    raise ValueError('Missing independent R92 observation of static map calibration')
+
+
+def check_consumers(case, gateway, attempts, calibration=None):
     """Match each observed HQ uplink take against the measured DDS publish bracket."""
     index = PublicationIndex(gateway['topics']['C']['delivered'])
     pending, inputs, poses, decisions = {}, Counter(), Counter(), []
@@ -369,16 +470,28 @@ def check_consumers(case, gateway, attempts):
                 match = publication_candidates(row,index.possible(row))
                 if len(match['candidates']) != 1:
                     raise ValueError(f'{topic}: no unique gateway publication for HQ take {rows}')
+                if calibration and topic in calibration:
+                    source = calibration[topic]
+                    if match['candidates'][0]['native_id'] == source['native_id']:
+                        if 'hq_take' in source:
+                            raise ValueError(f'{topic}: duplicate HQ calibration take')
+                        source['hq_take'] = rows
         elif row['kind'] == 'hq_input_callback':
             topic = row['topic']
             if not row['original_returned'] or pending.pop(row['take_event_id'],None) != topic:
                 raise ValueError(f'{topic}: unverified HQ input callback')
             inputs[topic] += 1
+            if calibration and topic in calibration and calibration[topic].get('hq_take') == row['take_event_id']:
+                if row['tf_edges'] != [dict(target='merge_map',source='map',stamp_ns=0)]:
+                    raise ValueError(f'{topic}: inconsistent HQ static transform')
+                calibration[topic]['hq_callback'] = rows
             if row['valid_pose_applied']:
                 poses[topic.split('/')[1]] += 1
         elif row['kind'] == 'hq_policy_use' and row['original_returned']:
             decisions.append(row['decision_id'])
     required = {'/merge_map','/peer_keepout_state'}
+    if calibration and not all('hq_callback' in s for s in calibration.values()):
+        raise ValueError('Missing HQ receipt of robot map calibration')
     required.update(f'/{robot}/{UP[k]}' for robot in ROBOTS for k in (1,2,3,4,5))
     if (pending or summary['rows'] != rows or summary['pending_take_without_callback']
             or not required.issubset(inputs)
@@ -424,7 +537,7 @@ def check_actions(gateway, queue, actions, requests):
                 raise ValueError(f'{robot}: conflicting Nav2 terminal state')
 
 
-def check_navigation(case, actions, stamps, counts, inputs, continuity):
+def check_navigation(case, actions, stamps, counts, inputs, continuity, with_identity=False):
     journal, plans, feedback, active = [], Counter(), Counter(), Counter()
     markers = defaultdict(list)
     for event in jsonl(case/'controller/allocation-events.jsonl'):
@@ -472,7 +585,7 @@ def check_navigation(case, actions, stamps, counts, inputs, continuity):
         if row.get('kind') == 'activation_received':
             received.append(row['activation_sim_ns'])
         elif row['phase'] == 'shared_navigation' and row['map_load_sim_ns'] == activation:
-            stamp = round(row['map_stamp']*1e9)
+            stamp = map_key(row,round(row['map_stamp']*1e9),with_identity)
             publications[row['topic']][stamp] += 1
             sources[row['topic']].append((phase(round(row['sim']*1e9),continuity['end_sim_ns']),stamp))
         else:
@@ -488,15 +601,16 @@ def check_navigation(case, actions, stamps, counts, inputs, continuity):
         relay_stamps = []
         for row in jsonl(case/f'shared-navigation-relay-{robot}.jsonl'):
             shared = row['phase'] == 'shared_navigation'
+            if shared:
+                stamp = map_key(row,round(row['map_stamp']*1e9),with_identity)
             if (row['robot'] != robot or row['topic'] != f'/{robot}/shared_navigation/map'
                     or row['source'] != (topic if shared else f'/{robot}/map')
                     or (not shared and (row['phase'] != 'own_slam' or relayed['shared_navigation']))
-                    or (shared and (row['map_load_sim_ns'] != activation
-                        or round(row['map_stamp']*1e9) not in stamps[topic]))):
+                or (shared and (row['map_load_sim_ns'] != activation or stamp not in stamps[topic]))):
                 raise ValueError(f'{robot}: wrong shared navigation map source or activation marker')
             relayed[row['phase']] += 1
             if shared:
-                relay_stamps.append(round(row['map_stamp']*1e9))
+                relay_stamps.append(stamp)
         continuity['shared_maps'][robot] = dict(
             gateway=occurrence_check(topic,sources[topic],stamps[topic],continuity['errors']),
             relay=occurrence_check(topic+' relay',sources[topic],relay_stamps,continuity['errors']))
@@ -518,7 +632,7 @@ def check_navigation(case, actions, stamps, counts, inputs, continuity):
     return robots
 
 
-def check_ports(case, session, gateway, robots, masks, report, continuity):
+def check_ports(case, session, gateway, robots, masks, report, continuity, require_motion=False):
     """Verify physical ROS ports separately from the R92 end of the TCP links."""
     from .ports import ACTION, SERVICES, TO_ROBOT, TO_SIM
 
@@ -575,6 +689,16 @@ def check_ports(case, session, gateway, robots, masks, report, continuity):
 
         # Guard and supervisor can request additional cleanup or CancelAll.
         calls = port['action_calls']
+        if require_motion:
+            motion = port.get('motion')
+            if not motion or motion['revision'] != REVISION:
+                raise ValueError(f'{robot}: missing robot motion interlock')
+            if motion['fault']:
+                continuity['errors'].append(f'{robot}: motion interlock fault: {motion["fault"]}')
+            if any(c.get('port_refusal') for c in calls):
+                continuity['errors'].append(f'{robot}: goal refused by motion interlock before Nav2')
+            if motion['blocked'] + motion['forwarded'] != up[prefix+'cmd_vel']:
+                raise ValueError(f'{robot}: incomplete velocity gate evidence')
         if Counter(c['service'] for c in calls) != Counter({k:v for k,v in req.items() if k.startswith(prefix+ACTION)}):
             raise ValueError(f'{robot}: missing Action response witness')
         guard = gateway['guards'][str(i)]
@@ -590,23 +714,27 @@ def check_ports(case, session, gateway, robots, masks, report, continuity):
                 raise ValueError(f'{robot}: {kind} missing its actual robot reply')
         # No per-frame source time for these lanes. Preserve differences
         # without inventing either their phase or a packet loss rate.
-        for key,n in [('local_costmap/costmap',row['uplink_frames']['local_costmap/costmap']),
-                      ('plan',row['uplink_frames']['plan']),
-                      (ACTION+'status', row['action_frames'][str(207+20*i)])]:
+        untraced = [('local_costmap/costmap',row['uplink_frames']['local_costmap/costmap']),
+                    ('plan',row['uplink_frames']['plan'])]
+        if 'action_status' not in continuity:
+            untraced.append((ACTION+'status',row['action_frames'][str(207+20*i)]))
+        for key,n in untraced:
             if up[prefix+key] != n:
                 continuity['unattributed_port_differences'][prefix+key] = up[prefix+key]-n
                 continuity['errors'].append(f'{prefix+key}: unlocated port to gateway count difference')
         if down[prefix+'peer_keepout_filter_info'] != row['downlink_frames']['filter_info']:
             continuity['errors'].append(f'{robot}: filter info not forwarded')
         row['ports'] = {k:v for k,v in port.items() if k not in ('mask_cdr_sha256',
-            'mask_publish_monotonic_ns','mask_publish_sim_ns','feedback_publications')}
+            'mask_publish_monotonic_ns','mask_publish_sim_ns','feedback_publications','status_publications')}
     return checks
 
 
 def check_gateway(case, ready, actions, proof):
     from .protocol import HEADER
-    from .transport_qos import MASK, FEEDBACK
+    from .transport_qos import MASK, FEEDBACK, STATUS
     net = ready['network']
+    safe = motion_period_ns(ready['tb_t98']) is not None
+    status_history = ready['tb_t98'].get('hq_revision') == HQ_REVISION
     session = net['session_id']
     boot = read(case/'exp02-hq-bootstrap.json')
     if (boot['domain'] != 91 or boot['transport'] != TRANSPORT
@@ -626,6 +754,9 @@ def check_gateway(case, ready, actions, proof):
     graph = list(records(gateway,'tb_t98_graph_checked'))
     if (not saved['saved'] or saved['records'] != len(gateway['records'])
             or installed['transport'] != TRANSPORT or installed['routes'] != {str(k):list(v) for k,v in ROUTES.items()}
+            or installed.get('motion_revision') != ready['tb_t98'].get('motion_revision')
+            or installed.get('hq_revision') != ready['tb_t98'].get('hq_revision')
+            or (status_history and installed.get('status_depth') != STATUS.depth)
             or (installed['central_domain'], installed['robot_domain']) != (91,92)
             or (installed['mask_depth'],installed['feedback_depth']) != (MASK.depth,FEEDBACK.depth)
             or proxy['delay_ns'] != 0 or proxy['business_backend'] != 'ROS_LOCAL_WALL_DELAY_FIFO'
@@ -640,7 +771,7 @@ def check_gateway(case, ready, actions, proof):
         raise ValueError(f"Freshness policy not applied: {fresh['errors']}")
     queue = read(case/'ros-delay-queue.json')
     counts, sizes, requests = check_fifo(gateway,queue,session)
-    stamps = check_topics(gateway,queue,case)
+    stamps = check_topics(gateway,queue,case,safe)
     continuity = dict(end_sim_ns=round(proof['actual_window']['end']*1e9),errors=[],
         scope='Preflight before G20, autonomy [20,end), poststop from end. Full-run matches by source '
               'phase. Poststop tails are reported separately. DDS takes are observed cohorts. '
@@ -649,10 +780,15 @@ def check_gateway(case, ready, actions, proof):
     masks = check_masks(case,gateway,queue,session,report['robots'],continuity)
     check_uplinks(case,gateway,queue['close']['begin_monotonic_ns'],continuity)
     check_feedback(gateway,report['robots'],continuity)
+    if status_history:
+        check_status(gateway,report['robots'],continuity,read(case/'t98-online.json')['bound_monotonic_ns'],
+                     queue['close']['begin_monotonic_ns'])
     check_actions(gateway,queue,actions,requests)
-    inputs, poses = check_consumers(case,gateway,proof['actual_attempt_count'])
-    robots = check_navigation(case,actions,stamps,counts,inputs,continuity)
-    heartbeats = check_ports(case,session,gateway,robots,masks,report,continuity)
+    if ready['tb_t98'].get('static_tf') == STATIC_TF:
+        continuity['static_tf'] = calibration_sources(ready,gateway)
+    inputs, poses = check_consumers(case,gateway,proof['actual_attempt_count'],continuity.get('static_tf'))
+    robots = check_navigation(case,actions,stamps,counts,inputs,continuity,safe)
+    heartbeats = check_ports(case,session,gateway,robots,masks,report,continuity,safe)
     return dict(transport=TRANSPORT, central_domain=91, sim_domain=92, robot_domains=ROBOT_DOMAINS,
         graph_checks=len(graph), robot_ports_checks=heartbeats, mask_depth=installed['mask_depth'],
         feedback_depth=installed['feedback_depth'],

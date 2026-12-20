@@ -6,6 +6,7 @@ import math
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
@@ -14,6 +15,49 @@ import s06_wait_cycle
 
 
 class TestDiagnostics(unittest.TestCase):
+    def test_stamped_contact_after_clock_barrier(self):
+        start = 95 * analyze.NANO
+        step = 10_000_000
+        before = dict(kind="clock", seq=9500, sim_ns=start, rx_mono_ns=1_000_000_000)
+        after = dict(kind="clock", seq=9501, sim_ns=start + step, rx_mono_ns=2_100_000_000)
+        contact = dict(kind="contacts", robot="tb1", seq=950, source_sim_ns=start + 4_000_000,
+                       rx_mono_ns=1_600_000_000, clock_sim_ns=start, clock_rx_mono_ns=before["rx_mono_ns"],
+                       states=[dict(collision1_name="tb1::base_link::base_collision", collision2_name="wall")])
+
+        def read(rows, clock_step=step):
+            with patch.object(analyze, "jsonl", return_value=rows):
+                streams, _, rejected, _ = analyze.timed_observer(None, .5, contact_clock_step_ns=clock_step)
+                return streams["contacts"], rejected
+
+        rows = [before, contact, after]
+        self.assertEqual(read(rows, None)[0], [])
+        accepted, rejected = read(rows)
+        self.assertEqual(accepted, [dict(contact, g=95.004, clock_bracketed=True)])
+        self.assertEqual(rejected, [])
+        with self.assertRaises(ValueError):
+            read(rows, 20_000_000)
+        for bad in ([before, contact], [contact, after], [before, contact, dict(after, seq=9502)],
+                    [before, contact, dict(after, sim_ns=start + 2*step)],
+                    [before, contact, dict(after, rx_mono_ns=2_100_000_001)],
+                    [before, dict(contact, rx_mono_ns=after["rx_mono_ns"]), after],
+                    [before, dict(contact, clock_rx_mono_ns=before["rx_mono_ns"]-1), after],
+                    [before, dict(contact, kind="plan"), after],
+                    *([before, dict(contact, source_sim_ns=t), after]
+                      for t in (None, 0, start-1, start+step+1))):
+            with self.subTest(rows=bad):
+                kept, rejected = read(bad)
+                self.assertFalse(kept)
+                self.assertEqual(rejected[0]["count"], 1)
+
+        # An actual missing receipt stays missing, even after validating 950.
+        following = dict(contact, seq=952, clock_sim_ns=start+step, source_sim_ns=start+step,
+                         clock_rx_mono_ns=after["rx_mono_ns"], rx_mono_ns=2_110_000_000, states=[])
+        kept, _ = read([*rows, following])
+        report = analyze.contact_summary(kept, 95., 95.01, ("tb1",), 10, .25, .15, True)
+        self.assertEqual(report["topic_coverage"]["tb1"]["sequence_discontinuities"], 1)
+        self.assertFalse(report["qualified_negative_for_monitored_stream"])
+        self.assertTrue(report["observed_event_counts"])
+
     def test_oriented_signed_clearance(self):
         a = np.array([[-1., -.5], [1., -.5], [1., .5], [-1., .5]])
         variants = np.array([a + [3, 2], a + [0, 1], a + [0, .8],

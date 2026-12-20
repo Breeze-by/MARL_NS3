@@ -61,7 +61,9 @@ class Boundaries(unittest.TestCase):
     def test_no_quality_and_out_of_order(self):
         self.assertEqual(thresholds.CentralThresholds(None).summary()['status'], 'missing_data')
         judge = thresholds.CentralThresholds(None)
-        judge.observe(0, 25*NS, dict(coverage=1.,map_quality_valid=False))
+        judge.observe(0, 25*NS, dict(coverage=1.,map_quality_valid=False,
+                                      map_quality_warnings=['occupied_alignment_p95_above_0.25m']))
+        self.assertEqual(judge.summary()['quality_rejections'], {'occupied_alignment_p95_above_0.25m': 1})
         self.assertEqual(judge.summary()['status'], 'missing_data')
         self.assertIsNone(judge.t95)
         for seq, stamp in ((2, 26), (1, 24)):

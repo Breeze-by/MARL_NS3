@@ -6,7 +6,7 @@ from rclpy.qos import DurabilityPolicy, HistoryPolicy, QoSProfile, ReliabilityPo
 
 # One mask every 0.1 simulation seconds. Include both ends of the guard's
 # 0.6-second receipt window. The consumer still latches only the latest map.
-MASK_MAX_AGE_NS = 600_000_000
+from tools.tb_t98.motion import MASK_MAX_AGE_NS
 MASK = QoSProfile(history=HistoryPolicy.KEEP_LAST, depth=1 + MASK_MAX_AGE_NS // 100_000_000,
                   reliability=ReliabilityPolicy.RELIABLE, durability=DurabilityPolicy.TRANSIENT_LOCAL)
 
@@ -14,6 +14,11 @@ MASK = QoSProfile(history=HistoryPolicy.KEEP_LAST, depth=1 + MASK_MAX_AGE_NS // 
 # host time. With depth 10, tbiso20a missed feedback during a 70 ms gap.
 FEEDBACK = QoSProfile(history=HistoryPolicy.KEEP_LAST, depth=100,
                       reliability=ReliabilityPolicy.RELIABLE, durability=DurabilityPolicy.VOLATILE)
+
+# Retain one goal's accepted, executing, canceling and terminal updates even
+# if they arrive in the same executor turn. Do not alter Nav2's own QoS.
+STATUS = QoSProfile(history=HistoryPolicy.KEEP_LAST, depth=4,
+                    reliability=ReliabilityPolicy.RELIABLE, durability=DurabilityPolicy.TRANSIENT_LOCAL)
 
 
 if __name__ == '__main__':

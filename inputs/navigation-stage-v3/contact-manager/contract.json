@@ -1,0 +1,26 @@
+{
+  "waffle_source": "local-runs/base26-v2/h02/effective_contact_robot.sdf",
+  "installed_driver": "libbase01_diff_drive.so",
+  "world_source": "local-runs/base26-v2/h02/effective_world.sdf",
+  "world_settings": "ODE 0.001 s, 1000 updates/s, gravity -9.8",
+  "gazebo_rng_seed": 620296,
+  "command_mps": 0.04,
+  "command_period_sim_s": 0.05,
+  "bumper_hz": 10,
+  "ros_pose_observer_hz": 100,
+  "chassis_wall_near_x_m": 0.205,
+  "wheel_wall_near_x_m": 0.12,
+  "body_collision_box_m": [
+    0.265,
+    0.265,
+    0.089
+  ],
+  "body_collision_box_pose_in_robot_m": [
+    -0.064,
+    0,
+    0.048
+  ],
+  "isolation": "single robot; ROS local-only domain 96; no SLAM, Nav2 or policy",
+  "native_backend": "gazebo-contact-manager-v1",
+  "native_plugin": "libtb_native_contacts.so"
+}

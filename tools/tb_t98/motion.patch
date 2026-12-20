@@ -1,0 +1,300 @@
+--- a/base01_diff_drive/include/base01_diff_drive/gazebo_ros_diff_drive.hpp
++++ b/base01_diff_drive/include/base01_diff_drive/gazebo_ros_diff_drive.hpp
+@@ -110,7 +110,7 @@
+ 
+ private:
+   /// Private data pointer
+-  std::unique_ptr<Base01DiffDrivePrivate> impl_;
++  std::shared_ptr<Base01DiffDrivePrivate> impl_;
+ };
+ }  // namespace base01_plugins
+ 
+--- a/base01_diff_drive/src/gazebo_ros_diff_drive.cpp
++++ b/base01_diff_drive/src/gazebo_ros_diff_drive.cpp
+@@ -57,6 +57,8 @@
+ #include <gazebo/physics/World.hh>
+ #include <base01_diff_drive/gazebo_ros_diff_drive.hpp>
+ #include <std_msgs/msg/float64_multi_array.hpp>
++#include <std_msgs/msg/bool.hpp>
++#include "motion_guard.hpp"
+ #include <gazebo_ros/conversions/builtin_interfaces.hpp>
+ #include <gazebo_ros/conversions/geometry_msgs.hpp>
+ #include <gazebo_ros/node.hpp>
+@@ -111,12 +113,8 @@
+   /// \param[in] _info Updated simulation info.
+   void OnUpdate(const gazebo::common::UpdateInfo & _info);
+ 
+-  /// Callback when a velocity command is received.
+-  /// \param[in] _msg Twist command message.
+-  void OnCmdVel(const geometry_msgs::msg::Twist::SharedPtr _msg);
+-
+   /// Update wheel velocities according to latest target velocities.
+-  void UpdateWheelVelocities();
++  void UpdateWheelVelocities(int64_t now_ns);
+ 
+   /// Update odometry according to encoder.
+   /// \param[in] _current_time Current simulation time
+@@ -142,14 +140,15 @@
+ 
+   /// Subscriber to command velocities
+   rclcpp::Subscription<geometry_msgs::msg::Twist>::SharedPtr cmd_vel_sub_;
++  rclcpp::Subscription<std_msgs::msg::Bool>::SharedPtr stop_sub_;
+ 
+   /// Odometry publisher
+   rclcpp::Publisher<nav_msgs::msg::Odometry>::SharedPtr odometry_pub_;
+ 
+   // Observation only: receiver/consumer identity and actuator state.
+   rclcpp::Publisher<std_msgs::msg::Float64MultiArray>::SharedPtr diagnostics_pub_;
+-  uint64_t rx_sequence_{0}, consumed_sequence_{0};
+-  double rx_time_{0}, consumed_time_{0}, consumed_x_{0}, consumed_rot_{0};
++  uint64_t consumed_sequence_{0};
++  double consumed_time_{0}, consumed_x_{0}, consumed_rot_{0};
+ 
+   /// Connection to event called at every world iteration.
+   gazebo::event::ConnectionPtr update_connection_;
+@@ -181,14 +180,17 @@
+   /// To broadcast TFs
+   std::shared_ptr<tf2_ros::TransformBroadcaster> transform_broadcaster_;
+ 
+-  /// Protect variables accessed on callbacks.
+-  std::mutex lock_;
+-
+-  /// Linear velocity in X received on command (m/s).
+-  double target_x_{0.0};
+-
+-  /// Angular velocity in Z received on command (rad/s).
+-  double target_rot_{0.0};
++  // A ROS callback already taken by the executor may outlive its subscription.
++  // Keep only the command state alive, never the driver, node or model.
++  struct Commands
++  {
++    std::mutex mutex;
++    MotionGuard motion;
++    uint64_t sequence{0};
++    double time{0};
++  };
++  std::shared_ptr<Commands> commands_ = std::make_shared<Commands>();
++  bool consumed_stop_{false};
+ 
+   /// Update period in seconds.
+   double update_period_;
+@@ -231,12 +233,15 @@
+ };
+ 
+ Base01DiffDrive::Base01DiffDrive()
+-: impl_(std::make_unique<Base01DiffDrivePrivate>())
++: impl_(std::make_shared<Base01DiffDrivePrivate>())
+ {
+ }
+ 
+ Base01DiffDrive::~Base01DiffDrive()
+ {
++  impl_->update_connection_.reset();
++  impl_->cmd_vel_sub_.reset();
++  impl_->stop_sub_.reset();
+ }
+ 
+ void Base01DiffDrive::Load(gazebo::physics::ModelPtr _model, sdf::ElementPtr _sdf)
+@@ -360,9 +365,23 @@
+   }
+   impl_->last_update_time_ = _model->GetWorld()->SimTime();
+ 
++  const auto commands = impl_->commands_;
+   impl_->cmd_vel_sub_ = impl_->ros_node_->create_subscription<geometry_msgs::msg::Twist>(
+     "cmd_vel", qos.get_subscription_qos("cmd_vel", rclcpp::QoS(1)),
+-    std::bind(&Base01DiffDrivePrivate::OnCmdVel, impl_.get(), std::placeholders::_1));
++    [commands, clock = impl_->ros_node_->get_clock()](geometry_msgs::msg::Twist::SharedPtr msg) {
++      std::lock_guard<std::mutex> lock(commands->mutex);
++      const auto now = clock->now();
++      if (commands->motion.receive(now.nanoseconds(), msg->linear.x, msg->angular.z)) {
++        ++commands->sequence;
++        commands->time = now.seconds();
++      }
++    });
++  impl_->stop_sub_ = impl_->ros_node_->create_subscription<std_msgs::msg::Bool>(
++    "motion_stop", rclcpp::QoS(1).reliable(),
++    [commands](std_msgs::msg::Bool::SharedPtr msg) {
++      std::lock_guard<std::mutex> lock(commands->mutex);
++      commands->motion.stop(msg->data);
++    });
+ 
+   RCLCPP_INFO(
+     impl_->ros_node_->get_logger(), "Subscribed to [%s]",
+@@ -416,8 +435,13 @@
+   impl_->covariance_[2] = _sdf->Get<double>("covariance_yaw", 0.001).first;
+ 
+   // Listen to the update event (broadcast every simulation iteration)
++  std::weak_ptr<Base01DiffDrivePrivate> weak = impl_;
+   impl_->update_connection_ = gazebo::event::Events::ConnectWorldUpdateBegin(
+-    std::bind(&Base01DiffDrivePrivate::OnUpdate, impl_.get(), std::placeholders::_1));
++    [weak](const gazebo::common::UpdateInfo & info) {
++      if (auto drive = weak.lock()) {
++        drive->OnUpdate(info);
++      }
++    });
+ }
+ 
+ void Base01DiffDrive::Reset()
+@@ -437,8 +461,8 @@
+   impl_->pose_encoder_.x = 0;
+   impl_->pose_encoder_.y = 0;
+   impl_->pose_encoder_.theta = 0;
+-  impl_->target_x_ = 0;
+-  impl_->target_rot_ = 0;
++  std::lock_guard<std::mutex> lock(impl_->commands_->mutex);
++  impl_->commands_->motion.x = impl_->commands_->motion.yaw = 0.0;
+ }
+ 
+ void Base01DiffDrivePrivate::OnUpdate(const gazebo::common::UpdateInfo & _info)
+@@ -490,7 +514,7 @@
+   IGN_PROFILE_BEGIN("UpdateWheelVelocities");
+ #endif
+   // Update robot in case new velocities have been requested
+-  UpdateWheelVelocities();
++  UpdateWheelVelocities(static_cast<int64_t>(_info.simTime.sec) * 1000000000 + _info.simTime.nsec);
+ #ifdef IGN_PROFILER_ENABLE
+   IGN_PROFILE_END();
+ #endif
+@@ -566,21 +590,22 @@
+     consumed_x_, consumed_rot_, current_speed[LEFT], current_speed[RIGHT],
+     desired_wheel_speed_[LEFT], desired_wheel_speed_[RIGHT], wheel_speed_instr_[LEFT], wheel_speed_instr_[RIGHT],
+     joints_[LEFT]->GetParam("vel", 0)*(wheel_diameter_[0]/2.0),
+-    joints_[RIGHT]->GetParam("vel", 0)*(wheel_diameter_[0]/2.0), BASE01_STATE_SYNC};
++    joints_[RIGHT]->GetParam("vel", 0)*(wheel_diameter_[0]/2.0), BASE01_STATE_SYNC,
++    static_cast<double>(consumed_stop_)};
+   diagnostics_pub_->publish(diagnostic);
+   last_update_time_ = _info.simTime;
+ }
+ 
+-void Base01DiffDrivePrivate::UpdateWheelVelocities()
++void Base01DiffDrivePrivate::UpdateWheelVelocities(int64_t now_ns)
+ {
+-  std::lock_guard<std::mutex> scoped_lock(lock_);
++  std::lock_guard<std::mutex> scoped_lock(commands_->mutex);
+ 
+-  consumed_sequence_ = rx_sequence_;
+-  consumed_time_ = rx_time_;
+-  consumed_x_ = target_x_;
+-  consumed_rot_ = target_rot_;
+-  double vr = target_x_;
+-  double va = target_rot_;
++  commands_->motion.consume(now_ns);
++  consumed_stop_ = commands_->motion.stopped;
++  consumed_sequence_ = commands_->sequence;
++  consumed_time_ = commands_->time;
++  double vr = consumed_x_ = commands_->motion.x;
++  double va = consumed_rot_ = commands_->motion.yaw;
+ 
+   for (unsigned int i = 0; i < num_wheel_pairs_; ++i) {
+     desired_wheel_speed_[2 * i + LEFT] = vr - va * wheel_separation_[i] / 2.0;
+@@ -588,15 +613,6 @@
+   }
+ }
+ 
+-void Base01DiffDrivePrivate::OnCmdVel(const geometry_msgs::msg::Twist::SharedPtr _msg)
+-{
+-  std::lock_guard<std::mutex> scoped_lock(lock_);
+-  ++rx_sequence_;
+-  rx_time_ = ros_node_->now().seconds();
+-  target_x_ = _msg->linear.x;
+-  target_rot_ = _msg->angular.z;
+-}
+-
+ void Base01DiffDrivePrivate::UpdateOdometryEncoder(const gazebo::common::Time & _current_time)
+ {
+   double vl = joints_[LEFT]->GetVelocity(0);
+@@ -622,8 +638,8 @@
+   pose_encoder_.y += dy;
+   pose_encoder_.theta += dtheta;
+ 
+-  double w = dtheta / seconds_since_last_update;
+-  double v = sqrt(dx * dx + dy * dy) / seconds_since_last_update;
++  double w = seconds_since_last_update > 0.0 ? dtheta / seconds_since_last_update : 0.0;
++  double v = encoderSpeed(sl, sr, seconds_since_last_update);
+ 
+   tf2::Quaternion qt;
+   tf2::Vector3 vt;
+--- a/slam_toolbox/include/slam_toolbox/slam_toolbox_common.hpp
++++ b/slam_toolbox/include/slam_toolbox/slam_toolbox_common.hpp
+@@ -144,6 +144,7 @@
+   std::string odom_frame_, map_frame_, base_frame_, map_name_, scan_topic_;
+   rclcpp::Duration transform_timeout_, minimum_time_interval_;
+   std_msgs::msg::Header scan_header;
++  builtin_interfaces::msg::Time integrated_stamp_;  // Protected by smapper_mutex_.
+   int throttle_scans_, scan_queue_size_;
+ 
+   double resolution_;
+--- a/slam_toolbox/src/slam_toolbox_common.cpp
++++ b/slam_toolbox/src/slam_toolbox_common.cpp
+@@ -399,8 +399,13 @@
+ 
+   vis_utils::toNavMap(occ_grid, map_.map);
+ 
+-  // publish map as current
+-  map_.map.header.stamp = scan_header.stamp;
++  // The observation horizon can advance without adding a graph node when
++  // the robot is stationary. Keep the two clocks distinct in each snapshot.
++  {
++    boost::mutex::scoped_lock observation_lock(map_to_odom_mutex_);
++    map_.map.header.stamp = scan_header.stamp;
++  }
++  map_.map.info.map_load_time = integrated_stamp_;
+   sst_->publish(
+     std::move(std::make_unique<nav_msgs::msg::OccupancyGrid>(map_.map)));
+   sstm_->publish(
+@@ -465,6 +470,8 @@
+   boost::mutex::scoped_lock lock(map_to_odom_mutex_);
+   map_to_odom_ = tf2::Transform(tf2::Quaternion(odom_to_map.getRotation() ),
+       tf2::Vector3(odom_to_map.getOrigin() ) ).inverse();
++  scan_header.stamp = t;
++  scan_header.frame_id = base_frame_;
+ 
+   return odom_to_map;
+ }
+@@ -606,9 +613,19 @@
+     setTransformFromPoses(range_scan->GetCorrectedPose(), odom_pose,
+       scan->header.stamp, update_reprocessing_transform);
+     dataset_->Add(range_scan);
++    integrated_stamp_ = scan->header.stamp;
+ 
+     publishPose(range_scan->GetCorrectedPose(), covariance, scan->header.stamp);
+   } else {
++    // In mapping mode Karto also returns false for a valid scan below the
++    // motion threshold. Renew TF validity, but never the integration stamp.
++    if (processor_type_ == PROCESS && range_scan->GetLaserRangeFinder() &&
++      range_scan->GetLaserRangeFinder()->Validate(range_scan)) {
++      boost::mutex::scoped_lock observation_lock(map_to_odom_mutex_);
++      if (!scan_header.frame_id.empty()) {
++        scan_header.stamp = scan->header.stamp;
++      }
++    }
+     delete range_scan;
+     range_scan = nullptr;
+   }
+@@ -648,8 +665,8 @@
+   std::shared_ptr<nav_msgs::srv::GetMap::Response> res)
+ /*****************************************************************************/
+ {
++  boost::mutex::scoped_lock lock(smapper_mutex_);
+   if (map_.map.info.width && map_.map.info.height) {
+-    boost::mutex::scoped_lock lock(smapper_mutex_);
+     *res = map_;
+     return true;
+   } else {
+--- a/slam_toolbox/src/slam_toolbox_multirobot.cpp
++++ b/slam_toolbox/src/slam_toolbox_multirobot.cpp
+@@ -16,13 +16,7 @@
+   sensor_msgs::msg::LaserScan::ConstSharedPtr scan)
+ /*****************************************************************************/
+ {
+-    // The shared transform publisher requires the current scan header, just
+-    // as in AsynchronousSlamToolbox::laserCallback.
+-    {
+-        boost::mutex::scoped_lock lock(map_to_odom_mutex_);
+-        scan_header = scan->header;
+-    }
+-    // Process raw laser scans
++    // addScan commits the observation only after pose and laser validation.
+     Pose2 pose;
+     if (!pose_helper_->getOdomPose(pose, scan->header.stamp)) {
+         RCLCPP_WARN(get_logger(), "Failed to compute odom pose");

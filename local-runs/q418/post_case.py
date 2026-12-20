@@ -379,6 +379,17 @@ def verify(plan, slot, ready, output, repo=REPO):
     declared_delay=ready['network'].get('ros_delay')
     identity=identity and declared_delay==slot['expected_ros_delay']
     identity=identity and ready['network']['comparison_condition']==slot['physical_path']
+    # Waffle keeps the base transport template and seals the effective
+    # allocation clock separately. Earlier work orders still use G25/5s.
+    slots = range(25_000_000_000,140_000_000_000,5_000_000_000)
+    if ready.get('tb_t98', {}).get('motion_revision') == 'waffle-safe-v1':
+        from tools.tb_t98.cadence import contract, schedule_ns
+        period = ready['tb_t98']['decision_period_s']
+        startup_settings = contract(ready['startup_contract'], period)
+        if startup_settings != ready['tb_t98']['startup_contract']:
+            raise ValueError('Unexpected Waffle startup contract')
+        ready = dict(ready, startup_contract=startup_settings)
+        slots = schedule_ns(period)
     gate_path=case/'controller/startup_gate.json'
     gate=None if controller_not_started and not gate_path.exists() else read(gate_path)
     attempts=[] if gate is None else [r for r in gate['events'] if r['kind']=='decision_attempt']
@@ -387,13 +398,13 @@ def verify(plan, slot, ready, output, repo=REPO):
         gate['profile']==ready['network']['execution_profile'] and gate['failure'] is None
         and all(abs(r['actual_sim_ns']-r['planned_sim_ns'])<=10_000_000 for r in attempts)
         and len({r['planned_sim_ns'] for r in attempts})==len(attempts)
-        and all(25_000_000_000<=r['actual_sim_ns']<140_000_000_000 for r in submissions))
+        and all(slots.start<=r['actual_sim_ns']<slots.stop for r in submissions))
     full=(run['end_reason']=='simulation_budget' and run['sim_elapsed']>=ready['sim_budget']
           and actual_window is not None and actual_window['duration']>=ready['sim_budget']
           and run['run_integrity'] is True
           and integrity['network_run_integrity'] is True and host['runner_exit']==0 and host['hub_exit']==0)
     if full:
-        timing=timing and [r['planned_sim_ns'] for r in attempts]==list(range(25_000_000_000,140_000_000_000,5_000_000_000))
+        timing=timing and [r['planned_sim_ns'] for r in attempts]==list(slots)
     policy=dict(autonomy_rtf_each_arm=dict(lower=.245,upper=.255),token_lateness_p95_wall_ms_max=20,
                 token_lateness_above_40wall_ms_fraction_max=.01)
     # Safety/copy gates precede all token/event analysis. No bag or Gateway topics are opened here.
@@ -431,7 +442,7 @@ def verify(plan, slot, ready, output, repo=REPO):
         original_run_error=run.get('error'),original_end_reason=run['end_reason'],original_hazard=run.get('hazard'),
         original_gateway_failure=saved['failure'],actual_window=actual_window,pacing=pacing,
         observed_budget_overshoot_sim_s=None if actual_window is None else max(0.,actual_window['duration']-ready['sim_budget']),
-        budget_stop_semantics='Original >=budget detection and original bounded host/clock/pacing/23slot/goal permission gates; actual overshoot retained, common metric window capped at120.',
+        budget_stop_semantics=f'Original >=budget detection and original bounded host/clock/pacing/{len(slots)}slot/goal permission gates; actual overshoot retained, common metric window capped at120.',
         observer_error_events=[r for r in events if r['kind']=='error'],
         autonomous_pacing_status='N/A_NO_AUTONOMY' if pacing is None else 'PASS' if pacing['pass_'] else 'FAIL',
         actual_attempt_count=len(attempts),original_controller_exit=host['controller_exit'],

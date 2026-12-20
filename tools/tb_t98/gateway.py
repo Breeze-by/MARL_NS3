@@ -10,6 +10,8 @@ from unittest.mock import patch
 if __name__ == '__main__':
     sys.path.insert(1, str(Path(__file__).resolve().parents[2]))
 from tools.tb_t98.protocol import Loopback, ROUTES, check_route
+from tools.tb_t98.motion import REVISION
+from tools.tb_t98.cadence import HQ_REVISION
 
 
 HEADER = Struct('!QQ')  # Zero-based retained CDR index, capture-node ROS clock.
@@ -90,7 +92,7 @@ def verified_mask_cdr(packet, robot, session):
     return binding, packet[-binding['mask_cdr_bytes']:]
 
 
-def d0_gateway(sender):
+def d0_gateway(sender, motion_revision=None, hq_revision=None):
     import action_wire
     import bound_mask_wire
     from action_wire import SERVICES
@@ -102,7 +104,21 @@ def d0_gateway(sender):
     import topic_wire
     from tools.tb_t98.secure_dds import domain_security
     from tools.tb_t98.transport import TRANSPORT
-    from tools.tb_t98.transport_qos import FEEDBACK, MASK
+    from tools.tb_t98.transport_qos import FEEDBACK, MASK, STATUS
+    from delivery_guard import LocalStop
+    from nav_msgs.msg import OccupancyGrid
+    from std_msgs.msg import Bool
+    from tools.tb_t98.map_identity import grid_identity
+
+    class LatchedStop(LocalStop):
+        def __init__(self, node, robot, session_id, **options):
+            super().__init__(node,robot,session_id,**options)
+            self.inhibit = node.create_publisher(Bool,f'/tb{robot}/motion_stop',1)
+
+        def stop(self, reason, *, publish_fault=True):
+            if self.guard.armed or self.guard.halted:
+                self.inhibit.publish(Bool(data=True))
+            super().stop(reason,publish_fault=publish_fault)
 
     requests = {offset: typ.Request for offset, typ, _ in SERVICES}
 
@@ -145,6 +161,8 @@ def d0_gateway(sender):
 
         def __init__(self, *args, **kwargs):
             init = rclpy.init
+            if motion_revision == REVISION:
+                kwargs['guardian_factory'] = LatchedStop
 
             def secure_init(*args, domain_id, **kwargs):
                 with domain_security(domain_id):
@@ -171,10 +189,12 @@ def d0_gateway(sender):
             # Filter before endpoint creation, including the unused cmd_vel flows.
             specs = topic_wire.flows(runtime=True, shared_navigation=True)
             topics = {flow: spec for flow, spec in specs.items() if flow in ROUTES}
-            # The two module-local constructors are used for bound masks
-            # and R92 Action feedback subscriptions only, during installation.
+            # ActionWire constructs the R92 subscriptions now. Its C91
+            # publishers are created later with the unchanged Action QoS.
+            status_qos = STATUS if hq_revision else action_wire.qos_profile_action_status_default
             with (patch.object(topic_wire, 'flows', return_value=topics),
                   patch.object(bound_mask_wire, 'QoSProfile', return_value=MASK),
+                  patch.object(action_wire, 'qos_profile_action_status_default', status_qos),
                   patch.object(action_wire, 'QoSProfile', return_value=FEEDBACK)):
                 super().install_wires()
             self.action_prefixes = tuple(self.action_c.name(r) + '/_action/' for r in self.action_r)
@@ -186,7 +206,9 @@ def d0_gateway(sender):
                                                       *self.bound_r.publishers.values())])]
             self.record('tb_t98_routes_installed', transport=TRANSPORT,
                         central_domain=domains[0], robot_domain=domains[1], routes=ROUTES,
-                        mask_depth=MASK.depth, feedback_depth=FEEDBACK.depth)
+                        mask_depth=MASK.depth, feedback_depth=FEEDBACK.depth,
+                        hq_revision=hq_revision, status_depth=status_qos.depth,
+                        motion_revision=motion_revision)
             self.graph_timer = self.r.create_timer(1., self.check_graph)
 
         def check_graph(self):
@@ -202,6 +224,9 @@ def d0_gateway(sender):
 
         def send(self, sender, receiver, flow, body, rpc_id=0, source_stamp_ns=0):
             check_route(sender, receiver, flow, rpc_id, self.session_id)
+            if motion_revision and flow in (33,53,73):
+                self.wires['C'].captured[-1]['grid_identity'] = grid_identity(
+                    deserialize_message(body, OccupancyGrid))
             before = self.direct_sequence
             super().send(sender, receiver, flow, body, rpc_id, source_stamp_ns)
             if flow in (30, 50, 70) and self.direct_sequence != before:
@@ -248,7 +273,19 @@ def main():
                     or os.environ['NET01_EXECUTION_PROFILE'] != WALL_TRANSPORT_PROFILE_ID):
                 raise ValueError('D0 gateway and runtime disagree')
             del sys.argv[1:3]
-            with (patch.object(ros_delay_gateway, 'ROSDelayGateway', d0_gateway(sender)),
+            motion_revision = None
+            if sys.argv[1:2] == ['--motion-revision']:
+                if sys.argv[2] != REVISION:
+                    raise ValueError('Unknown Waffle motion revision')
+                motion_revision = sys.argv[2]
+                del sys.argv[1:3]
+            hq_revision = None
+            if sys.argv[1:2] == ['--hq-revision']:
+                if sys.argv[2] != HQ_REVISION:
+                    raise ValueError('Unknown Waffle HQ revision')
+                hq_revision = sys.argv[2]
+                del sys.argv[1:3]
+            with (patch.object(ros_delay_gateway, 'ROSDelayGateway', d0_gateway(sender,motion_revision,hq_revision)),
                   patch.object(bound_mask_wire, 'decode_bound', verified_mask_cdr)):
                 return production_gateway.main()
         if os.environ['NET01_DIRECT_REFERENCE'] != '1':

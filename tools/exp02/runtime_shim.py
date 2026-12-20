@@ -105,7 +105,18 @@ def scoped_case(role):
         direct = '0'
         business = case.parent/'prepared'/f'{case.name}.business.json'
         if child:
-            if path != business or ready['tb_t98'] != dict(transport=TRANSPORT, robot_domains=ROBOT_DOMAINS):
+            topology = dict(transport=TRANSPORT, robot_domains=ROBOT_DOMAINS)
+            if 'motion_revision' in ready['tb_t98']:
+                from tools.tb_t98.motion import REVISION, motion_period_ns
+                motion_period_ns(ready['tb_t98'])
+                topology.update(motion_revision=REVISION, decision_period_s=ready['tb_t98']['decision_period_s'])
+            if 'hq_revision' in ready['tb_t98']:
+                from tools.tb_t98.cadence import HQ_REVISION
+                topology.update(hq_revision=HQ_REVISION)
+            if 'static_tf' in ready['tb_t98']:
+                from tools.tb_t98.cadence import STATIC_TF
+                topology.update(static_tf=STATIC_TF)
+            if path != business or ready['tb_t98'] != topology:
                 raise RuntimeError('Expected only the released business configuration')
         else:
             validate_transport(ready)

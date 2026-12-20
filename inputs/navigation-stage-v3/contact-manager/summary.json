@@ -1,0 +1,181 @@
+{
+  "criteria": {
+    "confirmed_separation": true,
+    "confirmed_chassis_detection": true,
+    "wheel_only_witness": true
+  },
+  "phases": {
+    "separated_initial": {
+      "sim_start_ns": 100000000,
+      "sim_end_ns": 2100000000,
+      "ros_samples": 20,
+      "ros_wall_samples": 0,
+      "ros_wall_first_ns": null,
+      "ros_wall_last_ns": null,
+      "gazebo_packets": 2000,
+      "gazebo_wall_packets": 0,
+      "gazebo_wall_first_ns": null,
+      "gazebo_wall_last_ns": null,
+      "gazebo_wall_pairs": [],
+      "gazebo_peak_depth_m": null,
+      "pose_count": 200,
+      "x_min_m": 1.675672731610284e-05,
+      "x_max_m": 0.00013939257722316608,
+      "min_chassis_wall_gap_m": 0.1350117282677611
+    },
+    "chassis_approach_hold": {
+      "sim_start_ns": 2100000000,
+      "sim_end_ns": 9100000000,
+      "ros_samples": 70,
+      "ros_wall_samples": 35,
+      "ros_wall_first_ns": 5600000000,
+      "ros_wall_last_ns": 9000000000,
+      "gazebo_packets": 7000,
+      "gazebo_wall_packets": 1813,
+      "gazebo_wall_first_ns": 5509000000,
+      "gazebo_wall_last_ns": 9098000000,
+      "gazebo_wall_pairs": [
+        [
+          "cal_wall::wall_002::collision_2",
+          "turtlebot3_waffle::base_link::base_collision"
+        ]
+      ],
+      "gazebo_peak_depth_m": 1.5742325133960566e-05,
+      "pose_count": 700,
+      "x_min_m": 0.00011402664413435719,
+      "x_max_m": 0.1365715877116127,
+      "min_chassis_wall_gap_m": -1.0099353067200001e-05
+    },
+    "chassis_retreat": {
+      "sim_start_ns": 9100000000,
+      "sim_end_ns": 13100000000,
+      "ros_samples": 40,
+      "ros_wall_samples": 2,
+      "ros_wall_first_ns": 9100000000,
+      "ros_wall_last_ns": 9200000000,
+      "gazebo_packets": 4000,
+      "gazebo_wall_packets": 8,
+      "gazebo_wall_first_ns": 9100000000,
+      "gazebo_wall_last_ns": 9113000000,
+      "gazebo_wall_pairs": [
+        [
+          "cal_wall::wall_002::collision_2",
+          "turtlebot3_waffle::base_link::base_collision"
+        ]
+      ],
+      "gazebo_peak_depth_m": 3.572044502991867e-06,
+      "pose_count": 400,
+      "x_min_m": -0.021643430939597266,
+      "x_max_m": 0.13654138532343849,
+      "min_chassis_wall_gap_m": -5.242695974017053e-06
+    },
+    "separated_post_retreat": {
+      "sim_start_ns": 13100000000,
+      "sim_end_ns": 15100000000,
+      "ros_samples": 20,
+      "ros_wall_samples": 0,
+      "ros_wall_first_ns": null,
+      "ros_wall_last_ns": null,
+      "gazebo_packets": 2000,
+      "gazebo_wall_packets": 0,
+      "gazebo_wall_first_ns": null,
+      "gazebo_wall_last_ns": null,
+      "gazebo_wall_pairs": [],
+      "gazebo_peak_depth_m": null,
+      "pose_count": 186,
+      "x_min_m": -0.023402512274006634,
+      "x_max_m": -0.022044748138757314,
+      "min_chassis_wall_gap_m": 0.15778167627271597
+    },
+    "wheel_separated": {
+      "sim_start_ns": 15100000000,
+      "sim_end_ns": 17100000000,
+      "ros_samples": 20,
+      "ros_wall_samples": 0,
+      "ros_wall_first_ns": null,
+      "ros_wall_last_ns": null,
+      "gazebo_packets": 2000,
+      "gazebo_wall_packets": 0,
+      "gazebo_wall_first_ns": null,
+      "gazebo_wall_last_ns": null,
+      "gazebo_wall_pairs": [],
+      "gazebo_peak_depth_m": null,
+      "pose_count": 200,
+      "x_min_m": -0.02334267724647076,
+      "x_max_m": 0.00013920089609618203,
+      "min_chassis_wall_gap_m": 0.15906693260574561
+    },
+    "wheel_approach_hold": {
+      "sim_start_ns": 17100000000,
+      "sim_end_ns": 24100000000,
+      "ros_samples": 70,
+      "ros_wall_samples": 0,
+      "ros_wall_first_ns": null,
+      "ros_wall_last_ns": null,
+      "gazebo_packets": 7000,
+      "gazebo_wall_packets": 4822,
+      "gazebo_wall_first_ns": 19278000000,
+      "gazebo_wall_last_ns": 24099000000,
+      "gazebo_wall_pairs": [
+        [
+          "cal_wheel_wall::left::collision_2",
+          "turtlebot3_waffle::wheel_left_link::wheel_left_collision"
+        ],
+        [
+          "cal_wheel_wall::right::collision_2",
+          "turtlebot3_waffle::wheel_right_link::wheel_right_collision"
+        ]
+      ],
+      "gazebo_peak_depth_m": 0.0015540323812252427,
+      "pose_count": 700,
+      "x_min_m": 0.00010420926700534256,
+      "x_max_m": 0.08871053508240016,
+      "min_chassis_wall_gap_m": null
+    },
+    "wheel_retreat": {
+      "sim_start_ns": 24100000000,
+      "sim_end_ns": 28100000000,
+      "ros_samples": 40,
+      "ros_wall_samples": 0,
+      "ros_wall_first_ns": null,
+      "ros_wall_last_ns": null,
+      "gazebo_packets": 4000,
+      "gazebo_wall_packets": 73,
+      "gazebo_wall_first_ns": 24100000000,
+      "gazebo_wall_last_ns": 24172000000,
+      "gazebo_wall_pairs": [
+        [
+          "cal_wheel_wall::left::collision_2",
+          "turtlebot3_waffle::wheel_left_link::wheel_left_collision"
+        ],
+        [
+          "cal_wheel_wall::right::collision_2",
+          "turtlebot3_waffle::wheel_right_link::wheel_right_collision"
+        ]
+      ],
+      "gazebo_peak_depth_m": 0.0015456502706622799,
+      "pose_count": 394,
+      "x_min_m": -0.06948195234840986,
+      "x_max_m": 0.08857496556928332,
+      "min_chassis_wall_gap_m": null
+    },
+    "separated_final": {
+      "sim_start_ns": 28100000000,
+      "sim_end_ns": 29100000000,
+      "ros_samples": 10,
+      "ros_wall_samples": 0,
+      "ros_wall_first_ns": null,
+      "ros_wall_last_ns": null,
+      "gazebo_packets": 1000,
+      "gazebo_wall_packets": 0,
+      "gazebo_wall_first_ns": null,
+      "gazebo_wall_last_ns": null,
+      "gazebo_wall_pairs": [],
+      "gazebo_peak_depth_m": null,
+      "pose_count": 100,
+      "x_min_m": -0.07099171680570635,
+      "x_max_m": -0.06988158028113835,
+      "min_chassis_wall_gap_m": null
+    }
+  }
+}

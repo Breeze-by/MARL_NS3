@@ -1,4 +1,5 @@
 """Independent evaluator for the existing central /merge_map capture, online or archived."""
+from collections import Counter
 import json
 from pathlib import Path
 
@@ -42,6 +43,7 @@ class CentralThresholds:
         self.end_ns = self.deadline_ns if end_ns is None else min(self.deadline_ns, end_ns)
         self.t95 = self.t98 = None
         self.samples = self.quality_valid_samples = 0
+        self.rejections = Counter()
         self._next_seq = 0
         self._last_ns = -1
         self._baseline = None
@@ -51,6 +53,7 @@ class CentralThresholds:
         value = measure_cdr(body, self.reference)
         self.samples += 1
         if not value['map_quality_valid']:
+            self.rejections.update(value.get('map_quality_warnings') or ['insufficient_occupied_evidence'])
             return None
         self.quality_valid_samples += 1
         coverage = value['coverage']
@@ -107,7 +110,8 @@ class CentralThresholds:
         return dict(status=status, t95=self.t95, t98=self.t98,
                     T95_s=self.t95['elapsed_sim_s'] if self.t95 else None,
                     T98_s=self.t98['elapsed_sim_s'] if self.t98 else None,
-                    samples=self.samples, quality_valid_samples=self.quality_valid_samples)
+                    samples=self.samples, quality_valid_samples=self.quality_valid_samples,
+                    quality_rejections=dict(self.rejections))
 
 
 def audit_capture(capture, reference, start_ns=START_NS, budget_ns=BUDGET_NS, *, end_ns=None):

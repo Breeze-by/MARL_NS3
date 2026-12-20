@@ -10,6 +10,8 @@ import unittest
 from unittest.mock import patch
 
 from . import gateway
+from .cadence import HQ_REVISION
+from .motion import REVISION
 from .transport import TRANSPORT, WALL_TRANSPORT_PROFILE_ID
 
 
@@ -58,6 +60,8 @@ class GatewayTests(unittest.TestCase):
         rx, tx = socket.socketpair(socket.AF_UNIX, socket.SOCK_SEQPACKET)
         rx.settimeout(1)
         sys.argv = [gateway.__file__, str(tx.detach()), '--transport', TRANSPORT,
+                    '--motion-revision', REVISION,
+                    '--hq-revision', HQ_REVISION,
                     '--execution-profile', WALL_TRANSPORT_PROFILE_ID]
 
         def fixture(*, gateway_factory):
@@ -87,13 +91,15 @@ class GatewayTests(unittest.TestCase):
     def exchange(self, g, rx):
         from nav_msgs.msg import OccupancyGrid, Path as Plan
         from rclpy.node import Node
-        from std_msgs.msg import String
+        from std_msgs.msg import Bool, String
         from topic_wire import qos
         from .gateway_audit import check_fifo, check_tcp
 
         c = Node('central_fixture', context=g.c.context)
         r = Node('robot_fixture', context=g.r.context, namespace='/tb1')
         observer = Node('observer_fixture', context=g.r.context)
+        inhibited = []
+        observer.create_subscription(Bool,'/tb1/motion_stop',inhibited.append,1)
         g.executors[0].add_node(c)
         g.executors[1].add_node(r)
         g.executors[1].add_node(observer)
@@ -193,6 +199,8 @@ class GatewayTests(unittest.TestCase):
         until(lambda: g.failure)
         self.assertIn('MR3 transport', g.failure)
         self.assertTrue(all(stop.guard.fault for stop in g.guards.values()))
+        until(lambda: inhibited)
+        self.assertTrue(inhibited[0].data)
         self.assertEqual(len(seen[34]), 2)
         print('C91/R92 PASS: TCP suspend/resume 34,33,89,95; broken TCP stops; T98 C91; per-robot maps; three masks and '
               'guards; Action 220–228 including held goal; duplicate and cross-robot endpoints detected')
@@ -210,7 +218,7 @@ class GatewayTests(unittest.TestCase):
         g.executors[1].add_node(sim)
         executor = SingleThreadedExecutor(context=car.context)
         executor.add_node(car)
-        port = ports.RobotPort(sim, car, 'tb3')
+        port = ports.RobotPort(sim, car, 'tb3',status_history=True)
         health = c.create_publisher(String, '/peer_keepout_state', 1)
         masks = {r: c.create_publisher(UInt8MultiArray, f'/net01/{r}/peer_mask_bound', ports.MASK)
                  for r in ('tb1','tb2','tb3')}
@@ -237,6 +245,33 @@ class GatewayTests(unittest.TestCase):
             binding.health(state)
 
         try:
+            # Broadcast before the HQ reader exists. The robot port, D0 and
+            # late transient-local subscriber must all see the same transform.
+            from .relay import broadcast_calibration
+            relay = ports.Node('shared_navigation_relay',context=car.context,namespace='/tb3',
+                cli_args=['--ros-args','-p','use_sim_time:=true','-r','/tf_static:=tf_static'])
+            try:
+                source = broadcast_calibration(relay,dict(name='tb3',x=-2.625,y=-1.925,yaw=0.))
+                self.assertEqual(source.pub_tf.qos_profile.depth,1)
+                self.assertEqual(source.pub_tf.qos_profile.durability,ports.DurabilityPolicy.TRANSIENT_LOCAL)
+                self.assertEqual(car.count_publishers('/tf_static'),0)
+                until(lambda: source.pub_tf.get_subscription_count()>0)
+                deadline = time.monotonic()+2
+                while not port.stats['to_sim']['/tb3/tf_static']:
+                    self.assertLess(time.monotonic(),deadline)
+                    executor.spin_once(timeout_sec=.05)
+                until(lambda: any(row['flow']==64 for row in g.wires['C'].delivered))
+                observed = []
+                c.create_subscription(ports.TFMessage,'/tb3/tf_static',observed.append,ports.STATIC)
+                until(lambda: observed)
+                tf, = observed[0].transforms
+                self.assertEqual((tf.header.frame_id,tf.child_frame_id,ports.stamp_ns(tf.header.stamp)),
+                                 ('merge_map','map',0))
+                p,q = tf.transform.translation,tf.transform.rotation
+                self.assertEqual((p.x,p.y,p.z,q.x,q.y,q.z,q.w),(-2.625,-1.925,0.,0.,0.,0.,1.))
+            finally:
+                relay.destroy_node()
+
             # Both readers see the same publisher. Do not spin until all seven
             # full-size batches have arrived in the DDS history.
             for seq in range(1,8):
@@ -272,6 +307,29 @@ class GatewayTests(unittest.TestCase):
             until(lambda: sum(r['kind']=='action_CDR_capture' and r['flow']==266 for r in g.records)==20)
             self.assertEqual([d for _,d in port.stats['feedback_publications']],
                              [r['cdr_sha256'] for r in g.records if r['kind']=='action_CDR_capture' and r['flow']==266])
+
+            # tbp20125: CANCELING followed by CANCELED in one gateway
+            # executor turn. The old depth-one reader sees only the latter.
+            from action_msgs.msg import GoalStatus, GoalStatusArray
+            channel = '/tb3/'+ports.ACTION+'status'
+            producer = car.create_publisher(GoalStatusArray,channel,ports.qos_profile_action_status_default)
+            legacy_status = []
+            sim.create_subscription(GoalStatusArray,channel,legacy_status.append,
+                                    ports.qos_profile_action_status_default)
+            until(lambda: producer.get_subscription_count() and sim.count_subscribers(channel)>=3)
+            for code in (3,5):
+                producer.publish(GoalStatusArray(status_list=[GoalStatus(status=code)]))
+            self.assertTrue(producer.wait_for_all_acked(Duration(seconds=2)))
+            for _ in range(2):
+                executor.spin_once(timeout_sec=.5)
+            published = port.stats['status_publications']
+            self.assertEqual([r['states'][0][1] for r in published],[3,5])
+            def captures():
+                return [r['cdr_sha256'] for r in g.records
+                        if r['kind']=='action_CDR_capture' and r['flow']==267]
+            until(lambda: len(captures())==2 and legacy_status)
+            self.assertEqual([m.status_list[0].status for m in legacy_status],[5])
+            self.assertEqual([r['cdr_sha256'] for r in published],captures())
         finally:
             g.executors[1].remove_node(sim)
             sim.destroy_node()

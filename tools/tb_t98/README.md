@@ -1,12 +1,52 @@
-# Waffle 导航底座 v3.0.0
+# Waffle v3 安全修订 v2.3.0
 
-[v3 工单模板](../../inputs/navigation-stage-v3/template.json)仅保留建单输入，初始执行权限关闭。新工单使用 `tools.tb_t98.baseline`。固定 **F1 双波前检测、A2 效用衰减分配、C0 路线准入与任务保持**，新工单采用 **D0 本地网关**。原发布标签和已有 `tbv3val19` 记录对应 `A0` 同域直连。本版不加载通行预约算法。旧的 `tools.tb_t98.batch` 保留供历史复现。
+[v3 工单模板](../../inputs/navigation-stage-v3/template.json)仅保留建单输入，初始执行权限关闭。新工单使用 `tools.tb_t98.baseline`。固定 **F1 双波前检测、A2 效用衰减分配、C0 路线准入与任务保持**，新工单采用 **D0 本地网关**。原导航标签 `MR3-NAVIGATION-STAGE-v3.0.0` 和已有 `tbv3val19` 记录对应 `A0` 同域直连。本版不加载通行预约算法。旧的 `tools.tb_t98.batch` 保留供历史复现。
 
-[隔离通信定版](../../docs/releases/stage-v3-communication-v1.0.0.md) · [导航定版](../../docs/releases/navigation-stage-v3.0.0.md) · [入口源码](baseline.py) · [本机环境](../../docs/LOCAL_ENVIRONMENT.md)
+[安全修订定版](../../docs/releases/stage-v3-safe-v2.3.0.md) · [隔离通信定版](../../docs/releases/stage-v3-communication-v1.0.0.md) · [导航定版](../../docs/releases/navigation-stage-v3.0.0.md) · [入口源码](baseline.py) · [本机环境](../../docs/LOCAL_ENVIRONMENT.md)
 
 新任务只记录中央首次通过地图质量检查且正确覆盖达到 95% 和 98% 的仿真用时。**T95 只记时，T98 触发正常收尾。** 同一张图可同时命中两项。自主从 G20 开始，未达 T98 时最迟在 G140 结束探索，安全保护随时优先。停稳和动作闭合另行核验。
 
-独立评价器按中央实际收到的每张 `/merge_map` 判定，达到 T98 无需等到下一个分配点。中央每 5 仿真秒统一检查任务，忙车保持（KEEP），仅为空闲车选点或等待（WAIT），各车 Nav2 持续执行。
+独立评价器按中央实际收到的每张 `/merge_map` 判定，达到 T98 无需等到下一个分配点。中央默认每 5 仿真秒统一检查任务，忙车保持（KEEP），仅为空闲车选点或等待（WAIT），各车 Nav2 持续执行。
+
+## 安全修订与 2 秒节拍试验
+
+当前工作区使用 `waffle-f1-a2-c0-safe-v2.3`，保留 5 秒为默认值。建单时可在 `plan` 后添加 `--period-s 2`，运行时直接读已封存的节拍。两个周期需要分别建单。原通信发布标签及其工单保留原行为和成绩。新工单沿用固定的 D0 传输模板，实际分配时钟记录在 `tb_t98.startup_contract`。核对控制器 `startup_gate.json` 与时钟控制器的逐拍回执。
+
+| 分配周期 | 首次派单 | 末次允许派单 | 未提前停止时的拍数 |
+| --- | --- | --- | --- |
+| 5 仿真秒 | G25 | G135 | 23 |
+| 2 仿真秒 | G22 | G138 | 59 |
+
+节拍控制中央重新分配的机会，也限定新目标的有效期。忙车延续已接受的目标，车端不会周期性重发或重置 Nav2。首次任务之后也检查同拍路线和在途计划。缺少在途路线、中央融合图源年龄超过 4 仿真秒或有任务正在撤销时，中央暂缓所有新派发。个别车的本地图或共享导航副本过期时，只暂停给受影响的车派发。中央订阅这些图的队列深度为 10，每次按实际源时间检查。撤销句柄保留到实际终态。拒绝、回执不符或 2 仿真秒内未闭合会触发保护。
+
+[车端运动许可](motion.py)按已接受的目标 UUID 放行速度。空闲、等待接纳、拒绝、撤销和终态期间只允许停车。目标抵达或接纳时若已过一个分配周期，不能重新获得运动权限。车域实收禁行图超过 0.60 仿真秒或活动期间时钟停滞超过 2 宿主秒，触发停止锁存。独立的底盘保护在速度指令超过 0.20 仿真秒后将目标归零。最终停机和故障停车后，即使晚到普通速度指令也不能解除锁存。锁存、实际速度和停稳分别检查，物理制动仍需时间。
+
+[工单内构建](motion_build.py)按[补丁](motion.patch)编译底盘和 SLAM。倒车纵向速度保留符号。本车 SLAM 图头记录经过校验的观测时刻，`info.map_load_time` 记录最后入图时刻。融合导航图仍用此字段记录激活批次。共享图审计逐车匹配时间戳和[栅格内容](map_identity.py)。端口收件与 Nav2 代价图实际应用仍是不同的证据。
+
+### 安全修订 v2.3 的启动和退出核查
+
+- [显示服务](display_boot.py)用 Xvfb 的 `-displayfd` 取得本次服务器实际分配的显示号，就绪后才启动仿真。核验 `<工单>.display.json` 中的进程、启动参数和回收结果。ROS 域号仍为 92。
+- 保留三车各自生成成功和最后一次实体查询门槛。仅在 [tb3 实体只读查询](factory_query.py) 8 宿主秒超时时，先回收该次查询进程，再允许一次同参数查询。核对 `startup-factory-query.jsonl`、实际子进程输出及 `startup-spawn-events.jsonl`。其他失败不会靠重试放行。
+- 新工单把[原生接触记录器](native_contacts.py)作为 Gazebo 世界插件加载，逐个物理步读取 ContactManager，独立于 ROS 底盘接触流。启动前核实真实首帧、世界、会话和进程身份，退出后核验已加载库、时间戳覆盖、结束标记及[分离、底盘和车轮标定](../../inputs/navigation-stage-v3/contact-manager/summary.json)。插件与 Gazebo 共用进程，`native_observer_returncode` 为空，不能用它判断监测完整性。
+- 机器人中继在本车命名空间发布预标定的静态 `merge_map → map` 变换。中央仍通过 D0 接收 `/tbN/tf_static`，不从工单替代真实收件。
+- 离线复核接触记录时，若最近已收到的时钟超过 0.5 宿主秒，只能用相邻的 10 毫秒仿真时钟边界核实带源戳的真实接触消息。下一条时钟也必须在 0.5 宿主秒内到达。线上保护保持原规则，不补帧。
+- 动作状态上行从端口到网关保留 4 条历史，`gateway.continuity.action_status` 按预热、自主、收尾记录每次实际发布与捕获。停机期间、队列封闭前缺帧仍判不合格。
+- 覆盖缺测时用 `coverage.samples`、`quality_valid_samples` 和 `quality_rejections` 区分无收件和全部被质量门拒绝。另查控制器 `hq_dispatch_deferred` 的阻塞车辆与源时间。原始质量阈值和 T98 停机规则保持不变。
+
+[四图三种子节拍对照与分版修复验证](../../results/tb-cadence/README.md)
+
+### 2026 年 12 月 20 日的 v1 同种子试跑
+
+两轮共用单车宽度瓶颈图 `b1f1a2`、物理种子 1139976204、原生种子 2026124100 和相同的四个编译产物，通信走 D0。T95、T98 从 G20 计时。两轮各有 6 个目标成功，其余在停机时取消，全部动作已闭合。双源接触观察延续至确认停稳，均未见非地面接触。
+
+| 工单 | 节拍 | 决策拍数 | 接纳目标 | T95 / 仿真秒 | T98 / 仿真秒 | 确认停稳 | 整拍计算耗时中位数 / 最大值（宿主秒） |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| [tbsafe2a](../../local-runs/tbsafe2a/audit/b1f1a2.json) | 2 秒 | 16 | 8 | 8.75 | 33.34 | G55.10 | 0.669 / 2.299 |
+| [tbsafe5b](../../local-runs/tbsafe5b/audit/b1f1a2.json) | 5 秒 | 7 | 7 | 11.04 | 38.15 | G59.80 | 0.717 / 1.140 |
+
+两轮实时因子均约 0.25。2 秒配置的首拍早 3 仿真秒。单图单种子只验证可运行性，无法区分提早启动和后续节拍的贡献，也未验证无线丢包下的任务表现。
+
+2 秒工单首轮离线审计遇到容器导入路径和网络参数摘要字段错误。保留原退出证明与失败日志，[离线复核](../../local-runs/tbsafe2a/audit-native.py)从本轮原始网络记录恢复参数并通过原校验。修正两处问题后，5 秒工单直接通过原流程。此前的 `tbsafe5a` 只建单，未启动。
 
 ## 新工单怎样隔离业务
 
@@ -29,11 +69,11 @@ D0 复用 [ROSDelayGateway](../../net01/ros_delay_gateway.py) 的完整消息队
 
 [隔离链路的队列配置](transport_qos.py)只用于新工单。每 0.1 仿真秒生成一次的绑定禁行图，传输队列保留最近 7 帧，覆盖原 0.6 秒收件窗口的两个端点。守护核验通过后直接转发原图 CDR，Nav2 仍只保留最新图。端口到动作代理的反馈队列保留最近 100 条。缓冲容量不会延长原有时效限制。
 
-检查 `audit/<标识>.json` 的 `gateway.continuity`。先做全程匹配，再按源时刻分为预热、自主区间 [G20, 实际结束) 和收尾。缺失的禁行图序号分别见 `masks.tbN.missing_gateway` 和 `missing_bridge`，预热期未就绪的正常拒绝单列。反馈按端口发布与网关捕获的有序载荷逐条匹配。共享图按来源与出现次数匹配，上行地图、里程计与 TF 以独立观察器实际取到的消息为参照。网关入队后另核对协议帧和交付。端口发布成功不能单独证明 Nav2 已使用该帧。
+检查 `audit/<标识>.json` 的 `gateway.continuity`。先做全程匹配，再按源时刻分为预热、自主区间 [G20, 实际结束) 和收尾。缺失的禁行图序号分别见 `masks.tbN.missing_gateway` 和 `missing_bridge`，预热期未就绪的正常拒绝单列。反馈按端口发布与网关捕获的有序载荷逐条匹配。共享图按来源、时间戳、栅格内容和出现次数匹配，上行地图、里程计与 TF 以独立观察器实际取到的消息为参照。网关入队后另核对协议帧和交付。端口发布成功不能单独证明 Nav2 已使用该帧。
 
 三个车域的端口每 0.5 宿主秒分别检查本域话题和服务。若发现越界端点或独占下行话题出现异常发布者，保留第一次异常并触发监督保护。连续性审核失败或子进程异常退出时保留原始记录和可核对的运行指标，不将该轮列为合格。
 
-网关正常关闭并写入本会话的退出凭据后，启动器按车组织进程退出。不同车辆可以同时收尾，同一车域按实际退出事件逐项关闭，最后关闭车端网关端口。原有超时升级与异常退出记录保留。可以在 `launch.log` 搜索 `Waffle shutdown` 确认这一分支是否生效。启动不完整或缺少正常关闭凭据时沿用原退出流程。
+网关正常关闭并写入本会话的退出凭据后，启动器按车组织进程退出。不同车辆可以同时收尾，同一车域按实际退出事件逐项关闭，随后关闭车端网关端口，端口退出后才通过会话专用管道请求 [Gazebo 原生停机](server_stop.cc)。核验 `runtime.native_shutdown`、进程退出码及同会话的服务日志。实际停稳、动作闭合和时钟封存后，监督器停止重复发零。原有超时升级与异常退出记录保留。可以在 `launch.log` 搜索 `Waffle shutdown` 确认这一分支是否生效。启动不完整或缺少正常关闭凭据时沿用原退出流程。
 
 ## 查看参数
 
@@ -48,14 +88,27 @@ python3 -B -m tools.tb_t98.baseline --help
 从项目物理根目录（在工作区执行 `cd -P MARL_NS3`）运行建单测试和网关断链测试。两组测试都依赖本机 BASE 根环境、bwrap 和 ROS 2 Humble 的 SROS2 组件。后者在隔离的本机 ROS 环境中创建五个受保护的 ROS 域与测试端点，阻止网关转发后检查对端收件，再恢复交付。不启动 Gazebo、ns-3 或实际机器人。
 
 ```bash
-OPENBLAS_NUM_THREADS=1 python3 -B -m unittest -v tools.tb_t98.test_baseline tools.tb_t98.test_protocol tools.tb_t98.test_secure_dds tools.tb_t98.test_gateway tools.tb_t98.test_ports tools.tb_t98.test_shutdown
+OPENBLAS_NUM_THREADS=1 python3 -B -m unittest -v tools.tb_t98.test_baseline tools.tb_t98.test_display_boot tools.tb_t98.test_factory_query tools.tb_t98.test_native_contacts tools.tb_t98.test_motion tools.tb_t98.test_protocol tools.tb_t98.test_secure_dds tools.tb_t98.test_gateway tools.tb_t98.test_ports tools.tb_t98.test_shutdown
 ```
 
 以下原有测试还需本机 ROS 环境与 `local-runs/tbfinal16` 的历史记录。两组检查均不启动仿真。
 
 ```bash
 bash net01/ros-python.sh -m unittest tools.tb_t98.test_thresholds tools.tb_t98.test_audit \
-  tools.tb_t98.test_runtime tools.exp08.test_stop_barrier
+  tools.tb_t98.test_runtime tools.tb_t98.test_hq_safety tools.exp08.test_stop_barrier
+```
+
+定版时另核对接触时钟与独立底盘保护。在项目根目录执行以下命令。
+
+```bash
+PYTHONPATH=tools/exp02 python3 -B -m unittest test_analyze.TestDiagnostics.test_stamped_contact_after_clock_barrier
+(
+  set -e
+  build_dir=$(mktemp -d)
+  trap 'rm -f "$build_dir/test_motion_guard" && rmdir "$build_dir"' EXIT
+  c++ -std=c++17 -Wall -Wextra -Werror tools/tb_t98/test_motion_guard.cpp -o "$build_dir/test_motion_guard"
+  "$build_dir/test_motion_guard"
+)
 ```
 
 ## 准备并运行
@@ -75,19 +128,19 @@ python3 -B -m tools.tb_t98.baseline --task "${TASK:?}" plan \
 python3 -B -m tools.tb_t98.baseline --task "${TASK:?}" run --limit 1
 ```
 
-- `plan` 只建新目录、核验所选场景、构建接触观察器、成对编译本工单的 SLAM 节点与库，并封存输入。共享 BASE 保持只读。可重复指定 `--case 标识 物理种子 会话号`。任务名以 `tb` 开头，全长 3–12 位，只用小写字母、数字和短横线。种子和会话号均取 1–4294967295。同一批次内标识、会话号各自唯一。
+- `plan` 只建新目录、核验所选场景、编译接触记录与正常停机插件、为本工单编译底盘、SLAM 公共库、多车库和节点，并封存输入。共享 BASE 保持只读。可重复指定 `--case 标识 物理种子 会话号`。任务名以 `tb` 开头，全长 3–12 位，只用小写字母、数字和短横线。种子和会话号均取 1–4294967295。同一批次内标识、会话号各自唯一。
 - 标识由[地图代码](../../results/tb-final/protocol.md#地图与种子)、序号 1–99 和固定后缀 `f1a2` 组成。定版入口拒绝其他组合或旧版清单。地图与原生种子沿用[十图工单](../tb_final/batch.py)。序号只用于区分工单，改变物理种子要改第二个参数。
 - `run` 默认串行执行下一轮，`--limit N` 最多执行 N 轮。已有启动记录不会再次放行。异常时检查原始记录和进程退出状态，保留失败，不自动补跑。运行期间不并发启动其他仿真或读取活动录包。
 
 ## 核对结果
 
-定版工单记录 `baseline=waffle-f1-a2-c0-v1`、`stop_revision=t98-spin-exit-v1`。任务目录内的停机补丁检查 T98 请求、同一会话和同一控制器的退出证据。在下一拍仍等待分配回执时，只有确认控制器已停止派发且未超时，才撤销该等待。相应见证写入进度记录的 `retired`。提前停机没有撞上分配边界时该字段可为空。原时钟保护、车辆实际停稳、动作闭合与记录复制检查保持不变。
+安全修订工单记录 `baseline=waffle-f1-a2-c0-safe-v2.3`、`stop_revision=t98-spin-exit-v1`。任务目录内的停机补丁检查 T98 请求、同一会话和同一控制器的退出证据。在下一拍仍等待分配回执时，只有确认控制器已停止派发且未超时，才撤销该等待。相应见证写入进度记录的 `retired`。提前停机没有撞上分配边界时该字段可为空。原时钟保护、车辆实际停稳、动作闭合与记录复制检查保持不变。
 
 通信复核使用 [网关审计](gateway_audit.py)。在每个案例目录核对 `ros-delay-queue.json` 中的入队和释放、`network-gateway.json` 中的目的端交付与按车守护、`controller/consumer-trace.jsonl` 和 `controller/allocation-events.jsonl` 中的中央收件与使用。共享导航需另对照 `shared-navigation-map-publication.jsonl` 、`shared-navigation-relay-tbN.jsonl` 和 `robot-ports.json`。没有激活的阶段不能声称已验证交付。在 `audit/<标识>.json` 的 `gateway` 字段查各流帧数、三车路径使用、守护接受及图检查次数。`payload_bytes_by_flow` 只含载荷，`mr3_bytes_by_flow` 另计每帧 58 字节报头，两者都不含 TCP/IP 和无线开销。业务中断不会回退到 A0。
 
 在 `local-runs/<任务名>/` 查看 `execution.jsonl` 的宿主状态、`progress.jsonl` 的逐轮判定和 `audit/<标识>.json` 的审核结果。覆盖用时在 `coverage.T95_s`、`coverage.T98_s`，未命中留空。满预算未达、无质量有效样本、启动失败和保护中断分列。新任务不统计 T90、末覆盖或 AUC。
 
-[在线判定](runtime.py)和[离线审计](audit.py)共用[阈值逻辑](thresholds.py)，核对中央原始收件的序号、回调时钟与质量有效性。仿真参考真值不传入策略。原宿主可能把提前结束记为 `STOPPED_WITH_CLOSURE`，须另核对宿主退出码、实际自主时段、原始停止与归档证明、分配动作和接触记录，最终以 `observed_window_qualified` 为准。两路接触监测资格独立报告，监测缺口不能解释为无接触。
+[在线判定](runtime.py)和[离线审计](audit.py)共用[阈值逻辑](thresholds.py)，核对中央原始收件的序号、回调时钟与质量有效性。仿真参考真值不传入策略。原宿主可能把提前结束记为 `STOPPED_WITH_CLOSURE`，须另核对宿主退出码、实际自主时段、原始停止与归档证明、分配动作和接触记录，最终以 `observed_window_qualified` 为准。覆盖与行驶数据仍截到自主结束。新工单的双源接触监测延长至实际停稳，区间见 `contact.window_g`。两路监测资格独立报告，监测缺口不能解释为无接触。
 
 明确复现历史[四图](../tb_compare/README.md)、[十图](../tb_final/README.md)或执行[固定通行专项](../../results/tb-passage/protocol.md)时，沿用原工单及其时长和统计口径。
 

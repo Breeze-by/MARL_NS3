@@ -1,6 +1,6 @@
 # 项目文档
 
-**[Waffle 导航底座 v3.0.0](releases/navigation-stage-v3.0.0.md) 固定 F1 + A2 + C0。** 授权后按[定版入口](../tools/tb_t98/README.md)建单。C1、C2 已暂停，旧配置与计划仅供历史复现。
+**[Waffle v3 安全修订 v2.3.0](releases/stage-v3-safe-v2.3.0.md)** 沿用[导航底座 v3.0.0](releases/navigation-stage-v3.0.0.md) 的 F1 + A2 + C0 和 D0 本地网关。[分配周期](../results/tb-cadence/README.md)默认 5 仿真秒，可选 2 仿真秒。 授权后按[定版入口](../tools/tb_t98/README.md)建单。C1、C2 已暂停，旧配置与计划仅供历史复现。
 
 | 我想了解 | 入口 |
 | --- | --- |

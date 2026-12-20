@@ -32,6 +32,27 @@ def main():
 
     # EXP-02 imports this installer at startup, before candidate_clearance.
     with patch.object(route_admission, 'install_allocator', install):
+        if ready.get('tb_t98', {}).get('motion_revision') == 'waffle-safe-v1':
+            import active_route_guard
+            import fixed_startup
+            from tools.tb_t98.cadence import HQ_REVISION, contract
+            from tools.tb_t98.hq_safety import install_hq, map_headquarters
+
+            original_startup = fixed_startup.install_startup_gate
+
+            def startup(node, profile):
+                timing = contract(profile['startup_contract'], ready['tb_t98']['decision_period_s'])
+                return original_startup(node, dict(profile, startup_contract=timing))
+
+            with (patch.object(active_route_guard, 'install_active_route_guard', install_hq),
+                  patch.object(fixed_startup, 'install_startup_gate', startup)):
+                if 'hq_revision' not in ready['tb_t98']:
+                    return maps_hq.main()
+                if ready['tb_t98']['hq_revision'] != HQ_REVISION:
+                    raise ValueError('Unknown Waffle HQ revision')
+                import consumer_trace
+                with patch.object(consumer_trace, 'traced_headquarters', map_headquarters):
+                    return maps_hq.main()
         return maps_hq.main()
 
 

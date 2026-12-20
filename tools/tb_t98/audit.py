@@ -13,6 +13,7 @@ from unittest.mock import patch
 from tools.exp02 import analyze as physical, run
 from tools.exp05.maps_audit import read, save
 from tools.tb_compare import audit as original, prepare
+from tools.tb_t98.cadence import HQ_REVISION, MOTION, STATIC_TF, schedule_ns
 from tools.tb_t98.thresholds import START_NS, BUDGET_NS, audit_capture, load_ready_reference
 
 
@@ -100,15 +101,16 @@ def check_exit(case):
     return proof
 
 
-def decision_prefix(proof):
+def decision_prefix(proof, period_s=5):
     """At a slot exactly on the stop boundary, use the original entry ACK."""
     barrier = proof['decision_boundary_barrier']
     slots = [a['planned_sim_ns'] for a in barrier['matched']]
     end = round(proof['actual_window']['end'] * NS)
-    required = list(range(25*NS, min(end, DEADLINE), 5*NS))
+    schedule = schedule_ns(period_s)
+    required = [slot for slot in schedule if slot < end]
     if (not barrier['pass_'] or barrier['errors'] or proof['actual_attempt_count'] != len(slots)
             or any(a['actual_sim_ns'] != a['planned_sim_ns'] for a in barrier['matched'])
-            or (slots != required and not (end in range(25*NS, DEADLINE, 5*NS)
+            or (slots != required and not (end in schedule
                                              and slots == required + [end]))):
         raise ValueError('Invalid physical decision prefix')
     return slots
@@ -123,6 +125,8 @@ def check_thresholds(online, measured, session, end_ns, reason):
     if any(online[k] != measured[k] for k in ('t95','t98','T95_s','T98_s','status',
                                               'samples','quality_valid_samples')):
         raise ValueError('Online and archived central evidence differ')
+    if 'quality_rejections' in online and online['quality_rejections'] != measured['quality_rejections']:
+        raise ValueError('Central map quality reasons differ')
     hit = measured['t98']
     if hit is not None:
         available = online['t98_available_monotonic_ns']
@@ -153,7 +157,7 @@ def receipts(case, ready, slots):
             or coord['hq_bootstrap'] != 'tools/tb_compare/hq.py'
             or boot['argv'][:2] != ['-B', '/mnt/'+coord['hq_bootstrap']]):
         raise ValueError('Consumed work order or HQ entry mismatch')
-    kinds = {'exp05_selector_action', 'exp05_selector_applied', 'room_plain_selector_action',
+    kinds = {'hq_safety_applied', 'hq_cancel_fault', 'exp05_selector_action', 'exp05_selector_applied', 'room_plain_selector_action',
              'room_plain_selector_applied', 'traditional_real_decision', 'rl_joint_action', 'goal_reserved',
              'gz01_allocation_wall', 'exp02_hq_workorder', 'room_counterflow_applied', 'exp04_candidates'}
     events = defaultdict(list)
@@ -162,6 +166,13 @@ def receipts(case, ready, slots):
             raise ValueError(f"Unexpected {row['kind']}")
         if row['kind'] in kinds:
             events[row['kind']].append(row)
+    if ready['tb_t98'].get('motion_revision') == MOTION:
+        safety, = events['hq_safety_applied']
+        if safety['revision'] != MOTION or events['hq_cancel_fault']:
+            raise ValueError('Unexpected HQ safety configuration or cancellation fault')
+        if ready['tb_t98'].get('hq_revision') == HQ_REVISION and (
+                safety['hq_revision'] != HQ_REVISION or safety['map_depth'] != 10):
+            raise ValueError('HQ map subscriptions do not match the sealed revision')
     route, = events['room_counterflow_applied']
     order, = events['exp02_hq_workorder']
     if not (order['mode'] == 'exploration' and order['frontier_policy_and_c0_route_checks']
@@ -211,13 +222,36 @@ def physical_audit(case, ready, window):
     order = read(Path(ready['exp02']['workorder']))
     # EXP-02 accepts an evaluation order separately from its runtime input.
     order['window_g'] = [window['start'],window['end']]
+    if ready['tb_t98'].get('motion_revision') == MOTION:
+        stop, = (e for e in physical.jsonl(case/'events.jsonl')
+                 if e['kind'] == 'observed_stop' and e['sim'] >= window['end'])
+        if not all(stop['drive_received'][r][14] == 1 for r in ('tb1','tb2','tb3')):
+            raise ValueError('Final drive latch not observed on all robots')
+        order['contact_end_g'] = stop['sim']
+    if ready['tb_t98'].get('static_tf') == STATIC_TF:
+        order['contact_clock_step_ns'] = round(ready['actual_parameters']['network_native_step_quantum_sim_s']*NS)
     observed = path/'observed-window.json'
     if not observed.exists():
         save(observed,order)
     elif read(observed) != order:
         raise ValueError('Existing observer analysis belongs to a different window')
+    plugin = ready['exp02'].get('native_contact_backend')
+    calibration = original.ROOT/'local-runs/e02cal/run-20261210-140904/summary.json'
+    if plugin:
+        from tools.tb_t98.native_contacts import BACKEND, CALIBRATION, LIBRARY, STOP_LIBRARY, require_ready
+        loaded = (case/'gzserver.maps').read_text().splitlines()
+        for filename in (LIBRARY, STOP_LIBRARY):
+            library = task/'observe'/filename
+            if plugin != BACKEND or not any(filename in line and int(line.split()[4]) == library.stat().st_ino
+                                            for line in loaded):
+                raise ValueError(f'Gazebo plugin differs from work order: {filename}')
+        require_ready(ready['exp02']['native_contacts'], ready['exp02']['native_world'],
+                      ready['network']['session_id'], read(case/'result.json')['gzserver_pid'])
+        calibration = CALIBRATION/'summary.json'
+        if read(CALIBRATION/'contract.json')['native_backend'] != BACKEND:
+            raise ValueError('Wrong native contact calibration')
     options = argparse.Namespace(workorder=observed, observer=None, native=None, wait_trace=None,
-        calibration=original.ROOT/'local-runs/e02cal/run-20261210-140904/summary.json',
+        calibration=calibration,
         clock_max_age=.5, model_gap=.30, contact_gap=.25, contact_merge_gap=.15,
         native_gap=.010, native_merge_gap=.005, footprint_risk=.05, plan_max_age=2.,
         plan_endpoint_tolerance=.50)
@@ -227,6 +261,8 @@ def physical_audit(case, ready, window):
         save(summary,report)
     else:
         report = read(summary)
+    if 'contact_end_g' in order and report['contact_window_g'] != [window['start'], order['contact_end_g']]:
+        raise ValueError('Contact audit ended before confirmed stop')
     q = report['qualification']
     # original_post_exit_qualified is intentionally false for a shortened run.
     # The caller checks the independent release, stop and first-hit evidence.
@@ -304,7 +340,11 @@ def evaluate(case, proof):
                 or (index['capture_side'], index['central_application_domain']) != ('R', 92)):
             raise ValueError('Expected legacy A0 central capture in R92')
     runtime = original.check_runtime(case,ready,proof)
-    slots = decision_prefix(proof)
+    if ready['tb_t98'].get('hq_revision') == HQ_REVISION:
+        from tools.tb_t98 import display_boot, factory_query
+        runtime['factory_queries'] = factory_query.verify(case, proof['startup_initialization']['factory_fence'])
+        runtime['display'] = display_boot.verify(case)
+    slots = decision_prefix(proof, ready['tb_t98'].get('decision_period_s',5))
     window = proof['actual_window']
     end_ns = round(window['end'] * NS)
     reason = proof['original_end_reason']
@@ -324,8 +364,21 @@ def evaluate(case, proof):
         checked['launch_child_failures'] = launch_child_failures(case/'launch.log')
         if checked['launch_child_failures']:
             print(name, 'abnormal launch child exits', json.dumps(checked['launch_child_failures']))
-    contact, raw, positive = contact_evidence(report,Path(ready['exp02']['observer']),end_ns)
-    qualified = qualifies(checked,positive,coverage['status'])
+        if ready['tb_t98'].get('hq_revision') == HQ_REVISION:
+            log = (case/'launch.log').read_text(errors='replace')
+            pid = runtime['gzserver_pid']
+            runtime['native_shutdown'] = (
+                'Waffle ports closed, requested native server stop' in log
+                and f'Waffle server stop published session={session} pid={pid}' in log
+                and f'process has finished cleanly [pid {pid}]' in log)
+            if not runtime['native_shutdown']:
+                print(name, 'Gazebo native shutdown not confirmed')
+    contact_window = report.get('contact_window_g',report['window_g'])
+    contact, raw, positive = contact_evidence(report,Path(ready['exp02']['observer']),round(contact_window[1]*NS))
+    contact['window_g'] = contact_window
+    if ready['exp02'].get('native_contact_backend'):
+        contact['native_backend'] = ready['exp02']['native_contact_backend']
+    qualified = qualifies(checked,positive,coverage['status']) and runtime.get('native_shutdown', True)
     checked.update(frontier_variant=ready['exp05_maps']['frontier_variant'], coordination_variant='C0',
                    fixed_seeds=ready['fixed_seeds'], map=ready['map'], reference=ready['exp05_maps']['reference'],
                    coverage=coverage, contact=contact, raw_ros_contacts=raw, positive_contact=positive,

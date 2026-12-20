@@ -1,6 +1,6 @@
 # 环境与运行说明
 
-当前 Waffle 仿真固定 [v3.0.0](releases/navigation-stage-v3.0.0.md) 的 F1 + A2 + C0，使用[定版入口](../tools/tb_t98/README.md)。本机环境和新机器重建要求见下文。
+当前 Waffle 仿真使用[安全修订 v2.3.0](releases/stage-v3-safe-v2.3.0.md)，固定 F1 + A2 + C0 和 D0 本地网关。[定版入口](../tools/tb_t98/README.md)默认每 5 仿真秒分配一次，建单时可用 `--period-s 2` 选择 2 仿真秒。本机环境和新机器重建要求见下文。
 
 历史 ns-3 集成 v2.0.0 发布固定 ROS 直连 V4。后续本机 V4 在 A0、D0、D500、B 四种传输方式中都完成过合格的闭环运行，其中 B 的跨端关键业务实际通过 ns-3 Wi-Fi。[当前状态](CURRENT_STATUS.md) · [四路运行结果](../results/ns3-v4-four-transport/README.md)
 

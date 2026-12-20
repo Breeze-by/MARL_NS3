@@ -14,6 +14,16 @@
 #include <gazebo/msgs/contacts.pb.h>
 #include <gazebo/transport/transport.hh>
 #include <google/protobuf/util/json_util.h>
+#ifdef TB_WORLD_PLUGIN
+#include <fcntl.h>
+#include <unistd.h>
+#include <gazebo/common/Events.hh>
+#include <gazebo/common/Plugin.hh>
+#include <gazebo/physics/Contact.hh>
+#include <gazebo/physics/ContactManager.hh>
+#include <gazebo/physics/PhysicsEngine.hh>
+#include <gazebo/physics/World.hh>
+#endif
 
 namespace {
 constexpr int64_t kSecondNs = 1000000000;
@@ -38,8 +48,12 @@ class Recorder {
       : output_(path, std::ios::app), stamps_(std::string(path) + ".stamps", std::ios::app) {}
 
   void Receive(const boost::shared_ptr<const gazebo::msgs::Contacts> &message) {
+    Record(*message);
+  }
+
+  void Record(const gazebo::msgs::Contacts &message) {
     const auto received = MonotonicNs();
-    const auto &time = message->time();
+    const auto &time = message.time();
     const int64_t sim = int64_t{time.sec()} * kSecondNs + time.nsec();
     std::lock_guard<std::mutex> lock(mutex_);
 
@@ -58,7 +72,7 @@ class Recorder {
     if (stamps_ << sim << '\n') ++stampLines_;
 
     gazebo::msgs::Contacts kept;
-    for (const auto &contact : message->contact()) {
+    for (const auto &contact : message.contact()) {
       if (GroundPlane(contact.collision1()) || GroundPlane(contact.collision2())) {
         ++floorPairs_;
       } else {
@@ -66,7 +80,8 @@ class Recorder {
       }
     }
 
-    if (message->contact_size() == 0) {
+    std::string payload;
+    if (message.contact_size() == 0) {
       ++emptyPackets_;
     } else if (kept.contact_size() == 0) {
       ++floorOnlyPackets_;
@@ -74,13 +89,9 @@ class Recorder {
       ++retainedPackets_;
       retainedPairs_ += kept.contact_size();
       *kept.mutable_time() = time;
-      std::string payload;
-      if (google::protobuf::util::MessageToJsonString(kept, &payload).ok()) {
-        output_ << "{\"kind\":\"native_contacts\",\"stream\":\"gazebo_physics_contacts\""
-                << ",\"arrival_monotonic_ns\":" << received << ",\"source_sim_ns\":" << sim
-                << ",\"packet_seq\":" << packets_ << ",\"gazebo\":" << payload << "}\n";
-      } else {
+      if (!google::protobuf::util::MessageToJsonString(kept, &payload).ok()) {
         ++serializationErrors_;
+        payload.clear();
       }
     }
 
@@ -90,9 +101,11 @@ class Recorder {
       Coverage("native_coverage", received);
       lastCoverageSim_ = sim;
     }
-    // Flush collision witnesses immediately. Floor-only streams flush once
-    // per simulated second via their coverage record.
-    if (kept.contact_size() != 0) output_.flush();
+    if (!payload.empty()) {
+      output_ << "{\"kind\":\"native_contacts\",\"stream\":\"gazebo_physics_contacts\""
+              << ",\"arrival_monotonic_ns\":" << received << ",\"source_sim_ns\":" << sim
+              << ",\"packet_seq\":" << packets_ << ",\"gazebo\":" << payload << "}" << std::endl;
+    }
   }
 
   uint64_t Packets() {
@@ -149,6 +162,58 @@ class Recorder {
 };
 }  // namespace
 
+#ifdef TB_WORLD_PLUGIN
+namespace gazebo {
+// An in-process observer of the same ContactManager that populates the
+// Classic transport topic. No subscriber, master query or external client.
+class WaffleContacts final : public WorldPlugin {
+ public:
+  void Load(physics::WorldPtr world, sdf::ElementPtr sdf) override {
+    const auto path = sdf->Get<std::string>("output");
+    const auto session = std::stoul(sdf->Get<std::string>("session_id"));
+    for (const auto &file : {path, path + ".stamps"}) {
+      const int fd = open(file.c_str(), O_WRONLY | O_CREAT | O_EXCL, 0644);
+      if (fd < 0) throw std::runtime_error("Cannot create native contact evidence: " + file);
+      close(fd);
+    }
+    std::ofstream waiting(path, std::ios::app);
+    waiting << "{\"kind\":\"native_waiting\",\"backend\":\"gazebo-contact-manager-v1\""
+            << ",\"arrival_monotonic_ns\":" << MonotonicNs()
+            << ",\"world\":\"" << world->Name() << "\",\"pid\":" << getpid()
+            << ",\"session_id\":" << session
+            << ",\"stamp_trace_format\":\"sim_ns_lines_v1\",\"stamp_trace_file\":\""
+            << path.substr(path.find_last_of('/') + 1) << ".stamps\"}" << std::endl;
+    waiting.close();
+    if (!waiting) throw std::runtime_error("Cannot initialize native contact evidence");
+    recorder_.reset(new Recorder(path.c_str()));
+    auto manager = world->Physics()->GetContactManager();
+    // Preserve solver feedback even when there is no transport subscriber.
+    manager->SetNeverDropContacts(true);
+    update_ = event::Events::ConnectWorldUpdateEnd([this, raw = world.get(), manager] {
+      msgs::Contacts message;
+      const auto now = raw->SimTime();
+      message.mutable_time()->set_sec(now.sec);
+      message.mutable_time()->set_nsec(now.nsec);
+      const auto count = manager->GetContactCount();
+      for (unsigned i = 0; i < count; ++i) {
+        manager->GetContact(i)->FillMsg(*message.add_contact());
+      }
+      recorder_->Record(message);
+    });
+  }
+
+  ~WaffleContacts() override {
+    update_.reset();
+    if (recorder_) recorder_->Finish(recorder_->Good() ? "world_plugin_closed" : "write_error");
+  }
+
+ private:
+  std::unique_ptr<Recorder> recorder_;
+  event::ConnectionPtr update_;
+};
+GZ_REGISTER_WORLD_PLUGIN(WaffleContacts)
+}  // namespace gazebo
+#else
 int main(int argc, char **argv) {
   if (argc != 4) return 2;
   const auto deadline = std::stoll(argv[3]);
@@ -179,3 +244,4 @@ int main(int argc, char **argv) {
   }
   return stopSignal || recorder.Packets() ? 0 : 1;
 }
+#endif
