@@ -55,7 +55,7 @@ def connect(queue):
         packet,row = queue.pending.pop()
         radio.submit(packet,row)
         # Retain only the original timing record in the release queue.
-        queue.pending.append((None,row))
+        queue.pending.append((packet[5],row))  # MR3 channel, including supervision 0
 
     def release(now,sim,phase):
         try:
@@ -63,19 +63,27 @@ def connect(queue):
         except (OSError,ValueError) as exc:
             queue.owner.fail(f'MR3 Wi-Fi transport: {exc}')
             return []
-        frames = []
-        while queue.pending:
-            _,row = queue.pending[0]
-            packet = radio.arrivals.pop(row['sequence'],None)
-            if packet is None:
-                break
-            queue.pending.popleft()
-            stamp = time.monotonic_ns()
-            row.update(release_monotonic_ns=stamp,release_sim_ns=sim,release_phase=phase,
-                       injected_hold_ns=0,release_overshoot_ns=stamp-row['due_monotonic_ns'])
-            frames.append(packet)
-        return frames
+        return release_channels(queue.pending,radio.arrivals,sim,phase)
     queue.admit,queue.release_due = submit,release
+
+
+def release_channels(pending,arrivals,sim,phase):
+    """A missing receipt blocks only that connection, in both directions."""
+    frames = []
+    if not arrivals:
+        return frames
+    blocked = set()
+    for _ in range(len(pending)):
+        channel,row = pending.popleft()
+        if channel in blocked or row['sequence'] not in arrivals:
+            blocked.add(channel)
+            pending.append((channel,row))
+            continue
+        stamp = time.monotonic_ns()
+        row.update(release_monotonic_ns=stamp,release_sim_ns=sim,release_phase=phase,
+                   injected_hold_ns=0,release_overshoot_ns=stamp-row['due_monotonic_ns'])
+        frames.append(arrivals.pop(row['sequence']))
+    return frames
 
 
 def factory(config):

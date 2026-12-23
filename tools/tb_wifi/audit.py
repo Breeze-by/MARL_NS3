@@ -8,7 +8,7 @@ from pathlib import Path
 
 from tools.tb_comm import limits, wire
 from tools.tb_stable.native import mapping
-from .radio import BACKEND, LINKS, ROOT, TICK, artifacts, online_profile
+from .radio import BACKEND, LINKS, ROOT, TICK, online_artifacts, online_profile
 
 
 START = 20_000_000_000
@@ -30,16 +30,50 @@ def install(mode,seed):
                 or entry['worker_pid']<=0):
             raise ValueError('Missing ns-3 TCP endpoints or incorrect Wi-Fi profile')
 
-    # Native TCP can have multiple writes in flight. Enforce original order
-    # at release, not at submit. Leave all checks of CDR, Action, topology,
-    # zero traffic on the clock/model hub and actual consumer use in force.
+    # Verify the real dispatch order first. Join by global ID for the original
+    # capture, payload and RPC checks without changing the consumer trace.
     audit.check_tcp = connections
-    audit.check_fifo = limits.with_limits(audit.check_fifo,[
+    joined = limits.with_limits(audit.check_fifo,[
         ("'ROS_LOCAL_WALL_DELAY_FIFO'",repr(BACKEND)),
-        ("previous_release > frame['tcp_sent_monotonic_ns']","previous_release > frame['release_monotonic_ns']"),
+        ("records(gateway, 'destination_complete_message')",
+         "sorted(records(gateway, 'destination_complete_message'), key=lambda e:e['meta']['native_id'])"),
+        ("arrivals = records(gateway, 'action_CDR_actual_destination')",
+         "arrivals = sorted(records(gateway, 'action_CDR_actual_destination'),key=lambda e:e['meta']['native_id'])"),
+        # Cross-frame timestamps are checked in dispatch order below.
+        ("or previous_release > frame['tcp_sent_monotonic_ns']", ""),
+        ("or previous_arrival > meta['endpoint_receive_monotonic_ns']", ""),
         ("'tcp_sent_monotonic_ns'","'wifi_submit_monotonic_ns'"),
         ("'tcp_received_monotonic_ns'","'wifi_return_monotonic_ns'"),
         ('Invalid D0 frame','Invalid Wi-Fi frame')])
+    def check_fifo(gateway,queue,session):
+        ids = check_dispatch(queue['frames'],audit.records(gateway,'destination_complete_message'))
+        actions = [r['meta']['native_id'] for r in audit.records(gateway,'action_CDR_actual_destination')]
+        if ids!=actions:
+            raise ValueError('Action destination order differs from dispatch')
+        return joined(gateway,queue,session)
+    audit.check_fifo = check_fifo
+    topics,masks = audit.check_topics,audit.check_masks
+    def in_capture_order(rows,frames,key):
+        last = Counter()
+        for row in rows:
+            i = key(row)
+            channel = frames[i-1]['tcp_channel']
+            if i<=last[channel]:
+                raise ValueError(f'Reordered Wi-Fi publication on channel {channel}')
+            last[channel] = i
+        return sorted(rows,key=key)
+
+    def check_topics(gateway,queue,case,with_identity=False):
+        aligned = {side:dict(table,delivered=in_capture_order(table['delivered'],queue['frames'],itemgetter('native_id')))
+                   for side,table in gateway['topics'].items()}
+        return topics(dict(gateway,topics=aligned),queue,case,with_identity)
+
+    def check_masks(case,gateway,queue,session,ports,continuity):
+        aligned = in_capture_order(gateway['bound_masks'],queue['frames'],lambda r:r['native']['native_id'])
+        return masks(case,dict(gateway,bound_masks=aligned),queue,session,ports,continuity)
+
+    audit.check_topics = check_topics
+    audit.check_masks = check_masks
     audit.check_gateway = limits.with_limits(audit.check_gateway,[
         ("'ROS_LOCAL_WALL_DELAY_FIFO'",repr(BACKEND)),
         ('ns3_business_messages=0,',"""clock_hub_business_messages=0,
@@ -47,11 +81,31 @@ def install(mode,seed):
         wifi=ready['tb_wifi'],worker_pid=next(records(gateway,'tb_wifi_profile'))['worker_pid'],""")])
 
 
+def check_dispatch(frames,events):
+    last_id = Counter()
+    actions = []
+    release = sim = arrival = 0
+    for event in events:
+        meta = event['meta']
+        i,channel = meta['native_id'],meta['tcp_channel']
+        if not last_id[channel]<i<=len(frames):
+            raise ValueError(f'Out-of-order Wi-Fi dispatch on channel {channel}')
+        frame = frames[i-1]
+        if (frame['tcp_channel']!=channel or frame['release_monotonic_ns']<release
+                or frame['release_sim_ns']<sim or meta['endpoint_receive_monotonic_ns']<arrival):
+            raise ValueError(f'Inconsistent Wi-Fi dispatch timestamps at {i}')
+        if frame['flow']>=200:
+            actions.append(i)
+        last_id[channel] = i
+        release,sim,arrival = frame['release_monotonic_ns'],frame['release_sim_ns'],event['monotonic_ns']
+    return actions
+
+
 def check_worker(directory, config, pid):
     boot = read(directory/'worker.json')
     exit_row = read(directory/'exit.json')
     native = read(directory/'summary.json')
-    files = artifacts()
+    files = online_artifacts()
     exe = Path('/mnt')/files[0].relative_to(ROOT)
     output = Path('/mnt')/directory.relative_to(ROOT)
     command = [str(exe),config['mode'],str(config['seed']),str(config['session']),str(output)]
@@ -129,7 +183,7 @@ def check_admissions(directory,frames,native):
             if index>1:
                 prior = frames[index-2]
                 if (g<prior['capture_sim_ns'] or wall<prior['capture_monotonic_ns']
-                        or admit<prior['wifi_admit_ns'] or f['release_sim_ns']<prior['release_sim_ns']):
+                        or admit<prior['wifi_admit_ns']):
                     raise ValueError(f'Frame order changed at {index}')
                 stats['aligned_ties'] += (kind=='interval' and g==prior['capture_sim_ns']
                                           and wall==prior['capture_monotonic_ns'])

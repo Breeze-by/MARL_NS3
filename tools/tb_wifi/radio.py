@@ -17,6 +17,7 @@ from tools.tb_stable.native import mapping
 
 ROOT = Path(__file__).resolve().parents[2]
 EXE = ROOT/'local-runs/tbwdev22/native/wifi-link'
+ONLINE_EXE = ROOT/'local-runs/tbwf23/native/wifi-link'
 BACKEND = 'MR3_NS3_TCP_WIFI'
 PAIR = Struct('!QI')
 POSITIONS = Struct('!9d')
@@ -27,11 +28,16 @@ LINKS = [dict(channel=i,path='wifi' if i else 'ap_loopback',
 MODES = ('good','poor','weak')
 
 
-def artifacts():
-    libraries = sorted((EXE.parent/'lib').glob('libns3.40-*.so'))
+def artifacts(exe=EXE):
+    """Default to the sealed two-second build for historical tb_sync replay."""
+    libraries = sorted((exe.parent/'lib').glob('libns3.40-*.so'))
     if len(libraries)!=13:
         raise ValueError('Expected the sealed ns-3.40 installation with 13 DSOs')
-    return [EXE,*libraries]
+    return [exe,*libraries]
+
+
+def online_artifacts():
+    return artifacts(ONLINE_EXE)
 
 
 def profile(mode, seed, session):
@@ -44,7 +50,8 @@ def profile(mode, seed, session):
 
 
 def online_profile(mode, seed, session):
-    return dict(profile(mode,seed,session),admission='r92-interval-v1')
+    return dict(profile(mode,seed,session),admission='r92-interval-v1',release='channel-fifo-v1',
+                offset_ns=3_000_000_000)
 
 
 def project(g0,g1,mono0,mono1,captured):
@@ -90,7 +97,7 @@ class Radio:
         self.sock,child = socket.socketpair()
         try:
             with child, (out/'worker.log').open('xb') as stderr:
-                self.child = subprocess.Popen([EXE,config['mode'],str(config['seed']),str(session),out],
+                self.child = subprocess.Popen([ONLINE_EXE,config['mode'],str(config['seed']),str(session),out],
                     stdin=child,stdout=child,stderr=stderr)
             self.sock.settimeout(10)
             hello = self.sock.makefile('rb',buffering=PAIR.size)
@@ -101,7 +108,7 @@ class Radio:
             maps = (proc/'maps').read_text().splitlines()
             entry = dict(pid=self.child.pid,parent_pid=os.getpid(),config=config,
                          argv=(proc/'cmdline').read_bytes().rstrip(b'\0').decode().split('\0'),
-                         loaded=[mapping(maps,p) for p in artifacts()])
+                         loaded=[mapping(maps,p) for p in online_artifacts()])
             with (out/'worker.json').open('x') as log:
                 json.dump(entry,log,indent=2)
             self.sock.setblocking(False)

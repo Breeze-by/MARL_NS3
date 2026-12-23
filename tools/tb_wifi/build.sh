@@ -4,7 +4,7 @@ set -euo pipefail
 here=$(cd -P -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 repo=$(cd -P "$here/../.." && pwd)
 ns="$repo/../ns3-lto-portable-followup02/build"
-dest=${1:-"$repo/local-runs/tbwdev22/native"}
+dest=${1:-"$repo/local-runs/tbwf23/native"}
 mkdir -p "$dest/lib"
 if [[ -e "$dest/wifi-link" ]]; then
     echo "Choose a new output directory to preserve the existing build" >&2

@@ -28,7 +28,7 @@
 using namespace ns3;
 namespace {
 using Bytes = std::vector<uint8_t>;
-constexpr int64_t SEC=1000000000LL, START=20*SEC, OFFSET=2*SEC;
+constexpr int64_t SEC=1000000000LL, START=20*SEC, OFFSET=3*SEC;
 constexpr size_t HEADER=58, MAX_FRAME=HEADER+4194304;
 constexpr int N=5, PEERS=3;
 constexpr uint16_t CLIENT=21000, SERVER=22000;

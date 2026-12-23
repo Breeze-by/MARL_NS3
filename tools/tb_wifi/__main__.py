@@ -15,7 +15,7 @@ SOURCES = [HERE/name for name in ('__main__.py','radio.py','transport.py','audit
 
 
 def sources():
-    return [*SOURCES,*radio.artifacts()]
+    return [*SOURCES,*radio.online_artifacts()]
 
 
 def main():
