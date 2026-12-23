@@ -163,8 +163,13 @@ def application(directory,frames,audit,summary):
         raise ValueError('Captured replay bytes do not match the gateway')
     with (directory/'txrx.csv').open() as stream:
         app = next({k:int(v) for k,v in r.items()} for r in csv.DictReader(stream) if int(r['id'])==ident)
+    if (app['capture_ns']!=capture or app['rx_ns']!=frame['wifi_rx_ns']
+            or not capture<=app['write_ns']<=app['rx_ns']):
+        raise ValueError('Replay admission and native TCP timeline disagree')
     evidence = dict(frame=app,session=session,rpc=rpc,mr3_sha256=frame['tx_mr3_sha256'],
-                    cdr_sha256=frame['rx_cdr_sha256'],release_ns=frame['release_sim_ns'])
+                    cdr_sha256=frame['rx_cdr_sha256'],release_ns=frame['release_sim_ns'],
+                    capture_sim_ns=frame['capture_sim_ns'],wifi_admit_ns=capture,
+                    admit_to_tcp_s=(app['rx_ns']-capture)/1e9)
     if app['rx_ns']>=26_500_000_000:
         return dict(evidence,status='outside_capture')
     evidence['pcap'] = verify_packet(directory,packet,app,summary)
@@ -181,12 +186,17 @@ def application(directory,frames,audit,summary):
             raise ValueError('No actual corresponding Nav2 goal acceptance')
         evidence.update(uuid=uid,robot=action['robot'],decision=action['decision_id'],
                         request_g=action['request_g'],target=action['goal'],accepted_ns=accepted['sim_ns'],
+                        reply_capture_sim_ns=response['capture_sim_ns'],
+                        reply_wifi_admit_ns=response['wifi_admit_ns'],reply_tcp_rx_ns=response['wifi_rx_ns'],
                         reply_frame=response['sequence'],reply_release_ns=response['release_sim_ns'],
                         hq_reply_g=action['response_g'])
     return dict(evidence,status='verified_goal' if flow in GOALS else 'verified_navigation_frame')
 
 
 def timing(frames, end_ns):
+    """Keep historical per-flow timing from the coarse capture clock.
+    The independent admission-to-TCP distribution is in audit.timing.
+    """
     counts,volume = Counter(),Counter()
     delays = defaultdict(list)
     for r in frames:

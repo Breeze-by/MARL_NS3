@@ -12,7 +12,7 @@ if __name__=='__main__':
 
 from tools.tb_comm import limits
 from tools.tb_t98 import gateway
-from tools.tb_wifi.radio import BACKEND, Radio, profile
+from tools.tb_wifi.radio import BACKEND, Radio, online_profile
 
 
 def install(mode):
@@ -20,7 +20,7 @@ def install(mode):
 
     init = runtime.Monitor.__init__
     def initialize(self,ready):
-        if ready['tb_wifi']!=profile(mode,ready['fixed_seeds']['physics_seed'],ready['network']['session_id']):
+        if ready['tb_wifi']!=online_profile(mode,ready['fixed_seeds']['physics_seed'],ready['network']['session_id']):
             raise ValueError('Wi-Fi treatment differs from the admitted order')
         init(self,ready)
         self.transport_args[:0] = ['--wifi',mode]
@@ -32,7 +32,23 @@ def connect(queue):
     """A global one-frame-at-a-time transport would serialize all radio users.
     Submit a whole clock interval together. Reorder only after TCP receipt.
     """
+    from rclpy.clock import JumpThreshold
+    from rclpy.duration import Duration
+
     admit,radio = queue.admit,queue.tcp
+    # Observe the very same R92 clock used by send(), not the clock relay.
+    # The gateway services this node and business callbacks on one thread.
+    clock = queue.owner.r.get_clock()
+    radio.anchor(clock.now().nanoseconds,time.monotonic_ns())
+
+    def advance(change):
+        observed = time.monotonic_ns()
+        # Do not re-enter clock.now() from a clock update callback.
+        radio.anchor(radio.latest+change.delta.nanoseconds,observed)
+
+    threshold = JumpThreshold(min_forward=Duration(nanoseconds=1),
+                              min_backward=Duration(nanoseconds=-1),on_clock_change=False)
+    radio.clock_handle = clock.create_jump_callback(threshold,post_callback=advance)
 
     def submit(frame,now,sim):
         admit(frame,now,sim)
@@ -109,7 +125,7 @@ def main():
     del sys.argv[2:4]
     ready = json.loads(Path(os.environ['EXP02_READY']).read_bytes())
     directory = Path(os.environ['BASE01_RUN_DIR'])
-    config = profile(mode,ready['fixed_seeds']['physics_seed'],ready['network']['session_id'])
+    config = online_profile(mode,ready['fixed_seeds']['physics_seed'],ready['network']['session_id'])
     if config!=ready['tb_wifi'] or directory!=Path('/mnt')/ready['case_relative_phase']:
         raise ValueError('Mismatched gateway session, case or Wi-Fi profile')
     limits.install_gateway()

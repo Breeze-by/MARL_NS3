@@ -43,6 +43,18 @@ def profile(mode, seed, session):
                 loss_db=16 if mode=='weak' else 0,offset_ns=2_000_000_000)
 
 
+def online_profile(mode, seed, session):
+    return dict(profile(mode,seed,session),admission='r92-interval-v1')
+
+
+def project(g0,g1,mono0,mono1,captured):
+    """Map a capture into [g0, g1) using the two observed R92 updates."""
+    if g1<=g0 or mono1<=mono0 or not mono0<=captured<=mono1:
+        raise ValueError('Invalid R92 capture interval')
+    # With equal monotonic timestamps, the ROS capture clock chooses the side.
+    return g0+min(g1-g0-1,(captured-mono0)*(g1-g0)//(mono1-mono0))
+
+
 class Radio:
     # Reuse MR3/1 serialization only. No host TCP connection or copying
     # from the sending bytes to the destination exists in this transport.
@@ -60,6 +72,10 @@ class Radio:
         self.in_flight = {}
         self.arrivals = {}
         self.target = 0
+        self.latest = None
+        self.anchors = {}
+        self.right = {}
+        self.clock_handle = None
         self.output = memoryview(b'')
         self.input = bytearray()
         self.waiting = False
@@ -100,11 +116,25 @@ class Radio:
         if self.child.poll() is not None:
             raise ConnectionError(f'Wi-Fi worker exited early: {self.child.returncode}')
 
+    def anchor(self,sim_ns,monotonic_ns):
+        if self.latest is not None:
+            if sim_ns==self.latest:
+                return
+            if sim_ns<self.latest or monotonic_ns<=self.anchors[self.latest]:
+                raise ValueError('R92 anchors must advance on both clocks')
+            self.right[self.latest] = sim_ns
+        self.anchors[sim_ns] = monotonic_ns
+        self.latest = sim_ns
+
     def submit(self,packet,row):
+        if row['capture_sim_ns']!=self.latest or row['capture_monotonic_ns']<self.anchors[self.latest]:
+            raise ValueError('MR3 capture does not match the latest R92 anchor')
         row['tx_mr3_sha256'] = sha256(packet).hexdigest()
         self.queue.append((packet,row))
 
     def step(self,sim,drain):
+        if sim!=self.latest:
+            raise ValueError('R92 clock and Wi-Fi anchors disagree')
         # An idle gap can precede startup. Advance in bounded steps and
         # never submit an observation to an earlier clock interval.
         target = min(sim,self.target+1_000_000_000)
@@ -114,14 +144,27 @@ class Radio:
             return
         xyz = [v for p in self.positions for v in p]
         parts = [None,POSITIONS.pack(*xyz)]
-        while self.queue and self.queue[0][1]['capture_sim_ns']<=target:
-            packet,row = self.queue.popleft()
-            capture = row['capture_sim_ns']
-            if drain:
-                capture = max(capture,self.target)
+        while self.queue:
+            packet,row = self.queue[0]
+            g0 = row['capture_sim_ns']
+            g1 = self.right.get(g0)
+            if drain and (g1 is None or self.target>g0):
+                # Frozen R92 or new Action RPC during the explicit final drain.
+                capture = max(g0,self.target)
+                kind = 'drain'
+            else:
+                # Leave the current interval open until its actual right anchor.
+                if g0>=target or g1 is None:
+                    break
+                capture = project(g0,g1,self.anchors[g0],self.anchors[g1],row['capture_monotonic_ns'])
+                kind = 'interval'
+            if capture>target:
+                break
             if capture<self.target:
                 raise ValueError('MR3 capture behind the active ns-3 timeline')
-            row.update(wifi_admit_ns=capture,wifi_submit_monotonic_ns=time.monotonic_ns())
+            self.queue.popleft()
+            row.update(wifi_admit_ns=capture,wifi_admit_kind=kind,wifi_submit_step_ns=target,
+                       wifi_submit_drain=drain,wifi_submit_monotonic_ns=time.monotonic_ns())
             self.in_flight[row['sequence']] = row
             parts.extend((PAIR.pack(capture,len(packet)),packet))
         count = (len(parts)-2)//2
@@ -193,6 +236,9 @@ class Radio:
     def close(self):
         clean = not (self.queue or self.waiting or self.in_flight or self.arrivals)
         try:
+            if self.clock_handle is not None:
+                self.clock_handle.unregister()
+                self.clock_handle = None
             if clean:
                 self.sock.settimeout(2)
                 self.sock.sendall(PAIR.pack(self.target,0xffffffff))
@@ -206,6 +252,10 @@ class Radio:
                 self.child.wait()
                 raise
         self.clean = bool(clean and self.child.returncode==0)
+        with (self.directory/'anchors.csv').open('x') as log:
+            writer = csv.writer(log)
+            writer.writerow(['sim_ns','monotonic_ns'])
+            writer.writerows(self.anchors.items())
         with (self.directory/'exit.json').open('x') as log:
             json.dump(dict(pid=self.child.pid,returncode=self.child.returncode,clean=self.clean,
                            last_step_ns=self.target,unsent=len(self.queue),in_flight=len(self.in_flight),

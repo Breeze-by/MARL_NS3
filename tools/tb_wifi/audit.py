@@ -1,12 +1,17 @@
 """Join complete MR3 returns, published ROS data and native TCP receipts."""
 from collections import Counter
 import csv
+from itertools import groupby
 import json
+from operator import itemgetter
 from pathlib import Path
 
 from tools.tb_comm import limits, wire
 from tools.tb_stable.native import mapping
-from .radio import BACKEND, LINKS, ROOT, artifacts, profile
+from .radio import BACKEND, LINKS, ROOT, TICK, artifacts, online_profile
+
+
+START = 20_000_000_000
 
 
 def read(path):
@@ -21,7 +26,7 @@ def install(mode,seed):
         check_tcp(gateway)
         connected, = audit.records(gateway,'tb_t98_tcp_connected')
         entry, = audit.records(gateway,'tb_wifi_profile')
-        if (connected['links']!=LINKS or entry['profile']!=profile(mode,seed,entry['profile']['session'])
+        if (connected['links']!=LINKS or entry['profile']!=online_profile(mode,seed,entry['profile']['session'])
                 or entry['worker_pid']<=0):
             raise ValueError('Missing ns-3 TCP endpoints or incorrect Wi-Fi profile')
 
@@ -63,16 +68,104 @@ def check_worker(directory, config, pid):
     return native
 
 
-def timing(directory,frames,end_ns,native):
-    """Frame IDs are global, native completions may arrive in any order."""
+def check_admissions(directory,frames,native):
+    """Reconstruct admission independently from observed R92 jumps. A skipped
+    tick supplies no extra anchor. Only the frozen close can lack a right edge.
+    """
+    with (directory/'anchors.csv').open() as stream:
+        anchors = [(int(r['sim_ns']),int(r['monotonic_ns'])) for r in csv.DictReader(stream)]
+    if not anchors or any(g>=h or a>=b for (g,a),(h,b) in zip(anchors,anchors[1:])):
+        raise ValueError('Missing or unordered R92 clock anchors')
+    bounds = {g:(a,h,b) for (g,a),(h,b) in zip(anchors,anchors[1:])}
+    g,a = anchors[-1]
+    bounds[g] = (a,None,None)
     with (directory/'mobility.csv').open() as stream:
         steps = list(csv.DictReader(stream))
     if (not steps or int(steps[-1]['model_updates'])==0
             or sum(int(r['frames']) for r in steps)!=len(frames)):
         raise ValueError('Missing robot mobility or ns-3 admissions')
+    fields = ('capture_sim_ns','capture_monotonic_ns','wifi_admit_ns','wifi_submit_step_ns',
+              'wifi_submit_monotonic_ns','wifi_return_monotonic_ns','wifi_rx_ns','wifi_step_ns',
+              'release_sim_ns','release_monotonic_ns')
+    stats = dict(anchors=len(anchors),interval_frames=0,drain_frames=0,
+                 clipped_right=0,skipped_tick_frames=0,aligned_ties=0)
+    previous = index = 0
+    drain_at = -1
+    preceding = {}
+    for batch in steps:
+        target,n,closing = (int(batch[k]) for k in ('step_ns','frames','drain'))
+        if (not previous<target<=previous+1_000_000_000 or n<0 or closing not in (0,1)
+                or drain_at>=0 and not closing):
+            raise ValueError('Invalid ns-3 step or drain transition')
+        if closing and drain_at<0:
+            drain_at = previous
+        preceding[target] = previous
+        for f in frames[index:index+n]:
+            index += 1
+            if any(type(f.get(k)) is not int for k in fields):
+                raise ValueError(f'Missing timing field at frame {index}')
+            g,wall = f['capture_sim_ns'],f['capture_monotonic_ns']
+            submit,admit = f['wifi_submit_monotonic_ns'],f['wifi_admit_ns']
+            if (g not in bounds or f['sequence']!=index or f['wifi_submit_step_ns']!=target
+                    or f.get('wifi_submit_drain') is not bool(closing)
+                    or not previous<=admit<=target<=f['wifi_step_ns']
+                    or not wall<=submit<=f['wifi_return_monotonic_ns']<=f['release_monotonic_ns']):
+                raise ValueError(f'Inconsistent ns-3 batch or clock at frame {index}')
+            left,right_g,right = bounds[g]
+            if wall<left or right is not None and wall>right:
+                raise ValueError(f'Capture outside R92 clock interval at frame {index}')
+            if closing and (previous>g or right is None or right>submit):
+                kind,expected = 'drain',max(g,previous)
+            else:
+                if right is None or right>submit or g>=target:
+                    raise ValueError(f'Missing actual R92 right anchor before frame {index}')
+                elapsed = (wall-left)*(right_g-g)//(right-left)
+                kind,expected = 'interval',min(g+elapsed,right_g-1)
+                stats['clipped_right'] += wall==right
+                stats['skipped_tick_frames'] += right_g-g>TICK
+            if f.get('wifi_admit_kind')!=kind or admit!=expected:
+                raise ValueError(f'Wi-Fi admission disagrees with R92 interval at frame {index}')
+            stats[kind+'_frames'] += 1
+            if index>1:
+                prior = frames[index-2]
+                if (g<prior['capture_sim_ns'] or wall<prior['capture_monotonic_ns']
+                        or admit<prior['wifi_admit_ns'] or f['release_sim_ns']<prior['release_sim_ns']):
+                    raise ValueError(f'Frame order changed at {index}')
+                stats['aligned_ties'] += (kind=='interval' and g==prior['capture_sim_ns']
+                                          and wall==prior['capture_monotonic_ns'])
+        previous = target
+    if (native.get('drain_ns')!=drain_at or native.get('final_ns')!=previous):
+        raise ValueError('Gateway and native clock boundaries differ')
+    for f in frames:
+        step,rx,phase = f['wifi_step_ns'],f['wifi_rx_ns'],f.get('release_phase')
+        if (step not in preceding or not preceding[step]<=rx<=step or rx<f['wifi_admit_ns']
+                or phase not in ('open_ingress','closing_drain')
+                or phase=='open_ingress' and (f['wifi_submit_drain'] or step>f['release_sim_ns'])):
+            raise ValueError(f"Wrong receive or release step at frame {f['sequence']}")
+    return stats
+
+
+def coincidences(frames,end_ns):
+    """Compare identical sets of business frames, including central sends."""
+    batch = [f for f in frames if f['tcp_channel'] and START<=f['capture_sim_ns']<end_ns]
+    result = dict(frames=len(batch))
+    for name,key in [('capture','capture_sim_ns'),('admit','wifi_admit_ns')]:
+        shared = 0
+        for _,items in groupby(batch,itemgetter(key)):
+            senders = [f['sender'] for f in items]
+            if len(set(senders))>1:
+                shared += len(senders)
+        result[name+'_multi_sender_fraction'] = shared/len(batch) if batch else None
+    return result
+
+
+def timing(directory,frames,end_ns,native):
+    """Frame IDs are global, native completions may arrive in any order."""
+    projection = check_admissions(directory,frames,native)
     received = set()
     counts = Counter()
     delays,network,quantization,fifo,admission = [],[],[],[],[]
+    offsets,coarse_tcp,admit_tcp,admit_release,write_wait = [],[],[],[],[]
     by_direction = {'uplink':[],'downlink':[]}
     with (directory/'txrx.csv').open() as stream:
         for entry in csv.DictReader(stream):
@@ -89,9 +182,7 @@ def timing(directory,frames,end_ns,native):
                         ('flow','flow'),('src','sender'),('dst','receiver'),('channel','tcp_channel'),
                         ('seq','tcp_sequence'),('bytes','tcp_bytes'),('crc32','mr3_crc32'),
                         ('capture_ns','wifi_admit_ns'),('rx_ns','wifi_rx_ns')))
-                    or not start<=row['capture_ns']<=row['write_ns']<=arrival<=step
-                    or frame['release_phase']!='closing_drain' and
-                       (start!=row['capture_ns'] or step>release)):
+                    or not start<=row['capture_ns']<=row['write_ns']<=arrival<=step):
                 raise ValueError(f'Native MR3 delivery mismatch at frame {i}')
             counts['mr3_bytes'] += row['bytes']
             if not row['channel']:
@@ -99,8 +190,19 @@ def timing(directory,frames,end_ns,native):
                 continue
             counts['business'] += 1
             counts['payload_bytes'] += frame['bytes']
-            if not 20_000_000_000<=start<end_ns:
+            admit = row['capture_ns']
+            if START<=admit<end_ns:
+                counts['admitted'] += 1
+                if arrival<end_ns:
+                    admit_tcp.append(arrival-admit)
+                if release<end_ns:
+                    admit_release.append(release-admit)
+                    write_wait.append(row['write_ns']-admit)
+            if not START<=start<end_ns:
                 continue
+            offsets.append(admit-start)
+            if arrival<end_ns:
+                coarse_tcp.append(arrival-start)
             if release>=end_ns:
                 counts['cross_end'] += 1
                 continue
@@ -118,18 +220,24 @@ def timing(directory,frames,end_ns,native):
     return dict(frames=len(frames),business=counts['business'],supervision=counts['supervision'],
                 payload_bytes=counts['payload_bytes'],in_window_payload_bytes=counts['active_payload'],
                 in_window=len(delays),cross_end=counts['cross_end'],delay_s=wire.distribution(delays),
+                admission=projection,coincidences=coincidences(frames,end_ns),
+                admitted_in_window=counts['admitted'],capture_to_admit_s=wire.distribution(offsets),
+                capture_to_tcp_s=wire.distribution(coarse_tcp),admit_to_tcp_s=wire.distribution(admit_tcp),
+                admit_to_release_s=wire.distribution(admit_release),admit_to_write_s=wire.distribution(write_wait),
                 enqueue_s=wire.distribution(admission),tcp_s=wire.distribution(network),
                 tick_s=wire.distribution(quantization),fifo_poll_s=wire.distribution(fifo),
                 directions={k:wire.distribution(v) for k,v in by_direction.items()},
-                scope='Simulation seconds. Robot business only, capture and release in [G20,end). '
-                      'Delay = admission to first TCP write + TCP delivery + tick rounding + FIFO/poll wait.')
+                scope='Simulation seconds. delay_s and enqueue_s start at coarse R92 capture. '
+                      'admit_to_* start at ns-3 admission. TCP and release each require their own '
+                      'endpoint in [G20,end). Coincidences use the same coarse-capture cohort. '
+                      'Admission checks include supervision and drain. Business metrics exclude both.')
 
 
 def verify(case,mode,seed):
     from . import evidence
     case = Path(case).resolve()
     audit = read(case.parent/'audit'/f'{case.name}.json')
-    config = profile(mode,seed,audit['session'])
+    config = online_profile(mode,seed,audit['session'])
     gateway = audit['gateway']
     if gateway['wifi']!=config or gateway['clock_hub_business_messages']!=0:
         raise ValueError('Unexpected control hub use or Wi-Fi configuration')

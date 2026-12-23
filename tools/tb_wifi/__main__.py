@@ -38,7 +38,7 @@ def main():
     mount,check,verify,invoke = study.limits.overlay,study.check,study.verify,base.invoke
 
     def scheduled(name,cases,period):
-        config = radio.profile(mode,int(cases[0][1]),int(cases[0][2]))
+        config = radio.online_profile(mode,int(cases[0][1]),int(cases[0][2]))
         return dict(schedule(name,cases,period),tb_wifi=config)
 
     def sealed(task,order,save,period):
@@ -47,7 +47,7 @@ def main():
         ready['tb_wifi'] = read(task/'plan.json')['tb_wifi']
         ready['network']['business_backend'] = radio.BACKEND
         ready['purpose'] = ready['formal_checkpoint']['scope'] = (
-            ready['purpose']+f', ns-3.40 MR3 Wi-Fi {mode}, independent clock/model hub')
+            ready['purpose']+f", ns-3.40 MR3 Wi-Fi {mode}, {ready['tb_wifi']['admission']} admission, independent clock/model hub")
 
     def mounted(task,runner,arm,seed):
         mount(task,runner,arm,seed)
@@ -60,7 +60,7 @@ def main():
 
     def checked(task,slot,ready,arm):
         original = check(task,slot,ready,arm)
-        config = radio.profile(mode,slot['physics_seed'],slot['session'])
+        config = radio.online_profile(mode,slot['physics_seed'],slot['session'])
         if (arm!='d0' or read(task/'plan.json').get('tb_wifi')!=config or ready.get('tb_wifi')!=config
                 or ready['network']['business_backend']!=radio.BACKEND):
             raise ValueError('Wi-Fi plan, backend or session mismatch')
@@ -72,7 +72,7 @@ def main():
         return invoke(cmd,log)
 
     def verified(task,slot,arm,retry):
-        config = radio.profile(mode,slot['physics_seed'],slot['session'])
+        config = radio.online_profile(mode,slot['physics_seed'],slot['session'])
         save = run.save
         def save_wifi(path,data):
             save(path,dict(data,tb_wifi=config))
