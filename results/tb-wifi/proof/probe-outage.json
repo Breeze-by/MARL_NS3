@@ -1,0 +1,52 @@
+{
+  "muted_tx": 21,
+  "muted_rx": 0,
+  "muted_mac_retry": 18,
+  "restored_rx": 7,
+  "restored_tx": 7,
+  "first_segment": {
+    "node": "node0",
+    "record": 1,
+    "sport": 21001,
+    "dport": 22001,
+    "tcp_seq": 1,
+    "bytes": 100
+  },
+  "tcp_transmissions_same_start_seq": [
+    {
+      "trace_line": 4,
+      "g_ns": 25000000001,
+      "bytes": 100
+    },
+    {
+      "trace_line": 192,
+      "g_ns": 25200000001,
+      "bytes": 100
+    },
+    {
+      "trace_line": 20780,
+      "g_ns": 25600000001,
+      "bytes": 700
+    },
+    {
+      "trace_line": 52463,
+      "g_ns": 26400000001,
+      "bytes": 700
+    },
+    {
+      "trace_line": 90438,
+      "g_ns": 28000000001,
+      "bytes": 700
+    },
+    {
+      "trace_line": 91796,
+      "g_ns": 31200000001,
+      "bytes": 700
+    }
+  ],
+  "wireless_mr3_received": 9,
+  "first_rx_ns": 28120216039,
+  "last_rx_ns": 31202841035,
+  "supervisor_mr3_received": 1,
+  "scope": "All captured TCP data MPDUs across radios, G24.95 to min(G35, end). Application receipts use txrx.csv including recovery after G35."
+}

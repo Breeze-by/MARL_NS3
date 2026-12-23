@@ -1,0 +1,122 @@
+"""Waffle gateway overlay: MR3 enqueue, ns-3 receive, ordered ROS dispatch."""
+from functools import partial
+import json
+import os
+from pathlib import Path
+import sys
+import time
+from unittest.mock import patch
+
+if __name__=='__main__':
+    sys.path.insert(1,str(Path(__file__).resolve().parents[2]))
+
+from tools.tb_comm import limits
+from tools.tb_t98 import gateway
+from tools.tb_wifi.radio import BACKEND, Radio, profile
+
+
+def install(mode):
+    from tools.tb_t98 import runtime
+
+    init = runtime.Monitor.__init__
+    def initialize(self,ready):
+        if ready['tb_wifi']!=profile(mode,ready['fixed_seeds']['physics_seed'],ready['network']['session_id']):
+            raise ValueError('Wi-Fi treatment differs from the admitted order')
+        init(self,ready)
+        self.transport_args[:0] = ['--wifi',mode]
+    runtime.WRAPPER = str(Path(__file__).resolve())
+    runtime.Monitor.__init__ = initialize
+
+
+def connect(queue):
+    """A global one-frame-at-a-time transport would serialize all radio users.
+    Submit a whole clock interval together. Reorder only after TCP receipt.
+    """
+    admit,radio = queue.admit,queue.tcp
+
+    def submit(frame,now,sim):
+        admit(frame,now,sim)
+        packet,row = queue.pending.pop()
+        radio.submit(packet,row)
+        # Retain only the original timing record in the release queue.
+        queue.pending.append((None,row))
+
+    def release(now,sim,phase):
+        try:
+            radio.pump(sim,phase=='closing_drain')
+        except (OSError,ValueError) as exc:
+            queue.owner.fail(f'MR3 Wi-Fi transport: {exc}')
+            return []
+        frames = []
+        while queue.pending:
+            _,row = queue.pending[0]
+            packet = radio.arrivals.pop(row['sequence'],None)
+            if packet is None:
+                break
+            queue.pending.popleft()
+            stamp = time.monotonic_ns()
+            row.update(release_monotonic_ns=stamp,release_sim_ns=sim,release_phase=phase,
+                       injected_hold_ns=0,release_overshoot_ns=stamp-row['due_monotonic_ns'])
+            frames.append(packet)
+        return frames
+    queue.admit,queue.release_due = submit,release
+
+
+def factory(config):
+    # Keep the original Action forwarding and graph checks. Accept only
+    # frames tagged by our completed ns-3 receiver for this session.
+    create = limits.with_limits(gateway.d0_gateway,[
+        ("'ROS_LOCAL_WALL_DELAY_FIFO'",repr(BACKEND)),
+        ('D0 accepts only','Wi-Fi accepts only')])
+
+    def build(*args):
+        class WifiGateway(create(*args)):
+            def __init__(self,*args,**kwargs):
+                super().__init__(*args,**kwargs)
+                connect(self.delay_queue)
+                self.record('tb_wifi_profile',profile=config,worker_pid=self.delay_queue.tcp.child.pid)
+
+            def record(self,kind,**fields):
+                if kind=='ros_delay_proxy_entry':
+                    fields['business_backend'] = BACKEND
+                super().record(kind,**fields)
+
+            def _close(self):
+                closed = super()._close()
+                if not self.delay_queue.tcp.clean:
+                    self.failure = self.failure or 'Wi-Fi worker exit or pending frames'
+                    self.record('tb_wifi_failed_close',reason=self.failure)
+                    return False
+                return closed
+
+            def models(self,message):
+                super().models(message)
+                radio = self.delay_queue.tcp
+                for i in (1,2,3):
+                    name = f'tb{i}'
+                    if name in message.name:
+                        pose = message.pose[message.name.index(name)].position
+                        radio.positions[i-1] = (pose.x,pose.y,.15)
+                        radio.model_updates += 1
+        return WifiGateway
+    return build
+
+
+def main():
+    if sys.argv[2]!='--wifi' or sys.argv[4]!='--transport':
+        raise ValueError('Expected Wi-Fi gateway with a sealed profile')
+    mode = sys.argv[3]
+    del sys.argv[2:4]
+    ready = json.loads(Path(os.environ['EXP02_READY']).read_bytes())
+    directory = Path(os.environ['BASE01_RUN_DIR'])
+    config = profile(mode,ready['fixed_seeds']['physics_seed'],ready['network']['session_id'])
+    if config!=ready['tb_wifi'] or directory!=Path('/mnt')/ready['case_relative_phase']:
+        raise ValueError('Mismatched gateway session, case or Wi-Fi profile')
+    limits.install_gateway()
+    link = partial(Radio,directory=directory,config=config,starts=ready['common_start_xy_yaw'])
+    with patch.multiple(gateway,Loopback=link,d0_gateway=factory(config)):
+        return gateway.main()
+
+
+if __name__=='__main__':
+    raise SystemExit(main())

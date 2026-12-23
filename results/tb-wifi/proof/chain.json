@@ -1,0 +1,1206 @@
+{
+  "source": "local-runs/tbwproof22/w1f1a2",
+  "session": 2026300101,
+  "raw_ids": [
+    22561,
+    22570
+  ],
+  "rpc": 8702892665676496897,
+  "decoded_request": {
+    "request_uuid": "5204dc0717164233b2a5d076cd8e3285",
+    "actual_goal_stamp": 25.0,
+    "actual_goal_frame": "map",
+    "actual_goal_position": [
+      0.12500000000000044,
+      0.0250000000000008,
+      0.0
+    ],
+    "actual_goal_quaternion": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "controller": {
+    "request": {
+      "kind": "rl_actual_nav2_goal_request",
+      "sim": 25.0,
+      "robot": "tb1",
+      "token": 1,
+      "request_uuid": "5204dc0717164233b2a5d076cd8e3285",
+      "decision_id": 1,
+      "merge_map_target": [
+        -3.3249999999999997,
+        -3.8249999999999993
+      ],
+      "actual_goal_frame": "map",
+      "actual_goal_stamp": 25.0,
+      "actual_goal_position": [
+        0.12500000000000044,
+        0.0250000000000008,
+        0.0
+      ],
+      "actual_goal_quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shared_navigation_goal_gate": {
+        "phase": "own_slam",
+        "source": "/tb1/map",
+        "own_slam_cell": 0,
+        "own_slam_stamp": 23.8
+      },
+      "wall_ns": 1797872264695415406,
+      "line": 1284
+    },
+    "response": {
+      "kind": "rl_actual_nav2_goal_response",
+      "sim": 25.180000000000003,
+      "robot": "tb1",
+      "token": 1,
+      "request_uuid": "5204dc0717164233b2a5d076cd8e3285",
+      "accepted": true,
+      "accepted_uuid": "5204dc0717164233b2a5d076cd8e3285",
+      "wall_ns": 1797872264766782848,
+      "line": 1304
+    },
+    "result": {
+      "kind": "rl_actual_nav2_goal_result",
+      "sim": 25.200000000000003,
+      "robot": "tb1",
+      "token": 1,
+      "request_uuid": "5204dc0717164233b2a5d076cd8e3285",
+      "raw_status": 4,
+      "wall_ns": 1797872264852538734,
+      "line": 1332
+    },
+    "feedback": [
+      {
+        "kind": "feedback",
+        "robot": "tb1",
+        "token": 1,
+        "remaining": 0.0,
+        "sim": 25.180000000000003,
+        "wall_ns": 1797872264759353266,
+        "line": 1295
+      },
+      {
+        "kind": "feedback",
+        "robot": "tb1",
+        "token": 1,
+        "remaining": 0.0,
+        "sim": 25.180000000000003,
+        "wall_ns": 1797872264762435313,
+        "line": 1298
+      },
+      {
+        "kind": "feedback",
+        "robot": "tb1",
+        "token": 1,
+        "remaining": 0.10000000149011612,
+        "sim": 25.19,
+        "wall_ns": 1797872264802685092,
+        "line": 1310
+      },
+      {
+        "kind": "feedback",
+        "robot": "tb1",
+        "token": 1,
+        "remaining": 0.10000000149011612,
+        "sim": 25.19,
+        "wall_ns": 1797872264805114301,
+        "line": 1313
+      },
+      {
+        "kind": "feedback",
+        "robot": "tb1",
+        "token": 1,
+        "remaining": 0.10000000149011612,
+        "sim": 25.19,
+        "wall_ns": 1797872264807442929,
+        "line": 1316
+      },
+      {
+        "kind": "feedback",
+        "robot": "tb1",
+        "token": 1,
+        "remaining": 0.10000000149011612,
+        "sim": 25.19,
+        "wall_ns": 1797872264809135670,
+        "line": 1319
+      },
+      {
+        "kind": "feedback",
+        "robot": "tb1",
+        "token": 1,
+        "remaining": 0.10000000149011612,
+        "sim": 25.200000000000003,
+        "wall_ns": 1797872264843928630,
+        "line": 1323
+      },
+      {
+        "kind": "feedback",
+        "robot": "tb1",
+        "token": 1,
+        "remaining": 0.10000000149011612,
+        "sim": 25.200000000000003,
+        "wall_ns": 1797872264846068937,
+        "line": 1326
+      }
+    ],
+    "plan": {
+      "kind": "exp02_nav2_plan",
+      "sim": 25.180000000000003,
+      "scenario_id": "TB-w1f1a2",
+      "robot": "tb1",
+      "source": "/tb1/plan",
+      "plan_g": 25.17,
+      "frame": "map",
+      "points": [
+        [
+          0.024589190259575844,
+          0.01758255995810032
+        ],
+        [
+          0.0745891910046339,
+          0.01758255995810032
+        ],
+        [
+          0.12458919174969196,
+          0.01758255995810032
+        ]
+      ],
+      "owner_state": "pending",
+      "owner_token": 1,
+      "owner_uuid": null,
+      "goal_id": null,
+      "associated_request_uuid": "5204dc0717164233b2a5d076cd8e3285",
+      "endpoint_error_m": 0.0074288074543435376,
+      "association": "frame_stamp_endpoint",
+      "wall_ns": 1797872264761288687,
+      "line": 1296
+    },
+    "send_gate": {
+      "robot": "tb1",
+      "token": 1,
+      "target": [
+        -3.3249999999999997,
+        -3.8249999999999993
+      ],
+      "entry_observed_monotonic_ns": 1249873416505844,
+      "admitted": true,
+      "original_send_goal_return_or_unwind_monotonic_ns": 1249873418271272
+    }
+  },
+  "gateway": [
+    {
+      "kind": "action_CDR_capture",
+      "monotonic_ns": 1249873425699767,
+      "gz_ns": 25160000000,
+      "sender": 0,
+      "receiver": 1,
+      "flow": 220,
+      "rpc_id": 8702892665676496897,
+      "cdr_bytes": 97,
+      "cdr_sha256": "3c0fb3661d253691d080334f001b834e7508e571ddd970ae557df00fc495fb76",
+      "source_stamp_available": false
+    },
+    {
+      "kind": "destination_complete_message",
+      "monotonic_ns": 1249873448231471,
+      "gz_ns": 25170000000,
+      "meta": {
+        "sender": 0,
+        "receiver": 1,
+        "flow": 220,
+        "native_id": 22561,
+        "session_id": 2026300101,
+        "endpoint_capture_monotonic_ns": 1249873425712205,
+        "source_stamp_ns": 0,
+        "bytes": 105,
+        "backend": "MR3_NS3_TCP_WIFI",
+        "tcp_channel": 1,
+        "tcp_sequence": 504,
+        "tcp_bytes": 155,
+        "wifi_rx_ns": 25160201094,
+        "endpoint_receive_monotonic_ns": 1249873448223956
+      },
+      "rpc_id": 8702892665676496897,
+      "cdr_bytes": 97
+    },
+    {
+      "kind": "action_CDR_actual_destination",
+      "monotonic_ns": 1249873448237665,
+      "gz_ns": 25170000000,
+      "meta": {
+        "sender": 0,
+        "receiver": 1,
+        "flow": 220,
+        "native_id": 22561,
+        "session_id": 2026300101,
+        "endpoint_capture_monotonic_ns": 1249873425712205,
+        "source_stamp_ns": 0,
+        "bytes": 105,
+        "backend": "MR3_NS3_TCP_WIFI",
+        "tcp_channel": 1,
+        "tcp_sequence": 504,
+        "tcp_bytes": 155,
+        "wifi_rx_ns": 25160201094,
+        "endpoint_receive_monotonic_ns": 1249873448223956
+      },
+      "rpc_id": 8702892665676496897,
+      "cdr_sha256": "3c0fb3661d253691d080334f001b834e7508e571ddd970ae557df00fc495fb76"
+    },
+    {
+      "kind": "tb_t98_action_request",
+      "monotonic_ns": 1249873449519475,
+      "gz_ns": 25170000000,
+      "flow": 220,
+      "rpc_id": 8702892665676496897,
+      "uuid": "5204dc0717164233b2a5d076cd8e3285",
+      "forwarded": true
+    },
+    {
+      "kind": "action_CDR_capture",
+      "monotonic_ns": 1249873459275861,
+      "gz_ns": 25170000000,
+      "sender": 1,
+      "receiver": 0,
+      "flow": 221,
+      "rpc_id": 8702892665676496897,
+      "cdr_bytes": 16,
+      "cdr_sha256": "b09c0616cbab2a4c619a7655ff5aaab4e40f0aba96b26077ea7eecd1513bb74d",
+      "source_stamp_available": false
+    },
+    {
+      "kind": "destination_complete_message",
+      "monotonic_ns": 1249873479547159,
+      "gz_ns": 25180000000,
+      "meta": {
+        "sender": 1,
+        "receiver": 0,
+        "flow": 221,
+        "native_id": 22570,
+        "session_id": 2026300101,
+        "endpoint_capture_monotonic_ns": 1249873459279134,
+        "source_stamp_ns": 0,
+        "bytes": 24,
+        "backend": "MR3_NS3_TCP_WIFI",
+        "tcp_channel": 1,
+        "tcp_sequence": 7057,
+        "tcp_bytes": 74,
+        "wifi_rx_ns": 25170457562,
+        "endpoint_receive_monotonic_ns": 1249873479541890
+      },
+      "rpc_id": 8702892665676496897,
+      "cdr_bytes": 16
+    },
+    {
+      "kind": "action_CDR_actual_destination",
+      "monotonic_ns": 1249873479553267,
+      "gz_ns": 25180000000,
+      "meta": {
+        "sender": 1,
+        "receiver": 0,
+        "flow": 221,
+        "native_id": 22570,
+        "session_id": 2026300101,
+        "endpoint_capture_monotonic_ns": 1249873459279134,
+        "source_stamp_ns": 0,
+        "bytes": 24,
+        "backend": "MR3_NS3_TCP_WIFI",
+        "tcp_channel": 1,
+        "tcp_sequence": 7057,
+        "tcp_bytes": 74,
+        "wifi_rx_ns": 25170457562,
+        "endpoint_receive_monotonic_ns": 1249873479541890
+      },
+      "rpc_id": 8702892665676496897,
+      "cdr_sha256": "b09c0616cbab2a4c619a7655ff5aaab4e40f0aba96b26077ea7eecd1513bb74d"
+    }
+  ],
+  "robot_action_calls": [
+    {
+      "service": "/tb1/navigate_to_pose/_action/send_goal",
+      "uuid": "5204dc0717164233b2a5d076cd8e3285",
+      "accepted": true
+    },
+    {
+      "service": "/tb1/navigate_to_pose/_action/get_result",
+      "uuid": "5204dc0717164233b2a5d076cd8e3285",
+      "status": 4
+    }
+  ],
+  "robot_motion": [
+    {
+      "kind": "pending",
+      "sim_ns": 25170000000,
+      "uuid": "5204dc0717164233b2a5d076cd8e3285",
+      "goal_ns": 25000000000
+    },
+    {
+      "kind": "accepted",
+      "sim_ns": 25170000000,
+      "uuid": "5204dc0717164233b2a5d076cd8e3285",
+      "mask_ns": 25100000000
+    },
+    {
+      "kind": "revoked",
+      "sim_ns": 25190000000,
+      "uuid": "5204dc0717164233b2a5d076cd8e3285"
+    }
+  ],
+  "txrx": {
+    "22561": {
+      "id": 22561,
+      "flow": 220,
+      "src": 0,
+      "dst": 1,
+      "channel": 1,
+      "seq": 504,
+      "bytes": 155,
+      "capture_ns": 25160000000,
+      "write_ns": 25160000000,
+      "rx_ns": 25160201094,
+      "tcp_seq": 41246240,
+      "crc32": 344280937,
+      "source_line": 22546
+    },
+    "22570": {
+      "id": 22570,
+      "flow": 221,
+      "src": 1,
+      "dst": 0,
+      "channel": 1,
+      "seq": 7057,
+      "bytes": 74,
+      "capture_ns": 25170000000,
+      "write_ns": 25170000000,
+      "rx_ns": 25170457562,
+      "tcp_seq": 4068517,
+      "crc32": 2162931742,
+      "source_line": 22575
+    },
+    "22567": {
+      "id": 22567,
+      "flow": 23,
+      "src": 1,
+      "dst": 0,
+      "channel": 1,
+      "seq": 7056,
+      "bytes": 150,
+      "capture_ns": 25170000000,
+      "write_ns": 25170000000,
+      "rx_ns": 25170457562,
+      "tcp_seq": 4068367,
+      "crc32": 230064554,
+      "source_line": 22574
+    },
+    "22572": {
+      "id": 22572,
+      "flow": 227,
+      "src": 1,
+      "dst": 0,
+      "channel": 1,
+      "seq": 7058,
+      "bytes": 91,
+      "capture_ns": 25170000000,
+      "write_ns": 25170000000,
+      "rx_ns": 25170457562,
+      "tcp_seq": 4068591,
+      "crc32": 3397963141,
+      "source_line": 22576
+    },
+    "22574": {
+      "id": 22574,
+      "flow": 34,
+      "src": 1,
+      "dst": 0,
+      "channel": 1,
+      "seq": 7059,
+      "bytes": 302,
+      "capture_ns": 25170000000,
+      "write_ns": 25170000000,
+      "rx_ns": 25170457562,
+      "tcp_seq": 4068682,
+      "crc32": 3301055919,
+      "source_line": 22577
+    },
+    "22576": {
+      "id": 22576,
+      "flow": 226,
+      "src": 1,
+      "dst": 0,
+      "channel": 1,
+      "seq": 7060,
+      "bytes": 174,
+      "capture_ns": 25170000000,
+      "write_ns": 25170000000,
+      "rx_ns": 25170457562,
+      "tcp_seq": 4068984,
+      "crc32": 4258308650,
+      "source_line": 22578
+    },
+    "22582": {
+      "id": 22582,
+      "flow": 226,
+      "src": 1,
+      "dst": 0,
+      "channel": 1,
+      "seq": 7061,
+      "bytes": 174,
+      "capture_ns": 25170000000,
+      "write_ns": 25170000000,
+      "rx_ns": 25170457562,
+      "tcp_seq": 4069158,
+      "crc32": 1849864368,
+      "source_line": 22579
+    },
+    "22585": {
+      "id": 22585,
+      "flow": 23,
+      "src": 1,
+      "dst": 0,
+      "channel": 1,
+      "seq": 7062,
+      "bytes": 150,
+      "capture_ns": 25170000000,
+      "write_ns": 25170000000,
+      "rx_ns": 25170457562,
+      "tcp_seq": 4069332,
+      "crc32": 809560520,
+      "source_line": 22580
+    }
+  },
+  "radio": {
+    "request": {
+      "tx_node": 0,
+      "rx_node": 1,
+      "matching_bytes": 155,
+      "tx_records": [
+        1462,
+        1463
+      ],
+      "rx_records": [
+        558
+      ],
+      "mac_reply": {
+        "freq_mhz": 5210,
+        "rx": false,
+        "mac_dst": "00:00:00:00:00:01",
+        "kind": "ack",
+        "record": 559,
+        "ns": 27160217000
+      },
+      "tcp_ack": {
+        "record": 1492,
+        "ns": 27170457000,
+        "tcp_ack": 41246395
+      },
+      "sample_tx": {
+        "freq_mhz": 5210,
+        "rx": false,
+        "ampdu": 15595,
+        "mcs": 7,
+        "nss": 1,
+        "width_mhz": 80,
+        "gi_ns": 800,
+        "mac_dst": "00:00:00:00:00:02",
+        "kind": "tcp",
+        "mac_src": "00:00:00:00:00:01",
+        "mac_seq": 2061,
+        "retry": 1,
+        "tid": 0,
+        "ip_src": "10.22.0.1",
+        "ip_dst": "10.22.0.2",
+        "ip_id": 30732,
+        "sport": 21001,
+        "dport": 22001,
+        "tcp_seq": 41246240,
+        "tcp_ack": 4066819,
+        "flags": 16,
+        "record": 1463,
+        "ns": 27160157000
+      },
+      "sample_segment_bytes": 155,
+      "sample_rx_record": 558,
+      "sample_rx_ns": 27160201000,
+      "predicted_dbm": -45.339409024094444,
+      "air_start_ns": 25160157076,
+      "ppdu": 38071,
+      "psdu_bytes": 249,
+      "aggregate_count": 1,
+      "phy_duration_ns": 44000,
+      "model_duration_ns": 44000,
+      "with_sig_b_ns": 48000,
+      "distance_m": 5.342488141,
+      "propagation_ns": 18,
+      "tx_dbm": 16.0,
+      "rx_dbm": -45.33940902,
+      "noise_dbm": -87.94538527,
+      "tx_history": [
+        {
+          "g_ns": 25160007076,
+          "ppdu": 38068,
+          "retry": 0,
+          "be_cw": "15",
+          "be_last_draw": "12",
+          "be_draw_g_ns": "25150217076"
+        },
+        {
+          "g_ns": 25160157076,
+          "ppdu": 38071,
+          "retry": 1,
+          "be_cw": "31",
+          "be_last_draw": "2",
+          "be_draw_g_ns": "25160096076"
+        }
+      ],
+      "trace": {
+        "AppWrite": [
+          {
+            "line": 19233,
+            "g_ns": 25160000000,
+            "uid": 967198
+          }
+        ],
+        "TcpTx": [
+          {
+            "line": 19262,
+            "g_ns": 25160000001,
+            "uid": 967198
+          }
+        ],
+        "IpTx": [
+          {
+            "line": 19263,
+            "g_ns": 25160000001,
+            "uid": 967198
+          }
+        ],
+        "MacTx": [
+          {
+            "line": 19264,
+            "g_ns": 25160000001,
+            "uid": 967198
+          }
+        ],
+        "Enqueue": [
+          {
+            "line": 19265,
+            "g_ns": 25160000001,
+            "uid": 967198
+          }
+        ],
+        "PhyTxPsduBegin": [
+          {
+            "line": 19281,
+            "g_ns": 25160007076,
+            "uid": 967198
+          },
+          {
+            "line": 19326,
+            "g_ns": 25160157076,
+            "uid": 967198
+          }
+        ],
+        "PhyStateTx": [
+          {
+            "line": 19282,
+            "g_ns": 25160007076,
+            "uid": -1
+          },
+          {
+            "line": 19327,
+            "g_ns": 25160157076,
+            "uid": -1
+          }
+        ],
+        "Channel": [
+          {
+            "line": 19283,
+            "g_ns": 25160007076,
+            "uid": -1
+          },
+          {
+            "line": 19328,
+            "g_ns": 25160157076,
+            "uid": -1
+          }
+        ],
+        "PhyRxDrop": [
+          {
+            "line": 19296,
+            "g_ns": 25160007094,
+            "uid": 967198
+          }
+        ],
+        "PhyTxEnd": [
+          {
+            "line": 19308,
+            "g_ns": 25160051076,
+            "uid": 967198
+          },
+          {
+            "line": 19333,
+            "g_ns": 25160201076,
+            "uid": 967198
+          }
+        ],
+        "PhyRxBegin": [
+          {
+            "line": 19332,
+            "g_ns": 25160161094,
+            "uid": 967198
+          }
+        ],
+        "PhyRxEnd": [
+          {
+            "line": 19334,
+            "g_ns": 25160201094,
+            "uid": 967198
+          }
+        ],
+        "MonitorSnifferRx": [
+          {
+            "line": 19335,
+            "g_ns": 25160201094,
+            "uid": 967198
+          }
+        ],
+        "MacRx": [
+          {
+            "line": 19336,
+            "g_ns": 25160201094,
+            "uid": 967198
+          }
+        ],
+        "IpRx": [
+          {
+            "line": 19337,
+            "g_ns": 25160201094,
+            "uid": 967198
+          }
+        ],
+        "TcpRx": [
+          {
+            "line": 19338,
+            "g_ns": 25160201094,
+            "uid": 967198
+          }
+        ],
+        "AppRead": [
+          {
+            "line": 19339,
+            "g_ns": 25160201094,
+            "uid": 967209
+          }
+        ],
+        "AckedMpdu": [
+          {
+            "line": 19350,
+            "g_ns": 25160245112,
+            "uid": 967198
+          }
+        ]
+      }
+    },
+    "reply": {
+      "tx_node": 1,
+      "rx_node": 0,
+      "matching_bytes": 74,
+      "tx_records": [
+        567,
+        568
+      ],
+      "rx_records": [
+        1492
+      ],
+      "mac_reply": {
+        "freq_mhz": 5210,
+        "rx": false,
+        "mac_dst": "00:00:00:00:00:02",
+        "kind": "ack",
+        "record": 1493,
+        "ns": 27170473000
+      },
+      "tcp_ack": {
+        "record": 573,
+        "ns": 27181379000,
+        "tcp_ack": 4069482
+      },
+      "sample_tx": {
+        "freq_mhz": 5210,
+        "rx": false,
+        "ampdu": 17387,
+        "mcs": 7,
+        "nss": 1,
+        "width_mhz": 80,
+        "gi_ns": 800,
+        "mac_dst": "00:00:00:00:00:01",
+        "kind": "tcp",
+        "mac_src": "00:00:00:00:00:02",
+        "mac_seq": 2211,
+        "retry": 1,
+        "tid": 0,
+        "ip_src": "10.22.0.2",
+        "ip_dst": "10.22.0.1",
+        "ip_id": 18593,
+        "sport": 22001,
+        "dport": 21001,
+        "tcp_seq": 4068367,
+        "tcp_ack": 41246395,
+        "flags": 16,
+        "record": 568,
+        "ns": 27170385000
+      },
+      "sample_segment_bytes": 1115,
+      "sample_rx_record": 1492,
+      "sample_rx_ns": 27170457000,
+      "predicted_dbm": -45.339409024094444,
+      "air_start_ns": 25170385544,
+      "ppdu": 38100,
+      "psdu_bytes": 1209,
+      "aggregate_count": 1,
+      "phy_duration_ns": 72000,
+      "model_duration_ns": 72000,
+      "with_sig_b_ns": 76000,
+      "distance_m": 5.342488141,
+      "propagation_ns": 18,
+      "tx_dbm": 16.0,
+      "rx_dbm": -45.33940902,
+      "noise_dbm": -87.94538527,
+      "tx_history": [
+        {
+          "g_ns": 25170003534,
+          "ppdu": 38096,
+          "retry": 0,
+          "be_cw": "15",
+          "be_last_draw": "9",
+          "be_draw_g_ns": "25160984274"
+        },
+        {
+          "g_ns": 25170385544,
+          "ppdu": 38100,
+          "retry": 1,
+          "be_cw": "31",
+          "be_last_draw": "8",
+          "be_draw_g_ns": "25170120534"
+        }
+      ],
+      "trace": {
+        "AppWrite": [
+          {
+            "line": 19690,
+            "g_ns": 25170000000,
+            "uid": 967312
+          }
+        ],
+        "TcpTx": [
+          {
+            "line": 19710,
+            "g_ns": 25170000001,
+            "uid": 967309
+          }
+        ],
+        "IpTx": [
+          {
+            "line": 19711,
+            "g_ns": 25170000001,
+            "uid": 967309
+          }
+        ],
+        "MacTx": [
+          {
+            "line": 19712,
+            "g_ns": 25170000001,
+            "uid": 967309
+          }
+        ],
+        "Enqueue": [
+          {
+            "line": 19713,
+            "g_ns": 25170000001,
+            "uid": 967309
+          }
+        ],
+        "PhyTxPsduBegin": [
+          {
+            "line": 19724,
+            "g_ns": 25170003534,
+            "uid": 967309
+          },
+          {
+            "line": 19781,
+            "g_ns": 25170385544,
+            "uid": 967309
+          }
+        ],
+        "PhyStateTx": [
+          {
+            "line": 19725,
+            "g_ns": 25170003534,
+            "uid": -1
+          },
+          {
+            "line": 19782,
+            "g_ns": 25170385544,
+            "uid": -1
+          }
+        ],
+        "Channel": [
+          {
+            "line": 19726,
+            "g_ns": 25170003534,
+            "uid": -1
+          },
+          {
+            "line": 19783,
+            "g_ns": 25170385544,
+            "uid": -1
+          }
+        ],
+        "PhyRxDrop": [
+          {
+            "line": 19737,
+            "g_ns": 25170007552,
+            "uid": 967309
+          }
+        ],
+        "PhyTxEnd": [
+          {
+            "line": 19740,
+            "g_ns": 25170075534,
+            "uid": 967309
+          },
+          {
+            "line": 19788,
+            "g_ns": 25170457544,
+            "uid": 967309
+          }
+        ],
+        "PhyRxBegin": [
+          {
+            "line": 19787,
+            "g_ns": 25170389562,
+            "uid": 967309
+          }
+        ],
+        "PhyRxEnd": [
+          {
+            "line": 19789,
+            "g_ns": 25170457562,
+            "uid": 967309
+          }
+        ],
+        "MonitorSnifferRx": [
+          {
+            "line": 19790,
+            "g_ns": 25170457562,
+            "uid": 967309
+          }
+        ],
+        "MacRx": [
+          {
+            "line": 19791,
+            "g_ns": 25170457562,
+            "uid": 967309
+          }
+        ],
+        "IpRx": [
+          {
+            "line": 19792,
+            "g_ns": 25170457562,
+            "uid": 967309
+          }
+        ],
+        "TcpRx": [
+          {
+            "line": 19793,
+            "g_ns": 25170457562,
+            "uid": 967309
+          }
+        ],
+        "AppRead": [
+          {
+            "line": 19795,
+            "g_ns": 25170457562,
+            "uid": 967335
+          }
+        ],
+        "AckedMpdu": [
+          {
+            "line": 19811,
+            "g_ns": 25170501580,
+            "uid": 967309
+          }
+        ]
+      }
+    }
+  },
+  "pcap_offset_ns": 2000000000,
+  "scope": "Raw PCAP timestamps include the 2s association period and are truncated to microseconds. trace.csv line numbers and G nanoseconds refer to the original. A-MPDU subframes can reach TCP before the full PPDU end notification.",
+  "conflict": {
+    "request": {
+      "source_line": 19296,
+      "drop_code": 4,
+      "reason": "TXING",
+      "g_ns": 25160007094,
+      "ppdu": 38068,
+      "peer_node": 1,
+      "peer_ppdu": 38069,
+      "peer_tx_g_ns": 25160007083,
+      "peer_tx_duration_ns": 84000,
+      "peer_tx_lead_ns": 11,
+      "peer_tx_source_lines": [
+        19289,
+        19290,
+        19291
+      ],
+      "peer_pcap_records": [
+        556,
+        557
+      ],
+      "cw": 31,
+      "draw_slots": 2,
+      "draw_g_ns": 25160096076,
+      "retry_g_ns": 25160157076,
+      "draw_lines": [
+        19315,
+        19316
+      ],
+      "tcp_retransmissions": 0,
+      "mac_retries": 1
+    },
+    "reply": {
+      "source_line": 19737,
+      "drop_code": 9,
+      "reason": "PREAMBLE_DETECT_FAILURE",
+      "cw": 31,
+      "draw_slots": 8,
+      "draw_lines": [
+        19744,
+        19745
+      ],
+      "tcp_retransmissions": 0,
+      "mac_retries": 1
+    },
+    "enum_file": "net-01d/ns3-lto-portable-followup02/src/src/wifi/model/wifi-phy-common.h:403-414",
+    "receive_path": "net-01d/ns3-lto-portable-followup02/src/src/wifi/model/phy-entity.cc:481-484"
+  },
+  "reply_segment": [
+    {
+      "tcp_payload_offset": 0,
+      "tcp_seq": 4068367,
+      "mr3_id": 22567,
+      "flow": 23,
+      "mr3_bytes": 150
+    },
+    {
+      "tcp_payload_offset": 150,
+      "tcp_seq": 4068517,
+      "mr3_id": 22570,
+      "flow": 221,
+      "mr3_bytes": 74,
+      "accepted": true
+    },
+    {
+      "tcp_payload_offset": 224,
+      "tcp_seq": 4068591,
+      "mr3_id": 22572,
+      "flow": 227,
+      "mr3_bytes": 91
+    },
+    {
+      "tcp_payload_offset": 315,
+      "tcp_seq": 4068682,
+      "mr3_id": 22574,
+      "flow": 34,
+      "mr3_bytes": 302,
+      "plan_stamp_ns": 25170000000
+    },
+    {
+      "tcp_payload_offset": 617,
+      "tcp_seq": 4068984,
+      "mr3_id": 22576,
+      "flow": 226,
+      "mr3_bytes": 174,
+      "uuid": "5204dc0717164233b2a5d076cd8e3285",
+      "remaining_m": 0.0
+    },
+    {
+      "tcp_payload_offset": 791,
+      "tcp_seq": 4069158,
+      "mr3_id": 22582,
+      "flow": 226,
+      "mr3_bytes": 174,
+      "uuid": "5204dc0717164233b2a5d076cd8e3285",
+      "remaining_m": 0.0
+    },
+    {
+      "tcp_payload_offset": 965,
+      "tcp_seq": 4069332,
+      "mr3_id": 22585,
+      "flow": 23,
+      "mr3_bytes": 150
+    }
+  ],
+  "positions": {
+    "ap": [
+      0.0,
+      0.0,
+      1.5
+    ],
+    "tb1": [
+      -3.449192209315679,
+      -3.850032810505185,
+      0.15
+    ],
+    "source": "wifi/replay.bin batch ending G25.17"
+  },
+  "queue": {
+    "22561": {
+      "sequence": 22561,
+      "sender": 0,
+      "receiver": 1,
+      "flow": 220,
+      "rpc_id": 8702892665676496897,
+      "bytes": 97,
+      "capture_monotonic_ns": 1249873425714621,
+      "capture_sim_ns": 25160000000,
+      "due_monotonic_ns": 1249873425714621,
+      "release_monotonic_ns": 1249873444989992,
+      "tx_mr3_sha256": "f2241429bdf0d60d56a27b0572ebad341375f6a05155a1e22ceb1af072f7797d",
+      "wifi_admit_ns": 25160000000,
+      "wifi_submit_monotonic_ns": 1249873436904757,
+      "wifi_rx_ns": 25160201094,
+      "wifi_step_ns": 25170000000,
+      "wifi_return_monotonic_ns": 1249873444738159,
+      "rx_mr3_sha256": "f2241429bdf0d60d56a27b0572ebad341375f6a05155a1e22ceb1af072f7797d",
+      "rx_cdr_sha256": "3c0fb3661d253691d080334f001b834e7508e571ddd970ae557df00fc495fb76",
+      "mr3_crc32": 344280937,
+      "tcp_channel": 1,
+      "tcp_sequence": 504,
+      "tcp_bytes": 155,
+      "release_sim_ns": 25170000000,
+      "release_phase": "open_ingress",
+      "injected_hold_ns": 0,
+      "release_overshoot_ns": 19275371
+    },
+    "22570": {
+      "sequence": 22570,
+      "sender": 1,
+      "receiver": 0,
+      "flow": 221,
+      "rpc_id": 8702892665676496897,
+      "bytes": 16,
+      "capture_monotonic_ns": 1249873459280985,
+      "capture_sim_ns": 25170000000,
+      "due_monotonic_ns": 1249873459280985,
+      "release_monotonic_ns": 1249873478794105,
+      "tx_mr3_sha256": "89f21f55c834805955246d7c373a78b2bbfa285b734c2c74f54d0f27ec6b1ab0",
+      "wifi_admit_ns": 25170000000,
+      "wifi_submit_monotonic_ns": 1249873475863473,
+      "wifi_rx_ns": 25170457562,
+      "wifi_step_ns": 25180000000,
+      "wifi_return_monotonic_ns": 1249873478681508,
+      "rx_mr3_sha256": "89f21f55c834805955246d7c373a78b2bbfa285b734c2c74f54d0f27ec6b1ab0",
+      "rx_cdr_sha256": "b09c0616cbab2a4c619a7655ff5aaab4e40f0aba96b26077ea7eecd1513bb74d",
+      "mr3_crc32": 2162931742,
+      "tcp_channel": 1,
+      "tcp_sequence": 7057,
+      "tcp_bytes": 74,
+      "release_sim_ns": 25180000000,
+      "release_phase": "open_ingress",
+      "injected_hold_ns": 0,
+      "release_overshoot_ns": 19513120
+    },
+    "22574": {
+      "sequence": 22574,
+      "sender": 1,
+      "receiver": 0,
+      "flow": 34,
+      "rpc_id": 0,
+      "bytes": 244,
+      "capture_monotonic_ns": 1249873462065938,
+      "capture_sim_ns": 25170000000,
+      "due_monotonic_ns": 1249873462065938,
+      "release_monotonic_ns": 1249873478797477,
+      "tx_mr3_sha256": "a1e6be8262c194faba3dc7349b77b36258859776847dc5b130e923a6b52b2dde",
+      "wifi_admit_ns": 25170000000,
+      "wifi_submit_monotonic_ns": 1249873475868317,
+      "wifi_rx_ns": 25170457562,
+      "wifi_step_ns": 25180000000,
+      "wifi_return_monotonic_ns": 1249873478699059,
+      "rx_mr3_sha256": "a1e6be8262c194faba3dc7349b77b36258859776847dc5b130e923a6b52b2dde",
+      "rx_cdr_sha256": "1b5410a348616c45532aef4568eb1f7c6a38d5e72a2726845dabc3d32af65533",
+      "mr3_crc32": 3301055919,
+      "tcp_channel": 1,
+      "tcp_sequence": 7059,
+      "tcp_bytes": 302,
+      "release_sim_ns": 25180000000,
+      "release_phase": "open_ingress",
+      "injected_hold_ns": 0,
+      "release_overshoot_ns": 16731539
+    },
+    "22576": {
+      "sequence": 22576,
+      "sender": 1,
+      "receiver": 0,
+      "flow": 226,
+      "rpc_id": 8702892665676497149,
+      "bytes": 116,
+      "capture_monotonic_ns": 1249873463091763,
+      "capture_sim_ns": 25170000000,
+      "due_monotonic_ns": 1249873463091763,
+      "release_monotonic_ns": 1249873478799019,
+      "tx_mr3_sha256": "52ed8a531b93b6a06fa7e1972fd5e8b920253e9ec09178fb35449d13c4615beb",
+      "wifi_admit_ns": 25170000000,
+      "wifi_submit_monotonic_ns": 1249873475871117,
+      "wifi_rx_ns": 25170457562,
+      "wifi_step_ns": 25180000000,
+      "wifi_return_monotonic_ns": 1249873478709145,
+      "rx_mr3_sha256": "52ed8a531b93b6a06fa7e1972fd5e8b920253e9ec09178fb35449d13c4615beb",
+      "rx_cdr_sha256": "3f20cdff237bd5c6d871834c2189fc127bc04fdb6b1af5f4c8a64ab39d70a752",
+      "mr3_crc32": 4258308650,
+      "tcp_channel": 1,
+      "tcp_sequence": 7060,
+      "tcp_bytes": 174,
+      "release_sim_ns": 25180000000,
+      "release_phase": "open_ingress",
+      "injected_hold_ns": 0,
+      "release_overshoot_ns": 15707256
+    },
+    "22582": {
+      "sequence": 22582,
+      "sender": 1,
+      "receiver": 0,
+      "flow": 226,
+      "rpc_id": 8702892665676497150,
+      "bytes": 116,
+      "capture_monotonic_ns": 1249873467847804,
+      "capture_sim_ns": 25170000000,
+      "due_monotonic_ns": 1249873467847804,
+      "release_monotonic_ns": 1249873478803840,
+      "tx_mr3_sha256": "46de32188361d9b8b9eeca09ec88f46891658336ece7fc86e2a361a799cc30f6",
+      "wifi_admit_ns": 25170000000,
+      "wifi_submit_monotonic_ns": 1249873475878919,
+      "wifi_rx_ns": 25170457562,
+      "wifi_step_ns": 25180000000,
+      "wifi_return_monotonic_ns": 1249873478717120,
+      "rx_mr3_sha256": "46de32188361d9b8b9eeca09ec88f46891658336ece7fc86e2a361a799cc30f6",
+      "rx_cdr_sha256": "3f20cdff237bd5c6d871834c2189fc127bc04fdb6b1af5f4c8a64ab39d70a752",
+      "mr3_crc32": 1849864368,
+      "tcp_channel": 1,
+      "tcp_sequence": 7061,
+      "tcp_bytes": 174,
+      "release_sim_ns": 25180000000,
+      "release_phase": "open_ingress",
+      "injected_hold_ns": 0,
+      "release_overshoot_ns": 10956036
+    }
+  }
+}

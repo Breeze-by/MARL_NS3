@@ -1,0 +1,22 @@
+ns-3.40 官方 wifi-bianchi 示例的独立运行结果
+
+使用 802.11a、5 GHz、环形自组网（ad hoc）、OFDM 6 Mbit/s。
+每个站数跑 1 次，测量 15 仿真秒。表中是总吞吐量和相对于
+Bianchi 两种帧间隔模型预测值的绝对相对误差。
+
+站数    总吞吐量 (Mbit/s)    DIFS 误差    EIFS 误差
+  5         4.74077          0.681079%    1.08467%
+ 10         4.40643          1.40692%     2.00789%
+
+官方 --validate 取两种相对误差中较小的一个，与默认 1.5% 阈值
+比较。两个站数均通过该项检查，10 站的 EIFS 误差仍高于 1.5%。
+此例检查自组网下的竞争吞吐量，未校准本项目的 802.11ac、
+80 MHz、单接入点拓扑或机器人业务。
+
+记录中的命令
+/home/zhuyulab/ns3-workspace/net-01d/workspace/../../ns-allinone-3.40/ns-3.40/build/src/wifi/examples/ns3.40-wifi-bianchi-default --validate --phyMode=OfdmRate6Mbps --nMinStas=5 --nMaxStas=10 --duration=15
+
+本机来源
+local-runs/tbwdev22/bianchi/command.txt
+local-runs/tbwdev22/bianchi/simulation.log（第 1、7–10、21–23 行）
+ns-allinone-3.40/ns-3.40/src/wifi/examples/wifi-bianchi.cc（第 2687–2718、3073–3116 行）
