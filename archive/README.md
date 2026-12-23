@@ -2,6 +2,36 @@
 
 日常工程从[项目入口](../README.md)开始。文档在[docs](../docs/README.md)，结果在[results](../results/README.md)。较早的实验按原版本、预算和失败分母阅读。
 
+## 2026 年 12 月 20 日无损归档
+
+本次仅处理 13 个历史批次中已通过原批次成功判定和退出核查的工单。下表按文件实际分配的磁盘块统计，全部 2,525 份文件通过解压比对，入选文件占用减少 91.33%。
+
+| 归档范围与本机记录 | 工单数 | 文件数 | 归档前（GiB） | 归档后（GiB） | 释放（GiB） |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [十图对照与探索配置对照](../local-runs/tbcold20/first-progress.jsonl) | 151 | 1,208 | 102.39 | 10.28 | 92.11 |
+| [其余 11 个历史批次](../local-runs/tbcold20/extension-progress.jsonl) | 222 | 1,317 | 168.83 | 13.25 | 155.58 |
+| **合计** | **373** | **2,525** | **271.22** | **23.53** | **247.69** |
+
+首批为 `tbfinal16` 和 `tbcmp15`。第二批为 `stage-v2-transport`、`stage-v2-transport-five`、`stage-v2-transport-ppo`、`rp22`、`c42`、`cct16`、`rd14b`、`rd14c`、`base26-v2`、`base26-ppo` 和 `ps25`。原始录包、日志、抓包和通信账本按文件归档。最近 45 个工单、失败记录和运行依赖均保持原样。
+
+从项目物理根目录操作。历史仿真数据仍在原目录，冷存文件在原名后加 `.zst`。复查已归档的 ROS 录包、重跑依赖原文件的审计或统计脚本前，按需恢复对应工单。恢复保留压缩件，不覆盖已有文件，需要额外磁盘空间。不要在正在运行的任务目录中恢复。
+
+```bash
+cd -P /home/zhuyulab/ns3-workspace/MARL_NS3
+# 查看单个压缩件的大小
+zstd -l local-runs/tbfinal16/o1f1a1/network-gateway.json.zst
+# 恢复单个文件
+python3 -B -m tools.run_archive restore local-runs/tbfinal16/o1f1a1/network-gateway.json.zst
+# 或完整恢复一个工单，包括录包各分片和对应的旁路记录
+python3 -B -m tools.run_archive restore local-runs/tbfinal16/o1f1a1
+```
+
+[恢复工具](../tools/run_archive.py)按物理路径查找同级 `<工单>.network/`、其 `native/` 及 `observe/` 的对应记录。也可把 `restore` 的目标换为一次归档的逐文件日志，按其中 `archived` 条目还原。旧批次的整份日志可能涉及上百 GiB，通常只需恢复单个工单。
+
+本次本机筛选与归档记录保存在 [`local-runs/tbcold20/`](../local-runs/tbcold20/)。`first-manifest.jsonl` 和 `extension.jsonl` 是两次筛选清单，实际处理结果以 `first-progress.jsonl` 和 `extension-progress.jsonl` 为准。每个原件放入同目录的临时压缩件，完整解压后与原件逐字节比对。只在比对通过、压缩件落盘、源文件未变并且节约磁盘块时才替换未压缩副本。压缩件是原始证据，仍需保留。原位冷存不提供异盘备份。
+
+新工单按[自动归档入口](../tools/tb_t98/README.md#存储与恢复)建单和运行。归档只在合格工单完成退出审计后执行，未达、缺测、接触异常和失败记录保留原件。原定版入口及原有工单不变。
+
 ## 2026 年 12 月 18 日归档调整
 
 按用户要求删除了外层目录 `/home/zhuyulab/ns3-workspace-archive`。11 月 13 日[原归档清单](../provenance/cleanup-20261113/ARCHIVE_MANIFEST.json)中的 **208 处别名已在项目内原路径换回同名实物文件或目录**。三份已过期的 11 月 10 日、12 日状态页及旧本地 bundle 已清除。[当时的清理记录](../provenance/cleanup-20261113/CLEANUP_RESULT.json)保留原文，其中的外部路径已失效。

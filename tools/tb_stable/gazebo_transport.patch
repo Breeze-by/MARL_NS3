@@ -1,0 +1,134 @@
+--- a/gazebo/transport/Connection.cc
++++ b/gazebo/transport/Connection.cc
+@@ -48,6 +48,8 @@
+ 
+ #include <stdio.h>
+ #include <stdlib.h>
++#include <memory>
++#include <mutex>
+ 
+ #include <boost/bind/bind.hpp>
+ #include <boost/function.hpp>
+@@ -66,8 +68,28 @@
+ extern void dummy_callback_fn(uint32_t);
+ 
+ unsigned int Connection::idCounter = 0;
++// Retain the exported private symbol for the Jammy ABI. No raw service alias.
+ IOManager *Connection::iomanager = NULL;
+ 
++namespace
++{
++  std::mutex connectionLifecycle;
++  unsigned int activeConnections = 0;
++
++  // Register destruction at library load, before runtime transport clients.
++  // Keep the manager alive while outstanding handlers finish on its thread.
++  struct ProcessIO
++  {
++    std::unique_ptr<IOManager> manager;
++
++    ~ProcessIO()
++    {
++      if (manager)
++        manager->Stop();  // Never join while holding connectionLifecycle.
++    }
++  } processIO;
++}
++
+ // Version 1.52 of boost has an address::is_unspecfied function, but
+ // Version 1.46.1 (installed on ubuntu) does not. So this helper function
+ // is stolen from adress::is_unspecified function in boost v1.52.
+@@ -90,13 +112,14 @@
+   this->isOpen = false;
+   this->dropMsgLogged = false;
+ 
+-  if (iomanager == NULL)
+-    iomanager = new IOManager();
+-
+-  this->socket = new boost::asio::ip::tcp::socket(iomanager->GetIO());
+-
+-  iomanager->IncCount();
+-  this->id = idCounter++;
++  {
++    std::lock_guard<std::mutex> lock(connectionLifecycle);
++    if (!processIO.manager)
++      processIO.manager.reset(new IOManager());
++    this->socket = new boost::asio::ip::tcp::socket(processIO.manager->GetIO());
++    ++activeConnections;
++    this->id = idCounter++;
++  }
+ 
+   this->acceptor = NULL;
+   this->readQuit = false;
+@@ -126,16 +149,10 @@
+ {
+   this->Shutdown();
+ 
+-  if (iomanager)
+-  {
+-    iomanager->DecCount();
+-    if (iomanager->GetCount() == 0)
+-    {
+-      this->idCounter = 0;
+-      delete iomanager;
+-      iomanager = NULL;
+-    }
+-  }
++  // This can run on the Asio worker. Only release this connection's ID.
++  std::lock_guard<std::mutex> lock(connectionLifecycle);
++  if (--activeConnections == 0)
++    idCounter = 0;
+ }
+ 
+ //////////////////////////////////////////////////
+@@ -152,7 +169,7 @@
+ 
+   // Resolve the host name into an IP address
+   boost::asio::ip::tcp::resolver::iterator end;
+-  boost::asio::ip::tcp::resolver resolver(iomanager->GetIO());
++  boost::asio::ip::tcp::resolver resolver(processIO.manager->GetIO());
+   boost::asio::ip::tcp::resolver::query query(host, service,
+       boost::asio::ip::resolver_query_base::numeric_service);
+   boost::asio::ip::tcp::resolver::iterator endpointIter;
+@@ -216,7 +233,7 @@
+ {
+   this->acceptCB = _acceptCB;
+ 
+-  this->acceptor = new boost::asio::ip::tcp::acceptor(iomanager->GetIO());
++  this->acceptor = new boost::asio::ip::tcp::acceptor(processIO.manager->GetIO());
+   boost::asio::ip::tcp::endpoint endpoint(boost::asio::ip::tcp::v4(), port);
+   this->acceptor->open(endpoint.protocol());
+   this->acceptor->set_option(
+@@ -689,7 +706,7 @@
+   // First try GAZEBO_HOSTNAME if it is set.
+   if (hostname && !std::string(hostname).empty())
+   {
+-    boost::asio::ip::tcp::resolver resolver(iomanager->GetIO());
++    boost::asio::ip::tcp::resolver resolver(processIO.manager->GetIO());
+     boost::asio::ip::tcp::resolver::query query(hostname, "");
+     boost::asio::ip::tcp::resolver::iterator iter = resolver.resolve(query);
+     boost::asio::ip::tcp::resolver::iterator end;
+@@ -922,7 +939,7 @@
+   // Otherwise perform a lookup
+   else
+   {
+-    boost::asio::ip::tcp::resolver resolver(iomanager->GetIO());
++    boost::asio::ip::tcp::resolver resolver(processIO.manager->GetIO());
+     boost::asio::ip::tcp::resolver::iterator iter = resolver.resolve(_ep);
+     boost::asio::ip::tcp::resolver::iterator end;
+ 
+--- a/gazebo/transport/IOManager.cc
++++ b/gazebo/transport/IOManager.cc
+@@ -70,10 +70,10 @@
+ /////////////////////////////////////////////////
+ void IOManager::Stop()
+ {
+-  this->dataPtr->io_service->reset();
+-  this->dataPtr->io_service->stop();
+   if (this->dataPtr->thread)
+   {
++    // reset() is for restarting a stopped service, never for a live run().
++    this->dataPtr->io_service->stop();
+     this->dataPtr->thread->join();
+     delete this->dataPtr->thread;
+     this->dataPtr->thread = nullptr;

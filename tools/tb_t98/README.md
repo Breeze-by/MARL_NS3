@@ -1,6 +1,6 @@
 # Waffle v3 安全修订 v2.3.0
 
-[v3 工单模板](../../inputs/navigation-stage-v3/template.json)仅保留建单输入，初始执行权限关闭。新工单使用 `tools.tb_t98.baseline`。固定 **F1 双波前检测、A2 效用衰减分配、C0 路线准入与任务保持**，新工单采用 **D0 本地网关**。原导航标签 `MR3-NAVIGATION-STAGE-v3.0.0` 和已有 `tbv3val19` 记录对应 `A0` 同域直连。本版不加载通行预约算法。旧的 `tools.tb_t98.batch` 保留供历史复现。
+[v3 工单模板](../../inputs/navigation-stage-v3/template.json)仅保留建单输入，初始执行权限关闭。新工单从 `tools.tb_t98` 建单和运行，沿用 `tools.tb_t98.baseline` 的定版流程，在退出审计成功后自动无损归档。固定 **F1 双波前检测、A2 效用衰减分配、C0 路线准入与任务保持**，新工单采用 **D0 本地网关**。原导航标签 `MR3-NAVIGATION-STAGE-v3.0.0` 和已有 `tbv3val19` 记录对应 `A0` 同域直连。本版不加载通行预约算法。旧的 `tools.tb_t98.batch` 保留供历史复现。
 
 [安全修订定版](../../docs/releases/stage-v3-safe-v2.3.0.md) · [隔离通信定版](../../docs/releases/stage-v3-communication-v1.0.0.md) · [导航定版](../../docs/releases/navigation-stage-v3.0.0.md) · [入口源码](baseline.py) · [本机环境](../../docs/LOCAL_ENVIRONMENT.md)
 
@@ -75,12 +75,33 @@ D0 复用 [ROSDelayGateway](../../net01/ros_delay_gateway.py) 的完整消息队
 
 网关正常关闭并写入本会话的退出凭据后，启动器按车组织进程退出。不同车辆可以同时收尾，同一车域按实际退出事件逐项关闭，随后关闭车端网关端口，端口退出后才通过会话专用管道请求 [Gazebo 原生停机](server_stop.cc)。核验 `runtime.native_shutdown`、进程退出码及同会话的服务日志。实际停稳、动作闭合和时钟封存后，监督器停止重复发零。原有超时升级与异常退出记录保留。可以在 `launch.log` 搜索 `Waffle shutdown` 确认这一分支是否生效。启动不完整或缺少正常关闭凭据时沿用原退出流程。
 
+## 存储与恢复
+
+新入口在 `plan.json` 中记录 `post_run_archive=verified-zstd-v1`。新旧入口的工单分开使用。已经用 `tools.tb_t98.baseline` 建立的工单继续用原入口，原始产物不会被新入口自动处理。运行期间不压缩，也不改变导航和通信策略。
+
+- 归档前要求 T98 达标、双源监测完整、未见非地面接触、动作闭合、实际停稳、进程退出和复制成功。未达、缺测、异常或监测不完整的工单保留原件。
+- 归档范围包括网关记录、延时队列、源端收件记录、中央消费记录、独立观察日志和已关闭 ROS 录包的 DB3 分片。保留审计、轻量汇总、元数据、中央 CDR、源码、构建产物和绑定输入。压缩后若没有节约磁盘块，保留原件。
+- 文件原位存为 `.zst`。在主机上使用 zstd、cmp、ionice 和 nice。每个文件都在解压流逐字节比对通过并落盘后才移除未压缩副本。已有同名文件不覆盖。
+- 查看任务目录下的 `archive-status.jsonl` 和 `<工单>.archive.jsonl`。归档异常或目标冲突时，存储步骤单独报告并以 3 退出，已完成的实验判定保留。只补做归档用 `archive` 子命令，不重复启动仿真。需要即时回放时可在 `run` 后加 `--keep-raw`。
+
+从项目根目录恢复单轮时，按剩余空间选择整个工单或单个文件。恢复会保留压缩件，遇到已有原件会跳过。旧脚本读取原名及 ROS 录包回放前先恢复，录包需要所有分片。
+
+```bash
+python3 -B -m tools.run_archive restore "local-runs/$TASK/$CASE.archive.jsonl"
+# 只恢复单个文件
+python3 -B -m tools.run_archive restore "local-runs/$TASK/$CASE/network-gateway.json.zst"
+# 仅对已经结束、符合条件且需要补归档的新工单
+python3 -B -m tools.tb_t98 --task "$TASK" archive "$CASE"
+```
+
+[历史批次与按目录恢复](../../archive/README.md)
+
 ## 查看参数
 
 从项目根目录运行以下命令。它不会创建任务目录或启动 Gazebo。
 
 ```bash
-python3 -B -m tools.tb_t98.baseline --help
+python3 -B -m tools.tb_t98 --help
 ```
 
 ### 离线验证
@@ -118,14 +139,14 @@ PYTHONPATH=tools/exp02 python3 -B -m unittest test_analyze.TestDiagnostics.test_
 ```bash
 cd -P MARL_NS3
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
-python3 -B -m tools.tb_t98.baseline --task "${TASK:?}" plan \
+python3 -B -m tools.tb_t98 --task "${TASK:?}" plan \
   --case b1f1a2 "${PHYSICS_SEED:?}" "${SESSION:?}"
 ```
 
 核对 `local-runs/$TASK/plan.json` 的工单版本、地图、配置、种子与会话。以下命令会实际启动下一轮。
 
 ```bash
-python3 -B -m tools.tb_t98.baseline --task "${TASK:?}" run --limit 1
+python3 -B -m tools.tb_t98 --task "${TASK:?}" run --limit 1
 ```
 
 - `plan` 只建新目录、核验所选场景、编译接触记录与正常停机插件、为本工单编译底盘、SLAM 公共库、多车库和节点，并封存输入。共享 BASE 保持只读。可重复指定 `--case 标识 物理种子 会话号`。任务名以 `tb` 开头，全长 3–12 位，只用小写字母、数字和短横线。种子和会话号均取 1–4294967295。同一批次内标识、会话号各自唯一。

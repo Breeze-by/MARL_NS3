@@ -1,0 +1,36 @@
+--- a/src/cpp/rtps/builtin/discovery/endpoint/EDP.cpp
++++ b/src/cpp/rtps/builtin/discovery/endpoint/EDP.cpp
+@@ -1613,16 +1613,26 @@ bool EDP::pairing_remote_writer_with_local_reader_after_security(
+                         //MATCHED AND ADDED CORRECTLY:
+-                        if (r.getListener() != nullptr)
+                         {
++                            // forEachUserReader pins r. Synchronize each notification
++                            // with RTPSReader::setListener, including disable(nullptr).
++                            std::lock_guard<RecursiveTimedMutex> lock(r.getMutex());
++                            auto* listener = r.getListener();
++                            if (listener == nullptr)
++                            {
++                                return false;
++                            }
+                             MatchingInfo info;
+                             info.status = MATCHED_MATCHING;
+                             info.remoteEndpointGuid = writer_guid;
+-                            r.getListener()->onReaderMatched(&r, info);
+-
+-                            const SubscriptionMatchedStatus& sub_info =
+-                            update_subscription_matched_status(readerGUID, writer_guid, 1);
+-                            r.getListener()->onReaderMatched(&r, sub_info);
+-
++                            listener->onReaderMatched(&r, info);
++                        }
++                        // Never acquire the PDP mutex while holding the reader lock.
++                        const SubscriptionMatchedStatus& sub_info =
++                        update_subscription_matched_status(readerGUID, writer_guid, 1);
++                        std::lock_guard<RecursiveTimedMutex> lock(r.getMutex());
++                        if (auto* listener = r.getListener())
++                        {
++                            listener->onReaderMatched(&r, sub_info);
+                         }
+                     }
+                     // dont' look anymore
+                     return false;
