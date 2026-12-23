@@ -2,16 +2,18 @@
 
 **[Waffle v3 安全修订 v2.3.0](docs/releases/stage-v3-safe-v2.3.0.md) 已定版。** 沿用[导航底座 v3.0.0](docs/releases/navigation-stage-v3.0.0.md) 的 F1 + A2 + C0。 三台 TurtleBot3 Waffle 在 Gazebo 中用雷达建图，各自通过 Nav2 规划和避障。中央用双波前检测寻找可达前沿，依次分配目标时折减重复探索的效用，继续检查邻机路线和在途任务。C1、C2 预约研究暂停。
 
-新任务使用[定版入口 `tools.tb_t98.baseline`](tools/tb_t98/README.md)。中央默认每 **5 仿真秒**分配一次，建单时可显式选择 `--period-s 2`。没有已接纳的有效目标时，车端保持停车。从 G20 起，只记录中央首次收到的质量合格地图达到 95% 和 98% 正确覆盖所用的仿真秒数。T95 只记时，T98 触发正常停机，未达时最迟在 G140 结束自主探索。安全保护始终优先。
+新任务使用[自动归档入口 `tools.tb_t98`](tools/tb_t98/README.md#存储与恢复)，沿用定版的 `tools.tb_t98.baseline`，完成审计后无损压缩符合条件的大文件。中央默认每 **5 仿真秒**分配一次，建单时可显式选择 `--period-s 2`。没有已接纳的有效目标时，车端保持停车。从 G20 起，只记录中央首次收到的质量合格地图达到 95% 和 98% 正确覆盖所用的仿真秒数。T95 只记时，T98 触发正常停机，未达时最迟在 G140 结束自主探索。安全保护始终优先。
 
-**[隔离通信基线 v1.0.0](docs/releases/stage-v3-communication-v1.0.0.md)** 为三台机器人和一个中央控制端分别设置通信域。跨端业务按 MR3/1 封装，经 D0 本地 TCP 网关传输，暂不进入 ns-3 无线链路。原导航发布版 A0 直连数据与旧版四路对照各自保留。
+**[隔离通信基线 v1.0.0](docs/releases/stage-v3-communication-v1.0.0.md)** 为三台机器人和一个中央控制端分别设置通信域。发布版默认将跨端业务按 MR3/1 封装，经 D0 本地 TCP 网关传输。原导航发布版 A0 直连数据与旧版四路对照各自保留。
 
-[下载通信清单 HTML](https://github.com/Breeze-by/MARL_NS3/releases/download/MR3-STAGE-V3-COMMUNICATION-v1.0.0/WAFFLE_V3_COMMUNICATION.html) · [四次工程记录与逐流统计](results/navigation-stage-v3-communication/README.md) · [查看 GitHub Release](https://github.com/Breeze-by/MARL_NS3/releases/tag/MR3-STAGE-V3-COMMUNICATION-v1.0.0)
+[定版隔离网关通信清单（HTML）](docs/WAFFLE_V3_COMMUNICATION.html) · [四次工程记录与逐流统计](results/navigation-stage-v3-communication/README.md) · [查看 GitHub Release](https://github.com/Breeze-by/MARL_NS3/releases/tag/MR3-STAGE-V3-COMMUNICATION-v1.0.0)
 
 ## 从这里开始
 
 | 想了解什么 | 入口 |
 | --- | --- |
+| 2026 年 12 月 23 日，无线网关改动和验证 | [入网、分车放行和预热](results/tb-wifi/README.md#7-12-月-23-日复核与修订) · [平衡排程与删失分析](tools/tb_wifi/README.md#新对照的顺序与删失分析) |
+| 2026 年 12 月 22 日，Waffle v3 的导航消息如何经过 ns-3.40 Wi-Fi | [三种无线条件与 D0 对照](results/tb-wifi/README.md) · [跟踪一条导航目标](results/tb-wifi/packet.html) · [抓包与重放](results/tb-wifi/proof/README.md) · [研究入口与复核](tools/tb_wifi/README.md) |
 | 一次读完从 EXP-01 到十图确认的导航研究 | **[TurtleBot3 Waffle 协同探索与导航底座研究总报告](NAVIGATION_BASE_REPORT.md)** |
 | 了解系统分工和既往通信研究 | [图文项目指南](docs/PROJECT_GUIDE.md) |
 | 查看 v3 的选型依据 | [三套配置十图确认](results/tb-final/README.md) · [共同区组汇总](results/tb-final/summary.csv) · [运行与复核](tools/tb_final/README.md) |
@@ -52,7 +54,7 @@
 从项目根目录查看定版工单参数，不建单、不启动 Gazebo。
 
 ```bash
-python3 -B -m tools.tb_t98.baseline --help
+python3 -B -m tools.tb_t98 --help
 ```
 
 [运行和离线验证](tools/tb_t98/README.md)列出环境要求、建单和审计步骤。旧版 [V4 演示](docs/DEMO.md)与 [PPO 记录重放](docs/SETUP.md#cpu-记录重放)各有独立入口。

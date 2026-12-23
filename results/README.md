@@ -8,6 +8,12 @@
 
 | 用途 | 结果入口 | 简况 |
 | --- | --- | --- |
+| Wi-Fi 入网、放行与实验设计修订 | [验收记录](tb-wifi/README.md#7-12-月-23-日复核与修订) · [删失分析](tb-wifi/censored.csv) · [排程和复核](../tools/tb_wifi/README.md) | 新版按 R92 步内插值入网，各车独立放行，统一预热 3 仿真秒。三版结果分开报告。 |
+| Wi-Fi 时间同步精度 | [四档对照](tb-sync/README.md) · [对照图](tb-sync/timing.png) · [逐轮结果](tb-sync/intervals.csv) | `tbsync22` 离线回放 56 个原无线窗口。相对 10 ms，保留网关到达间隔后，正常、同频拥挤、弱信号三组的 MAC 重试占比分别变化 −8.54、+0.14、−7.08 个百分点。 |
+| Waffle v3 原生 ns-3.40 Wi-Fi | [无线与 D0 对照](tb-wifi/README.md) · [单包追踪](tb-wifi/packet.html) · [抓包与重放](tb-wifi/proof/README.md) · [复核](../tools/tb_wifi/README.md) | `tbw22` 首次 80 轮，另补测 5 轮。含有效补测，中央 T98 达标数 / 有效轮数为 D0 20/20、常规无线 18/19、同频竞争 19/19、额外衰减 18/18。失败记录另列。 |
+| Waffle 通信修订版复测 | [固定时延、抖动和丢包简报](tb-comm-stable/README.md) · [逐轮数据](tb-comm-stable/attempts.csv) · [两种口径汇总](tb-comm-stable/summary.csv) | `tbre21` 首次 40 轮中 32 轮完成、7 轮工程失败、1 轮保护中断。7 次独立补测均完成。单程 0.30 仿真秒下，地图和路线丢弃概率设为 30% 时，4 组平均多用 9.10 秒。 |
+| Waffle 仿真时钟下的通信干预 | [固定延迟、抖动与消息缺失](tb-comm/README.md) · [逐轮数据](tb-comm/attempts.csv) · [分档汇总](tb-comm/summary.csv) | `tbcom21` 正式 40 轮中 35 轮合格，33 轮达 T98。单程 0.50 仿真秒相对 0 秒，四组 T95 均晚，T98 两快两慢。另列 1 轮补测对照。 |
+| Waffle 单程通信延迟 | [两图六档对照](tb-delay/README.md) · [逐轮数据](tb-delay/attempts.csv) · [分档汇总](tb-delay/summary.csv) | `tbdelay20` 的 24 轮中 23 轮合格且达到 T98，保留一次 Gazebo 退出异常。500 ms 相对 0 ms 四组回执均变慢，T98 三快一慢。 |
 | Waffle 2 秒与 5 秒节拍对照 | [四图三种子与修复验证](tb-cadence/README.md) · [逐轮记录](tb-cadence/attempts.csv) | D0 串行配对。原 12 对中 7 对可比较，T98 各达 6 对。后续问题种子的修复验证分版单列。 |
 | Waffle v3 隔离通信 | [定版说明](../docs/releases/stage-v3-communication-v1.0.0.md) · [工程复测与逐流统计](navigation-stage-v3-communication/README.md) | D0 本机 TCP 网关，三车独立域。保留四轮工程记录，最终工单通过连续性与退出审计。 |
 | Waffle 通行预约与恢复（已暂停） | [固定与探索先导](exploration-exp08/README.md) · [压力先导](exploration-exp08/pressure.md) | 固定通行工程退出 8/8，研究验收 5/8。未知地图中，C2 核实一次严格交接，C1 未核实。正式 72 轮未启动。 |

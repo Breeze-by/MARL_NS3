@@ -1,5 +1,13 @@
 # MARL_NS3 当前状态
 
+**2026 年 12 月 23 日，[无线入口修订及验收](../results/tb-wifi/README.md#7-12-月-23-日复核与修订)。** 发布版仍为 D0。新无线工单按 R92 相邻锚点插值入网，每车独立放行，预热 3 仿真秒。历史 x3 种子在三档无线条件下均通过建连预检。常规无线 [tbwf23x3](../local-runs/tbwf23x3/progress.jsonl) 闭环 T95 为 45.60 秒、T98 为 52.44 秒，通信和双源接触审计通过。85,608 条窗内放行业务中有 8,697 条早于相同收件记录的全局 FIFO 最早放行步。该轮单独验收，不替换旧批次失败。
+
+[历史删失分析](../results/tb-wifi/censored.csv)保留满窗未达与各类失败。[四图平衡排程](../tools/tb_wifi/README.md#新对照的顺序与删失分析)含 64 个主试验位置和 8 个重复位置，尚未执行。新版与两批历史实现分开复核。
+
+**2026 年 12 月 22 日，完成 [Waffle v3 原生 ns-3.40 Wi-Fi 对照](../results/tb-wifi/README.md)。** [`tools.tb_wifi`](../tools/tb_wifi/README.md) 实测常规无线 `good`、同频竞争 `poor` 和额外衰减 `weak`。发布版默认仍为 D0。新增实验需单独授权，沿用既有导航和安全约束。[手动时延、抖动与丢帧研究](../results/tb-comm-stable/README.md)独立保留。
+
+`tbw22` 首次 80 轮，另补测 5 轮。按 D0、good、poor、weak 顺序，含有效补测各有 20、19、19、18 轮合格，分别有 20、18、19、18 轮达到中央 T98。x3 三组无线均在预热建连时失败，weak 的 x2 补测后仍缺有效结果。good 的 x5 跑满预算未达，计入合格轮。[导航目标追踪](../results/tb-wifi/packet.html) · [抓包和断链重放](../results/tb-wifi/proof/README.md)
+
 **2026 年 12 月 20 日，[Waffle v3 导航与通信安全修订 v2.3.0](releases/stage-v3-safe-v2.3.0.md) 定版。** 本地标签 `MR3-STAGE-V3-SAFE-v2.3.0`，工单标识 `waffle-f1-a2-c0-safe-v2.3`。新工单采用 F1 + A2 + C0 和 D0 本机 TCP 网关，[建单](../tools/tb_t98/README.md)默认每 5 仿真秒分配一次，2 秒可选。G20 开始计时，T95 只记时，首次合格中央 T98 触发正常收尾，最迟 G140 结束自主探索，保护优先。定版未启动新实验。
 
 - **周期选择。** [原 v1 四图对照](../results/tb-cadence/README.md)共 24 轮，12 对中 7 对可共同评价，两种周期各 6 对达到 T98。2 秒配置首拍提前 3 秒，尚不能确认其稳定占优。
