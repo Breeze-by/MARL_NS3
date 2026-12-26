@@ -4,7 +4,9 @@
 
 ## 当前导航与通信基线
 
-[Waffle v3 安全修订 v2.3.0](docs/releases/stage-v3-safe-v2.3.0.md) 固定 **F1 + A2 + C0、D0 本机 TCP 网关、默认 5 仿真秒分配周期**。工单标识为 `waffle-f1-a2-c0-safe-v2.3`。在[定版入口](tools/tb_t98/README.md)建单时可用 `--period-s 2` 选择 2 秒周期。空闲车未收到有效目标时保持静止，忙车继续执行已接受的目标。发布版沿用 D0，[独立无线研究入口](tools/tb_wifi/README.md)将机器人业务接入 ns-3.40。C1、C2 研究暂停，F0 + A0 + C0 仅留作历史回退。
+**新单 AP 通信研究采用 [Light v1.0.0](docs/releases/stage-v3-light-v1.0.0.md)。** 在 Gazebo 与 ns-3.40 联合仿真中，用 [`tools.tb_light`](tools/tb_light/README.md) 建单，明确选 `--arm good` 或 `--arm load:240`。默认 `light` 在四类栅格无损压缩的基础上减少纯车轮 TF 和常规反馈的跨端发送。仅做对照时显式指定 `--profile compact`。两组都用最后实收的观测，固定每 5 仿真秒派单。[18 对实测结果](results/tb-light/README.md)显示业务量下降，两种工况下的平均 T98 限制用时均有增加。定版只适用于单 AP 仿真，双 AP 与实车配置不变。
+
+[Waffle v3 安全修订 v2.3.0](docs/releases/stage-v3-safe-v2.3.0.md) 保留 **F1 + A2 + C0、D0 本机 TCP 网关、默认 5 仿真秒分配周期**。工单标识为 `waffle-f1-a2-c0-safe-v2.3`。[D0 入口](tools/tb_t98/README.md)建单时可用 `--period-s 2` 选择 2 秒周期。空闲车未收到有效目标时保持静止，忙车继续执行已接受的目标。旧版[无线工单](tools/tb_wifi/README.md)按原配置复现。C1、C2 研究暂停，F0 + A0 + C0 仅留作历史回退。
 
 从 G20 起记录质量合格的中央收件，T95 只记时，首次 T98 触发正常停机，最迟 G140 结束自主探索，保护优先。[四图三种子对照](results/tb-cadence/README.md)中双方共同可评价的 7 对各有 6 对达到 T98。2 秒配置首拍也提前了 3 秒，现有证据不足以确认其稳定占优。后续通信对照须固定分配周期。
 

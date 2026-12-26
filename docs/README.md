@@ -1,6 +1,8 @@
 # 项目文档
 
-**[Waffle v3 安全修订 v2.3.0](releases/stage-v3-safe-v2.3.0.md)** 沿用[导航底座 v3.0.0](releases/navigation-stage-v3.0.0.md) 的 F1 + A2 + C0 和 D0 本地网关。[分配周期](../results/tb-cadence/README.md)默认 5 仿真秒，可选 2 仿真秒。 授权后按[定版入口](../tools/tb_t98/README.md)建单。C1、C2 已暂停，旧配置与计划仅供历史复现。
+**新单 AP 通信仿真默认采用 [Light v1.0.0](releases/stage-v3-light-v1.0.0.md)。** [`tools.tb_light`](../tools/tb_light/README.md) 要求指定 `--arm good` 或 `--arm load:240`。新工单默认 `light`，对照组显式使用 `--profile compact`。[验证结果](../results/tb-light/README.md)涵盖流量、时效和任务表现。双 AP 入口及实车配置不变。
+
+[Waffle v3 安全修订 v2.3.0](releases/stage-v3-safe-v2.3.0.md) 保留[导航底座 v3.0.0](releases/navigation-stage-v3.0.0.md) 的 F1 + A2 + C0。[D0 本地网关入口](../tools/tb_t98/README.md)的[分配周期](../results/tb-cadence/README.md)默认 5 仿真秒，可选 2 仿真秒。C1、C2 已暂停，旧配置与计划按原协议复现。
 
 | 我想了解 | 入口 |
 | --- | --- |

@@ -18,7 +18,7 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def install(mode,seed):
+def install(mode,seed,*,separate_flows=()):
     from tools.tb_t98 import gateway_audit as audit
 
     check_tcp = audit.check_tcp
@@ -46,7 +46,7 @@ def install(mode,seed):
         ("'tcp_received_monotonic_ns'","'wifi_return_monotonic_ns'"),
         ('Invalid D0 frame','Invalid Wi-Fi frame')])
     def check_fifo(gateway,queue,session):
-        ids = check_dispatch(queue['frames'],audit.records(gateway,'destination_complete_message'))
+        ids = check_dispatch(queue['frames'],audit.records(gateway,'destination_complete_message'),separate_flows)
         actions = [r['meta']['native_id'] for r in audit.records(gateway,'action_CDR_actual_destination')]
         if ids!=actions:
             raise ValueError('Action destination order differs from dispatch')
@@ -57,7 +57,7 @@ def install(mode,seed):
         last = Counter()
         for row in rows:
             i = key(row)
-            channel = frames[i-1]['tcp_channel']
+            channel = dispatch_key(frames[i-1],separate_flows)
             if i<=last[channel]:
                 raise ValueError(f'Reordered Wi-Fi publication on channel {channel}')
             last[channel] = i
@@ -81,22 +81,31 @@ def install(mode,seed):
         wifi=ready['tb_wifi'],worker_pid=next(records(gateway,'tb_wifi_profile'))['worker_pid'],""")])
 
 
-def check_dispatch(frames,events):
+def dispatch_key(frame,separate_flows):
+    flow = frame['flow']
+    separate = flow in separate_flows and frame['capture_sim_ns']>=START
+    return (frame['tcp_channel'],flow if separate else None)
+
+
+def check_dispatch(frames,events,separate_flows=()):
     last_id = Counter()
     actions = []
     release = sim = arrival = 0
     for event in events:
         meta = event['meta']
         i,channel = meta['native_id'],meta['tcp_channel']
-        if not last_id[channel]<i<=len(frames):
-            raise ValueError(f'Out-of-order Wi-Fi dispatch on channel {channel}')
+        if not 1<=i<=len(frames):
+            raise ValueError(f'Invalid Wi-Fi dispatch ID {i}')
         frame = frames[i-1]
+        key = dispatch_key(frame,separate_flows)
+        if i<=last_id[key]:
+            raise ValueError(f'Out-of-order Wi-Fi dispatch on channel {channel}')
         if (frame['tcp_channel']!=channel or frame['release_monotonic_ns']<release
                 or frame['release_sim_ns']<sim or meta['endpoint_receive_monotonic_ns']<arrival):
             raise ValueError(f'Inconsistent Wi-Fi dispatch timestamps at {i}')
         if frame['flow']>=200:
             actions.append(i)
-        last_id[channel] = i
+        last_id[key] = i
         release,sim,arrival = frame['release_monotonic_ns'],frame['release_sim_ns'],event['monotonic_ns']
     return actions
 

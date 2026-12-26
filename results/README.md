@@ -1,6 +1,8 @@
 # 实验结果
 
-**[Waffle v3 安全修订 v2.3.0](../docs/releases/stage-v3-safe-v2.3.0.md)** 固定 F1 + A2 + C0 和 D0 本地网关，默认每 5 仿真秒分配一次，可选 2 仿真秒。 授权后按[定版入口](../tools/tb_t98/README.md)建单。C1、C2 已暂停，旧配置与计划仅供历史复现。
+**新单 AP 通信仿真默认采用 [Light v1.0.0](../docs/releases/stage-v3-light-v1.0.0.md)。** [`tools.tb_light`](../tools/tb_light/README.md) 建单时明确选 `--arm good` 或 `--arm load:240`。默认配置为 `light`，仅显式对照使用 `--profile compact`。[实测结果](tb-light/README.md)按工况列出减发效果和任务代价。双 AP 与实车配置不变。
+
+[Waffle v3 安全修订 v2.3.0](../docs/releases/stage-v3-safe-v2.3.0.md) 固定 F1 + A2 + C0。[D0 本地网关入口](../tools/tb_t98/README.md)默认每 5 仿真秒分配一次，可选 2 仿真秒。C1、C2 已暂停，旧配置与计划按原协议复现。
 
 截至十图确认的研究脉络见[三台 TurtleBot3 Waffle 的协同探索与导航底座研究总报告](../NAVIGATION_BASE_REPORT.md)。下表按原批次列出可复查的详细记录。
 
@@ -8,6 +10,7 @@
 
 | 用途 | 结果入口 | 简况 |
 | --- | --- | --- |
+| 压缩实时性和减少跨端反馈 | [在线计时、1 倍速主机回放和 18 对任务结果](tb-light/README.md) · [独立入口](../tools/tb_light/README.md) | 两组均无损压缩。额外减发降低业务流量约 27%–28%，未证实任务耗时等效。 |
 | Wi-Fi 入网、放行与实验设计修订 | [验收记录](tb-wifi/README.md#7-12-月-23-日复核与修订) · [删失分析](tb-wifi/censored.csv) · [排程和复核](../tools/tb_wifi/README.md) | 新版按 R92 步内插值入网，各车独立放行，统一预热 3 仿真秒。三版结果分开报告。 |
 | Wi-Fi 时间同步精度 | [四档对照](tb-sync/README.md) · [对照图](tb-sync/timing.png) · [逐轮结果](tb-sync/intervals.csv) | `tbsync22` 离线回放 56 个原无线窗口。相对 10 ms，保留网关到达间隔后，正常、同频拥挤、弱信号三组的 MAC 重试占比分别变化 −8.54、+0.14、−7.08 个百分点。 |
 | Waffle v3 原生 ns-3.40 Wi-Fi | [无线与 D0 对照](tb-wifi/README.md) · [单包追踪](tb-wifi/packet.html) · [抓包与重放](tb-wifi/proof/README.md) · [复核](../tools/tb_wifi/README.md) | `tbw22` 首次 80 轮，另补测 5 轮。含有效补测，中央 T98 达标数 / 有效轮数为 D0 20/20、常规无线 18/19、同频竞争 19/19、额外衰减 18/18。失败记录另列。 |

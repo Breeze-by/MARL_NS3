@@ -1,6 +1,6 @@
 # MARL_NS3 项目导读
 
-**[Waffle v3 安全修订 v2.3.0](releases/stage-v3-safe-v2.3.0.md)** 沿用[导航底座 v3.0.0](releases/navigation-stage-v3.0.0.md) 的 F1 + A2 + C0 和 D0 本地网关。[分配周期](../results/tb-cadence/README.md)默认 5 仿真秒，可选 2 仿真秒。 授权后按[定版入口](../tools/tb_t98/README.md)建单。C1、C2 已暂停，旧配置与计划仅供历史复现。
+**新单 AP 通信仿真默认采用 [Light v1.0.0](releases/stage-v3-light-v1.0.0.md)。** 三台 Waffle 通过 ns-3.40 Wi-Fi 与中央通信，继续用[导航底座 v3.0.0](releases/navigation-stage-v3.0.0.md) 的 F1 + A2 + C0，固定每 5 仿真秒分配一次。车端与中央之间的四类栅格逐帧无损压缩。车端省去仅含车轮坐标变换的上行消息，并限制普通导航反馈的发送频率。车内订阅、目标接纳、结果和取消流程不变。[流量、处理耗时与任务对照](../results/tb-light/README.md)
 
 三机器人协同探索与无线通信研究 · 项目导读
 
@@ -20,12 +20,14 @@
 | --- | --- |
 | 让三机能自主探索 | 已实现雷达建图、中央分工、本地导航和完整停止流程。阶段导航底座 v2 三图 12 次启动和覆盖试验均通过。 |
 | 固定目标分配策略 | v3 用 F1 双波前检测和 A2 效用衰减分配目标，C0 保留路线准入与任务保持。PPO v1.1.0 仅用于指定的历史对照。 |
-| 接入并研究无线通信 | 旧版 B 条件下已让关键业务经过 ns-3 模拟 Wi-Fi。当前 v3 的 D0 仅做本地网关传输。 |
-| 优化通信并走向实机 | 通信优化尚未正式启动。实机端点、无线校准与安全验收仍需完成。 |
+| 接入并研究无线通信 | v3 单 AP 工单支持常规 Wi-Fi 和同频竞争。双 AP 切换使用独立仿真入口。 |
+| 优化通信并走向实机 | 已完成栅格压缩和上行减发的仿真验证。实车配置不变，实机端点、无线校准与安全验收仍需完成。 |
 
 ### 当前最值得做的事
 
-新工单采用 [D0 本地网关](WAFFLE_V3_COMMUNICATION.html#gateway)隔离中央控制端和机器人端。以历史 v3 A0 直连工单为参照，将关键消息的实际收件和使用证据与 T95、T98 对应。宽门房间四路接线和五种子配对使用较早的 v2，复现时保留原地图和协议。[v2 四路结果](../results/navigation-stage-v2-communication/README.md) · [v3 选型依据](../results/tb-final/README.md)
+新单 AP 通信研究用 [`tools.tb_light`](../tools/tb_light/README.md) 建单，明确选 `--arm good` 或 `--arm load:240`。默认 `light`，只在比较减发效果时显式指定 `--profile compact`。将关键消息的实际收件和使用证据与 T95、T98 对应。
+
+复现 [Waffle v3 安全修订 v2.3.0](releases/stage-v3-safe-v2.3.0.md) 时，沿用 [D0 本地网关](WAFFLE_V3_COMMUNICATION.html#gateway)和[原建单入口](../tools/tb_t98/README.md)。宽门房间四路接线和五种子配对使用较早的 v2，复现时保留原地图和协议。[v2 四路结果](../results/navigation-stage-v2-communication/README.md) · [v3 选型依据](../results/tb-final/README.md)
 
 **来源**　[项目研究路线](../PROJECT.md) · [项目现状](CURRENT_STATUS.md)
 

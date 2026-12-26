@@ -24,9 +24,9 @@ def main():
         argv = [sys.argv[0],'--evaluate','d0',sys.argv[3]]
     else:
         parser = argparse.ArgumentParser(description=__doc__,allow_abbrev=False,
-            usage='%(prog)s --task NAME --arm {good,poor,weak} '
+            usage='%(prog)s --task NAME --arm MODE '
                   '{plan --case ID SEED SESSION [--reuse-build tbd2001],run [--keep-raw],archive ID}')
-        parser.add_argument('--arm',choices=radio.MODES,required=True)
+        parser.add_argument('--arm',choices=radio.ONLINE_MODES,required=True)
         args,rest = parser.parse_known_args()
         mode = args.arm
         argv = [sys.argv[0],'--arm','d0',*rest]

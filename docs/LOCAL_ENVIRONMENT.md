@@ -31,7 +31,9 @@ v3 源码包按原相对路径保留 `local-runs/` 下建单与审计所需的�
 
 生产入口 `net01e/followup01/production_host.py` 经控制器适配进入 `net01/host_run.py`，再启动网络与场景组件。部分运行目标和构建库仍使用旧阶段编号或绑定绝对路径。重建时要沿着真实入口核对这些依赖。
 
-[阶段导航底座 v2.0.0](releases/navigation-stage-v2.0.0.md)和[四路通信发布](releases/stage-v2-communication-v1.0.0.md)保留原冻结配置。新增 Waffle 常规探索使用 [v3 定版入口](../tools/tb_t98/README.md)，在 `local-runs/` 下单独建工单。历史 READY 和[结果索引](../results/README.md)记录原配置与证据位置。
+新单 AP 通信仿真使用 [`tools.tb_light`](../tools/tb_light/README.md)，在 `local-runs/` 下独立建单，指定 `--arm good` 或 `--arm load:240`。默认采用 [Light v1.0.0](releases/stage-v3-light-v1.0.0.md)，仅显式对照使用 `--profile compact`。[验证结果](../results/tb-light/README.md)与双 AP 工单分开保存。
+
+复现 [D0 导航基线](../tools/tb_t98/README.md)、[阶段导航底座 v2.0.0](releases/navigation-stage-v2.0.0.md)和[四路通信发布](releases/stage-v2-communication-v1.0.0.md)时保留各自的入口与冻结配置。历史 READY 和[结果索引](../results/README.md)记录原配置与证据位置。
 
 2026 年 12 月 18 日按用户要求删除外层 `ns3-workspace-archive`，208 处旧别名已在项目原路径换回原件。旧本地 bundle 和三份过期状态页已清除。[归档说明](../archive/README.md)列出早期分支、插件和恢复方法。11 月部分旧工单的大型抓包与账本已在原目录冷存，复核前先检查同名 `.zst`，需要原文件名时再[按文件或工单恢复](../archive/README.md#查看和恢复冷存数据)。
 

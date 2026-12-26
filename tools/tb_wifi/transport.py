@@ -59,7 +59,10 @@ def connect(queue):
 
     def release(now,sim,phase):
         try:
-            radio.pump(sim,phase=='closing_drain')
+            # When only deferred, already received frames remain, starting
+            # an empty worker step could leave an unanswered RPC at close.
+            if radio.waiting or len(radio.arrivals)<len(queue.pending):
+                radio.pump(sim,phase=='closing_drain')
         except (OSError,ValueError) as exc:
             queue.owner.fail(f'MR3 Wi-Fi transport: {exc}')
             return []
@@ -67,7 +70,7 @@ def connect(queue):
     queue.admit,queue.release_due = submit,release
 
 
-def release_channels(pending,arrivals,sim,phase):
+def release_channels(pending,arrivals,sim,phase,*,defer=None):
     """A missing receipt blocks only that connection, in both directions."""
     frames = []
     if not arrivals:
@@ -77,6 +80,11 @@ def release_channels(pending,arrivals,sim,phase):
         channel,row = pending.popleft()
         if channel in blocked or row['sequence'] not in arrivals:
             blocked.add(channel)
+            pending.append((channel,row))
+            continue
+        # An optional application wait starts only after ordered TCP receipt.
+        # It must not stall unrelated traffic on this connection.
+        if defer and defer(row,sim,phase):
             pending.append((channel,row))
             continue
         stamp = time.monotonic_ns()

@@ -26,6 +26,11 @@ TAIL = 1 << 63
 LINKS = [dict(channel=i,path='wifi' if i else 'ap_loopback',
               central_port=21000+i,peer_port=22000+i) for i in range(4)]
 MODES = ('good','poor','weak')
+ONLINE_VARIANTS = {
+    **{f'attenuation:{db}':dict(loss_db=db) for db in (17,17.5,18,18.5,19,20,21,22,23,24)},
+    **{f'load:{mbps}':dict(load_mbps=mbps) for mbps in (180,240)},
+}
+ONLINE_MODES = (*MODES,*ONLINE_VARIANTS)
 
 
 def artifacts(exe=EXE):
@@ -50,7 +55,11 @@ def profile(mode, seed, session):
 
 
 def online_profile(mode, seed, session):
-    return dict(profile(mode,seed,session),admission='r92-interval-v1',release='channel-fifo-v1',
+    if mode in ONLINE_VARIANTS:
+        config = dict(profile('good',seed,session),mode=mode,**ONLINE_VARIANTS[mode])
+    else:
+        config = profile(mode,seed,session)
+    return dict(config,admission='r92-interval-v1',release='channel-fifo-v1',
                 offset_ns=3_000_000_000)
 
 

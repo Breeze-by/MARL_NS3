@@ -1,6 +1,8 @@
 # 环境与运行说明
 
-当前 Waffle 仿真使用[安全修订 v2.3.0](releases/stage-v3-safe-v2.3.0.md)，固定 F1 + A2 + C0 和 D0 本地网关。[定版入口](../tools/tb_t98/README.md)默认每 5 仿真秒分配一次，建单时可用 `--period-s 2` 选择 2 仿真秒。本机环境和新机器重建要求见下文。
+新单 AP 通信仿真使用 [Light v1.0.0](releases/stage-v3-light-v1.0.0.md)，固定 F1 + A2 + C0，每 5 仿真秒分配一次。从项目物理根目录用 [`tools.tb_light`](../tools/tb_light/README.md) 建单，必须明确给出 `--arm good` 或 `--arm load:240`。新工单默认 `light`，仅做对照时显式选择 `--profile compact`。执行与归档读取建单时封存的配置。[实测结果](../results/tb-light/README.md)
+
+此设置只适用于单 AP 仿真。双 AP 和实车配置不变。复现[安全修订 v2.3.0](releases/stage-v3-safe-v2.3.0.md) 时，[D0 本地网关入口](../tools/tb_t98/README.md)默认每 5 仿真秒分配一次，建单时可用 `--period-s 2` 选择 2 仿真秒。本机环境和新机器重建要求见下文。
 
 历史 ns-3 集成 v2.0.0 发布固定 ROS 直连 V4。后续本机 V4 在 A0、D0、D500、B 四种传输方式中都完成过合格的闭环运行，其中 B 的跨端关键业务实际通过 ns-3 Wi-Fi。[当前状态](CURRENT_STATUS.md) · [四路运行结果](../results/ns3-v4-four-transport/README.md)
 
