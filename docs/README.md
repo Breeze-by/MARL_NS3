@@ -6,8 +6,11 @@
 
 | 我想了解 | 入口 |
 | --- | --- |
+| 本次项目定版与完整实验结论 | [项目 v3.1.0](releases/project-v3.1.0.md) · [阶段总报告](../EXPLORATION_COMMUNICATION_REPORT.md) |
+| 为什么从探索覆盖率转向研究协作中的信息时效 | [研究转折点：从联合探索到协同运输](RESEARCH_PIVOT.md) |
 | 项目是什么，机器人怎么协作 | [图文导读](PROJECT_GUIDE.md) |
-| 哪些信息能预设，哪些必须通过网关 | [隔离通信 v1.0.0](releases/stage-v3-communication-v1.0.0.md) · [D0 路由与历史 A0 实收清单](WAFFLE_V3_COMMUNICATION.html#gateway) |
+| 哪些信息能预设，哪些必须通过网关 | [隔离通信 v1.0.0](releases/stage-v3-communication-v1.0.0.md) · [中央和三台机器人的通信结构与内容](WAFFLE_V3_COMMUNICATION.html#gateway) |
+| Waffle 仿真迁移到麦克纳姆轮底盘和 MID-360 时需要改什么 | [仿真与实机部署差异](WAFFLE_TO_MECANUM_MID360.md) |
 | 现在用的版本、最新实验结果和主要缺口 | [当前状态](CURRENT_STATUS.md) |
 | 核查已暂停的通行预约研究 | [EXP-08 探索先导及 S02 未通过原因](../results/exploration-exp08/README.md) · [预登记研究计划](EXP08_COORDINATION_STUDY.md) |
 | 下一轮如何比较通信条件 | [通信因果审查](COMMUNICATION_CAUSAL_REVIEW.md) |

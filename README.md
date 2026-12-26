@@ -1,5 +1,7 @@
 # MARL_NS3 三机器人协同探索与无线通信研究
 
+**[项目整体定版 v3.1.0](docs/releases/project-v3.1.0.md)**　[GitHub Release](https://github.com/Breeze-by/MARL_NS3/releases/tag/MR3-PROJECT-v3.1.0) · [完整阶段报告](EXPLORATION_COMMUNICATION_REPORT.md) · [压缩与减发结果](results/tb-light/README.md) · [逐拍查看三车分工](results/tb-allocation/compare.html)
+
 **新单 AP 通信仿真默认采用 [Light v1.0.0](docs/releases/stage-v3-light-v1.0.0.md)。** 使用 [`tools.tb_light`](tools/tb_light/README.md) 建单，明确选择 `--arm good`（常规 Wi-Fi）或 `--arm load:240`（同频竞争）。省略 `--profile` 即采用 `light`。只有做完整上行对照时才指定 `--profile compact`。两组均无损压缩四类栅格，`light` 还限制常规导航反馈频率，并省去仅含车轮坐标变换的上行消息。[计时、流量和任务对照](results/tb-light/README.md)列出实测收益与限制。此选择仅限仿真，双 AP 切换和实车配置不变。
 
 **[Waffle v3 安全修订 v2.3.0](docs/releases/stage-v3-safe-v2.3.0.md) 已定版。** 沿用[导航底座 v3.0.0](docs/releases/navigation-stage-v3.0.0.md) 的 F1 + A2 + C0。 三台 TurtleBot3 Waffle 在 Gazebo 中用雷达建图，各自通过 Nav2 规划和避障。中央用双波前检测寻找可达前沿，依次分配目标时折减重复探索的效用，继续检查邻机路线和在途任务。C1、C2 预约研究暂停。
@@ -14,6 +16,9 @@
 
 | 想了解什么 | 入口 |
 | --- | --- |
+| 本阶段做了哪些探索和无线通信实验，为什么考虑更换任务 | **[无线通信如何影响三机器人协同探索？阶段研究报告](EXPLORATION_COMMUNICATION_REPORT.md)** · [逐拍查看三车派单](results/tb-allocation/compare.html) |
+| 2026 年 12 月 25 日，拥塞、断链和跨接入点切换时车怎么走 | [三图九种子的 56 次运行](results/tb-wifi-motion/README.md) · [双 AP 仿真与复核](tools/tb_roam/README.md) |
+| 2026 年 12 月 24 日，信息过期后如何继续探索 | [中央旧图派单与车端断链验收](results/tb-hold/README.md) · [仿真入口](tools/tb_hold/README.md) |
 | 2026 年 12 月 23 日，无线网关改动和验证 | [入网、分车放行和预热](results/tb-wifi/README.md#7-12-月-23-日复核与修订) · [平衡排程与删失分析](tools/tb_wifi/README.md#新对照的顺序与删失分析) |
 | 2026 年 12 月 22 日，Waffle v3 的导航消息如何经过 ns-3.40 Wi-Fi | [三种无线条件与 D0 对照](results/tb-wifi/README.md) · [跟踪一条导航目标](results/tb-wifi/packet.html) · [抓包与重放](results/tb-wifi/proof/README.md) · [研究入口与复核](tools/tb_wifi/README.md) |
 | 一次读完从 EXP-01 到十图确认的导航研究 | **[TurtleBot3 Waffle 协同探索与导航底座研究总报告](NAVIGATION_BASE_REPORT.md)** |
@@ -36,7 +41,7 @@
 
 [十图对照](results/tb-final/README.md)在相同地图、起点和物理种子下比较三套配置。三方均可评价的 32 组中，F1 + A2 + C0 有 30 组达到中央 T95。F1 + A1 + C0 为 27 组，F0 + A0 + C0 为 26 组。这批试验使用固定窗口，不能据此推算新入口的 T98 命中率。[逐组数据](results/tb-final/pairs.csv) · [启动失败与适用范围](docs/releases/navigation-stage-v3.0.0.md)
 
-[EXP-08](results/exploration-exp08/README.md)保留通行预约、工程失败及监测缺口的原始判定。历史试验按各自工单和时长复核，F0 + A0 + C0 仅用于历史对照与回退。新仿真、训练和通信实验均需单独授权。
+[EXP-08](results/exploration-exp08/README.md)保留通行预约、工程失败及监测缺口的原始判定。历史试验按各自工单和时长复核，F0 + A0 + C0 仅用于历史对照与回退。本次定版仅涉及仿真研究，不包含新增训练或实车试验。
 
 ## 目录
 

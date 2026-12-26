@@ -11,6 +11,11 @@
 | 用途 | 结果入口 | 简况 |
 | --- | --- | --- |
 | 压缩实时性和减少跨端反馈 | [在线计时、1 倍速主机回放和 18 对任务结果](tb-light/README.md) · [独立入口](../tools/tb_light/README.md) | 两组均无损压缩。额外减发降低业务流量约 27%–28%，未证实任务耗时等效。 |
+| 减少三车通信量 | [业务清点、无损压缩及减发预算](tb-traffic/README.md) · [单 AP 入口](../tools/tb_compact/README.md) | 同批报文 47.29 → 4.27 Mbit/s，18 个合格窗口含 4 次补测。未启用减发。 |
+| 汇报本阶段工作，核对通信与分工 | [阶段总报告](../EXPLORATION_COMMUNICATION_REPORT.md) · [任务分配分析](tb-allocation/README.md) · [交互对照](tb-allocation/compare.html) | 原状态 112 拍全部复现，仅让中央融合图延后 0.30、0.50、5 秒，分别有 4、7、47 拍改变选择。 |
+| 原生 Wi-Fi 拥塞、短时遮挡和跨 AP 切换 | [三图九种子运动与交付证据](tb-wifi-motion/README.md) · [切换逐车轨迹统计](tb-wifi-motion/dual/incident-motion.csv) | 45 个计划位置和 11 次独立补测，区分运动、业务缺口与可比成绩。 |
+| 上行地图额外延迟 5 仿真秒 | [三图九对与失败记录](tb-hold-delay/README.md) · [逐轮表](tb-hold-delay/attempts.csv) | 两组均继续用最后实收地图。含工程补测，延时组七对更慢、两对更快。 |
+| 旧信息如何影响决策和运动 | [丢帧与短断链验收](tb-hold/README.md) · [仿真入口](../tools/tb_hold/README.md) | 实际旧图派单、超龄期间非零速度指令、恢复和两个失败记录 |
 | Wi-Fi 入网、放行与实验设计修订 | [验收记录](tb-wifi/README.md#7-12-月-23-日复核与修订) · [删失分析](tb-wifi/censored.csv) · [排程和复核](../tools/tb_wifi/README.md) | 新版按 R92 步内插值入网，各车独立放行，统一预热 3 仿真秒。三版结果分开报告。 |
 | Wi-Fi 时间同步精度 | [四档对照](tb-sync/README.md) · [对照图](tb-sync/timing.png) · [逐轮结果](tb-sync/intervals.csv) | `tbsync22` 离线回放 56 个原无线窗口。相对 10 ms，保留网关到达间隔后，正常、同频拥挤、弱信号三组的 MAC 重试占比分别变化 −8.54、+0.14、−7.08 个百分点。 |
 | Waffle v3 原生 ns-3.40 Wi-Fi | [无线与 D0 对照](tb-wifi/README.md) · [单包追踪](tb-wifi/packet.html) · [抓包与重放](tb-wifi/proof/README.md) · [复核](../tools/tb_wifi/README.md) | `tbw22` 首次 80 轮，另补测 5 轮。含有效补测，中央 T98 达标数 / 有效轮数为 D0 20/20、常规无线 18/19、同频竞争 19/19、额外衰减 18/18。失败记录另列。 |

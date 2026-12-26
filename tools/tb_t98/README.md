@@ -50,7 +50,7 @@
 
 ## 新工单怎样隔离业务
 
-[逐项通信清单](../../docs/WAFFLE_V3_COMMUNICATION.html#gateway)按三台机器人和一个中央控制端列出配置、数据来源、方向和流编号。新入口写入 `tb_t98.transport=gateway-isolated-v2`。旧框架中的 `A1` 表示跨域本地代理，`ros_delay.condition=D0` 指不额外持留。运行需要 `direct_reference=false`，不允许直连回退。实际网络时延、丢包和吞吐均未由这项设置模拟。
+[通信结构图](../../docs/WAFFLE_V3_COMMUNICATION.html#gateway)说明三车与中央控制端的业务分工，流编号见 [D0 逐流表](../../results/navigation-stage-v3-communication/flows.csv)。本入口写入 `tb_t98.transport=gateway-isolated-v2`。旧框架中的 `A1` 表示跨域本地代理，`ros_delay.condition=D0` 指不额外持留。运行需要 `direct_reference=false`，不允许直连回退。此设置不模拟无线传输。新单 AP 无线研究使用 [Light](../tb_light/README.md)。
 
 | 位置 | 输入与处理 |
 | --- | --- |

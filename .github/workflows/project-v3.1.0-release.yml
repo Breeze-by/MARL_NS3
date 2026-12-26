@@ -1,0 +1,31 @@
+name: Publish MARL_NS3 project v3.1.0
+on:
+  push:
+    tags:
+      - MR3-PROJECT-v3.1.0
+permissions: {}
+jobs:
+  release:
+    if: github.repository == 'Breeze-by/MARL_NS3' && github.event.deleted == false
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Publish project notes and evidence from the tagged commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          for path in docs/releases/project-v3.1.0.md \
+                      results/tb-allocation/compare.html \
+                      results/tb-traffic/traffic.png \
+                      results/tb-light/{light.png,summary.csv,timing-summary.csv}; do
+            gh api -H "Accept: application/vnd.github.raw+json" \
+              "repos/$GITHUB_REPOSITORY/contents/$path?ref=$GITHUB_SHA" > "${path##*/}"
+            test -s "${path##*/}"
+          done
+          gh release create "$GITHUB_REF_NAME" --verify-tag --latest --repo "$GITHUB_REPOSITORY" \
+            --title "MARL_NS3 v3.1.0 · 三机器人协同探索与无线通信" \
+            --notes-file project-v3.1.0.md \
+            compare.html traffic.png light.png summary.csv timing-summary.csv

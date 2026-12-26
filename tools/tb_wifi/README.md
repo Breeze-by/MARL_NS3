@@ -120,3 +120,9 @@ ARM=good
   --case w1f1a2 58738542 "${SESSION:?}" --reuse-build tbd2001
 /usr/bin/python3 -B -m tools.tb_wifi --task "$TASK" --arm "$ARM" run
 ```
+
+## 无线恶化边界研究
+
+[研究记录和复核命令](../../results/tb-wifi/wireless-limit.md)包括固定轨迹重放、短时断链和交叉走廊闭环。单轮入口沿用上述命令，`--arm` 另接受 [ONLINE_VARIANTS](radio.py) 中登记的固定额外损耗或竞争负载，例如 `attenuation:22` 和 `load:240`。单位分别为 dB 和 Mbit/s，自 G20 起生效。保持原始 `good`、`poor`、`weak` 对照独立。新档位未加入原四组计划。
+
+[固定业务重放](threshold.py)的 `run`、`boundary`、`seeds`、`full` 分别产生初扫、补充档、额外无线种子和原始完整轨迹数据。[短断链](outage.py)的 `run` 构建独立程序并运行初扫，`boundary` 补充 0.65、0.70、0.75 秒。[停机前缀复现](incident.py)的 `run` 对照 23、22 和 0 dB。这些运行命令仅用于新的空输出目录，复核已有结果用研究记录中的汇总命令。独立重放不会调用 ROS、Gazebo 或改动车端保护。

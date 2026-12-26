@@ -1,0 +1,234 @@
+--- wifi-link.cc
++++ wifi-link.cc
+@@ -2,6 +2,8 @@
+ // The controller supplies a horizon and the source bytes. Only Socket::Recv
+ // bytes are ever sent back to the controller. Channel zero stays on localhost.
+ #include <ns3/core-module.h>
++#include <ns3/bridge-module.h>
++#include <ns3/csma-module.h>
+ #include <ns3/internet-module.h>
+ #include <ns3/mobility-module.h>
+ #include <ns3/network-module.h>
+@@ -38,15 +40,19 @@
+ uint32_t seed, session;
+ int mcs=7;
+ double loadMbps=0, lossDb=0;
+-bool replaying=false, outage=false, draining=false, ending=false;
++bool replaying=false, draining=false, ending=false;
+ uint64_t framesIn=0, framesOut=0, bytesIn=0, bytesOut=0, udpSent=0, udpReceived=0;
+ int64_t traceLast=26500000000LL, drainAt=-1;
+ std::ofstream trace, ledger, replay;
++std::ofstream roam;
++bool blockPrimary=false;
++constexpr int SECONDARY=4;
++std::array<std::array<bool,N>,N> observed{};
++std::array<int64_t,N> rxBegin{},txBegin{},txPlanned{};
+ std::array<Ptr<MobilityModel>,N> positions;
+ std::array<Mac48Address,N> macs;
+ Ptr<MatrixPropagationLossModel> attenuation;
+ Ptr<ConstantSpeedPropagationDelayModel> propagation;
+-Ptr<Socket> noiseSource, noiseSink;
+ std::array<Ptr<PcapFileWrapper>,N> pcap;
+ std::array<uint64_t,N> currentPpdu{};
+ uint64_t ppduNumber=0;
+@@ -188,8 +194,14 @@
+ class ChannelWitness final : public PropagationLossModel {
+     int64_t DoAssignStreams(int64_t) override {return 0;}
+     double DoCalcRxPower(double rx,Ptr<MobilityModel> a,Ptr<MobilityModel> b) const override {
++        int i=a->GetObject<Node>()->GetId(),j=b->GetObject<Node>()->GetId();
++        bool down=i==0 || i==SECONDARY;
++        if (down!=(j==0 || j==SECONDARY) && !observed[i][j]) {
++            observed[i][j]=true;
++            roam<<now()<<','<<(down?"ChannelDown":"ChannelUp")<<','<<(down?j:i)<<','
++                <<macs[down?i:j]<<",,,"<<rx<<','<<a->GetDistanceFrom(b)<<",\n";
++        }
+         if (tracing()) {
+-            int i=a->GetObject<Node>()->GetId(),j=b->GetObject<Node>()->GetId();
+             Event e("Channel",i);
+             e.ppdu=currentPpdu[i]; e.power=rx;
+             std::ostringstream out;
+@@ -268,7 +280,21 @@
+ }
+ void phyState(int i,Time start,Time duration,WifiPhyState state) {
+     if (state!=WifiPhyState::TX) return;
++    if(start<Simulator::Now() || duration.IsZero()) {
++        // SwitchToOff on a beacon timeout emits a correction for a TX
++        // already counted at SwitchToTx. Count its actual airtime once.
++        require(start.GetNanoSeconds()==txBegin[i] && start+duration==Simulator::Now()
++                && duration.GetNanoSeconds()<=txPlanned[i],"Unmatched interrupted TX");
++        if(study() && txBegin[i]>=OFFSET+START)
++            stats[i].tx_air_ns-=txPlanned[i]-duration.GetNanoSeconds();
++        Event e("TruncatedTx",i);
++        e.duration=duration.GetNanoSeconds();
++        e.emit("planned_ns="+std::to_string(txPlanned[i]));
++        return;
++    }
+     require(start==Simulator::Now(),"Unexpected PHY TX timestamp");
++    txBegin[i]=start.GetNanoSeconds();
++    txPlanned[i]=duration.GetNanoSeconds();
+     if(study()){++stats[i].tx_ppdu;stats[i].tx_air_ns+=duration.GetNanoSeconds();}
+     if(tracing()) {
+         Event row("PhyStateTx",i);row.ppdu=currentPpdu[i];
+@@ -290,6 +316,7 @@
+     phyFrame(i,tx?"PhyTxEnd":"PhyRxEnd",p);
+ }
+ void phyBegin(int i,Ptr<const Packet> p,RxPowerWattPerChannelBand) {
++    rxBegin[i]=now();
+     phyFrame(i,"PhyRxBegin",p);
+ }
+ void phyDrop(int i,Ptr<const Packet> p,WifiPhyRxfailureReason why) {
+@@ -325,6 +352,20 @@
+             stats[i].rx_signal_sum_dbm+=power.signal;
+             stats[i].rx_noise_sum_dbm+=power.noise;
+             stats[i].rx_inbound_bytes+=frame->GetSize();
++            // Record actual payload-bearing receptions, not sender attempts.
++            // Match the AP's transmitter/receiver address and the MR3 port pair.
++            if(now()>=26*SEC && now()<45*SEC && !h.GetAddr1().IsGroup()) {
++                Event e("Roam",i);
++                e.ip(frame->Copy(),true);
++                bool up=i==0 || i==SECONDARY;
++                auto sta=e.sport-(up?SERVER:CLIENT);
++                if(e.size>0 && sta>=1 && sta<=PEERS && e.dport==(up?CLIENT:SERVER)+sta) {
++                    require(macs[sta]==(up?h.GetAddr2():h.GetAddr1()),"Inconsistent STA on air");
++                    roam<<now()<<','<<(up?"AirUp":"AirDown")<<','<<sta<<','
++                        <<(up?h.GetAddr1():h.GetAddr2())<<','<<e.seq<<','<<e.size<<','
++                        <<power.signal<<",,"<<rxBegin[i]<<'\n';
++                }
++            }
+         }
+         if(!tracing()) return;
+         PcapSniffRxEvent(pcap[i],p,freq,v,m,power,sta);
+@@ -474,17 +515,16 @@
+     require(!e->socket,"Unexpected additional peer");
+     e->socket=s;attach(e);
+ }
+-void receiveNoise(Ptr<Socket> s) {while(auto p=s->Recv()) {if(study())++udpReceived;}}
+-void noise() {
+-    if(draining) return;
+-    flushTicks(now());
+-    if (noiseSource->Send(Create<Packet>(1200))>=0) ++udpSent;
+-    Simulator::Schedule(NanoSeconds(std::llround(1200.*8*1000/loadMbps)),noise);
++void association(int i,bool on,Mac48Address bssid) {
++    associated[i]=on;
++    roam<<now()<<','<<(on?"Assoc":"DeAssoc")<<','<<i<<','<<bssid<<",,,,,\n";
+ }
+-void pathLoss(double db) {
+-    for (int i=1;i<=PEERS;++i) attenuation->SetLoss(positions[0],positions[i],db,true);
++
++void shadow(int ap,int sta,bool blocked) {
++    attenuation->SetLoss(positions[ap],positions[sta],blocked?160.:0.,true);
++    observed[ap][sta]=observed[sta][ap]=false;
++    roam<<now()<<','<<(blocked?"Block":"Open")<<','<<sta<<','<<macs[ap]<<",,,,,\n";
+ }
+-void association(int i,bool on,Mac48Address) {associated[i]=on;}
+ 
+ void setup() {
+     RngSeedManager::SetSeed(seed);
+@@ -502,7 +542,7 @@
+     MobilityHelper mobility;
+     mobility.SetMobilityModel("ns3::ConstantPositionMobilityModel");mobility.Install(nodes);
+     for(int i=0;i<N;++i) positions[i]=nodes.Get(i)->GetObject<MobilityModel>();
+-    positions[0]->SetPosition(Vector(0,0,1.5));positions[4]->SetPosition(Vector(1.5,-1.5,1.0));
++    positions[0]->SetPosition(Vector(0,0,1.5));positions[SECONDARY]->SetPosition(Vector(3,0,1.5));
+     for(int i=1;i<=PEERS;++i) positions[i]->SetPosition(Vector(i,0,0.15));
+     auto loss=CreateObject<LogDistancePropagationLossModel>();
+     loss->SetReference(1,REF);loss->SetPathLossExponent(2);
+@@ -531,11 +571,28 @@
+     auto devices=wifi.Install(phy,mac,nodes.Get(0));
+     mac.SetType("ns3::StaWifiMac","Ssid",SsidValue(ssid),"ActiveProbing",BooleanValue(false),
+                 "QosSupported",BooleanValue(true));
+-    for(int i=1;i<N;++i) devices.Add(wifi.Install(phy,mac,nodes.Get(i)));
++    for(int i=1;i<=PEERS;++i) devices.Add(wifi.Install(phy,mac,nodes.Get(i)));
++    mac.SetType("ns3::ApWifiMac","Ssid",SsidValue(ssid),"QosSupported",BooleanValue(true));
++    devices.Add(wifi.Install(phy,mac,nodes.Get(SECONDARY)));
+     wifi.AssignStreams(devices,11);
++    // Both AP radios bridge to the same wired distribution system. Only
++    // the bridge carries IP. Learning follows incoming traffic, never a
++    // controller-forced route change or a replacement socket.
++    CsmaHelper wire;
++    wire.SetChannelAttribute("DataRate",DataRateValue(DataRate("1Gbps")));
++    wire.SetChannelAttribute("Delay",TimeValue(MicroSeconds(2)));
++    auto backhaul=wire.Install(NodeContainer(nodes.Get(0),nodes.Get(SECONDARY)));
++    BridgeHelper bridge;
++    NetDeviceContainer interfaces;
++    for(int i=0;i<N;++i) {
++        if(i==0 || i==SECONDARY)
++            interfaces.Add(bridge.Install(nodes.Get(i),NetDeviceContainer(
++                devices.Get(i),backhaul.Get(i==0?0:1))));
++        else interfaces.Add(devices.Get(i));
++    }
+     InternetStackHelper stack; stack.Install(nodes);
+     Ipv4AddressHelper ip;ip.SetBase("10.22.0.0","255.255.255.0");
+-    auto addresses=ip.Assign(devices);
++    auto addresses=ip.Assign(interfaces);
+     for(int i=0;i<N;++i) {
+         auto device=DynamicCast<WifiNetDevice>(devices.Get(i));
+         auto m=device->GetMac();auto ph=device->GetPhy();
+@@ -549,7 +606,7 @@
+         auto ipv4=nodes.Get(i)->GetObject<Ipv4L3Protocol>();
+         connect(ipv4,"Tx",MakeBoundCallback(&ipEvent,i,"IpTx"));
+         connect(ipv4,"Rx",MakeBoundCallback(&ipEvent,i,"IpRx"));
+-        if(i>0) {
++        if(i>0 && i<=PEERS) {
+             connect(m,"Assoc",MakeBoundCallback(&association,i,true));
+             connect(m,"DeAssoc",MakeBoundCallback(&association,i,false));
+         }
+@@ -584,17 +641,14 @@
+             require(!c->Connect(InetSocketAddress(ip,SERVER+i)),"TCP connect failed");
+         });
+     }
+-    noiseSink=Socket::CreateSocket(nodes.Get(0),UdpSocketFactory::GetTypeId());
+-    noiseSource=Socket::CreateSocket(nodes.Get(4),UdpSocketFactory::GetTypeId());
+-    require(!noiseSink->Bind(InetSocketAddress(addresses.GetAddress(0),23000)) &&
+-            !noiseSource->Connect(InetSocketAddress(addresses.GetAddress(0),23000)),"Cross-traffic sockets");
+-    noiseSink->SetRecvCallback(MakeCallback(&receiveNoise));
+-    if(loadMbps) Simulator::Schedule(NanoSeconds(OFFSET+START),noise);
+-    if(lossDb) Simulator::Schedule(NanoSeconds(OFFSET+START),&pathLoss,lossDb);
+-    if(outage) Simulator::Schedule(NanoSeconds(OFFSET+28*SEC),&pathLoss,0.);
++    for(int i=1;i<=PEERS;++i) {
++        shadow(SECONDARY,i,true);
++        Simulator::Schedule(NanoSeconds(OFFSET+27*SEC),&shadow,SECONDARY,i,false);
++        if(blockPrimary) Simulator::Schedule(NanoSeconds(OFFSET+(27+5*(i-1))*SEC),&shadow,0,i,true);
++    }
+     Simulator::Stop(NanoSeconds(OFFSET));Simulator::Run();
+     for (int i=0;i<=PEERS;++i) require(clients[i].connected && servers[i].connected,"TCP preflight failed");
+-    for (int i=1;i<N;++i) require(associated[i],"Association failed");
++    for (int i=1;i<=PEERS;++i) require(associated[i],"Association failed");
+ }
+ 
+ 
+@@ -629,18 +683,14 @@
+ void configure(std::string setting) {
+     mode=setting;
+     if(setting.rfind("replay:",0)==0){replaying=true;setting=setting.substr(7);}
+-    if(setting=="poor") loadMbps=120;
+-    else if(setting=="weak") lossDb=16;
+-    else if(setting=="off"){lossDb=160;outage=true;traceLast=35*SEC;}
+-    else if(setting.rfind("load:",0)==0) loadMbps=std::stod(setting.substr(5));
+-    else if(setting.rfind("attenuation:",0)==0) lossDb=std::stod(setting.substr(12));
+-    else if(setting.rfind("mcs:",0)==0) mcs=std::stoi(setting.substr(4));
+-    else require(setting=="good","Invalid Wi-Fi profile");
+-    require(loadMbps>=0 && loadMbps<=1000 && lossDb>=0 && lossDb<=200 && mcs>=0 && mcs<=9,
+-            "Invalid calibration parameter");
++    require(setting=="dual" || setting=="roam","Invalid dual AP profile");
++    blockPrimary=setting=="roam";
+ }
+ 
+ void serve() {
++    roam.open(path+"/roam.csv");
++    require(bool(roam),"Cannot open roaming evidence");
++    roam<<std::setprecision(12)<<"g_ns,event,node,bssid,tcp_seq,tcp_bytes,rx_dbm,distance_m,rx_begin_ns\n";
+     trace.open(path+"/trace.csv");ledger.open(path+"/txrx.csv");
+     replay.open(path+"/replay.bin",std::ios::binary);
+     ticks.open(path+"/ticks.csv");
+@@ -709,8 +759,8 @@
+     }
+     ending=true;
+     for (auto& f:pcap) f->Close();
+-    trace.close();ledger.close();ticks.close();replay.close();
+-    require(trace && ledger && ticks && replay,"Failed writing ns3 evidence");
++    trace.close();ledger.close();ticks.close();replay.close();roam.close();
++    require(trace && ledger && ticks && replay && roam,"Failed writing ns3 evidence");
+     report(pending.empty());
+     Simulator::Destroy();
+ }
