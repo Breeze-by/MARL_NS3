@@ -1,31 +1,49 @@
 name: Publish MARL_NS3 project v3.1.0
 on:
+  workflow_dispatch:
   push:
-    tags:
-      - MR3-PROJECT-v3.1.0
+    branches: [main]
+    paths: [.github/workflows/project-v3.1.0-release.yml]
 permissions: {}
 jobs:
   release:
-    if: github.repository == 'Breeze-by/MARL_NS3' && github.event.deleted == false
+    if: >-
+      github.repository == 'Breeze-by/MARL_NS3' && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' || github.event.before == '8e2e777d447e600d49b87601404616923a09c6f1')
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    env:
+      TAG: MR3-PROJECT-v3.1.0
     steps:
-      - name: Publish project notes and evidence from the tagged commit
+      - name: Read release files directly from the project tag
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: refs/tags/MR3-PROJECT-v3.1.0
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /docs/releases/project-v3.1.0.md
+            /results/tb-allocation/compare.html
+            /results/tb-traffic/traffic.png
+            /results/tb-light/light.png
+            /results/tb-light/summary.csv
+            /results/tb-light/timing-summary.csv
+      - name: Check release inputs
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 8e2e777d447e600d49b87601404616923a09c6f1
+          for file in docs/releases/project-v3.1.0.md results/tb-allocation/compare.html \
+                      results/tb-traffic/traffic.png results/tb-light/{light.png,summary.csv,timing-summary.csv}; do
+            test -s "$file" || { echo "::error::Missing $file"; exit 1; }
+          done
+      - name: Publish project notes and five attachments
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          cd "$RUNNER_TEMP"
-          for path in docs/releases/project-v3.1.0.md \
-                      results/tb-allocation/compare.html \
-                      results/tb-traffic/traffic.png \
-                      results/tb-light/{light.png,summary.csv,timing-summary.csv}; do
-            gh api -H "Accept: application/vnd.github.raw+json" \
-              "repos/$GITHUB_REPOSITORY/contents/$path?ref=$GITHUB_SHA" > "${path##*/}"
-            test -s "${path##*/}"
-          done
-          gh release create "$GITHUB_REF_NAME" --verify-tag --latest --repo "$GITHUB_REPOSITORY" \
+          gh release create "$TAG" --verify-tag --latest --repo "$GITHUB_REPOSITORY" \
             --title "MARL_NS3 v3.1.0 · 三机器人协同探索与无线通信" \
-            --notes-file project-v3.1.0.md \
-            compare.html traffic.png light.png summary.csv timing-summary.csv
+            --notes-file docs/releases/project-v3.1.0.md \
+            results/tb-allocation/compare.html results/tb-traffic/traffic.png \
+            results/tb-light/{light.png,summary.csv,timing-summary.csv}
