@@ -1,4 +1,4 @@
-"""Plan a light single-AP study or use the profile sealed in an existing order."""
+"""Plan a 1 s single-AP order or use an existing order's sealed profile and clock."""
 import argparse
 from pathlib import Path
 import sys
@@ -6,11 +6,13 @@ from unittest.mock import patch
 
 from tools.tb_compact import __main__ as compact
 from tools.tb_hold import __main__ as hold
+from tools.tb_rate import grid
 from . import timing,uplink
 
 
 HERE = Path(__file__).resolve().parent
 SOURCES = [HERE/k for k in ('__main__.py','gateway.py','uplink.py','timing.py')]
+GRID = grid.settings(1000)
 
 
 def install_ports(path,profile):
@@ -42,11 +44,20 @@ def install_ports(path,profile):
         uplink.save(directory,session,{profile!r},ports)""")])
 
 
+def sealed_grid(plan):
+    if 'tb_rate' not in plan and plan['decision_period_s']==5:
+        return None  # Historical orders still require their original source bindings.
+    if (plan.get('tb_rate')!=GRID or plan['decision_period_s']!=1
+            or plan['tb_wifi']['mode'] not in compact.MODES or plan['tb_light']['profile'] not in uplink.PROFILES):
+        raise ValueError('Expected a sealed 1 s Light order. Use tools.tb_rate for other study periods.')
+    return plan['tb_rate']
+
+
 def arguments(argv):
     cli = argparse.ArgumentParser(description=__doc__,allow_abbrev=False,
         usage='%(prog)s --task NAME --arm {good,load:240} [--profile {light,compact}] {plan,run,archive}')
     cli.add_argument('--profile',choices=uplink.PROFILES,
-                     help='New plans default to light. Existing orders use their sealed profile.')
+                     help='New plans default to light. Both profiles use a fixed 1 s decision period.')
     if '--evaluate' in argv:
         cli.add_argument('--evaluate',nargs=2,required=True)
         args = cli.parse_args(argv)
@@ -57,18 +68,31 @@ def arguments(argv):
         cli.add_argument('--arm',required=True,choices=compact.MODES)
         cli.add_argument('action',choices=('plan','run','archive'))
         args,extra = cli.parse_known_args(argv)
+        if any(option.split('=')[0] in ('--period-s','--period-ms') for option in extra):
+            cli.error('The decision period is fixed on plan and sealed thereafter')
         rest = ['--task',args.task,'--arm',args.arm,args.action,*extra]
         if args.action=='plan':
-            return args.profile or 'light',rest
+            return args.profile or 'light',rest,GRID
         task = hold.stable.study.REPO/'local-runs'/args.task
-    profile = hold.wifi.read(task/'plan.json')['tb_light']['profile']
+    plan = hold.wifi.read(task/'plan.json')
+    profile = plan['tb_light']['profile']
     if args.profile is not None and args.profile!=profile:
         cli.error(f'--profile conflicts with sealed profile {profile}')
-    return profile,rest
+    return profile,rest,sealed_grid(plan)
 
 
 def main():
-    profile,rest = arguments(sys.argv[1:])
+    from tools.tb_rate import __main__ as rate
+    if sys.argv[1:2]==['--physical']:
+        return rate.physical(sys.argv[2:],sealed_grid)
+    profile,rest,config = arguments(sys.argv[1:])
+    if config is None:
+        return launch(profile,rest)
+    with rate.allocation_grid(config,__package__):
+        launch(profile,rest)
+
+
+def launch(profile,rest):
     argv = [sys.argv[0],*rest]
     config = uplink.contract(profile)
     study = hold.stable.study
@@ -123,4 +147,4 @@ def main():
 
 
 if __name__=='__main__':
-    main()
+    sys.exit(main())

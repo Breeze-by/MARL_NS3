@@ -4,9 +4,13 @@
 
 ## 当前导航与通信基线
 
-[项目整体版本 v3.1.0](docs/releases/project-v3.1.0.md) 固定本阶段仿真系统、实验工具与证据。[阶段报告](EXPLORATION_COMMUNICATION_REPORT.md)汇总结果和局限，[研究转向](docs/RESEARCH_PIVOT.md)列出待验证的后续任务。
+[项目 v3.2.0](docs/releases/project-v3.2.0.md) 于 2026 年 12 月 29 日在本机定版。新单 AP 工单的全队决策周期与新目标有效期均为 **1 仿真秒**。自主探索从 G20 计时，首拍 G21，末拍最迟 G139，最多 119 拍。车端在收到新目标和 Nav2 接纳时检查时限。已获许可的目标可以跨拍继续执行。
 
-**新单 AP 通信研究采用 [Light v1.0.0](docs/releases/stage-v3-light-v1.0.0.md)。** 在 Gazebo 与 ns-3.40 联合仿真中，用 [`tools.tb_light`](tools/tb_light/README.md) 建单，明确选 `--arm good` 或 `--arm load:240`。默认 `light` 在四类栅格无损压缩的基础上减少纯车轮 TF 和常规反馈的跨端发送。仅做对照时显式指定 `--profile compact`。两组都用最后实收的观测，固定每 5 仿真秒派单。[18 对实测结果](results/tb-light/README.md)显示业务量下降，两种工况下的平均 T98 限制用时均有增加。定版只适用于单 AP 仿真，双 AP 与实车配置不变。
+用 [`tools.tb_light`](tools/tb_light/README.md) 建单，明确选 `--arm good` 或 `--arm load:240`。默认 `light` 在四类栅格无损压缩的基础上减少纯车轮 TF 和常规反馈的跨端发送。完整上行对照指定 `--profile compact`。两组都用最后实收的观测，决策周期相同。
+
+[40 轮闭环实验](results/tb-rate/README.md)覆盖 0.1 至 1 仿真秒十档周期，限常规 Wi-Fi、`light`、0.25 倍仿真速度。1 秒组中，交叉走廊 2/3 轮、折线挡墙 3/3 轮、侧龛柱廊 0/3 轮合格且守时。后续比较需同时核对决策回调、车端目标接纳和原始审计资格。同频竞争和 `compact` 在新周期下的表现仍待实测。
+
+[上一版 v3.1.0](docs/releases/project-v3.1.0.md) 的 5 秒工单保留原配置和源码绑定。[18 对通信实验](results/tb-light/README.md)显示业务量下降，两种工况下的平均 T98 限制用时均有增加。[阶段报告](EXPLORATION_COMMUNICATION_REPORT.md)汇总该阶段结果和局限，[研究转向](docs/RESEARCH_PIVOT.md)列出待验证的后续任务。双 AP 与实车配置不变。
 
 [Waffle v3 安全修订 v2.3.0](docs/releases/stage-v3-safe-v2.3.0.md) 保留 **F1 + A2 + C0、D0 本机 TCP 网关、默认 5 仿真秒分配周期**。工单标识为 `waffle-f1-a2-c0-safe-v2.3`。[D0 入口](tools/tb_t98/README.md)建单时可用 `--period-s 2` 选择 2 秒周期。空闲车未收到有效目标时保持静止，忙车继续执行已接受的目标。旧版[无线工单](tools/tb_wifi/README.md)按原配置复现。C1、C2 研究暂停，F0 + A0 + C0 仅留作历史回退。
 

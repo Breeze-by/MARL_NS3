@@ -79,8 +79,9 @@ class RateTests(unittest.TestCase):
     def test_subprocesses_use_the_same_grid_and_retain_physical_exit_code(self):
         cmd = entry.invoke_command(['python', '-B', 'tools/exp02/run.py', '--task', 'tbtest', 'run', 'x1f1a2'])
         self.assertEqual(cmd[2:5], ['-m', 'tools.tb_rate', '--physical'])
-        plan = dict(tb_rate=grid.settings(300), tb_light=dict(profile='light'), decision_period_s=.3)
-        order = dict(ready=dict(tb_rate=plan['tb_rate'], tb_wifi=dict(mode='good')))
+        plan = dict(tb_rate=grid.settings(300), tb_light=dict(profile='light'), tb_wifi=dict(mode='good'),
+                    decision_period_s=.3)
+        order = dict(ready=plan)
 
         def closed():
             self.assertEqual(list(cadence.schedule_ns(.3)), list(grid.schedule_ns(.3)))

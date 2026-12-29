@@ -1,16 +1,17 @@
 """One Light/good Wi-Fi order with an integer, physical-boundary allocation grid."""
 import argparse
+from contextlib import contextmanager
 import inspect
 from pathlib import Path
 import sys
 from unittest.mock import patch
 
-from tools.tb_light import __main__ as light
+from tools.tb_hold import __main__ as hold
 from tools.tb_t98 import cadence, motion
 from . import grid
 
 
-study = light.hold.stable.study
+study = hold.stable.study
 SOURCES = [Path(__file__).resolve(), Path(grid.__file__).resolve()]
 ORIGINAL_CONTRACT = cadence.contract
 ORIGINAL_MOTION = motion.motion_period_ns
@@ -41,12 +42,15 @@ def arguments(argv):
         if args.period_ms is not None:
             cli.error('Use the period already sealed in the plan')
         task = study.REPO / 'local-runs' / args.task
-    plan = study.read(task / 'plan.json')
+    return sealed_grid(study.read(task / 'plan.json')), argv
+
+
+def sealed_grid(plan):
     config = grid.settings(plan['tb_rate']['period_ms'])
-    if (plan['tb_rate'] != config or plan['tb_light']['profile'] != 'light'
+    if (plan['tb_rate'] != config or plan['tb_light']['profile'] != 'light' or plan['tb_wifi']['mode'] != 'good'
             or plan['decision_period_s'] != config['period_ms'] / 1000):
         raise ValueError('Unrecognized Light decision-rate order')
-    return config, argv
+    return config
 
 
 def overlay(task, config):
@@ -61,7 +65,7 @@ def overlay(task, config):
     derived.chmod(0o444)
     port = comm / 'motion.py'
     port.write_text(Path(motion.__file__).read_text())
-    light.hold.update(port, [(inspect.getsource(ORIGINAL_MOTION), 'from .cadence import motion_period_ns\n')])
+    hold.update(port, [(inspect.getsource(ORIGINAL_MOTION), 'from .cadence import motion_period_ns\n')])
     shim = task / 'shim/bwrap'
     site = "        sidecar = '/mnt/net01/time_controller.py'"
     shim.write_text(study.limits.replace_once(shim.read_text(), site, site + """
@@ -76,47 +80,50 @@ def overlay(task, config):
     # timer is canceled by the real FixedStartupGate before the first spin.
     if config['episode_decisions'] > 130:
         site = "                timing = contract(profile['startup_contract'], ready['tb_t98']['decision_period_s'])"
-        light.hold.update(comm / 'hq.py', [(site, site + f"""
+        hold.update(comm / 'hq.py', [(site, site + f"""
                 node.config = dict(node.config, episode_decisions={config['episode_decisions']})
                 node.record(dict(kind='tb_rate_budget', sim=node.now(),
                     episode_decisions=node.config['episode_decisions'], period_ns=timing['decision_period_ns']))""")])
     # Preserve the original rejection. Record the actual local evidence under
     # the existing motion lock to distinguish expiry from other refusal causes.
-    light.hold.update(comm / 'ports.py', [('call.update(accepted=False, port_refusal=True)',
+    hold.update(comm / 'ports.py', [('call.update(accepted=False, port_refusal=True)',
         """call.update(accepted=False, port_refusal=True, port_now_ns=self.motion.now,
                                 goal_ns=stamp_ns(request.goal.pose.header.stamp), owner=self.motion.owner,
                                 last_goal=self.motion.last_goal, closed=uuid in self.motion.closed,
                                 halted=self.motion.halted)""")])
 
 
-def invoke_command(cmd):
+def invoke_command(cmd, module=__package__):
     if cmd[1:3] == ['-B', 'tools/exp02/run.py']:
-        return [cmd[0], '-B', '-m', 'tools.tb_rate', '--physical', *cmd[3:]]
+        return [cmd[0], '-B', '-m', module, '--physical', *cmd[3:]]
     if cmd[:5] == ['bash', 'net01/ros-python.sh', '-m', 'tools.tb_light', '--evaluate']:
-        return [*cmd[:3], 'tools.tb_rate', *cmd[4:]]
+        return [*cmd[:3], module, *cmd[4:]]
     return cmd
 
 
-def main():
+def physical(argv, read_grid):
     # The standalone EXP-02 process imports the slot grid from post_case.verify
     # after the host and observers have exited. Preserve its original exit code.
-    if sys.argv[1:2] == ['--physical']:
-        argv = sys.argv[2:]
-        if len(argv) != 4 or argv[0] != '--task' or argv[2] != 'run':
-            raise ValueError('Expected one sealed EXP-02 run')
-        task = study.REPO / 'local-runs' / argv[1]
-        config, _ = arguments(['--task', argv[1], '--arm', 'good', 'run'])
-        ready = study.read(task / 'prepared' / (argv[3] + '.json'))['ready']
-        if ready['tb_rate'] != config or ready['tb_wifi']['mode'] != 'good':
-            raise ValueError('Wrong physical order')
-        with (patch.object(sys, 'argv', ['tools/exp02/run.py', *argv]),
-              patch.multiple(cadence, contract=grid.contract, schedule_ns=grid.schedule_ns)):
-            return study.run.main()
+    if len(argv) != 4 or argv[0] != '--task' or argv[2] != 'run':
+        raise ValueError('Expected one sealed EXP-02 run')
+    task = study.REPO / 'local-runs' / argv[1]
+    plan = study.read(task / 'plan.json')
+    config = read_grid(plan)
+    ready = study.read(task / 'prepared' / (argv[3] + '.json'))['ready']
+    if (config is None or ready['tb_rate'] != config or ready['tb_wifi'] != plan['tb_wifi']
+            or ready['tb_light'] != plan['tb_light']):
+        raise ValueError('Wrong physical order')
+    with (patch.object(sys, 'argv', ['tools/exp02/run.py', *argv]),
+          patch.multiple(cadence, contract=grid.contract, schedule_ns=grid.schedule_ns)):
+        return study.run.main()
 
-    config, rest = arguments(sys.argv[1:])
+
+@contextmanager
+def allocation_grid(config, module):
+    """Apply one order's grid to planning, dispatch and both post-exit processes."""
     seconds = config['period_ms'] / 1000
     schedule, seal, check = study.managed.schedule, study.baseline.seal_gateway, study.check
-    mount, files, invoke = light.hold.overlay, study.limits.overlays, study.base.invoke
+    mount, files, invoke = hold.overlay, study.limits.overlays, study.base.invoke
 
     # Only the sealed communication CLI owns the period. The released inner
     # parser takes its default on plan and re-reads the real period on run.
@@ -153,18 +160,25 @@ def main():
         # The pre-existing tbd2001 motion build is verified on its original grid.
         return ORIGINAL_CONTRACT(base, period) if period == 5 else grid.contract(base, period)
 
-    with (patch.object(sys, 'argv', [sys.argv[0], *rest]),
-          patch.object(light, 'SOURCES', [*light.SOURCES, *SOURCES]),
-          patch.multiple(study, main=entry, check=checked),
+    with (patch.multiple(study, main=entry, check=checked, SOURCES=[*study.SOURCES, *SOURCES]),
           patch.object(study.managed, 'schedule', scheduled),
           patch.multiple(study.baseline, seal_gateway=sealed, contract=contract, schedule_ns=grid.schedule_ns),
           patch.multiple(cadence, contract=grid.contract, schedule_ns=grid.schedule_ns),
           patch.object(motion, 'motion_period_ns', grid.motion_period_ns),
-          patch.object(light.hold, 'overlay', mounted),
+          patch.object(hold, 'overlay', mounted),
           patch.object(study.limits, 'overlays',
                        lambda t: [*files(t), t / 'comm/cadence.py', t / 'comm/motion.py']),
-          patch.object(study.base, 'invoke', lambda cmd, log: invoke(invoke_command(cmd), log))):
-        light.main()
+          patch.object(study.base, 'invoke', lambda cmd, log: invoke(invoke_command(cmd, module), log))):
+        yield
+
+
+def main():
+    if sys.argv[1:2] == ['--physical']:
+        return physical(sys.argv[2:], sealed_grid)
+    from tools.tb_light.__main__ import launch
+    config, rest = arguments(sys.argv[1:])
+    with allocation_grid(config, __package__):
+        launch('light', rest)
 
 
 if __name__ == '__main__':

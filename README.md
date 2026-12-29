@@ -1,12 +1,14 @@
 # MARL_NS3 三机器人协同探索与无线通信研究
 
-**[项目整体定版 v3.1.0](docs/releases/project-v3.1.0.md)**　[GitHub Release](https://github.com/Breeze-by/MARL_NS3/releases/tag/MR3-PROJECT-v3.1.0) · [完整阶段报告](EXPLORATION_COMMUNICATION_REPORT.md) · [压缩与减发结果](results/tb-light/README.md) · [逐拍查看三车分工](results/tb-allocation/compare.html)
+**[项目本地定版 v3.2.0](docs/releases/project-v3.2.0.md)**　[三图决策周期实验](results/tb-rate/README.md) · [v3.1.0 阶段报告](EXPLORATION_COMMUNICATION_REPORT.md) · [压缩与减发结果](results/tb-light/README.md) · [逐拍查看三车分工](results/tb-allocation/compare.html)
 
-**新单 AP 通信仿真默认采用 [Light v1.0.0](docs/releases/stage-v3-light-v1.0.0.md)。** 使用 [`tools.tb_light`](tools/tb_light/README.md) 建单，明确选择 `--arm good`（常规 Wi-Fi）或 `--arm load:240`（同频竞争）。省略 `--profile` 即采用 `light`。只有做完整上行对照时才指定 `--profile compact`。两组均无损压缩四类栅格，`light` 还限制常规导航反馈频率，并省去仅含车轮坐标变换的上行消息。[计时、流量和任务对照](results/tb-light/README.md)列出实测收益与限制。此选择仅限仿真，双 AP 切换和实车配置不变。
+**新单 AP 工单每 1 仿真秒进行一次全队决策，新目标有效期也为 1 仿真秒。** 从 G21 到 G139 最多 119 拍。用 [`tools.tb_light`](tools/tb_light/README.md) 建单，明确选择 `--arm good`（常规 Wi-Fi）或 `--arm load:240`（同频竞争）。默认使用 `light`，完整上行对照显式指定 `--profile compact`。两种工况与两种配置都采用上述周期。
+
+[40 轮决策周期实验](results/tb-rate/README.md)使用常规 Wi-Fi、`light` 和 0.25 倍仿真速度。1 秒组有 **5/9 轮合格且守时**。该设置尚未在所有地图、同频竞争、`compact` 或实车上验证。历史 5 秒工单按[原版本](docs/releases/project-v3.1.0.md)及各自的源码绑定复现，双 AP、D0 和实车配置不变。
 
 **[Waffle v3 安全修订 v2.3.0](docs/releases/stage-v3-safe-v2.3.0.md) 已定版。** 沿用[导航底座 v3.0.0](docs/releases/navigation-stage-v3.0.0.md) 的 F1 + A2 + C0。 三台 TurtleBot3 Waffle 在 Gazebo 中用雷达建图，各自通过 Nav2 规划和避障。中央用双波前检测寻找可达前沿，依次分配目标时折减重复探索的效用，继续检查邻机路线和在途任务。C1、C2 预约研究暂停。
 
-单 AP 研究固定每 **5 仿真秒**分配一次。复现 D0 导航基线用[自动归档入口 `tools.tb_t98`](tools/tb_t98/README.md#存储与恢复)，该入口可在建单时显式选择 `--period-s 2`。没有已接纳的有效目标时，车端保持停车。从 G20 起，只记录中央首次收到的质量合格地图达到 95% 和 98% 正确覆盖所用的仿真秒数。T95 只记时，T98 触发正常停机，未达时最迟在 G140 结束自主探索。安全保护始终优先。
+复现 D0 导航基线用[自动归档入口 `tools.tb_t98`](tools/tb_t98/README.md#存储与恢复)，该入口默认 5 秒，可在建单时显式选择 `--period-s 2`。没有已接纳的有效目标时，车端保持停车。从 G20 起，只记录中央首次收到的质量合格地图达到 95% 和 98% 正确覆盖所用的仿真秒数。T95 只记时，T98 触发正常停机，未达时最迟在 G140 结束自主探索。安全保护始终优先。
 
 **[隔离通信基线 v1.0.0](docs/releases/stage-v3-communication-v1.0.0.md)** 为三台机器人和一个中央控制端分别设置通信域。该版将跨端业务按 MR3/1 封装，经 D0 本地 TCP 网关传输。原导航发布版 A0 直连数据与旧版四路对照各自保留。
 
@@ -16,6 +18,8 @@
 
 | 想了解什么 | 入口 |
 | --- | --- |
+| 1 秒周期在哪些地图上能按时决策 | [v3.2.0 定版说明](docs/releases/project-v3.2.0.md) · [三图十档实测矩阵](results/tb-rate/rate.png) · [40 轮逐单记录](results/tb-rate/summary.csv) |
+| 复现上一版单 AP 仿真 | [项目 v3.1.0](docs/releases/project-v3.1.0.md) · [v3.1.0 GitHub Release](https://github.com/Breeze-by/MARL_NS3/releases/tag/MR3-PROJECT-v3.1.0) · [Light v1.0.0](docs/releases/stage-v3-light-v1.0.0.md) |
 | 本阶段做了哪些探索和无线通信实验，为什么考虑更换任务 | **[无线通信如何影响三机器人协同探索？阶段研究报告](EXPLORATION_COMMUNICATION_REPORT.md)** · [逐拍查看三车派单](results/tb-allocation/compare.html) |
 | 2026 年 12 月 25 日，拥塞、断链和跨接入点切换时车怎么走 | [三图九种子的 56 次运行](results/tb-wifi-motion/README.md) · [双 AP 仿真与复核](tools/tb_roam/README.md) |
 | 2026 年 12 月 24 日，信息过期后如何继续探索 | [中央旧图派单与车端断链验收](results/tb-hold/README.md) · [仿真入口](tools/tb_hold/README.md) |

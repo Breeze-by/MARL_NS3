@@ -1,6 +1,6 @@
 # 实验结果
 
-**新单 AP 通信仿真默认采用 [Light v1.0.0](../docs/releases/stage-v3-light-v1.0.0.md)。** [`tools.tb_light`](../tools/tb_light/README.md) 建单时明确选 `--arm good` 或 `--arm load:240`。默认配置为 `light`，仅显式对照使用 `--profile compact`。[实测结果](tb-light/README.md)按工况列出减发效果和任务代价。双 AP 与实车配置不变。
+**[项目 v3.2.0](../docs/releases/project-v3.2.0.md) 将新单 AP 工单的决策周期和新目标有效期统一为 1 仿真秒。** 用 [`tools.tb_light`](../tools/tb_light/README.md) 建单时明确选 `--arm good` 或 `--arm load:240`。默认配置为 `light`，仅显式对照使用 `--profile compact`。本批周期实验只测了常规 Wi-Fi 的 `light`。双 AP 与实车配置不变。
 
 [Waffle v3 安全修订 v2.3.0](../docs/releases/stage-v3-safe-v2.3.0.md) 固定 F1 + A2 + C0。[D0 本地网关入口](../tools/tb_t98/README.md)默认每 5 仿真秒分配一次，可选 2 仿真秒。C1、C2 已暂停，旧配置与计划按原协议复现。
 
@@ -10,7 +10,8 @@
 
 | 用途 | 结果入口 | 简况 |
 | --- | --- | --- |
-| 压缩实时性和减少跨端反馈 | [在线计时、1 倍速主机回放和 18 对任务结果](tb-light/README.md) · [独立入口](../tools/tb_light/README.md) | 两组均无损压缩。额外减发降低业务流量约 27%–28%，未证实任务耗时等效。 |
+| 全队决策周期从 0.1 秒到 1 秒 | [三图十档实测](tb-rate/README.md) · [矩阵图](tb-rate/rate.png) · [40 轮逐单表](tb-rate/summary.csv) | 0.25 倍仿真速度，16 轮合格，12 轮全程守时。1 秒组有 5/9 轮合格且守时。 |
+| 历史 5 秒周期下的压缩与反馈减发 | [在线计时、1 倍速主机回放和 18 对任务结果](tb-light/README.md) · [Light v1.0.0](../docs/releases/stage-v3-light-v1.0.0.md) | 两组均无损压缩。额外减发降低业务流量约 27%–28%，未证实任务耗时等效。 |
 | 减少三车通信量 | [业务清点、无损压缩及减发预算](tb-traffic/README.md) · [单 AP 入口](../tools/tb_compact/README.md) | 同批报文 47.29 → 4.27 Mbit/s，18 个合格窗口含 4 次补测。未启用减发。 |
 | 汇报本阶段工作，核对通信与分工 | [阶段总报告](../EXPLORATION_COMMUNICATION_REPORT.md) · [任务分配分析](tb-allocation/README.md) · [交互对照](tb-allocation/compare.html) | 原状态 112 拍全部复现，仅让中央融合图延后 0.30、0.50、5 秒，分别有 4、7、47 拍改变选择。 |
 | 原生 Wi-Fi 拥塞、短时遮挡和跨 AP 切换 | [三图九种子运动与交付证据](tb-wifi-motion/README.md) · [切换逐车轨迹统计](tb-wifi-motion/dual/incident-motion.csv) | 45 个计划位置和 11 次独立补测，区分运动、业务缺口与可比成绩。 |

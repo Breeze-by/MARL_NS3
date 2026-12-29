@@ -1,8 +1,12 @@
 # MARL_NS3 当前状态
 
+**2026 年 12 月 29 日，[项目 v3.2.0 本地定版](releases/project-v3.2.0.md)。** 标签 `MR3-PROJECT-v3.2.0`。通过 [`tools.tb_light`](../tools/tb_light/README.md) 新建的单 AP 工单，常规 Wi-Fi 与同频竞争、默认 `light` 与显式 `compact` 均固定每 1 仿真秒决策一次。新目标有效期为 1 仿真秒。G21 首拍，G139 末拍，最多 119 拍。旧单按原版本和源码绑定复现，D0、双 AP、实车不变。
+
+[三图 40 轮实测](../results/tb-rate/README.md)使用 `good`、`light` 和 0.25 倍仿真速度。16 轮合格并达到 T98，其中 12 轮全程守时。1 秒组 5/9 轮合格且守时。交叉走廊 2/3，第 2 个种子运行结束时 Gazebo 异常退出。折线挡墙 3/3。侧龛柱廊 0/3，含 1 轮闭合凭证缺失与 2 轮目标过期且物理节拍未通过。[逐单表](../results/tb-rate/summary.csv)保留未通过的尝试。该批次不能证明新周期在同频竞争、`compact` 或实车上同样可用。
+
 **2026 年 12 月 26 日，[项目 v3.1.0 整体定版](releases/project-v3.1.0.md)。** 标签 `MR3-PROJECT-v3.1.0` 包括导航、原生 Wi-Fi、通信量优化、逐拍决策复核与[阶段总报告](../EXPLORATION_COMMUNICATION_REPORT.md)。Light v1.0.0 是其中的单 AP 通信配置。
 
-**2026 年 12 月 26 日，[Light v1.0.0](releases/stage-v3-light-v1.0.0.md) 定为新单 AP 通信研究的默认配置。** [`tools.tb_light`](../tools/tb_light/README.md) 建单时必须选择 `--arm good` 或 `--arm load:240`，省略 `--profile` 时使用 `light`。仅做完整上行对照时指定 `--profile compact`。两组均压缩四类栅格，采用最后实收观测和 5 仿真秒派单周期。[三图各三个种子的 18 对结果](../results/tb-light/README.md)显示，减少反馈和纯车轮 TF 后业务量进一步降低约 27%–28%，两种工况的平均 T98 限制用时均增加。此选择只适用于仿真，双 AP、实车和 D0 等历史复现入口不变。
+**2026 年 12 月 26 日，[Light v1.0.0](releases/stage-v3-light-v1.0.0.md) 定为单 AP 通信研究的默认配置。** 该版 [`tools.tb_light`](../tools/tb_light/README.md) 建单时必须选择 `--arm good` 或 `--arm load:240`，省略 `--profile` 时使用 `light`。仅做完整上行对照时指定 `--profile compact`。两组均压缩四类栅格，采用最后实收观测和 5 仿真秒派单周期。[三图各三个种子的 18 对结果](../results/tb-light/README.md)显示，减少反馈和纯车轮 TF 后业务量进一步降低约 27%–28%，两种工况的平均 T98 限制用时均增加。此选择只适用于仿真，双 AP、实车和 D0 等历史复现入口不变。
 
 **2026 年 12 月 25 日，[Wi-Fi 拥塞、短时遮挡和双 AP 切换闭环](../results/tb-wifi-motion/README.md)。** 三图各三种子，45 个计划位置和 11 次独立补测，均无手动收件等待或丢帧。含补测与独立复核，拥塞、短时遮挡和切换分别有 7、9、3 对可比。切换组 5 个区组首轮与补测均有业务记录缺口。独立还原的 24 个切换车次中，17 个有平移，4 个仅转动，3 个无已接纳目标且全程静止。跨 AP 比较使用[独立双 AP 入口](../tools/tb_roam/README.md)，[手动上行地图延时](../results/tb-hold-delay/README.md)作为基础对照单列。发布版与实车保护不变。
 
