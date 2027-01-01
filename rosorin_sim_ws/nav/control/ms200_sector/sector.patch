@@ -1,0 +1,101 @@
+--- ms200.cpp
++++ sector_ms200.cpp
+@@ -3,6 +3,8 @@
+ #include <gazebo/common/Events.hh>
+ #include <gazebo/physics/PhysicsIface.hh>
+ #include <gazebo/physics/World.hh>
++#include <gazebo/physics/MultiRayShape.hh>
++#include <array>
+ #include <gazebo/sensors/RaySensor.hh>
+ #include <gazebo_ros/node.hpp>
+ #include <sensor_msgs/msg/laser_scan.hpp>
+@@ -11,7 +13,7 @@
+ #include <random>
+ 
+ namespace gazebo {
+-class MS200 : public SensorPlugin {
++class SectorMS200 : public SensorPlugin {
+   using Scan = sensor_msgs::msg::LaserScan;
+   sensors::RaySensorPtr sensor;
+   gazebo_ros::Node::SharedPtr node;
+@@ -22,6 +24,8 @@
+   std::mt19937 rng;
+   unsigned sector = 0;
+   static constexpr unsigned sectors = 10;
++  static constexpr unsigned beams = 45, count = sectors * beams;
++  std::array<ignition::math::Vector3d, count> starts, ends;
+   common::Time first;
+   event::ConnectionPtr update;
+ 
+@@ -31,6 +35,8 @@
+     // Repeatable independent streams for the three robots.
+     const auto id = node->get_namespace();
+     std::string ns(id);
++    if (sdf->HasElement("noise_seed"))
++      ns += ":" + sdf->Get<std::string>("noise_seed");
+     std::seed_seq seed(ns.begin(),ns.end());
+     rng.seed(seed);
+     scan = node->create_publisher<Scan>("scan", 10);
+@@ -38,7 +44,19 @@
+     frame.header.frame_id = "lidar_frame";
+     frame.angle_min = sensor->AngleMin().Radian();
+     frame.angle_max = sensor->AngleMax().Radian();
+-    frame.ranges.resize(sensor->RangeCount());
++    if (sensor->RayCount()!=beams || sensor->RangeCount()!=beams)
++      throw std::runtime_error("SectorMS200 needs 45 physical rays at resolution 1");
++    frame.ranges.resize(count);
++    // MultiRayShape::SetRay uses link-local endpoints, as does Gazebo's
++    // normal scan initialization. Preserve the actual installation pose.
++    const auto pose = sensor->Pose();
++    for (size_t i=0; i<count; ++i) {
++      const double yaw = sensor->AngleMin().Radian() +
++        (sensor->AngleMax().Radian()-sensor->AngleMin().Radian()) * i / (count-1);
++      const auto dir = pose.Rot().RotateVector({std::cos(yaw),std::sin(yaw),0});
++      starts[i] = pose.Pos() + sensor->RangeMin()*dir;
++      ends[i] = pose.Pos() + sensor->RangeMax()*dir;
++    }
+     frame.angle_increment = (frame.angle_max-frame.angle_min)/(frame.ranges.size()-1);
+     frame.range_min = sensor->RangeMin();
+     frame.range_max = sensor->RangeMax();
+@@ -53,6 +71,15 @@
+     update = event::Events::ConnectWorldUpdateEnd([this,world,interval] {
+       const auto now = world->SimTime();
+       if (now.nsec % interval != 0) return;
++      // Check phase before choosing rays, including recovery after a gap.
++      if (sector && std::abs((now-first).Double()-sector/sensor->UpdateRate())>0.005)
++        sector=0;
++      auto shape = sensor->LaserShape();
++      for (size_t k=0; k<beams; ++k) {
++        const auto i = (count - (sector*beams + k)) % count;
++        if (!shape->SetRay(k, starts[i], ends[i]))
++          throw std::runtime_error("MS200 sector ray setup failed");
++      }
+       sensor->Update(true);
+       sample();
+     });
+@@ -62,15 +89,13 @@
+     // Sample successive angular sectors over a revolution. Adjacent 45 beams
+     // share one physics snapshot. Re-start after a missed sensor update.
+     const auto now=sensor->LastMeasurementTime();
+-    if (sector && std::abs((now-first).Double()-sector/sensor->UpdateRate())>0.005)
+-      sector=0;
+     if (!sector) first=now;
+     sensor->Ranges(ranges);
+     // MS200 turns clockwise from forward. Keep ROS bins counterclockwise,
+     // as in the vendor scan consumer. time_increment is nominal, not deskew.
+-    for (size_t j=sector*ranges.size()/sectors; j<(sector+1)*ranges.size()/sectors; ++j) {
+-      const auto i=(ranges.size()-j)%ranges.size();
+-      const double d=ranges[i];
++    for (size_t k=0; k<beams; ++k) {
++      const auto i = (count - (sector*beams + k)) % count;
++      const double d=ranges[k];
+       if (!std::isfinite(d) || d<=frame.range_min || d>=frame.range_max) {
+         frame.ranges[i]=std::numeric_limits<float>::infinity();
+       } else {
+@@ -91,5 +116,5 @@
+     scan->publish(frame);
+   }
+ };
+-GZ_REGISTER_SENSOR_PLUGIN(MS200)
++GZ_REGISTER_SENSOR_PLUGIN(SectorMS200)
+ }

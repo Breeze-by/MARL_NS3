@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.16)
+project(replay)
+find_package(ament_cmake REQUIRED)
+find_package(dwb_core REQUIRED)
+add_executable(replay replay.cpp)
+ament_target_dependencies(replay dwb_core)

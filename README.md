@@ -1,5 +1,7 @@
 # MARL_NS3 三机器人协同探索与无线通信研究
 
+[ROSORIN 麦轮探索与实车部署准备](rosorin_sim_ws/README.md) · [仿真定版 v1.0.0](rosorin_sim_ws/releases/rosorin-sim-v1.0.0/README.md) · [首车只读检查](rosorin_sim_ws/deployment/README.md)
+
 **[项目本地定版 v3.2.0](docs/releases/project-v3.2.0.md)**　[三图决策周期实验](results/tb-rate/README.md) · [v3.1.0 阶段报告](EXPLORATION_COMMUNICATION_REPORT.md) · [压缩与减发结果](results/tb-light/README.md) · [逐拍查看三车分工](results/tb-allocation/compare.html)
 
 **新单 AP 工单每 1 仿真秒进行一次全队决策，新目标有效期也为 1 仿真秒。** 从 G21 到 G139 最多 119 拍。用 [`tools.tb_light`](tools/tb_light/README.md) 建单，明确选择 `--arm good`（常规 Wi-Fi）或 `--arm load:240`（同频竞争）。默认使用 `light`，完整上行对照显式指定 `--profile compact`。两种工况与两种配置都采用上述周期。

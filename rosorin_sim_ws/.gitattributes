@@ -1,0 +1,4 @@
+# Keep the leading space on blank unified-diff context lines.
+*.patch text eol=lf whitespace=-blank-at-eol
+# Python csv.writer emits CRLF. Preserve the original experiment exports.
+*.csv -text whitespace=cr-at-eol

@@ -1,0 +1,41 @@
+--- shim.cpp
++++ shim.cpp
+@@ -12,6 +12,7 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
+ 
++#include "local_transform.hpp"
+ #include <algorithm>
+ #include <string>
+ #include <limits>
+@@ -195,20 +196,22 @@
+     }
+   }
+ 
++  // Validate every cycle, including straight-line tracking. A missing or
++  // stale transform escapes to the controller's standard zero-and-abort path.
++  const auto map_tf = rosorin::mapToLocal(*costmap_ros_, pose, current_path_.header.frame_id, clock_->now());
++
+   if (path_updated_) {
+     nav2_costmap_2d::Costmap2D * costmap = costmap_ros_->getCostmap();
+     std::unique_lock<nav2_costmap_2d::Costmap2D::mutex_t> lock(*(costmap->getMutex()));
+ 
+     std::lock_guard<std::mutex> lock_reinit(mutex_);
+     try {
+-      // ROSOrin: transform the sampled point at the same TF epoch as this
+-      // control update. The next EKF transform for clock_->now() may not exist.
+-      auto sampled = getSampledPathPt();
+-      sampled.header.stamp = pose.header.stamp;
+-      geometry_msgs::msg::Pose sampled_pt_base = transformPoseToBaseFrame(sampled);
+-
+-      double angular_distance_to_heading =
+-        std::atan2(sampled_pt_base.position.y, sampled_pt_base.position.x);
++      geometry_msgs::msg::PoseStamped local;
++      tf2::doTransform(getSampledPathPt(), local, map_tf);
++      const double dx = local.pose.position.x - pose.pose.position.x;
++      const double dy = local.pose.position.y - pose.pose.position.y;
++      const double angular_distance_to_heading = angles::shortest_angular_distance(
++        tf2::getYaw(pose.pose.orientation), std::atan2(dy, dx));
+ 
+       double angular_thresh =
+         in_rotation_ ? angular_disengage_threshold_ : angular_dist_threshold_;

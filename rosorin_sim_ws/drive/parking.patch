@@ -1,0 +1,61 @@
+--- drive.cpp
++++ drive.cpp
+@@ -38,6 +38,9 @@
+   static constexpr int64_t period_ns=20'000'000;
+   int64_t last_ns=0, next_ns=0;
+   double motor[4]{};
++  double brake_angle[4]{};
++  double torque_limit;
++  bool parked[4]{};
+   using Stop = std_msgs::msg::Bool;
+   struct Commands {
+     std::mutex mutex;
+@@ -59,7 +62,11 @@
+     std::lock_guard<std::mutex> lock(commands->mutex);
+     // Reset motion, never release a latched stop.
+     commands->motion.x=commands->motion.yaw=commands->y=0;
+-    for (auto &speed:motor) speed=0;
++    for (int i=0;i<4;++i) {
++      motor[i]=0;
++      parked[i]=false;
++      wheels[i]->SetParam("fmax",0,torque_limit);
++    }
+     for (auto &wheel:wheels) wheel->SetParam("vel",0,0.0);
+   }
+ 
+@@ -70,6 +77,7 @@
+     // Simulation actuator assumptions, not the upstream Nav2 smoother limits.
+     wheel_accel=sdf->Get<double>("max_wheel_acceleration",1.0).first;
+     const double torque=sdf->Get<double>("max_wheel_torque",0.35).first;
++    torque_limit=torque;
+     const auto input=sdf->Get<std::string>("command_topic","cmd_vel").first;
+     const auto output=sdf->Get<std::string>("odometry_topic","odom").first;
+     last_ns=stamp(model->GetWorld()->SimTime());
+@@ -152,7 +160,27 @@
+       // Ramp the command, not the contact-disturbed encoder reading. Otherwise
+       // roller slip feeds back into the next setpoint even after a stop.
+       motor[i]+=std::clamp(target[i]-motor[i], -wheel_accel*dt, wheel_accel*dt);
++      // Isolated parking trial only. The wheel shaft has finite resistance.
++      // Never set chassis pose, body velocity or wheel angle. Use encoder
++      // deflection since engagement and allow clutch slip under excess load.
++      const bool hold=cmd.linear.x==0 && cmd.linear.y==0 && cmd.angular.z==0 && motor[i]==0;
++      if (hold!=parked[i]) {
++        parked[i]=hold;
++        brake_angle[i]=angle;
++        wheels[i]->SetParam("fmax",0,hold?0.:torque_limit);
++      }
+       wheels[i]->SetParam("vel",0,motor[i]/radius);
++      if (hold) {
++        // Assumed compliance, not an identified robot parameter. Approx.
++        // 10 degrees of elastic deflection at 0.35 Nm and a damping ratio near
++        // 1 for a 1e-5 kg m^2 rotor. The cap applies to the combined torque.
++        constexpr double k=2., b=.008;
++        const double deflection=std::clamp(std::remainder(brake_angle[i]-angle,2*M_PI),
++                                           -torque_limit/k,torque_limit/k);
++        brake_angle[i]=angle+deflection;
++        const double applied=std::clamp(k*deflection-b*v[i]/radius,-torque_limit,torque_limit);
++        wheels[i]->SetForce(0,applied);
++      }
+     }
+     // Wheel odometry only; no world position or body velocity enters this estimate.
+     const double vx=(v[0]+v[1]+v[2]+v[3])/4;

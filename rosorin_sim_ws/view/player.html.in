@@ -1,0 +1,80 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三车协同探索回放</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#eff4f6;color:#16344a;font:16px/1.55 "Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1200px;padding:24px;margin:auto}h1{margin:0;font-size:28px}header,nav,.row{display:flex;align-items:center;gap:14px;justify-content:space-between}
+header{margin-bottom:18px;flex-wrap:wrap}small,footer{color:#4b6478;font-size:14px}section{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+article,aside,nav{background:white;border:1px solid #d6e2eb;border-radius:14px;padding:18px}
+article{display:flex;flex-direction:column;justify-content:center}svg{width:100%;display:block}h2{margin:0;font-size:20px}
+aside{display:flex;flex-direction:column;justify-content:space-between;padding:22px}aside .row{font-size:17px}
+.car{padding:10px 0;border-top:1px solid #d6e2eb}.car span{display:block;margin-top:4px;font-size:14px;color:#486276}
+b{color:#086967}em{font-style:normal;background:var(--color);border-radius:50%;color:white;display:inline-block;text-align:center;width:27px;line-height:27px;margin-right:8px}
+nav{margin:16px 0 10px;flex-wrap:wrap}button{font:inherit;cursor:pointer;border:1px solid #b7cbd8;background:white;color:inherit;padding:6px 14px;border-radius:8px}
+button:disabled{opacity:.4;cursor:default}input{flex:1;min-width:120px;accent-color:#086967}#play{background:#086967;color:white}
+@media(max-width:760px){main{padding:12px}section{grid-template-columns:1fr}aside{gap:12px}nav{gap:8px}input{min-width:100%}h1{font-size:22px}}
+</style>
+<main>
+<header><h1>三车协同探索 · 中央决策回放</h1><small id="source"></small></header>
+<section><article id="map"></article>
+<aside>
+<div><h2 class="row">中央实收融合图<b id="time"></b></h2><small id="age"></small></div>
+<div id="cars"></div>
+<small>编号表示车辆，三角表示朝向。实线连接历次观测位置，虚线指向目标，不代表规划路线。灰蓝区域尚未探明。</small>
+</aside></section>
+<nav><button id="play">播放</button><button id="prev">上一拍</button><button id="next">下一拍</button><input type="range" aria-label="决策拍" min="0" id="slider"><strong id="count"></strong></nav>
+<footer><b>ns-3 Wi-Fi</b>　每拍显示前 1 仿真秒内实收的上行、下行 MR3 业务量，以及入网至 TCP 收齐的时延第 95 百分位。<br>按仿真时间以 4 倍速度回放。位置和目标均在融合地图坐标系下，单位为米。新目标的接纳情况及最终结果取自后续回执。</footer>
+</main>
+<script>
+const {frames,task,case:sceneId,scene,title,rosorin}=__RUN__;
+document.title=document.querySelector("h1").textContent=(rosorin?"ROSOrin ":"")+"三车协同探索 · "+title;
+const el=id=>document.getElementById(id),colors=['#007867','#b04414','#5346c6'];
+el('source').textContent=[task,sceneId,scene].join('  /  ');
+const max=frames.length-1, slider=el('slider');
+slider.max=max;
+const coords=p=>p?'('+p.map(v=>v.toFixed(2)).join(', ')+')':'无';
+let timer,pos=0;
+function draw(i){
+  pos=i;slider.value=i;
+  el('prev').disabled=i===0;el('next').disabled=i===max;
+  const f=frames[i], [x,y,r,w,h,url]=f.grid;
+  el('time').textContent=f.g.toFixed(2)+' s';
+  el('age').textContent='决策时地图已生成 '+f.age.toFixed(2)+' 秒';
+  el('count').textContent='第 '+(i+1)+' / '+frames.length+' 拍';
+  const k=Math.min(680/(w*r),510/(h*r));
+  const X=v=>360+(v-x-w*r/2)*k, Y=v=>265-(v-y-h*r/2)*k;
+  let svg='<svg viewBox="0 0 720 560" role="img" aria-label="中央融合图和三台车的位置与目标">'+
+    `<image x="${X(x)}" y="${Y(y+h*r)}" width="${w*r*k}" height="${h*r*k}" href="data:image/png;base64,${url}" style="image-rendering:pixelated"/>
+    <path d="M22 538v6h${k}v-6" fill="none" stroke="#16344a" stroke-width="2"/><text x="${30+k}" y="549">1 m</text><text x="580" y="549">+Y ↑　+X →</text>`;
+  const markers=[];
+  el('cars').innerHTML=f.cars.map(({pos:p,target:t,state,result,yaw,wifi:[up,down,delay]},j)=>{
+    const c=colors[j];
+    if(p){
+      let path='',pen='M';
+      for(const s of frames.slice(0,i+1)){
+        const q=s.cars[j].pos;
+        if(q){path+=pen+X(q[0])+' '+Y(q[1]);pen='L'}else pen='M';
+      }
+      const a=X(p[0]),b=Y(p[1]);
+      svg+=`<path d="${path}" stroke="white" stroke-width="7" fill="none"/><path d="${path}" stroke="${c}" stroke-width="4" fill="none"/>`;
+      if(t)svg+=`<path d="M${a} ${b}L${X(t[0])} ${Y(t[1])}" stroke="${c}" stroke-width="2.5" stroke-dasharray="5 4"/><circle cx="${X(t[0])}" cy="${Y(t[1])}" r="6" stroke="${c}" stroke-width="3" fill="white"/>`;
+      markers.push(`<g transform="translate(${a} ${b})" fill="${c}" stroke="white" stroke-width="2">
+        <path d="M8 -8L23 0L8 8Z" transform="rotate(${-yaw*180/Math.PI})"/><circle r="13"/><text y="5" font-weight="bold" fill="white" stroke="none" text-anchor="middle">${j+1}</text></g>`);
+    }
+    const latency=delay===null?'—':delay.toFixed(2)+' ms';
+    return `<div class="car"><div class="row"><strong><em style="--color:${c}">${j+1}</em>号车</strong>${state}</div><span>位置　${coords(p)}<br>目标　${coords(t)}${result ? "<br>最终结果　"+result : ""}</span><span style="color:#086967">↑ ${(up/1024).toFixed(1)}　↓ ${(down/1024).toFixed(1)} KiB　P95 ${latency}</span></div>`;
+  }).join('');
+  el('map').innerHTML=svg+markers.join('')+'</svg>';
+}
+function stop(){clearTimeout(timer);timer=null;el('play').textContent='播放'}
+function play(){
+  if(pos===max)return stop();
+  el('play').textContent='暂停';
+  timer=setTimeout(()=>{draw(pos+1);play()},250*(frames[pos+1].g-frames[pos].g));
+}
+el('play').onclick=()=>{if(timer)return stop();if(pos===max)draw(0);play()};
+el('prev').onclick=()=>{stop();draw(pos-1)};
+el('next').onclick=()=>{stop();draw(pos+1)};
+slider.oninput=()=>{stop();draw(+slider.value)};
+draw(location.hash==="#preview"?Math.floor(max*.7):0);
+</script></html>

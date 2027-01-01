@@ -1,0 +1,73 @@
+{
+  "run": "drift-uncoupled",
+  "sync_enabled": false,
+  "sync_verified": false,
+  "failure": null,
+  "start_ns": 15140000000,
+  "end_ns": 24090000000,
+  "reason": "fault_heartbeat",
+  "holds": [
+    [
+      23350000000,
+      2,
+      "hold",
+      5,
+      23340000000
+    ],
+    [
+      23360000000,
+      1,
+      "hold",
+      4,
+      23340000000
+    ],
+    [
+      23360000000,
+      3,
+      "hold",
+      6,
+      23340000000
+    ],
+    [
+      23870000000,
+      1,
+      "local_trip",
+      "heartbeat"
+    ],
+    [
+      23870000000,
+      2,
+      "local_trip",
+      "heartbeat"
+    ],
+    [
+      23870000000,
+      3,
+      "local_trip",
+      "heartbeat"
+    ]
+  ],
+  "trips": {
+    "1": 23610000000,
+    "2": 23610000000,
+    "3": 23610000000
+  },
+  "expected_steps": 895,
+  "native_steps": 724,
+  "actual_rtf": 0.9838860868121555,
+  "max_native_step_gap_ms": 710.0,
+  "max_gateway_lag_ms": 144.917392,
+  "max_heartbeat_age_ms": {
+    "1": 760.0,
+    "2": 760.0,
+    "3": 760.0
+  },
+  "stall": {
+    "t": 23140000000,
+    "wall_ns": 720630256,
+    "radio_after_ns": 23850000000,
+    "last_clock_boundary_ns": 23850000000,
+    "physical_at_anchor_ns": 23853000000,
+    "lead_at_anchor_ms": 713.0
+  }
+}

@@ -1,0 +1,239 @@
+{
+  "version": "rosorin-sim-v1.0.0",
+  "frozen_at": "2027-01-01T14:02:14+08:00",
+  "scope": "local_simulation_baseline",
+  "hardware_validated": false,
+  "profile": "study/deploy06/release.csv",
+  "command": "./sim.sh joint matrix",
+  "args": [
+    "--integrated"
+  ],
+  "shared_turn": false,
+  "comparison_only": "study/deploy06/shared.csv",
+  "configuration": {
+    "ros": "humble",
+    "arch": "x86_64",
+    "rmw": "rmw_fastrtps_cpp",
+    "planner": "AnchoredSmac2D",
+    "control": "DWB + RotationShimController",
+    "xy_tolerance_m": 0.1,
+    "dwb_xy_tolerance_m": 0.1,
+    "odometry": "measured wheel joint speeds integrated + IMU + EKF",
+    "slam": "06c",
+    "control_hz": 20,
+    "local_costmap_hz": 40,
+    "budget_sim_s": 120,
+    "physics_ms": 1,
+    "radio_ms": 10,
+    "domain_base": 61,
+    "cpu_pool": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "vehicles": 3,
+    "nav_loop_closing": false,
+    "endurance_loop_closing": true
+  },
+  "external_workspace_paths": [
+    "base-01-econ/isolation/rootfs",
+    "base-01-econ/workspace/build",
+    "base-01-econ/workspace/install",
+    "MARL_NS3",
+    "MARL_NS3/local-runs/e06maps/fixtures",
+    "MARL_NS3/local-runs/tbfix21/gazebo/libgazebo_transport.so.11.10.2"
+  ],
+  "external_marl_head_at_freeze": "bc6ca1abe1b4297805ca73f059cb11959f9ffdda",
+  "acceptance": {
+    "qualified": 15,
+    "sync_verified": 15,
+    "finish_supported": 11,
+    "control_timely": 15,
+    "strict06": 10,
+    "native_steps": 134595,
+    "expected_steps": 134595,
+    "cycles": 54801,
+    "missed": 0,
+    "host_late": 0,
+    "within_10cm": 74,
+    "successes": 77,
+    "t98_qualified": 15
+  },
+  "cases": [
+    {
+      "id": "release-x1",
+      "profile": "nominal",
+      "slot": "x1",
+      "seed": 1391281982,
+      "wifi_seed": 41001,
+      "strict_pass": true,
+      "reason": "frontiers_exhausted",
+      "rejections": ""
+    },
+    {
+      "id": "release-w1",
+      "profile": "nominal",
+      "slot": "w1",
+      "seed": 620293406,
+      "wifi_seed": 41001,
+      "strict_pass": true,
+      "reason": "frontiers_exhausted",
+      "rejections": ""
+    },
+    {
+      "id": "release-z1",
+      "profile": "nominal",
+      "slot": "z1",
+      "seed": 431249825,
+      "wifi_seed": 41001,
+      "strict_pass": true,
+      "reason": "frontiers_exhausted",
+      "rejections": ""
+    },
+    {
+      "id": "release-x2",
+      "profile": "nominal",
+      "slot": "x2",
+      "seed": 71534318,
+      "wifi_seed": 41002,
+      "strict_pass": true,
+      "reason": "frontiers_exhausted",
+      "rejections": ""
+    },
+    {
+      "id": "release-z3",
+      "profile": "nominal",
+      "slot": "z3",
+      "seed": 1924404388,
+      "wifi_seed": 41003,
+      "strict_pass": true,
+      "reason": "frontiers_exhausted",
+      "rejections": ""
+    },
+    {
+      "id": "release-w2",
+      "profile": "nominal",
+      "slot": "w2",
+      "seed": 532638113,
+      "wifi_seed": 41002,
+      "strict_pass": true,
+      "reason": "frontiers_exhausted",
+      "rejections": ""
+    },
+    {
+      "id": "release-mild-x2",
+      "profile": "mild",
+      "slot": "x2",
+      "seed": 71534318,
+      "wifi_seed": 41002,
+      "strict_pass": true,
+      "reason": "frontiers_exhausted",
+      "rejections": ""
+    },
+    {
+      "id": "release-combo-z3",
+      "profile": "combo",
+      "slot": "z3",
+      "seed": 1924404388,
+      "wifi_seed": 41003,
+      "strict_pass": false,
+      "reason": "budget",
+      "rejections": "finish_supported six_decisions panel"
+    },
+    {
+      "id": "release-combo-w3",
+      "profile": "combo",
+      "slot": "w3",
+      "seed": 434091983,
+      "wifi_seed": 41003,
+      "strict_pass": false,
+      "reason": "frontiers_exhausted",
+      "rejections": "full_quality panel"
+    },
+    {
+      "id": "release-x3",
+      "profile": "nominal",
+      "slot": "x3",
+      "seed": 1046384817,
+      "wifi_seed": 41003,
+      "strict_pass": false,
+      "reason": "budget",
+      "rejections": "finish_supported six_decisions"
+    },
+    {
+      "id": "release-w3",
+      "profile": "nominal",
+      "slot": "w3",
+      "seed": 434091983,
+      "wifi_seed": 41003,
+      "strict_pass": true,
+      "reason": "frontiers_exhausted",
+      "rejections": ""
+    },
+    {
+      "id": "release-z2",
+      "profile": "nominal",
+      "slot": "z2",
+      "seed": 1581863317,
+      "wifi_seed": 41002,
+      "strict_pass": true,
+      "reason": "frontiers_exhausted",
+      "rejections": ""
+    },
+    {
+      "id": "release-mild-z2",
+      "profile": "mild",
+      "slot": "z2",
+      "seed": 1581863317,
+      "wifi_seed": 41002,
+      "strict_pass": true,
+      "reason": "frontiers_exhausted",
+      "rejections": ""
+    },
+    {
+      "id": "release-mild-w2",
+      "profile": "mild",
+      "slot": "w2",
+      "seed": 532638113,
+      "wifi_seed": 41002,
+      "strict_pass": false,
+      "reason": "blocked",
+      "rejections": "finish_supported six_decisions arrival"
+    },
+    {
+      "id": "release-combo-x3",
+      "profile": "combo",
+      "slot": "x3",
+      "seed": 1046384817,
+      "wifi_seed": 41003,
+      "strict_pass": false,
+      "reason": "budget",
+      "rejections": "finish_supported six_decisions panel"
+    }
+  ],
+  "endurance": {
+    "source": "study/deploy06/endurance/long04/summary.json",
+    "vehicles": 1,
+    "checkpoint_sim_s": 1800.6,
+    "real_time_factor": 0.9981417877709938,
+    "complete_laps": 17,
+    "sent": 107,
+    "succeeded": 106,
+    "within_10cm": 106,
+    "control_cycles": 34454,
+    "missed": 0,
+    "host_late": 0,
+    "contacts": 0
+  }
+}

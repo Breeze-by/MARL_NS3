@@ -1,0 +1,40 @@
+{
+  "run": "drift-coupled",
+  "sync_enabled": true,
+  "sync_verified": true,
+  "failure": null,
+  "start_ns": 14670000000,
+  "end_ns": 49670000000,
+  "reason": "budget",
+  "holds": [],
+  "trips": {},
+  "expected_steps": 3500,
+  "native_steps": 3500,
+  "actual_rtf": 0.800221719105319,
+  "max_native_step_gap_ms": 10.0,
+  "max_gateway_lag_ms": 9.93371,
+  "max_heartbeat_age_ms": {
+    "1": 40.0,
+    "2": 40.0,
+    "3": 40.0
+  },
+  "stall": {
+    "t": 22670000000,
+    "wall_ns": 720693322,
+    "radio_after_ns": 22680000000,
+    "last_clock_boundary_ns": 22670000000,
+    "physical_at_anchor_ns": 22679000000,
+    "lead_at_anchor_ms": 9.0
+  },
+  "radio_commits": 3500,
+  "physics_checks": 3500,
+  "wait_count": 353,
+  "total_wait_ms": 4932.292746999993,
+  "max_wait_ms": 713.914614,
+  "bad_steps": [],
+  "missing_radio_ns": [],
+  "missing_fences_ns": [],
+  "max_initial_lag_ms": 10.0,
+  "max_radio_response_ms": 143.784058,
+  "max_in_flight": 0
+}

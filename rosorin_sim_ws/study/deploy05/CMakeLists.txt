@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.16)
+project(rosorin_lab)
+find_package(ament_cmake REQUIRED)
+find_package(rclcpp REQUIRED)
+add_executable(hardware hardware.cpp)
+ament_target_dependencies(hardware rclcpp)

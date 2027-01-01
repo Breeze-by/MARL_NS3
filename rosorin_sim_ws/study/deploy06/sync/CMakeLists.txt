@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.16)
+project(rosorin_radio_fence)
+find_package(gazebo REQUIRED)
+add_library(rosorin_radio_fence SHARED fence.cpp)
+target_compile_features(rosorin_radio_fence PRIVATE cxx_std_17)
+target_include_directories(rosorin_radio_fence PRIVATE ${GAZEBO_INCLUDE_DIRS})
+target_link_directories(rosorin_radio_fence PRIVATE ${GAZEBO_LIBRARY_DIRS})
+target_link_libraries(rosorin_radio_fence ${GAZEBO_LIBRARIES})

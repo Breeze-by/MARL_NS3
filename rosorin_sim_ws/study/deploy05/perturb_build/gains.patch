@@ -1,0 +1,63 @@
+--- drive.cpp
++++ drive.cpp
+@@ -12,6 +12,8 @@
+ #include <std_msgs/msg/float64_multi_array.hpp>
+ #include <tf2_msgs/msg/tf_message.hpp>
+ #include <algorithm>
++#include <array>
++#include <vector>
+ #include <cmath>
+ #include <mutex>
+ #include <std_msgs/msg/bool.hpp>
+@@ -40,6 +42,9 @@
+   double motor[4]{};
+   double brake_angle[4]{};
+   double torque_limit;
++  double gain[2], quantum;
++  std::vector<std::array<double,4>> lag;
++  size_t slot=0;
+   bool parked[4]{};
+   using Stop = std_msgs::msg::Bool;
+   struct Commands {
+@@ -62,6 +67,7 @@
+     std::lock_guard<std::mutex> lock(commands->mutex);
+     // Reset motion, never release a latched stop.
+     commands->motion.x=commands->motion.yaw=commands->y=0;
++    std::fill(lag.begin(),lag.end(),std::array<double,4>{});
+     for (int i=0;i<4;++i) {
+       motor[i]=0;
+       parked[i]=false;
+@@ -78,6 +84,10 @@
+     wheel_accel=sdf->Get<double>("max_wheel_acceleration",1.0).first;
+     const double torque=sdf->Get<double>("max_wheel_torque",0.35).first;
+     torque_limit=torque;
++    gain[0]=sdf->Get<double>("left_gain");
++    gain[1]=sdf->Get<double>("right_gain");
++    quantum=sdf->Get<double>("setpoint_quantum");
++    lag.resize(sdf->Get<int>("lag_steps"));
+     const auto input=sdf->Get<std::string>("command_topic","cmd_vel").first;
+     const auto output=sdf->Get<std::string>("odometry_topic","odom").first;
+     last_ns=stamp(model->GetWorld()->SimTime());
+@@ -147,6 +157,11 @@
+       seq=commands->seq;
+       consumed=g.received_ns*1e-9;
+     }
++    // The test world steps at 1 ms. Zero, timeout and lockout always
++    // bypass the lag and discard queued motion, including a delayed start.
++    const bool halt=stopped || (cmd.linear.x==0 && cmd.linear.y==0 && cmd.angular.z==0);
++    if (halt) std::fill(lag.begin(),lag.end(),std::array<double,4>{});
++    slot=(slot+1)%lag.size();
+     double v[4], target[4];
+     for (int i=0; i<4; ++i) {
+       // Counter-rotate fdir1 with the wheel to keep the driven contact
+@@ -157,6 +172,10 @@
+       // Body origin is the axle rectangle center. Right motors in mecanum.py
+       // have inverted installation signs, while all SDF joints rotate about +Y.
+       target[i]=cmd.linear.x + lateral[i]*cmd.linear.y + (i<2?-arm:arm)*cmd.angular.z;
++      // Apply only to motor setpoints, never to the measured joint speeds.
++      const double drive=std::round(target[i]*gain[i/2]/quantum)*quantum;
++      target[i]=lag[slot][i];
++      lag[slot][i]=drive;
+       // Ramp the command, not the contact-disturbed encoder reading. Otherwise
+       // roller slip feeds back into the next setpoint even after a stop.
+       motor[i]+=std::clamp(target[i]-motor[i], -wheel_accel*dt, wheel_accel*dt);

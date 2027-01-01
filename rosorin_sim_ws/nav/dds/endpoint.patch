@@ -1,0 +1,62 @@
+--- a/SecurityManager.cpp
++++ b/SecurityManager.cpp
+@@ -2583,12 +2583,13 @@
+     if (returned_value && crypto_plugin_ != nullptr && (security_attributes.is_submessage_protected ||
+             security_attributes.is_payload_protected))
+     {
++        // The factory also appends to the endpoint list traversed by decode_rtps_submessage.
++        std::lock_guard<shared_mutex> _(mutex_);
+         DatawriterCryptoHandle* writer_handle = crypto_plugin_->cryptokeyfactory()->register_local_datawriter(
+             *local_participant_crypto_handle_, writer_properties.properties(), security_attributes, exception);
+ 
+         if (writer_handle != nullptr && !writer_handle->nil())
+         {
+-            std::lock_guard<shared_mutex> _(mutex_);
+             writer_handles_.emplace(writer_guid, writer_handle);
+         }
+         else
+@@ -2718,12 +2719,13 @@
+             writer_guid.entityId != participant_volatile_message_secure_writer_entity_id)
+     {
+         PropertySeq auxProps;
++        // The factory also appends to the endpoint list traversed by decode_rtps_submessage.
++        std::lock_guard<shared_mutex> _(mutex_);
+         DatawriterCryptoHandle* writer_handle = crypto_plugin_->cryptokeyfactory()->register_local_datawriter(
+             *local_participant_crypto_handle_, auxProps, security_attributes, exception);
+ 
+         if (writer_handle != nullptr && !writer_handle->nil())
+         {
+-            std::lock_guard<shared_mutex> _(mutex_);
+             writer_handles_.emplace(writer_guid, writer_handle);
+         }
+         else
+@@ -2791,12 +2793,13 @@
+             security_attributes.is_payload_protected))
+     {
+ 
++        // The factory also appends to the endpoint list traversed by decode_rtps_submessage.
++        std::lock_guard<shared_mutex> _(mutex_);
+         DatareaderCryptoHandle* reader_handle = crypto_plugin_->cryptokeyfactory()->register_local_datareader(
+             *local_participant_crypto_handle_, reader_properties.properties(), security_attributes, exception);
+ 
+         if (reader_handle != nullptr && !reader_handle->nil())
+         {
+-            std::lock_guard<shared_mutex> _(mutex_);
+             reader_handles_.emplace(reader_guid, reader_handle);
+         }
+         else
+@@ -2926,12 +2929,13 @@
+             reader_guid.entityId != participant_volatile_message_secure_reader_entity_id)
+     {
+         PropertySeq auxProps;
++        // The factory also appends to the endpoint list traversed by decode_rtps_submessage.
++        std::lock_guard<shared_mutex> _(mutex_);
+         DatareaderCryptoHandle* reader_handle = crypto_plugin_->cryptokeyfactory()->register_local_datareader(
+             *local_participant_crypto_handle_, auxProps, security_attributes, exception);
+ 
+         if (reader_handle != nullptr && !reader_handle->nil())
+         {
+-            std::lock_guard<shared_mutex> _(mutex_);
+             reader_handles_.emplace(reader_guid, reader_handle);
+         }
+         else

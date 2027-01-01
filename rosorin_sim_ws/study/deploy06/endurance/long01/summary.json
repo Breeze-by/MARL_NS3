@@ -1,0 +1,171 @@
+{
+  "checkpoint_sim_s": 233.68,
+  "host_s": 239.8786223870702,
+  "real_time_factor": 0.9741593380627805,
+  "samples": 4658,
+  "max_observer_gap_s": 0.8299999999999841,
+  "duration_moving_s": 179.72000000000003,
+  "sampled_distance_m": 29.3122645540372,
+  "sent": 15,
+  "map_rejected": 0,
+  "terminal_status": {
+    "4": 14,
+    "5": 1
+  },
+  "settled_samples": 15,
+  "succeeded": 14,
+  "settled": 14,
+  "within_10cm": 14,
+  "complete_laps": 2,
+  "return_errors_m": [
+    0.040825142184711304,
+    0.03985158205532461
+  ],
+  "maximum_arrival_m": 0.05003241638276573,
+  "errors": {
+    "raw": {
+      "position_m": {
+        "last": 0.2016235418017558,
+        "median": 0.11598604420023104,
+        "p95": 0.2696668333435881,
+        "maximum": 0.2936709145170557
+      },
+      "heading_deg": {
+        "last": 9.304119856489924,
+        "median": 4.623494064680502,
+        "p95": 9.310329846823466,
+        "maximum": 9.464256020270739
+      }
+    },
+    "ekf": {
+      "position_m": {
+        "last": 0.0487574112903427,
+        "median": 0.01662759321792365,
+        "p95": 0.0486383469954642,
+        "maximum": 0.050162440864820745
+      },
+      "heading_deg": {
+        "last": 0.14509134724303135,
+        "median": 0.1350316708456305,
+        "p95": 0.559369062580479,
+        "maximum": 1.1759043042493922
+      }
+    },
+    "slam": {
+      "position_m": {
+        "last": 0.020788837393004318,
+        "median": 0.018515947124511274,
+        "p95": 0.051390974756474715,
+        "maximum": 0.05909772409169917
+      },
+      "heading_deg": {
+        "last": 0.5338323672661599,
+        "median": 0.5711884516265443,
+        "p95": 1.251961593612267,
+        "maximum": 2.153578962416757
+      }
+    }
+  },
+  "ages": {
+    "raw_ms": {
+      "last": 130.0,
+      "median": 20.0,
+      "p95": 20.0,
+      "maximum": 820.0
+    },
+    "ekf_ms": {
+      "last": 232.0,
+      "median": 29.0,
+      "p95": 49.0,
+      "maximum": 840.0
+    },
+    "tf_ms": {
+      "last": 460.0,
+      "median": 0.0,
+      "p95": 40.0,
+      "maximum": 850.0
+    },
+    "scan_ms": {
+      "last": 260.0,
+      "median": 140.0,
+      "p95": 190.0,
+      "maximum": 950.0
+    },
+    "corrected_ms": {
+      "last": 260.0,
+      "median": 180.0,
+      "p95": 230.0,
+      "maximum": 950.0
+    },
+    "map_ms": {
+      "last": 1060.0,
+      "median": 700.0,
+      "p95": 1150.0,
+      "maximum": 1350.0
+    }
+  },
+  "slam_rss_mib": {
+    "start": 53.609375,
+    "last": 64.9140625,
+    "median": 63.75390625,
+    "p95": 64.7890625,
+    "maximum": 64.9140625
+  },
+  "map_frames": 239,
+  "width": 113,
+  "height": 89,
+  "contacts": 0,
+  "blocked_samples": 0,
+  "observer_gaps_over_100ms": 3,
+  "largest_gap_after_s": 232.84,
+  "tf_observer_ge_300ms": 3,
+  "tf_observer_ge_300ms_after_gap": 2,
+  "end": {
+    "t": 238370000000,
+    "elapsed_s": 233.68,
+    "goal": 15,
+    "event": "end",
+    "reason": "guard_or_contact",
+    "contacts": [],
+    "guard": [
+      "heartbeat",
+      238000000000,
+      false,
+      false,
+      [
+        "odom",
+        "heartbeat",
+        "scan",
+        "map_tf"
+      ]
+    ],
+    "drive": [
+      238.24,
+      4817.0,
+      238.23000000000002,
+      0.0,
+      0.0,
+      -0.0024840527789434137,
+      -0.0019937644087555917,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ],
+    "host_s": 239.8786553828977
+  },
+  "exit_codes": {
+    "nav": 0,
+    "deskew": 0,
+    "guard": 0,
+    "gazebo": 0
+  },
+  "control_cycles": 4497,
+  "missed": 1,
+  "host_late": 1,
+  "max_control_gap_ms": 290.0
+}
